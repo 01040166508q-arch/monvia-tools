@@ -6,13 +6,12 @@
   <title>10 Saniyede Cilt Tipi & K-Beauty Rutin Testi</title>
   <style>
     :root {
-      --bg: #f8f7fb;
+      --bg: #f6f8fb;
       --card: #ffffff;
       --text: #1c1e26;
       --sub: #666c7a;
       --primary: #0095a8;
       --primary-soft: #e6f6f8;
-      --accent: #0ea5e9;
       --border: #e6e8ef;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,10 +19,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 48px;
+      line-height: 1.55;
+      padding: 20px 16px 56px;
     }
-    .wrap { max-width: 480px; margin: 0 auto; }
+    .wrap { max-width: 500px; margin: 0 auto; }
     .hero {
       background: linear-gradient(135deg, #007d8f, #00a8bd);
       color: #fff;
@@ -44,6 +43,20 @@
     .hero h1 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
     .hero p { font-size: 14px; opacity: 0.94; }
 
+    .progress-wrap {
+      background: #e6e8ef;
+      height: 6px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
     .card {
       background: var(--card);
       border-radius: 18px;
@@ -57,7 +70,7 @@
       margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .q-num {
       background: var(--primary-soft);
@@ -66,6 +79,7 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 8px;
+      flex-shrink: 0;
     }
     .opts { display: grid; gap: 8px; }
     .opt-btn {
@@ -107,16 +121,29 @@
       margin-bottom: 16px;
       text-align: center;
     }
-    .res-type { font-size: 22px; font-weight: 800; color: #006c7a; margin: 6px 0; }
-    .tip-list { list-style: none; display: grid; gap: 10px; margin-bottom: 16px; }
-    .tip-list li {
+    .res-type { font-size: 21px; font-weight: 800; color: #006c7a; margin: 6px 0; }
+    .routine-grid { display: grid; gap: 10px; margin-bottom: 14px; }
+    .routine-card {
       background: #f9fafb;
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
+      padding: 13px 14px;
+      border-left: 3px solid var(--primary);
+      font-size: 13.5px;
     }
-    .tip-list strong { display: block; margin-bottom: 3px; }
-    .tip-list span { color: var(--sub); font-size: 13px; }
+    .routine-card strong { display: block; margin-bottom: 4px; font-size: 14px; color: var(--text); }
+    .routine-card span { color: var(--sub); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .sub-btn {
+      background: #eef1f5;
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .cta-box {
       border-top: 1px solid var(--border);
@@ -124,7 +151,7 @@
       display: grid;
       gap: 8px;
     }
-    .cta-title { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+    .cta-title { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 2px; }
     .cta-link {
       display: flex;
       justify-content: space-between;
@@ -143,42 +170,38 @@
       color: #fff;
       border-color: #25d366;
     }
-    .retry-btn {
-      width: 100%;
+    .note-foot {
       margin-top: 12px;
-      background: #eef1f5;
-      color: var(--text);
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 11.5px;
+      color: var(--sub);
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="badge">✨ 10 Saniyede Ücretsiz Test</div>
-      <h1>Cilt Tipine Uygun<br />K-Beauty Bakım Rutinini Bul</h1>
-      <p>3 kısa soruyu seç, cildine en uygun Kore bakım önerisini hemen gör.</p>
+      <div class="badge">✨ 10 Saniyede Ücretsiz K-Beauty Analizi</div>
+      <h1>Cilt Tipine Uygun<br />Kore Bakım Rutinini Bul</h1>
+      <p>4 kısa soruyu seç; sabah & akşam rutinini ve sana özel öneriyi hemen gör.</p>
     </div>
 
     <div id="quiz">
+      <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+
       <div class="card">
         <div class="q-title"><span class="q-num">S1</span> Yüzünü yıkadıktan 1 saat sonra cildin nasıl hissediyor?</div>
         <div class="opts" data-q="type">
           <button class="opt-btn" data-v="dry">Gergin ve kuru hissediyor</button>
-          <button class="opt-btn" data-v="oily">Özellikle T bölgesi çabuk parlıyor</button>
+          <button class="opt-btn" data-v="oily">T bölgesi çabuk parlıyor / yağlanıyor</button>
           <button class="opt-btn" data-v="sens">Kolayca kızarıyor veya hassaslaşıyor</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="q-title"><span class="q-num">S2</span> Şu an en çok çözmek istediğin cilt endişen hangisi?</div>
+        <div class="q-title"><span class="q-num">S2</span> Şu an en çok çözmek istediğin cilt hedefin hangisi?</div>
         <div class="opts" data-q="concern">
-          <button class="opt-btn" data-v="moisture">Derin nem ve bariyer desteği</button>
+          <button class="opt-btn" data-v="moisture">Derin nem ve cilt bariyeri desteği</button>
           <button class="opt-btn" data-v="glow">Canlılık, ton eşitleme ve ışıltı</button>
           <button class="opt-btn" data-v="firm">Esneklik ve ince çizgi bakımı</button>
         </div>
@@ -187,31 +210,44 @@
       <div class="card">
         <div class="q-title"><span class="q-num">S3</span> Günlük bakım rutinin ne kadar pratik olsun?</div>
         <div class="opts" data-q="step">
-          <button class="opt-btn" data-v="fast">Hızlı ve pratik (Sprey / Mist + Krem)</button>
-          <button class="opt-btn" data-v="full">Tam Kore rutini (Temizleme + Serum + Krem)</button>
+          <button class="opt-btn" data-v="fast">Hızlı & pratik (Mist + Krem / 2 adım)</button>
+          <button class="opt-btn" data-v="full">Tam K-Beauty rutini (Temizlik + Serum + Krem)</button>
         </div>
       </div>
 
-      <button class="submit-btn" id="submitBtn" disabled>Önerilen Rutinimi Gör</button>
+      <div class="card">
+        <div class="q-title"><span class="q-num">S4</span> Gündüzleri güneş kremi düzenli kullanıyor musun?</div>
+        <div class="opts" data-q="sun">
+          <button class="opt-btn" data-v="yes">Evet, her gün sürüyorum</button>
+          <button class="opt-btn" data-v="no">Hayır, genelde unutuyorum</button>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" disabled>Önerilen Rutinimi Gör (0/4)</button>
     </div>
 
     <div id="result" class="card">
       <div class="res-box">
-        <div style="font-size:13px;font-weight:700;color:#007d8f;">Senin İçin Önerilen K-Beauty Rutini</div>
+        <div style="font-size:13px;font-weight:700;color:#007d8f;">Kişisel K-Beauty Analiz Sonucun</div>
         <div class="res-type" id="resTitle"></div>
         <div id="resDesc" style="font-size:13px;color:#3b4252;"></div>
       </div>
 
-      <ul class="tip-list" id="tipList"></ul>
+      <div class="routine-grid" id="routineGrid"></div>
+
+      <div class="btn-row">
+        <button class="sub-btn" id="copyBtn">📋 Sonucu Kopyala</button>
+        <button class="sub-btn" id="retryBtn">🔄 Tekrar Test Et</button>
+      </div>
 
       <div class="cta-box">
         <div class="cta-title">💬 Ücretsiz Danışmanlık & Üyelik Rehberi</div>
-        <a class="cta-link primary" href="https://wa.me/821082783217?text=Merhaba%2C%20cilt%20testi%20sonucuma%20g%C3%B6re%20Atomy%20%C3%BCr%C3%BCn%20ve%20%C3%BCyelik%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener">
-          <span>📲 WhatsApp ile 1:1 Sor (Türkçe)</span>
+        <a class="cta-link primary" id="waLink" href="#" target="_blank" rel="noopener">
+          <span>📲 Sonucumu WhatsApp'ta Sor (Türkçe)</span>
           <span>→</span>
         </a>
         <a class="cta-link" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener">
-          <span>📝 Koreli Partner Blog & Rehber</span>
+          <span>📝 Koreli Partner Blog & Ürün Rehberi</span>
           <span>→</span>
         </a>
         <a class="cta-link" href="https://forms.gle/9VgtYepU45B96zGQ6" target="_blank" rel="noopener">
@@ -219,16 +255,17 @@
           <span>→</span>
         </a>
       </div>
-
-      <button class="retry-btn" id="retryBtn">Testi Tekrar Yap</button>
+      <p class="note-foot">* Genel cilt bakımı rehberidir; tıbbi tanı yerine geçmez. Atomy Türkiye resmi mağaza bilgileri temel alınmıştır.</p>
     </div>
   </div>
 
   <script>
     const ans = {};
     const submitBtn = document.getElementById('submitBtn');
+    const pBar = document.getElementById('pBar');
     const quizEl = document.getElementById('quiz');
     const resultEl = document.getElementById('result');
+    let copyText = '';
 
     document.querySelectorAll('.opts').forEach(group => {
       const q = group.dataset.q;
@@ -237,7 +274,10 @@
           group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           ans[q] = btn.dataset.v;
-          submitBtn.disabled = Object.keys(ans).length < 3;
+          const cnt = Object.keys(ans).length;
+          pBar.style.width = `${(cnt / 4) * 100}%`;
+          submitBtn.disabled = cnt < 4;
+          submitBtn.textContent = cnt < 4 ? `Önerilen Rutinimi Gör (${cnt}/4)` : 'Önerilen Rutinimi Gör';
         });
       });
     });
@@ -249,53 +289,53 @@
         sens: 'Hassas & Yatıştırma Odaklı Cilt'
       };
       const descs = {
-        dry: 'Cildin nem bariyerini katmanlı şekilde destekleyen hafif ve yoğun nem rutini sana çok iyi gelir.',
-        oily: 'Ağırlaştırmadan nem veren, gözenek ve sebum dengesini koruyan taze bir rutin önerilir.',
-        sens: 'Nazik temizlik ve yatıştırıcı mist/nem desteğiyle cildi yormayan sade bir rutin en doğrusudur.'
+        dry: 'Katmanlı nem ve bariyer korumasıyla cildini gün boyu yumuşak tutacak Kore rutini önerilir.',
+        oily: 'Gözenekleri tıkamadan hafif nem ve sebum dengesi sağlayan taze bir rutin sana en uygunu.',
+        sens: 'Yatıştırıcı sprey ve nazik temizlikle cildi yormayan sade bir bakım rutini önerilir.'
       };
 
-      const tips = [];
-      if (ans.step === 'fast') {
-        tips.push({
-          title: '1. Gün Boyu Pratik Nem: Atomy Rose Rain Mist',
-          desc: 'Temizlik sonrası veya gün içinde tek fısla cildi ferahlatır ve nem kaybını azaltır.'
-        });
-      } else {
-        tips.push({
-          title: '1. Nazik Temizlik: Atomy Evening Care / Foam Cleanser',
-          desc: 'Cildi kurutmadan makyaj ve günün kirini arındırarak sonraki adımlara hazırlar.'
-        });
-      }
+      const concernMap = {
+        moisture: { name: 'Atomy The Fame / Hydra Nem Serisi', desc: 'Bariyeri güçlendirir, kuruluk kaynaklı gerginliği azaltır.' },
+        glow: { name: 'Atomy Hydra Brightening Bakım', desc: 'Ağırlık yapmadan cilde canlılık ve taze parlaklık verir.' },
+        firm: { name: 'Atomy Absolute CellActive Serisi', desc: 'Esneklik ve ince çizgi bakımına odaklanan yoğun K-Beauty serisi.' }
+      };
 
-      if (ans.concern === 'firm') {
-        tips.push({
-          title: '2. Yoğun Esneklik Bakımı: Atomy Absolute CellActive Serisi',
-          desc: 'Esneklik ve ince çizgi görünümüne odaklanan profesyonel Kore cilt bakım rutini.'
-        });
-      } else if (ans.concern === 'glow') {
-        tips.push({
-          title: '2. Işıltı & Nem Dengesi: Atomy Hydra Brightening',
-          desc: 'Cilde ağır his bırakmadan canlılık ve taze bir parlaklık kazandırmaya yardımcı olur.'
-        });
-      } else {
-        tips.push({
-          title: '2. Bariyer & Nem Kilidi: Atomy The Fame / Hydra Bakım',
-          desc: 'Kuru ve gergin hissi azaltarak gün boyu yumuşak bir cilt dokusu destekler.'
-        });
-      }
+      const morning = ans.sun === 'no'
+        ? `☀️ Sabah Rutini: ${ans.step === 'fast' ? 'Atomy Rose Rain Mist' : 'Hafif Temizlik + Tonik'} → ${concernMap[ans.concern].name} → Atomy Essence Sun (Güneş koruması şart!)`
+        : `☀️ Sabah Rutini: ${ans.step === 'fast' ? 'Atomy Rose Rain Mist' : 'Hafif Temizlik + Tonik'} → ${concernMap[ans.concern].name} → Mevcut Güneş Kremin`;
 
-      tips.push({
-        title: '3. Üyelik Avantajı: Ücretsiz Kayıt ile Üye Fiyatı',
-        desc: 'Atomy Türkiye resmi mağazasında ücretsiz üyelik ile ürünlere doğrudan üye fiyatından ulaşabilirsin.'
-      });
+      const evening = ans.step === 'fast'
+        ? `🌙 Akşam Rutini: Nazik Temizlik → Atomy Rose Rain Mist → Besleyici Krem`
+        : `🌙 Akşam Rutini: Atomy Evening Care (Derin Temizlik) → ${concernMap[ans.concern].name} → Gece Nem Kilidi`;
+
+      const cards = [
+        { title: '☀️ Gündüz Bakım Sırası', desc: morning },
+        { title: '🌙 Akşam Bakım Sırası', desc: evening },
+        { title: `🎯 Hedef Seri: ${concernMap[ans.concern].name}`, desc: concernMap[ans.concern].desc },
+        { title: '🎁 Üye Fiyatı Avantajı', desc: 'Atomy Türkiye’de ücretsiz üyelik ile ürünlere doğrudan üye fiyatından ulaşabilirsin.' }
+      ];
 
       document.getElementById('resTitle').textContent = titles[ans.type];
       document.getElementById('resDesc').textContent = descs[ans.type];
-      document.getElementById('tipList').innerHTML = tips.map(t => `<li><strong>${t.title}</strong><span>${t.desc}</span></li>`).join('');
+      document.getElementById('routineGrid').innerHTML = cards.map(c => `<div class="routine-card"><strong>${c.title}</strong><span>${c.desc}</span></div>`).join('');
+
+      const waMsg = `Merhaba! Cilt testi sonucum: "${titles[ans.type]}", hedefim "${concernMap[ans.concern].name}". Bana uygun Atomy ürünleri ve ücretsiz üyelik hakkında bilgi alabilir miyim?`;
+      document.getElementById('waLink').href = `https://wa.me/821082783217?text=${encodeURIComponent(waMsg)}`;
+      copyText = `[K-Beauty Cilt Testi Sonucum]\n- Cilt Tipi: ${titles[ans.type]}\n- Önerilen Seri: ${concernMap[ans.concern].name}\n- ${morning}\n- ${evening}`;
 
       quizEl.style.display = 'none';
       resultEl.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copyText);
+        document.getElementById('copyBtn').textContent = '✅ Kopyalandı!';
+        setTimeout(() => document.getElementById('copyBtn').textContent = '📋 Sonucu Kopyala', 1500);
+      } catch {
+        alert(copyText);
+      }
     });
 
     document.getElementById('retryBtn').addEventListener('click', () => {

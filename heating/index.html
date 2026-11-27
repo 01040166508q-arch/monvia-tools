@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>겨울 보일러 난방비 10초 자가진단기</title>
+  <title>겨울 보일러 난방비 10초 정밀 진단기</title>
   <style>
     :root {
-      --bg: #f6f7fb;
+      --bg: #f5f7fb;
       --card: #ffffff;
       --text: #191f28;
       --sub: #6b7684;
@@ -23,10 +23,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 48px;
+      line-height: 1.55;
+      padding: 20px 16px 56px;
     }
-    .wrap { max-width: 480px; margin: 0 auto; }
+    .wrap { max-width: 500px; margin: 0 auto; }
     .hero {
       background: linear-gradient(135deg, #1b64da, #3182f6);
       color: #fff;
@@ -39,13 +39,27 @@
       display: inline-block;
       background: rgba(255,255,255,0.2);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
     .hero h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
-    .hero p { font-size: 14px; opacity: 0.92; }
+    .hero p { font-size: 14px; opacity: 0.93; }
+
+    .progress-wrap {
+      background: #e5e8eb;
+      height: 6px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
 
     .card {
       background: var(--card);
@@ -60,7 +74,7 @@
       margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .q-num {
       background: var(--primary-soft);
@@ -69,8 +83,10 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 8px;
+      flex-shrink: 0;
     }
     .opts { display: grid; gap: 8px; }
+    .opts.grid2 { grid-template-columns: 1fr 1fr; }
     .opt-btn {
       width: 100%;
       text-align: left;
@@ -109,29 +125,58 @@
       text-align: center;
       padding: 20px 16px;
       border-radius: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .score-box.warn { background: var(--warn-soft); color: #b71c1c; }
     .score-box.ok { background: var(--ok-soft); color: #027a48; }
-    .score-val { font-size: 30px; font-weight: 800; margin: 6px 0; }
+    .score-val { font-size: 28px; font-weight: 800; margin: 6px 0; }
+    .saving-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.85);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 14px 0 8px;
+      color: var(--text);
+    }
     .tip-list { list-style: none; display: grid; gap: 10px; margin-bottom: 16px; }
     .tip-list li {
       background: #f9fafb;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       font-size: 14px;
+      border-left: 3px solid var(--primary);
     }
     .tip-list strong { display: block; margin-bottom: 3px; color: var(--text); }
     .tip-list span { color: var(--sub); font-size: 13px; }
 
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .sub-btn {
+      background: #eef1f5;
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .cta-box {
       border-top: 1px solid var(--border);
       padding-top: 16px;
-      margin-top: 8px;
       display: grid;
       gap: 8px;
     }
-    .cta-title { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+    .cta-title { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 2px; }
     .cta-link {
       display: flex;
       justify-content: space-between;
@@ -146,64 +191,70 @@
       font-weight: 600;
     }
     .cta-link span.arrow { color: var(--primary); font-weight: 800; }
-    .retry-btn {
-      width: 100%;
+    .note-foot {
       margin-top: 12px;
-      background: #eef1f5;
-      color: var(--text);
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 11.5px;
+      color: var(--sub);
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="badge">🔥 10초 무료 진단</div>
+      <div class="badge">🔥 10초 정밀 무료 진단</div>
       <h1>우리 집 보일러 난방비<br />새는 구멍 찾기</h1>
-      <p>4가지만 고르면 가스비 아끼는 딱 맞는 설정법을 바로 알려드려요.</p>
+      <p>난방 방식과 습관 5가지만 고르면 예상 절약액과 딱 맞는 설정법을 알려드려요.</p>
     </div>
 
     <div id="quiz">
+      <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+
       <div class="card">
-        <div class="q-title"><span class="q-num">Q1</span> 주거 형태가 어디에 해당하나요?</div>
-        <div class="opts" data-q="house">
-          <button class="opt-btn" data-v="apt">아파트 · 오피스텔 (단열 양호)</button>
-          <button class="opt-btn" data-v="villa">빌라 · 단독 · 주택 (외풍 있는 편)</button>
+        <div class="q-title"><span class="q-num">Q1</span> 집 난방 방식이 무엇인가요?</div>
+        <div class="opts" data-q="system">
+          <button class="opt-btn" data-v="gas">개별 난방 (집마다 도시가스 보일러)</button>
+          <button class="opt-btn" data-v="district">지역·중앙 난방 (관리비에 난방비 포함)</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="q-title"><span class="q-num">Q2</span> 출근·외출할 때 보일러는 어떻게 두나요?</div>
+        <div class="q-title"><span class="q-num">Q2</span> 주거 형태가 어디에 해당하나요?</div>
+        <div class="opts" data-q="house">
+          <button class="opt-btn" data-v="apt">아파트 · 신축 오피스텔 (단열 양호)</button>
+          <button class="opt-btn" data-v="villa">빌라 · 구축 · 단독주택 (외풍 있는 편)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-title"><span class="q-num">Q3</span> 출근·외출할 때 보일러는 어떻게 두나요?</div>
         <div class="opts" data-q="mode">
-          <button class="opt-btn" data-v="away">무조건 '외출 모드'로 돌림</button>
+          <button class="opt-btn" data-v="away">무조건 '외출 모드' 또는 꺼둠</button>
           <button class="opt-btn" data-v="down">평소보다 2~3℃만 낮춰둠</button>
           <button class="opt-btn" data-v="keep">그냥 평소 온도 그대로 둠</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="q-title"><span class="q-num">Q3</span> 평소 실내 설정 온도는 몇 도인가요?</div>
+        <div class="q-title"><span class="q-num">Q4</span> 평소 실내 설정 온도와 틈새 단열은요?</div>
         <div class="opts" data-q="temp">
-          <button class="opt-btn" data-v="low">20 ~ 22℃</button>
-          <button class="opt-btn" data-v="mid">23 ~ 24℃</button>
-          <button class="opt-btn" data-v="high">25℃ 이상</button>
+          <button class="opt-btn" data-v="low_ok">20~22℃ · 뽁뽁이/문풍지 있음</button>
+          <button class="opt-btn" data-v="mid_no">23~24℃ · 단열 따로 안 함</button>
+          <button class="opt-btn" data-v="high_no">25℃ 이상 · 외풍 좀 느껴짐</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="q-title"><span class="q-num">Q4</span> 창문 틈새(뽁뽁이·문풍지) 막아두셨나요?</div>
-        <div class="opts" data-q="insul">
-          <button class="opt-btn" data-v="yes">네, 틈새 차단해 뒀어요</button>
-          <button class="opt-btn" data-v="no">아니요, 아직 안 했어요</button>
+        <div class="q-title"><span class="q-num">Q5</span> 작년 겨울 한 달 난방비는 보통 얼마 나왔나요?</div>
+        <div class="opts grid2" data-q="bill">
+          <button class="opt-btn" data-v="70000">5~8만 원대</button>
+          <button class="opt-btn" data-v="120000">10~14만 원대</button>
+          <button class="opt-btn" data-v="170000">15~20만 원대</button>
+          <button class="opt-btn" data-v="230000">20만 원 이상</button>
         </div>
       </div>
 
-      <button class="submit-btn" id="submitBtn" disabled>내 난방비 진단 결과 보기</button>
+      <button class="submit-btn" id="submitBtn" disabled>내 난방비 진단 결과 보기 (0/5)</button>
     </div>
 
     <div id="result" class="card">
@@ -211,14 +262,21 @@
         <div id="scoreLabel" style="font-size:13px;font-weight:700;"></div>
         <div class="score-val" id="scoreVal"></div>
         <div id="scoreDesc" style="font-size:13px;"></div>
+        <div class="saving-pill" id="savingPill"></div>
       </div>
 
+      <div class="sec-title">✅ 바로 적용할 절약 처방 3가지</div>
       <ul class="tip-list" id="tipList"></ul>
+
+      <div class="btn-row">
+        <button class="sub-btn" id="copyBtn">📋 결과 복사해서 공유</button>
+        <button class="sub-btn" id="retryBtn">🔄 다시 체크하기</button>
+      </div>
 
       <div class="cta-box">
         <div class="cta-title">📌 같이 보면 도움 되는 곳</div>
         <a class="cta-link" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener">
-          <span>📝 생활메모 블로그 (절약·지원금 정리)</span>
+          <span>📝 생활메모 블로그 (절약·지원금 총정리)</span>
           <span class="arrow">→</span>
         </a>
         <a class="cta-link" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener">
@@ -230,16 +288,17 @@
           <span class="arrow">→</span>
         </a>
       </div>
-
-      <button class="retry-btn" id="retryBtn">다시 체크하기</button>
+      <p class="note-foot">* 한국에너지공단·도시가스 절약 가이드를 바탕으로 만든 참고용 자가진단입니다.</p>
     </div>
   </div>
 
   <script>
     const ans = {};
     const submitBtn = document.getElementById('submitBtn');
+    const pBar = document.getElementById('pBar');
     const quizEl = document.getElementById('quiz');
     const resultEl = document.getElementById('result');
+    let summaryText = '';
 
     document.querySelectorAll('.opts').forEach(group => {
       const q = group.dataset.q;
@@ -248,89 +307,110 @@
           group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           ans[q] = btn.dataset.v;
-          submitBtn.disabled = Object.keys(ans).length < 4;
+          const cnt = Object.keys(ans).length;
+          pBar.style.width = `${(cnt / 5) * 100}%`;
+          submitBtn.disabled = cnt < 5;
+          submitBtn.textContent = cnt < 5 ? `내 난방비 진단 결과 보기 (${cnt}/5)` : '내 난방비 진단 결과 보기';
         });
       });
     });
 
     submitBtn.addEventListener('click', () => {
-      let leak = 0;
+      let rate = 5;
       const tips = [];
 
       if (ans.mode === 'away') {
-        leak += 35;
+        rate += (ans.system === 'gas' ? 14 : 10);
         tips.push({
-          title: '1. 외출 모드는 하루 이상 집 비울 때만!',
-          desc: '4~8시간 짧은 외출에 외출 모드를 쓰면 식은 방을 다시 데우느라 가스가 더 듭니다. 평소보다 2~3℃만 낮추세요.'
+          title: '1. 짧은 외출엔 "외출 모드" 대신 2~3℃만 낮추기',
+          desc: ans.system === 'gas'
+            ? '개별 보일러는 방이 완전히 식은 뒤 다시 데울 때 가스가 가장 많이 듭니다. 4~8시간 외출엔 2~3℃만 낮춰두세요.'
+            : '지역난방은 온수 공급이 계속 들어오므로 밸브를 끄기보다 설정 온도만 1~2℃ 낮춰두는 편이 효율적입니다.'
         });
       } else if (ans.mode === 'keep') {
-        leak += 20;
+        rate += 8;
         tips.push({
-          title: '1. 외출할 땐 2~3℃만 살짝 낮춰보세요',
-          desc: '그대로 두는 것보다 실내 온도를 2~3℃만 낮춰도 가동 시간이 줄어 가스비가 내려갑니다.'
+          title: '1. 외출할 땐 평소보다 2℃만 살짝 낮춰두기',
+          desc: '동일 온도를 유지하는 것보다 2℃만 낮춰도 불필요한 재가동 횟수가 줄어듭니다.'
         });
       } else {
         tips.push({
-          title: '1. 외출 온도 조절은 아주 잘하고 계세요 👍',
-          desc: '단기 외출 시 2~3℃ 낮춤 습관이 가장 효율이 좋습니다.'
+          title: '1. 외출 온도 조절 습관은 합격 👍',
+          desc: '2~3℃ 낮춤 유지가 난방 효율이 가장 좋은 설정입니다.'
         });
       }
 
-      if (ans.temp === 'high') {
-        leak += 30;
+      if (ans.temp === 'high_no') {
+        rate += 15;
         tips.push({
-          title: '2. 설정 온도 1℃만 내려도 난방비 약 7% 절약',
-          desc: '25℃ 이상은 과열 구간입니다. 겨울 적정 실내 온도 20~22℃로 낮추고 가벼운 실내복을 걸쳐보세요.'
+          title: '2. 실내 설정 1℃만 내려도 난방비 약 7% 절약',
+          desc: '25℃ 이상은 과열 구간입니다. 20~22℃로 낮추고, 창문 문풍지·뽁뽁이만 붙여도 열 손실이 크게 줄어듭니다.'
         });
-      } else if (ans.temp === 'mid') {
-        leak += 15;
+      } else if (ans.temp === 'mid_no') {
+        rate += 9;
         tips.push({
-          title: '2. 21~22℃로 1~2℃만 내려도 체감 차이 커요',
-          desc: '난방 온도를 1℃ 낮출 때마다 약 7% 절약 효과가 생깁니다.'
+          title: '2. 21~22℃ 설정 + 창문 틈새 차단하기',
+          desc: '1~2℃만 낮추고 창틀 문풍지를 붙이면 같은 난방비로 체감 온도가 2℃ 이상 올라갑니다.'
         });
       } else {
         tips.push({
-          title: '2. 적정 실내 온도(20~22℃) 유지 중!',
-          desc: '온도 세팅이 가장 이상적입니다. 습도 40~60%를 맞추면 같은 온도에서도 더 따뜻하게 느껴집니다.'
+          title: '2. 적정 온도(20~22℃) & 단열 관리 양호!',
+          desc: '가습기나 젖은 수건으로 습도 40~60%를 맞추면 열기가 더 오래 머뭅니다.'
         });
       }
 
-      if (ans.insul === 'no' || ans.house === 'villa') {
-        leak += (ans.insul === 'no' ? 25 : 10);
+      if (ans.system === 'gas') {
         tips.push({
-          title: '3. 창문 틈새 차단 + 온수 온도 조절',
-          desc: '외풍이 있으면 보일러가 계속 돌아갑니다. 문풍지·뽁뽁이와 함께 보일러 온수 온도를 45~50℃(중/약)로 맞추면 불필요한 재가동을 줄일 수 있어요.'
+          title: '3. 온수 온도(45~50℃) + 안 쓰는 방 밸브 반만 열기',
+          desc: '온수 온도가 너무 높으면 물을 쓸 때마다 보일러가 풀가동합니다. 안 쓰는 방 밸브는 완전히 잠그지 말고 1/3~1/2만 열어두세요.'
         });
       } else {
         tips.push({
-          title: '3. 쓰지 않는 방 밸브는 잠그지 말고 살짝만 줄이기',
-          desc: '안 쓰는 방 밸브를 완전히 잠그면 난방수 순환이 막혀 효율이 떨어질 수 있으니 반 정도만 줄여두세요.'
+          title: '3. 지역난방은 "연속 난방 + 분배기 균형"이 핵심',
+          desc: '자주 껐다 켜면 유량계가 많이 돌아갑니다. 안 쓰는 방도 완전히 잠그지 말고 약하게 순환시켜 두세요.'
         });
       }
+
+      if (ans.house === 'villa') rate += 4;
+      const bill = Number(ans.bill);
+      const saveMin = Math.round((bill * (rate * 0.7)) / 100000) * 1000;
+      const saveMax = Math.round((bill * rate) / 100000) * 1000;
 
       const scoreBox = document.getElementById('scoreBox');
       const scoreLabel = document.getElementById('scoreLabel');
       const scoreVal = document.getElementById('scoreVal');
       const scoreDesc = document.getElementById('scoreDesc');
+      const savingPill = document.getElementById('savingPill');
 
-      if (leak >= 40) {
+      if (rate >= 18) {
         scoreBox.className = 'score-box warn';
-        scoreLabel.textContent = '가스비 누수 주의';
-        scoreVal.textContent = `절약 여지 ${leak}%`;
-        scoreDesc.textContent = '아래 3가지만 바꿔도 이번 달 고지서가 확 줄어들어요.';
+        scoreLabel.textContent = '난방비 누수 주의';
+        scoreVal.textContent = `최대 약 ${rate}% 절약 여지`;
+        scoreDesc.textContent = '습관과 단열 2~3가지만 손봐도 고지서가 확 내려가요.';
       } else {
         scoreBox.className = 'score-box ok';
         scoreLabel.textContent = '관리 양호';
-        scoreVal.textContent = `누수 위험 ${leak}%`;
-        scoreDesc.textContent = '이미 잘 관리 중! 작은 습관만 더 챙기면 완벽해요.';
+        scoreVal.textContent = `추가 약 ${rate}% 절약 가능`;
+        scoreDesc.textContent = '이미 잘 관리 중! 작은 디테일만 더 챙겨보세요.';
       }
+      savingPill.textContent = `월 예상 절약: 약 ${saveMin.toLocaleString()}원 ~ ${saveMax.toLocaleString()}원`;
 
-      const tipList = document.getElementById('tipList');
-      tipList.innerHTML = tips.map(t => `<li><strong>${t.title}</strong><span>${t.desc}</span></li>`).join('');
+      document.getElementById('tipList').innerHTML = tips.map(t => `<li><strong>${t.title}</strong><span>${t.desc}</span></li>`).join('');
+      summaryText = `[겨울 난방비 10초 진단 결과]\n- 절약 여지: 최대 약 ${rate}% (월 약 ${saveMin.toLocaleString()}~${saveMax.toLocaleString()}원)\n- 핵심 처방: ${tips.map(t => t.title).join(' / ')}`;
 
       quizEl.style.display = 'none';
       resultEl.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summaryText);
+        document.getElementById('copyBtn').textContent = '✅ 복사 완료!';
+        setTimeout(() => document.getElementById('copyBtn').textContent = '📋 결과 복사해서 공유', 1500);
+      } catch {
+        alert(summaryText);
+      }
     });
 
     document.getElementById('retryBtn').addEventListener('click', () => {
