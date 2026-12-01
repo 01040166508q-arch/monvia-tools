@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="noindex,nofollow">
+<title>몬비아 사업 전산 대시보드</title>
+<style>
+  :root{
+    --bg:#0a1018; --bg2:#0f1724; --card:#141d2b; --card2:#182233;
+    --line:#243043; --txt:#eaf0f7; --dim:#94a3b8; --dim2:#6b7c93;
+    --mint:#3ddc97; --mint2:#12b981; --amber:#ffb020; --sky:#5aa9ff; --rose:#ff6b8a; --violet:#a78bfa;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -200px,#16233a 0%,var(--bg) 60%) no-repeat,var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    font-size:15px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 56px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  /* header */
+  header{padding:22px 0 14px}
+  .brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+  h1{font-size:23px;line-height:1.28;margin:8px 0 4px;letter-spacing:-.02em}
+  h1 b{color:var(--mint)}
+  .sub{font-size:12.5px;color:var(--dim)}
+  /* goal */
+  .goal{
+    margin-top:16px;background:linear-gradient(160deg,#132a25 0%,#101a29 70%);
+    border:1px solid #1e3b34;border-radius:var(--radius);padding:16px 16px 14px;
+  }
+  .goal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .goal .lbl{font-size:12.5px;color:#9fd9c0;font-weight:600}
+  .goal .val{font-size:13px;color:var(--dim)}
+  .goal .big{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+  .goal .big small{font-size:14px;font-weight:600;color:var(--dim);margin-left:4px}
+  .bar{height:10px;background:#0a1620;border-radius:99px;overflow:hidden;margin:12px 0 8px;border:1px solid #1b2a3a}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--mint2),var(--mint));border-radius:99px;min-width:5px}
+  .goal .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+  /* summary cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .card .k{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:5px}
+  .card .v{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:5px}
+  .card .v small{font-size:12px;font-weight:600;color:var(--dim2);margin-left:2px}
+  .card .n{font-size:11.5px;color:var(--dim2);margin-top:3px}
+  .up{color:var(--mint)}.down{color:var(--rose)}.warn{color:var(--amber)}.sky{color:var(--sky)}
+  /* tabs */
+  .tabs{position:sticky;top:0;z-index:20;background:rgba(10,16,24,.92);backdrop-filter:blur(10px);
+    margin:20px -14px 0;padding:10px 14px;border-bottom:1px solid var(--line);overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .row{display:flex;gap:7px;width:max-content}
+  .tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--dim);
+    font-size:13px;font-weight:700;padding:8px 13px;border-radius:99px;cursor:pointer;transition:.15s}
+  .tab.on{background:var(--mint);border-color:var(--mint);color:#06231a;box-shadow:0 4px 14px rgba(61,220,151,.25)}
+  /* panels */
+  .panel{display:none;animation:fade .18s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .sec{margin-top:18px}
+  .sec h2{font-size:15px;margin:0 0 3px;display:flex;align-items:center;gap:7px}
+  .sec h2 .tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:#1c2a3d;color:var(--dim)}
+  .sec .hint{font-size:11.5px;color:var(--dim2);margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;font-size:13px}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #1d2839;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#101a27;color:var(--dim);font-weight:700;font-size:11.5px}
+  tbody tr:last-child td{border-bottom:none}
+  tfoot td{background:#0f1a26;font-weight:800;border-top:1px solid var(--line)}
+  .muted{color:var(--dim2)}
+  ul.list{margin:8px 0 0;padding:0;list-style:none}
+  ul.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+    margin-bottom:8px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+  ul.list li span:last-child{color:var(--dim);text-align:right;font-size:12.5px;flex-shrink:0}
+  ul.list li b{font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;background:var(--card2);
+    border:1px solid var(--line);color:var(--dim)}
+  .chip.on{color:var(--mint);border-color:#1f4a3a;background:#0f231c}
+  .note{margin-top:22px;font-size:11.5px;color:var(--dim2);line-height:1.65;
+    border-top:1px dashed var(--line);padding-top:14px}
+  .note b{color:var(--dim)}
+  .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px}
+  .b-ok{background:#0f2c22;color:var(--mint)}
+  .b-wait{background:#2c2510;color:var(--amber)}
+  .b-off{background:#2a1720;color:var(--rose)}
+  .b-info{background:#132538;color:var(--sky)}
+  @media (max-width:420px){
+    h1{font-size:20px}.goal .big{font-size:26px}
+    .card .v{font-size:19px}
+    th,td{padding:8px 8px;font-size:12.3px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span class="dot"></span>MONVIA · 사업 운영 현황</div>
+    <h1>몬비아 사업 <b>전산 대시보드</b></h1>
+    <div class="sub">기준일 2026-12-01 (화) · 채널별 핵심 지표 · 고객 개인정보 미포함</div>
+  </header>
+
+  <!-- 월 목표 -->
+  <div class="goal">
+    <div class="top">
+      <span class="lbl">🎯 월 순수익 목표</span>
+      <span class="val">12월 누적 순이익 <b class="up">5,856원</b></span>
+    </div>
+    <div class="big">10,000,000<small>원</small></div>
+    <div class="bar"><i style="width:0.06%"></i></div>
+    <div class="foot"><span>달성률 0.06%</span><span>남은 금액 9,994,144원</span></div>
+  </div>
+
+  <!-- 요약 -->
+  <div class="grid">
+    <div class="card">
+      <div class="k">이번 달 매출 (12월)</div>
+      <div class="v">63,800<small>원</small></div>
+      <div class="n">주문 2건 · 11월 매출 54,800원</div>
+    </div>
+    <div class="card">
+      <div class="k">누적 매출 (11~12월)</div>
+      <div class="v">118,600<small>원</small></div>
+      <div class="n">당근 80,700 · 스토어 37,900</div>
+    </div>
+    <div class="card">
+      <div class="k">누적 순마진</div>
+      <div class="v up">+14,847<small>원</small></div>
+      <div class="n">마진율 12.5% · 정산 반영 전 포함</div>
+    </div>
+    <div class="card">
+      <div class="k">정산액 합계</div>
+      <div class="v">110,847<small>원</small></div>
+      <div class="n">수수료 2,664 + 5,089원 차감 후</div>
+    </div>
+    <div class="card">
+      <div class="k">주문 건수</div>
+      <div class="v">4<small>건</small></div>
+      <div class="n">배송완료 2 · 출고예정 2 (12-02)</div>
+    </div>
+    <div class="card">
+      <div class="k">광고비 (당근)</div>
+      <div class="v warn">15,300<small>원</small></div>
+      <div class="n">캐시 잔액 0원 · 집행 종료</div>
+    </div>
+  </div>
+
+  <!-- 탭 -->
+  <nav class="tabs">
+    <div class="row" id="tabbar">
+      <button class="tab on" data-t="all">📊 전체</button>
+      <button class="tab" data-t="dangn">🥕 당근</button>
+      <button class="tab" data-t="store">🛒 스마트스토어</button>
+      <button class="tab" data-t="blog">📝 블로그·커넥트</button>
+      <button class="tab" data-t="music">🎵 음원·유튜브</button>
+      <button class="tab" data-t="contest">🏆 공모전</button>
+      <button class="tab" data-t="atomy">🌿 애터미</button>
+    </div>
+  </nav>
+
+  <!-- ============ 전체 ============ -->
+  <section class="panel on" id="p-all">
+    <div class="sec">
+      <h2>채널별 매출 · 순마진 <span class="tag">실측</span></h2>
+      <p class="hint">결제일 기준 · 2026-11-26 ~ 12-01 누적</p>
+      <table>
+        <thead><tr><th>채널</th><th>주문</th><th>매출</th><th>순마진</th></tr></thead>
+        <tbody>
+          <tr><td>당근 김치총각</td><td>3건</td><td>80,700</td><td class="up">+13,036</td></tr>
+          <tr><td>스마트스토어 몬비아몰</td><td>1건</td><td>37,900</td><td class="up">+1,811</td></tr>
+          <tr><td>쿠팡 파트너스 <span class="muted">(누적)</span></td><td>-</td><td>-</td><td class="up">+1,211</td></tr>
+          <tr><td>당근 몬비아 <span class="muted">(그로우셀)</span></td><td>0건</td><td>0</td><td>0</td></tr>
+        </tbody>
+        <tfoot><tr><td>합계</td><td>4건</td><td>118,600</td><td>+16,058</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>지금 가장 중요한 3가지</h2>
+      <ul class="list">
+        <li><b>스마트스토어 첫 주문 발생</b><span>발주확인 완료 · 12-02 출고</span></li>
+        <li><b>당근 3호 주문 송장 등록</b><span>배송준비중 · 12-02 출고</span></li>
+        <li><b>광고캐시 소진(0원)</b><span>재집행 전 충전 필요</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2>채널 운영 상태</h2>
+      <div class="chips">
+        <span class="chip on">당근 김치총각 · 판매중</span>
+        <span class="chip on">스마트스토어 · 판매중 3종</span>
+        <span class="chip on">블로그 · 평일 11시</span>
+        <span class="chip on">빙렬 · 음원 유통</span>
+        <span class="chip on">공모전 · 12월 집중</span>
+        <span class="chip">유튜브 지구인 · 일시정지</span>
+        <span class="chip">몬비아 당근 · 주 1회</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 당근 ============ -->
+  <section class="panel" id="p-dangn">
+    <div class="sec">
+      <h2>🥕 당근 · 김치총각 / 몬비아 <span class="tag">12-01 21:13</span></h2>
+      <p class="hint">여수농협 돌산갓김치 직배송 위탁 판매</p>
+      <div class="grid">
+        <div class="card"><div class="k">주문</div><div class="v">3<small>건</small></div><div class="n">배송완료 2 · 출고예정 1</div></div>
+        <div class="card"><div class="k">매출</div><div class="v">80,700<small>원</small></div><div class="n">객단가 26,900원</div></div>
+        <div class="card"><div class="k">순마진</div><div class="v up">+13,036<small>원</small></div><div class="n">마진율 16.2%</div></div>
+        <div class="card"><div class="k">정산액</div><div class="v">78,036<small>원</small></div><div class="n">수수료 3.3% 차감</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>주문 내역 <span class="tag">개인정보 제외</span></h2>
+      <p class="hint">수령인·연락처·주소는 넣지 않습니다</p>
+      <table>
+        <thead><tr><th>일자</th><th>품목</th><th>결제</th><th>순마진</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>11-26</td><td>갓김치 5kg</td><td>37,900</td><td class="up">+5,649</td><td><span class="badge b-ok">배송완료</span></td></tr>
+          <tr><td>11-28</td><td>갓김치 2kg</td><td>16,900</td><td class="up">+3,342</td><td><span class="badge b-ok">배송완료</span></td></tr>
+          <tr><td>12-01</td><td>고들빼기 2kg</td><td>25,900</td><td class="up">+4,045</td><td><span class="badge b-wait">12-02 출고</span></td></tr>
+        </tbody>
+        <tfoot><tr><td>합계 3건</td><td>-</td><td>80,700</td><td>+13,036</td><td></td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>광고 성과 <span class="tag">12-01 실측</span></h2>
+      <table>
+        <thead><tr><th>캠페인</th><th>노출</th><th>클릭</th><th>CTR</th><th>지출</th></tr></thead>
+        <tbody>
+          <tr><td>김치총각 #1</td><td>2,353</td><td>16</td><td>0.68%</td><td>4,763</td></tr>
+          <tr><td>몬비아 #1 <span class="muted">(선반)</span></td><td>3,398</td><td>86</td><td class="sky">2.53%</td><td>10,537</td></tr>
+        </tbody>
+        <tfoot><tr><td>합계</td><td>5,751</td><td>102</td><td>1.77%</td><td>15,300</td></tr></tfoot>
+      </table>
+      <p class="hint" style="margin-top:8px">잔액 0원 · 11-28 캐시 소진으로 조기 종료 · 몬비아 #1 클릭단가 122원(김치총각 298원)</p>
+    </div>
+
+    <div class="sec">
+      <h2>채널 지표</h2>
+      <ul class="list">
+        <li><b>누적 단골</b><span>2명 (김치총각)</span></li>
+        <li><b>미응답 채팅</b><span>0건</span></li>
+        <li><b>비즈홈 방문 (7일)</b><span>몬비아 64 · 김치총각 65</span></li>
+        <li><b>전국배송 상품</b><span>김치총각 7종</span></li>
+        <li><b>정기 소식</b><span>김치총각 화·목·토 15:00</span></li>
+        <li><b>몬비아 소식</b><span>45호까지 · 금 19:30 (주 1회)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 스마트스토어 ============ -->
+  <section class="panel" id="p-store">
+    <div class="sec">
+      <h2>🛒 스마트스토어 · 몬비아몰 <span class="tag">12-01 21:20</span></h2>
+      <p class="hint">여수농협 김치 3종 · 쇼핑 커넥트 연동</p>
+      <div class="grid">
+        <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">첫 주문 · 발주확인 완료</div></div>
+        <div class="card"><div class="k">매출</div><div class="v">37,900<small>원</small></div><div class="n">갓김치 5kg 무료배송</div></div>
+        <div class="card"><div class="k">순마진</div><div class="v up">+1,811<small>원</small></div><div class="n">마진율 4.8%</div></div>
+        <div class="card"><div class="k">정산예정</div><div class="v">32,811<small>원</small></div><div class="n">수수료 5,089원</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>운영 지표</h2>
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>30일 방문</td><td>22건 <span class="muted">(전부 최근 1주)</span></td></tr>
+          <tr><td>판매중 상품</td><td>3종</td></tr>
+          <tr><td>태그 등록</td><td class="warn">0 → 10개씩 개선 진행중</td></tr>
+          <tr><td>브랜드/제조사</td><td class="warn">미등록 → 등록 진행중</td></tr>
+          <tr><td>리뷰</td><td>- <span class="muted">(집계 대기)</span></td></tr>
+          <tr><td>발송기한</td><td>12-04 23:59 <span class="muted">(12-02 출고 예정)</span></td></tr>
+          <tr><td>쇼핑 커넥트</td><td>3종 ON · 사용료 8%</td></tr>
+          <tr><td>키워드 노출</td><td class="down">갓김치 200위 밖</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>진행 중 작업</h2>
+      <ul class="list">
+        <li><b>상품명 키워드 보강</b><span>3종 · 국산/산지직송/전라도</span></li>
+        <li><b>태그 10개씩 등록</b><span>3종</span></li>
+        <li><b>알림받기 1,000원 쿠폰</b><span>상품할인 쿠폰</span></li>
+        <li><b>송장 확인·발송처리</b><span>12-02 14:30 자동 확인</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 블로그 ============ -->
+  <section class="panel" id="p-blog">
+    <div class="sec">
+      <h2>📝 블로그 · 쇼핑 커넥트 <span class="tag">12-01 18:30</span></h2>
+      <p class="hint">생활메모 · 정보글 평일 11시 (수요일 제휴)</p>
+      <div class="grid">
+        <div class="card"><div class="k">발행 글</div><div class="v">13<small>편</small></div><div class="n">14화까지 (12화 결번)</div></div>
+        <div class="card"><div class="k">메이트 인용</div><div class="v">622<small>회</small></div><div class="n">직전 563 → +59</div></div>
+        <div class="card"><div class="k">브랜드커넥트 클릭</div><div class="v">9<small>회</small></div><div class="n">30일 · 주문 0</div></div>
+        <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">누적 확정 수익</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>트래픽</h2>
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>최근 2주 조회</td><td>106회</td></tr>
+          <tr><td>주간 검색 유입 비중</td><td class="up">64.91%</td></tr>
+          <tr><td>일 최고 조회 (11-26)</td><td>20회</td></tr>
+          <tr><td>인기 글</td><td>7화 22 · 6화 21 · 8화 15</td></tr>
+          <tr><td>14화 (12-01 발행)</td><td>5시간 내 검색 1위 + AI 인용</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>수익 채널</h2>
+      <ul class="list">
+        <li><b>크리에이터샵</b><span>상품 40 · 컬렉션 4 · 판매 0</span></li>
+        <li><b>브랜드 커넥트</b><span>클릭 9 · 주문 0 · 수익 0원</span></li>
+        <li><b>쿠팡 파트너스</b><span>누적 1,211원 (주간 자동 집계)</span></li>
+        <li><b>애드포스트</b><span>미가입 · 신청 보류</span></li>
+        <li><b>네이버 클립</b><span>업로드 2편 · 조회 집계 대기</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 음원 ============ -->
+  <section class="panel" id="p-music">
+    <div class="sec">
+      <h2>🎵 음원 · 유튜브 <span class="tag">12-01</span></h2>
+      <p class="hint">빙렬 BINGRYEOL · 야자실 YAJASIL · 지구인</p>
+      <div class="grid">
+        <div class="card"><div class="k">빙렬</div><div class="v">5<small>곡</small></div><div class="n">+ 2곡 제작중 (6·7집)</div></div>
+        <div class="card"><div class="k">야자실</div><div class="v">2<small>곡</small></div><div class="n">+ 1곡 제작중 (3집)</div></div>
+        <div class="card"><div class="k">번외 싱글</div><div class="v">1<small>곡</small></div><div class="n">자작곡 (개인 명의)</div></div>
+        <div class="card"><div class="k">음원 유통 심사중</div><div class="v">3<small>곡</small></div><div class="n">RouteNote 검토</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>유통 · 채널</h2>
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>유통사</td><td>RouteNote (무료 · 수익 85%)</td></tr>
+          <tr><td>심사중</td><td>3곡 <span class="muted">(승인 시 33개 스토어)</span></td></tr>
+          <tr><td>확인 예정</td><td>12-08 자동 확인</td></tr>
+          <tr><td>음원 수익</td><td>- <span class="muted">(심사·정산 전)</span></td></tr>
+          <tr><td>배포 채널</td><td>유튜브·인스타·페이스북·틱톡 4곳</td></tr>
+          <tr><td>Suno</td><td>Pro · 다운로드 잔여 17곡</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>유튜브 지구인 <span class="tag">일시정지</span></h2>
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>구독자</td><td>2명</td></tr>
+          <tr><td>28일 조회</td><td>2,307회</td></tr>
+          <tr><td>28일 시청시간</td><td>7.0시간</td></tr>
+          <tr><td>게시 영상</td><td>8편 (Shorts)</td></tr>
+          <tr><td>1위 영상</td><td>1화 1,256회</td></tr>
+          <tr><td>시청자 댓글</td><td>0건</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:8px">11-27부터 정기 운영 일시정지 · 음원 채널에 집중</p>
+    </div>
+
+    <div class="sec">
+      <h2>빙렬 · 야자실 조회</h2>
+      <ul class="list">
+        <li><b>빙렬 1집 쇼츠</b><span>600회 돌파 (4시간, 11-29)</span></li>
+        <li><b>빙렬 유튜브</b><span>조회 집계 대기</span></li>
+        <li><b>야자실 틱톡</b><span>조회 집계 대기</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 공모전 ============ -->
+  <section class="panel" id="p-contest">
+    <div class="sec">
+      <h2>🏆 온라인 공모전 <span class="tag">12-01</span></h2>
+      <p class="hint">본인 명의 제출 · 중복 수상 제한 확인 후 진행</p>
+      <div class="grid">
+        <div class="card"><div class="k">출품 완료</div><div class="v">17<small>건</small></div><div class="n">11-24~25 4건 · 11-29 13건</div></div>
+        <div class="card"><div class="k">발표 대기</div><div class="v">14<small>건+</small></div><div class="n">12-04 ~ 2027-02-16</div></div>
+        <div class="card"><div class="k">다음 발표</div><div class="v">12-04<small>D-3</small></div><div class="n">귀뚜라미 AI 숏폼</div></div>
+        <div class="card"><div class="k">제작 진행</div><div class="v">4<small>건</small></div><div class="n">12-06 ~ 12-31 마감</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>발표 일정</h2>
+      <table>
+        <thead><tr><th>날짜</th><th>공모전</th></tr></thead>
+        <tbody>
+          <tr><td>12-04</td><td>귀뚜라미 AI 숏폼</td></tr>
+          <tr><td>12-07</td><td>저상버스 「사뿐버스」</td></tr>
+          <tr><td>12-10</td><td>서울미래인재재단 캐릭터</td></tr>
+          <tr><td>12-11</td><td>서울 로컬브랜드 AI 영상</td></tr>
+          <tr><td>12-15</td><td>힐링충남 아이디어</td></tr>
+          <tr><td>12-16</td><td>매경 AI 광고</td></tr>
+          <tr><td>12-18</td><td>밀양아리랑 AI 포스터</td></tr>
+          <tr><td>12-21</td><td>2040 여수 혁신제안</td></tr>
+          <tr><td>12-24</td><td>단종문화제 슬로건</td></tr>
+          <tr><td>12-28</td><td>한국연구재단 엠블럼</td></tr>
+          <tr><td>2027-01-22</td><td>한중일 사진</td></tr>
+          <tr><td>2027-02-16</td><td>NASA 2075</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>마감 임박 · 제작중</h2>
+      <ul class="list">
+        <li><b>손바닥문학상 『냉매』</b><span>12-06 마감</span></li>
+        <li><b>춘천MBC AI 영상</b><span>12-10 18:00 마감</span></li>
+        <li><b>장기실종아동 캠페인</b><span>12-15 23:59 마감</span></li>
+        <li><b>1004섬 분재정원</b><span>12-23 18:00 마감</span></li>
+        <li><b>SCENE 숏드라마 「04:17」</b><span>12-31 마감</span></li>
+        <li><b>푸슐랭 짧은 글</b><span>12-31 마감</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 애터미 ============ -->
+  <section class="panel" id="p-atomy">
+    <div class="sec">
+      <h2>🌿 애터미 · 국내 <span class="tag">11-29</span></h2>
+      <p class="hint">똑똑한 애터미 생활 (카페 + 카톡 챗봇)</p>
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>네이버 카페</td><td>11-27 개설 · 등급 씨앗1</td></tr>
+          <tr><td>카페 회원</td><td>1명</td></tr>
+          <tr><td>게시글 / 댓글</td><td>6편 / 0건</td></tr>
+          <tr><td>카톡 채널 챗봇</td><td>v1.2 · 연중무휴 · 블록 9</td></tr>
+          <tr><td>상담 응대</td><td>매일 2회 (12:30 · 21:30)</td></tr>
+          <tr><td>최근 신규 문의</td><td>0건</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>🌍 애터미 · 튀르키예 <span class="tag">@koreli_partner_tr</span></h2>
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>인스타 팔로워</td><td>11명 <span class="muted">(11-27)</span></td></tr>
+          <tr><td>30일 릴스 조회</td><td>728회 <span class="muted">(11-24)</span></td></tr>
+          <tr><td>정기 포스팅</td><td>화·목·토 (한국 수·금·일 02:00)</td></tr>
+          <tr><td>구글 블로그</td><td>1편 · 색인 요청 완료</td></tr>
+          <tr><td>WhatsApp 채널</td><td>팔로워 0명</td></tr>
+          <tr><td>페이스북 페이지</td><td>개설 · 첫 글 고정</td></tr>
+          <tr><td>신규 인바운드 DM</td><td>0건 <span class="muted">(11-24)</span></td></tr>
+          <tr><td>유료 광고</td><td class="down">게재 제한 · 이의신청 대기</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>계보 지표</h2>
+      <ul class="list">
+        <li><b>누적 PV</b><span>474,420 PV (11-15)</span></li>
+        <li><b>직급</b><span>에이전트</span></li>
+        <li><b>좌 / 우 라인</b><span>787명 / 3명</span></li>
+        <li><b>30만 PV 첫 수당</b><span>약 199,600 PV 남음</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>데이터 기준</b> · 2026-12-01 21:20 KST 기준 실측값. 각 항목의 측정일은 섹션 제목에 표기.<br>
+    <b>표기 원칙</b> · 확인된 값만 숫자로 표기하고, 아직 집계되지 않은 항목은 <b>-</b> 또는 <b>집계 대기</b>로 둡니다.<br>
+    <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소·주문번호, 사업자등록번호, 계좌번호를 넣지 않습니다. 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
+    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다.
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('tabbar');
+  var tabs = bar.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  function show(id){
+    for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].dataset.t === id);
+    for (var j=0;j<panels.length;j++) panels[j].classList.toggle('on', panels[j].id === 'p-' + id);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  bar.addEventListener('click', function(e){
+    var b = e.target.closest('.tab');
+    if(b) show(b.dataset.t);
+  });
+  var h = (location.hash||'').replace('#','');
+  if (h && document.getElementById('p-' + h)) show(h);
+})();
+</script>
+</body>
+</html>
