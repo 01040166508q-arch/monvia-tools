@@ -96,6 +96,26 @@
   .b-wait{background:#2c2510;color:var(--amber)}
   .b-off{background:#2a1720;color:var(--rose)}
   .b-info{background:#132538;color:var(--sky)}
+  /* channel site links */
+  a.chip{text-decoration:none}
+  a.chip:hover{border-color:#2f7259;color:var(--mint);background:#132a22}
+  a.chip.on:hover{background:#14402f}
+  a.lnk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:6px 10px;
+    border-radius:9px;background:#0f231c;border:1px solid #1f4a3a;color:var(--mint);
+    text-decoration:none;transition:.15s;white-space:nowrap}
+  a.lnk::after{content:"↗";font-size:10px;opacity:.7}
+  a.lnk:hover{background:#14362a;border-color:#2f7259}
+  a.lnk.alt{background:var(--card2);border-color:var(--line);color:var(--sky)}
+  a.lnk.alt:hover{background:#1b2b3f;border-color:#2c4a70}
+  .links{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+  .links.tight{margin:0}
+  td a.sub{color:var(--txt);text-decoration:none;border-bottom:1px dotted #3b5170}
+  td a.sub:hover{color:var(--mint);border-bottom-color:var(--mint)}
+  .linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:9px;margin-top:4px}
+  .linkcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .linkcard .t{font-size:12.5px;font-weight:800}
+  .linkcard .d{font-size:11px;color:var(--dim2);margin:2px 0 8px}
+  .linkcard .links{margin:0}
   @media (max-width:420px){
     h1{font-size:20px}.goal .big{font-size:26px}
     .card .v{font-size:19px}
@@ -110,6 +130,7 @@
     <div class="brand"><span class="dot"></span>MONVIA · 사업 운영 현황</div>
     <h1>몬비아 사업 <b>전산 대시보드</b></h1>
     <div class="sub">기준일 2026-12-01 (화) · 채널별 핵심 지표 · 고객 개인정보 미포함</div>
+    <div class="sub" style="margin-top:4px">채널 이름이나 <b style="color:#9fd9c0">🔗 칩</b>을 누르면 해당 사이트가 새 탭으로 열립니다</div>
   </header>
 
   <!-- 월 목표 -->
@@ -178,10 +199,10 @@
       <table>
         <thead><tr><th>채널</th><th>주문</th><th>매출</th><th>순마진</th></tr></thead>
         <tbody>
-          <tr><td>당근 김치총각</td><td>3건</td><td>80,700</td><td class="up">+13,036</td></tr>
-          <tr><td>스마트스토어 몬비아몰</td><td>1건</td><td>37,900</td><td class="up">+1,811</td></tr>
-          <tr><td>쿠팡 파트너스 <span class="muted">(누적)</span></td><td>-</td><td>-</td><td class="up">+1,211</td></tr>
-          <tr><td>당근 몬비아 <span class="muted">(그로우셀)</span></td><td>0건</td><td>0</td><td>0</td></tr>
+          <tr><td><a class="sub" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">당근 김치총각</a></td><td>3건</td><td>80,700</td><td class="up">+13,036</td></tr>
+          <tr><td><a class="sub" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스마트스토어 몬비아몰</a></td><td>1건</td><td>37,900</td><td class="up">+1,811</td></tr>
+          <tr><td><a class="sub" href="https://partners.coupang.com" target="_blank" rel="noopener noreferrer">쿠팡 파트너스</a> <span class="muted">(누적)</span></td><td>-</td><td>-</td><td class="up">+1,211</td></tr>
+          <tr><td><a class="sub" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">당근 몬비아</a> <span class="muted">(그로우셀)</span></td><td>0건</td><td>0</td><td>0</td></tr>
         </tbody>
         <tfoot><tr><td>합계</td><td>4건</td><td>118,600</td><td>+16,058</td></tr></tfoot>
       </table>
@@ -199,13 +220,118 @@
     <div class="sec">
       <h2>채널 운영 상태</h2>
       <div class="chips">
-        <span class="chip on">당근 김치총각 · 판매중</span>
-        <span class="chip on">스마트스토어 · 판매중 3종</span>
-        <span class="chip on">블로그 · 평일 11시</span>
-        <span class="chip on">빙렬 · 음원 유통</span>
-        <span class="chip on">공모전 · 12월 집중</span>
-        <span class="chip">유튜브 지구인 · 일시정지</span>
-        <span class="chip">몬비아 당근 · 주 1회</span>
+        <a class="chip on" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">당근 김치총각 · 판매중</a>
+        <a class="chip on" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스마트스토어 · 판매중 3종</a>
+        <a class="chip on" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">블로그 · 평일 11시</a>
+        <a class="chip on" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬 · 음원 유통</a>
+        <a class="chip on" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">공모전 · 12월 집중</a>
+        <a class="chip" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">유튜브 지구인 · 일시정지</a>
+        <a class="chip" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">몬비아 당근 · 주 1회</a>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>🔗 채널 바로가기</h2>
+      <p class="hint">각 버튼은 실제 운영 중인 채널로 새 탭에서 연결됩니다 · 관리자·센터 화면은 저장된 로그인 세션으로 열립니다</p>
+      <div class="linkgrid">
+        <div class="linkcard">
+          <div class="t">🥬 당근 · 김치총각</div>
+          <div class="d">전라도 김치 직배송 위탁 판매</div>
+          <div class="links">
+            <a class="lnk" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">주문 관리</a>
+            <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener noreferrer">비즈프로필</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🥕 당근 · 몬비아</div>
+          <div class="d">그로우셀 분양몰 소싱 · 소식</div>
+          <div class="links">
+            <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">비즈프로필</a>
+            <a class="lnk alt" href="https://growsell.shop/monvia" target="_blank" rel="noopener noreferrer">몬비아몰</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🛒 스마트스토어 · 몬비아몰</div>
+          <div class="d">여수농협 김치 3종</div>
+          <div class="links">
+            <a class="lnk" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스토어</a>
+            <a class="lnk alt" href="https://talk.naver.com/ct/w2o9dre" target="_blank" rel="noopener noreferrer">톡톡</a>
+            <a class="lnk alt" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener noreferrer">판매자센터</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🔗 리틀리 입구</div>
+          <div class="d">스레드·인스타·유튜브 공통 프로필 링크</div>
+          <div class="links">
+            <a class="lnk" href="https://litt.ly/monvia" target="_blank" rel="noopener noreferrer">litt.ly/monvia</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">📝 네이버 블로그 · 커넥트</div>
+          <div class="d">생활메모(smartmen_1)</div>
+          <div class="links">
+            <a class="lnk" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">블로그</a>
+            <a class="lnk alt" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">✍️ 크몽 · 몬비아글방</div>
+          <div class="d">글쓰기 외주 · 전자책</div>
+          <div class="links">
+            <a class="lnk" href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener noreferrer">프로필</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🎵 유튜브 채널</div>
+          <div class="d">빙렬 · 야자실 · 지구인</div>
+          <div class="links">
+            <a class="lnk" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬</a>
+            <a class="lnk" href="https://www.youtube.com/@yajasil_official" target="_blank" rel="noopener noreferrer">야자실</a>
+            <a class="lnk alt" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">지구인</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">📷 SNS</div>
+          <div class="d">인스타 · 스레드 · 틱톡</div>
+          <div class="links">
+            <a class="lnk" href="https://www.instagram.com/yolo_beom_/" target="_blank" rel="noopener noreferrer">인스타</a>
+            <a class="lnk alt" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener noreferrer">스레드</a>
+            <a class="lnk alt" href="https://www.tiktok.com/@yewooda" target="_blank" rel="noopener noreferrer">틱톡</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🌿 애터미 · 국내</div>
+          <div class="d">똑똑한 애터미 생활</div>
+          <div class="links">
+            <a class="lnk" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener noreferrer">네이버 카페</a>
+            <a class="lnk alt" href="http://pf.kakao.com/_TtgvX" target="_blank" rel="noopener noreferrer">카톡 채널</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🌍 애터미 · 튀르키예</div>
+          <div class="d">Koreli Partner</div>
+          <div class="links">
+            <a class="lnk" href="https://www.instagram.com/koreli_partner_tr/" target="_blank" rel="noopener noreferrer">인스타</a>
+            <a class="lnk alt" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener noreferrer">블로그</a>
+            <a class="lnk alt" href="https://www.facebook.com/korelipartner" target="_blank" rel="noopener noreferrer">페이스북</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🏆 공모전</div>
+          <div class="d">공모전 전용 인스타</div>
+          <div class="links">
+            <a class="lnk" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">@lit_calendar</a>
+          </div>
+        </div>
+        <div class="linkcard">
+          <div class="t">🧰 무료 웹 툴</div>
+          <div class="d">GitHub Pages monvia-tools</div>
+          <div class="links">
+            <a class="lnk" href="https://01040166508q-arch.github.io/monvia-tools/" target="_blank" rel="noopener noreferrer">허브</a>
+            <a class="lnk alt" href="https://01040166508q-arch.github.io/monvia-tools/heating/" target="_blank" rel="noopener noreferrer">난방비 진단</a>
+            <a class="lnk alt" href="https://01040166508q-arch.github.io/monvia-tools/skin-tr/" target="_blank" rel="noopener noreferrer">피부타입(TR)</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -215,6 +341,12 @@
     <div class="sec">
       <h2>🥕 당근 · 김치총각 / 몬비아 <span class="tag">12-01 21:13</span></h2>
       <p class="hint">여수농협 돌산갓김치 직배송 위탁 판매</p>
+      <div class="links">
+        <a class="lnk" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">김치총각 주문 관리</a>
+        <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener noreferrer">김치총각 비즈프로필</a>
+        <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">몬비아 비즈프로필</a>
+        <a class="lnk alt" href="https://growsell.shop/monvia" target="_blank" rel="noopener noreferrer">몬비아몰(그로우셀)</a>
+      </div>
       <div class="grid">
         <div class="card"><div class="k">주문</div><div class="v">3<small>건</small></div><div class="n">배송완료 2 · 출고예정 1</div></div>
         <div class="card"><div class="k">매출</div><div class="v">80,700<small>원</small></div><div class="n">객단가 26,900원</div></div>
@@ -268,6 +400,12 @@
     <div class="sec">
       <h2>🛒 스마트스토어 · 몬비아몰 <span class="tag">12-01 21:20</span></h2>
       <p class="hint">여수농협 김치 3종 · 쇼핑 커넥트 연동</p>
+      <div class="links">
+        <a class="lnk" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">몬비아몰 스토어</a>
+        <a class="lnk alt" href="https://talk.naver.com/ct/w2o9dre" target="_blank" rel="noopener noreferrer">톡톡 상담</a>
+        <a class="lnk alt" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener noreferrer">판매자센터</a>
+        <a class="lnk alt" href="https://litt.ly/monvia" target="_blank" rel="noopener noreferrer">리틀리 입구</a>
+      </div>
       <div class="grid">
         <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">첫 주문 · 발주확인 완료</div></div>
         <div class="card"><div class="k">매출</div><div class="v">37,900<small>원</small></div><div class="n">갓김치 5kg 무료배송</div></div>
@@ -309,6 +447,11 @@
     <div class="sec">
       <h2>📝 블로그 · 쇼핑 커넥트 <span class="tag">12-01 18:30</span></h2>
       <p class="hint">생활메모 · 정보글 평일 11시 (수요일 제휴)</p>
+      <div class="links">
+        <a class="lnk" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">생활메모 블로그</a>
+        <a class="lnk alt" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a>
+        <a class="lnk alt" href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener noreferrer">크몽 몬비아글방</a>
+      </div>
       <div class="grid">
         <div class="card"><div class="k">발행 글</div><div class="v">13<small>편</small></div><div class="n">14화까지 (12화 결번)</div></div>
         <div class="card"><div class="k">메이트 인용</div><div class="v">622<small>회</small></div><div class="n">직전 563 → +59</div></div>
@@ -334,7 +477,7 @@
     <div class="sec">
       <h2>수익 채널</h2>
       <ul class="list">
-        <li><b>크리에이터샵</b><span>상품 40 · 컬렉션 4 · 판매 0</span></li>
+        <li><b><a class="sub" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a></b><span>상품 40 · 컬렉션 4 · 판매 0</span></li>
         <li><b>브랜드 커넥트</b><span>클릭 9 · 주문 0 · 수익 0원</span></li>
         <li><b>쿠팡 파트너스</b><span>누적 1,211원 (주간 자동 집계)</span></li>
         <li><b>애드포스트</b><span>미가입 · 신청 보류</span></li>
@@ -348,6 +491,13 @@
     <div class="sec">
       <h2>🎵 음원 · 유튜브 <span class="tag">12-01</span></h2>
       <p class="hint">빙렬 BINGRYEOL · 야자실 YAJASIL · 지구인</p>
+      <div class="links">
+        <a class="lnk" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬 유튜브</a>
+        <a class="lnk" href="https://www.youtube.com/@yajasil_official" target="_blank" rel="noopener noreferrer">야자실 유튜브</a>
+        <a class="lnk alt" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">지구인 유튜브</a>
+        <a class="lnk alt" href="https://www.tiktok.com/@yewooda" target="_blank" rel="noopener noreferrer">틱톡 @yewooda</a>
+        <a class="lnk alt" href="https://www.instagram.com/yolo_beom_/" target="_blank" rel="noopener noreferrer">인스타 @yolo_beom_</a>
+      </div>
       <div class="grid">
         <div class="card"><div class="k">빙렬</div><div class="v">5<small>곡</small></div><div class="n">+ 2곡 제작중 (6·7집)</div></div>
         <div class="card"><div class="k">야자실</div><div class="v">2<small>곡</small></div><div class="n">+ 1곡 제작중 (3집)</div></div>
@@ -402,6 +552,9 @@
     <div class="sec">
       <h2>🏆 온라인 공모전 <span class="tag">12-01</span></h2>
       <p class="hint">본인 명의 제출 · 중복 수상 제한 확인 후 진행</p>
+      <div class="links">
+        <a class="lnk" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">공모전 인스타 @lit_calendar</a>
+      </div>
       <div class="grid">
         <div class="card"><div class="k">출품 완료</div><div class="v">17<small>건</small></div><div class="n">11-24~25 4건 · 11-29 13건</div></div>
         <div class="card"><div class="k">발표 대기</div><div class="v">17<small>건</small></div><div class="n">발표일 확정 12건 (12-04 ~ 2027-02)</div></div>
@@ -449,6 +602,11 @@
     <div class="sec">
       <h2>🌿 애터미 · 국내 <span class="tag">11-29</span></h2>
       <p class="hint">똑똑한 애터미 생활 (카페 + 카톡 챗봇)</p>
+      <div class="links">
+        <a class="lnk" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener noreferrer">네이버 카페</a>
+        <a class="lnk alt" href="http://pf.kakao.com/_TtgvX" target="_blank" rel="noopener noreferrer">카톡 채널</a>
+        <a class="lnk alt" href="http://pf.kakao.com/_TtgvX/chat" target="_blank" rel="noopener noreferrer">1:1 챗봇 상담</a>
+      </div>
       <table>
         <thead><tr><th>항목</th><th>값</th></tr></thead>
         <tbody>
@@ -464,6 +622,12 @@
 
     <div class="sec">
       <h2>🌍 애터미 · 튀르키예 <span class="tag">@koreli_partner_tr</span></h2>
+      <div class="links">
+        <a class="lnk" href="https://www.instagram.com/koreli_partner_tr/" target="_blank" rel="noopener noreferrer">인스타</a>
+        <a class="lnk" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener noreferrer">구글 블로그</a>
+        <a class="lnk alt" href="https://www.facebook.com/korelipartner" target="_blank" rel="noopener noreferrer">페이스북 페이지</a>
+        <a class="lnk alt" href="https://whatsapp.com/channel/0029Vb9SllxJkK7Fj7BHRz0w" target="_blank" rel="noopener noreferrer">WhatsApp 채널</a>
+      </div>
       <table>
         <thead><tr><th>항목</th><th>값</th></tr></thead>
         <tbody>
@@ -494,6 +658,7 @@
     <b>데이터 기준</b> · 2026-12-01 21:20 KST 기준 실측값. 각 항목의 측정일은 섹션 제목에 표기.<br>
     <b>표기 원칙</b> · 확인된 값만 숫자로 표기하고, 아직 집계되지 않은 항목은 <b>-</b> 또는 <b>집계 대기</b>로 둡니다.<br>
     <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소·주문번호, 사업자등록번호, 계좌번호를 넣지 않습니다. 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
+    <b>바로가기</b> · 채널 이름·카드·🔗 칩은 각 채널의 실제 사이트로 새 탭 연결됩니다. 주문·판매자센터·비즈프로필 같은 관리자 화면은 이 브라우저에 남아 있는 로그인 세션으로 열리며, 세션이 만료되면 해당 사이트 로그인 화면이 뜹니다.<br>
     <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다.
   </div>
 
