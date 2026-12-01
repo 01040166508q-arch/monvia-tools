@@ -71,6 +71,8 @@
   .sec .hint{font-size:11.5px;color:var(--dim2);margin:0 0 10px}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
     border-radius:12px;overflow:hidden;font-size:13px}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+  .tscroll table{min-width:100%}
   th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #1d2839;white-space:nowrap}
   th:first-child,td:first-child{text-align:left;white-space:normal}
   thead th{background:#101a27;color:var(--dim);font-weight:700;font-size:11.5px}
@@ -513,6 +515,17 @@
   });
   var h = (location.hash||'').replace('#','');
   if (h && document.getElementById('p-' + h)) show(h);
+
+  // 좁은 화면에서 표가 페이지를 밀지 않도록 표마다 가로 스크롤 래퍼를 씌운다
+  var tables = document.querySelectorAll('table');
+  for (var t=0;t<tables.length;t++){
+    var el = tables[t];
+    if (el.parentNode.classList.contains('tscroll')) continue;
+    var box = document.createElement('div');
+    box.className = 'tscroll';
+    el.parentNode.insertBefore(box, el);
+    box.appendChild(el);
+  }
 })();
 </script>
 </body>
