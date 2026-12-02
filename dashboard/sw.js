@@ -78,8 +78,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(networkFirst(req, './index.html'));
     return;
   }
-  // 스케줄 데이터는 항상 최신 우선
-  if (url.pathname.endsWith('/schedules.json')) {
+  // 스케줄·피드 데이터는 항상 최신 우선
+  if (url.pathname.endsWith('/schedules.json') || url.pathname.endsWith('/feed.json')) {
     event.respondWith(networkFirst(req));
     return;
   }
