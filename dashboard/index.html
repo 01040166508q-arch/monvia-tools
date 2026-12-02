@@ -170,6 +170,11 @@
   .chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;background:var(--card2);
     border:1px solid var(--line);color:var(--dim)}
   .chip.on{color:var(--mint);border-color:#1f4a3a;background:#0f231c}
+  /* 채널 상태 칩 — 가로로 밀어 보기 */
+  .chips.rail{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:14px;padding:1px 22px 6px 14px}
+  .chips.rail::-webkit-scrollbar{display:none}
+  .chips.rail .chip{flex-shrink:0;white-space:nowrap;scroll-snap-align:start}
   .note{margin-top:22px;font-size:11.5px;color:var(--dim2);line-height:1.65;
     border-top:1px dashed var(--line);padding-top:14px}
   .note b{color:var(--dim)}
@@ -196,12 +201,24 @@
   td a.sub::after{content:"↗";font-size:9px;margin-left:4px;opacity:.6;color:var(--dim2)}
   td a.sub:hover{color:var(--mint);border-bottom-color:var(--mint)}
   td a.sub:hover::after{color:var(--mint);opacity:1}
-  .linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:9px;margin-top:4px}
-  .linkcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+  /* 채널 바로가기 — 옆으로 밀어 보는 가로 목록 */
+  .railwrap{position:relative;margin:0 -14px}
+  .railwrap::after{content:"";position:absolute;top:0;right:0;bottom:6px;width:38px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(10,16,24,0) 0%,rgba(10,16,24,.85) 55%,#0a1018 100%);
+    border-radius:0 12px 12px 0;opacity:1;transition:opacity .2s}
+  .railwrap.at-end::after{opacity:0}
+  .linkgrid{display:flex;flex-wrap:nowrap;gap:9px;margin-top:4px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:14px;
+    padding:1px 22px 8px 14px}
+  .linkgrid::-webkit-scrollbar{display:none}
+  .linkcard{flex:0 0 auto;width:min(78vw,250px);scroll-snap-align:start;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;
     display:flex;flex-direction:column}
-  .linkcard .t{font-size:12.5px;font-weight:800}
+  .linkcard .t{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .linkcard .d{font-size:11px;color:var(--dim2);margin:2px 0 8px}
   .linkcard .links{margin:auto 0 0}
+  .railcue{color:var(--mint);font-weight:700}
   /* 앱 설치 */
   .install{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
     background:var(--card);border:1px dashed #2b3d55;border-radius:14px;padding:11px 13px}
@@ -212,6 +229,16 @@
     box-shadow:0 4px 14px rgba(61,220,151,.22)}
   .install button[hidden]{display:none}
   .install .done{font-size:12.5px;font-weight:800;color:var(--mint)}
+  /* 넓은 화면에서는 가로 목록 대신 격자로 펼침 */
+  @media (min-width:720px){
+    .railwrap{margin:0}
+    .railwrap::after{display:none}
+    .linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:9px;
+      overflow:visible;padding:1px 0 8px;scroll-snap-type:none}
+    .linkcard{width:auto}
+    .chips.rail{flex-wrap:wrap;overflow:visible;padding:1px 0 6px;scroll-snap-type:none}
+    .railcue{display:none}
+  }
   /* 전체 스케줄 */
   .schsum{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
   .schsum button{font:inherit;font-size:12px;font-weight:800;cursor:pointer;
@@ -402,7 +429,8 @@
 
     <div class="sec">
       <h2>채널 운영 상태</h2>
-      <div class="chips">
+      <div class="railwrap">
+      <div class="chips rail">
         <a class="chip on" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">당근 김치총각 · 판매중</a>
         <a class="chip on" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스마트스토어 · 판매중 7종</a>
         <a class="chip on" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">블로그 · 15화 발행</a>
@@ -411,11 +439,13 @@
         <a class="chip" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">유튜브 지구인 · 일시정지</a>
         <a class="chip" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">몬비아 당근 · 주 1회</a>
       </div>
+      </div>
     </div>
 
     <div class="sec">
       <h2>🔗 채널 바로가기</h2>
-      <p class="hint">각 버튼은 실제 운영 중인 채널로 새 탭에서 연결됩니다 · 관리자·센터 화면은 저장된 로그인 세션으로 열립니다</p>
+      <p class="hint">각 버튼은 실제 운영 중인 채널로 새 탭에서 연결됩니다 · 관리자·센터 화면은 저장된 로그인 세션으로 열립니다<span class="railcue"> · ← 옆으로 밀어서 보기 →</span></p>
+      <div class="railwrap">
       <div class="linkgrid">
         <div class="linkcard">
           <div class="t">🥬 당근 · 김치총각</div>
@@ -515,6 +545,7 @@
             <a class="lnk alt" href="https://01040166508q-arch.github.io/monvia-tools/skin-tr/" target="_blank" rel="noopener noreferrer">피부타입(TR)</a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1022,6 +1053,24 @@
     })
     .catch(function(){});
 
+  /* ---------- 가로 스와이프 목록 끝 감지 (오른쪽 페이드 힌트) ---------- */
+  var rails = [];
+  function railSync(){
+    for (var i=0;i<rails.length;i++){
+      var r = rails[i], sc = r.sc, max = sc.scrollWidth - sc.clientWidth;
+      r.box.classList.toggle('at-end', max < 4 || sc.scrollLeft >= max - 4);
+    }
+  }
+  var railBoxes = document.querySelectorAll('.railwrap');
+  for (var rb=0;rb<railBoxes.length;rb++){
+    var box = railBoxes[rb], sc = box.querySelector('.linkgrid, .chips');
+    if (!sc) continue;
+    rails.push({box:box, sc:sc});
+    sc.addEventListener('scroll', railSync, {passive:true});
+  }
+  window.addEventListener('resize', railSync);
+  railSync();
+
   /* ================= 탭 ================= */
   var bar = document.getElementById('tabbar');
   var tabs = bar.querySelectorAll('.tab');
@@ -1031,6 +1080,7 @@
     for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].dataset.t === id);
     for (var j=0;j<panels.length;j++) panels[j].classList.toggle('on', panels[j].id === 'p-' + id);
     if (scroll !== false) window.scrollTo({top:0,behavior:'smooth'});
+    railSync();
   }
   bar.addEventListener('click', function(e){
     var b = e.target.closest('.tab');
