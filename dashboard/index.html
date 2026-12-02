@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 <meta name="robots" content="noindex,nofollow">
-<title>몬비아 사업 전산 대시보드</title>
+<title>몬비아 전산</title>
+<!-- PWA: 홈화면 앱 설치 -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="몬비아">
+<meta name="application-name" content="몬비아 전산">
 <style>
   :root{
     --bg:#0a1018; --bg2:#0f1724; --card:#141d2b; --card2:#182233;
@@ -21,7 +30,8 @@
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
     font-size:15px;line-height:1.5;
     -webkit-font-smoothing:antialiased;
-    padding:0 0 56px;
+    padding:env(safe-area-inset-top) 0 56px;
+    padding-bottom:calc(56px + env(safe-area-inset-bottom));
   }
   .wrap{max-width:760px;margin:0 auto;padding:0 14px}
   /* header */
@@ -119,6 +129,34 @@
   .linkcard .t{font-size:12.5px;font-weight:800}
   .linkcard .d{font-size:11px;color:var(--dim2);margin:2px 0 8px}
   .linkcard .links{margin:auto 0 0}
+  /* 앱 설치 */
+  .install{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--card);border:1px dashed #2b3d55;border-radius:14px;padding:11px 13px}
+  .install .tx{flex:1;min-width:190px;font-size:12.5px;color:var(--dim);line-height:1.5}
+  .install .tx b{color:var(--txt)}
+  .install button{font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+    background:var(--mint);color:#06231a;border:0;border-radius:10px;padding:10px 14px;
+    box-shadow:0 4px 14px rgba(61,220,151,.22)}
+  .install button[hidden]{display:none}
+  .install .done{font-size:12.5px;font-weight:800;color:var(--mint)}
+  /* 전체 스케줄 */
+  .schsum{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+  .schsum button{font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+    padding:7px 11px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
+  .schsum button.on{background:#0f231c;border-color:#1f4a3a;color:var(--mint)}
+  .schgroup{font-size:12px;font-weight:800;color:var(--dim);margin:16px 0 7px;
+    display:flex;align-items:center;gap:7px}
+  .schgroup .cnt{font-size:11px;font-weight:800;color:var(--mint);background:#0f231c;
+    border:1px solid #1f4a3a;border-radius:99px;padding:1px 8px}
+  ul.slist{margin:0;padding:0;list-style:none}
+  ul.slist li{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:11px 12px;margin-bottom:7px}
+  ul.slist li.off{opacity:.62}
+  .srow{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+  .srow b{font-size:13.5px;font-weight:700;line-height:1.4}
+  .srow .badge{flex-shrink:0;margin-top:2px}
+  .smeta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11.5px;color:var(--dim2);margin-top:5px}
+  .smeta .nx{color:var(--sky);font-weight:700}
   @media (max-width:420px){
     h1{font-size:20px}.goal .big{font-size:26px}
     .card .v{font-size:19px}
@@ -132,8 +170,14 @@
   <header>
     <div class="brand"><span class="dot"></span>MONVIA · 사업 운영 현황</div>
     <h1>몬비아 사업 <b>전산 대시보드</b></h1>
-    <div class="sub">기준일 2026-12-01 (화) · 채널별 핵심 지표 · 고객 개인정보 미포함</div>
+    <div class="sub">기준일 2026-12-02 (수) · 채널별 핵심 지표 · 고객 개인정보 미포함</div>
     <div class="sub" style="margin-top:4px">채널 이름이나 <b style="color:#9fd9c0">🔗 칩</b>을 누르면 해당 사이트가 새 탭으로 열립니다</div>
+    <div class="install" id="installBox">
+      <div class="tx"><b>📲 앱으로 설치하면</b> 주소창 없이 전체화면으로 열리고, 홈화면 아이콘으로 바로 실행됩니다.</div>
+      <button id="installBtn" hidden>앱으로 설치하기</button>
+      <span class="done" id="installedTag" hidden>✓ 앱으로 실행 중</span>
+      <div class="tx" id="installHint" hidden style="flex-basis:100%;font-size:11.5px;color:var(--dim2)">자동 설치 안내가 뜨지 않으면 Chrome 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 홈 화면에 추가)를 눌러 주세요.</div>
+    </div>
   </header>
 
   <!-- 월 목표 -->
@@ -172,7 +216,7 @@
     <div class="card">
       <div class="k">주문 건수</div>
       <div class="v">4<small>건</small></div>
-      <div class="n">배송완료 2 · 출고예정 2 (12-02)</div>
+      <div class="n">배송완료 2 · 배송중 2 (12-02)</div>
     </div>
     <div class="card">
       <div class="k">광고비 (당근)</div>
@@ -185,6 +229,7 @@
   <nav class="tabs">
     <div class="row" id="tabbar">
       <button class="tab on" data-t="all">📊 전체</button>
+      <button class="tab" data-t="schedule">🗓️ 전체 스케줄</button>
       <button class="tab" data-t="dangn">🥕 당근</button>
       <button class="tab" data-t="store">🛒 스마트스토어</button>
       <button class="tab" data-t="blog">📝 블로그·커넥트</button>
@@ -193,6 +238,16 @@
       <button class="tab" data-t="atomy">🌿 애터미</button>
     </div>
   </nav>
+
+  <!-- ============ 전체 스케줄 ============ -->
+  <section class="panel" id="p-schedule">
+    <div class="sec">
+      <h2>🗓️ 전체 스케줄 <span class="tag">자동 실행</span></h2>
+      <p class="hint" id="schNote">scheduled-actions 정의 기준 · 불러오는 중…</p>
+      <div class="schsum" id="schSum"></div>
+    </div>
+    <div id="schBody"></div>
+  </section>
 
   <!-- ============ 전체 ============ -->
   <section class="panel on" id="p-all">
@@ -212,10 +267,11 @@
     </div>
 
     <div class="sec">
-      <h2>지금 가장 중요한 3가지</h2>
+      <h2>지금 가장 중요한 것</h2>
       <ul class="list">
-        <li><b>스마트스토어 첫 주문 발생</b><span>발주확인 완료 · 12-02 출고</span></li>
-        <li><b>당근 3호 주문 송장 등록</b><span>배송준비중 · 12-02 출고</span></li>
+        <li><b>스마트스토어 1호 주문 배송중</b><span>CJ 6018-··-2714 · 갓김치 5kg</span></li>
+        <li><b>당근 김치총각 3호 배송중</b><span>CJ 6018-··-7466 · 고들빼기 2kg</span></li>
+        <li><b>브랜드 커넥트 첫 전환</b><span>3.7만 원 · 예상 수수료 3,000원</span></li>
         <li><b>광고캐시 소진(0원)</b><span>재집행 전 충전 필요</span></li>
       </ul>
     </div>
@@ -351,7 +407,7 @@
         <a class="lnk alt" href="https://growsell.shop/monvia" target="_blank" rel="noopener noreferrer">몬비아몰(그로우셀)</a>
       </div>
       <div class="grid">
-        <div class="card"><div class="k">주문</div><div class="v">3<small>건</small></div><div class="n">배송완료 2 · 출고예정 1</div></div>
+        <div class="card"><div class="k">주문</div><div class="v">3<small>건</small></div><div class="n">배송완료 2 · 배송중 1</div></div>
         <div class="card"><div class="k">매출</div><div class="v">80,700<small>원</small></div><div class="n">객단가 26,900원</div></div>
         <div class="card"><div class="k">순마진</div><div class="v up">+13,036<small>원</small></div><div class="n">마진율 16.2%</div></div>
         <div class="card"><div class="k">정산액</div><div class="v">78,036<small>원</small></div><div class="n">수수료 3.3% 차감</div></div>
@@ -366,7 +422,7 @@
         <tbody>
           <tr><td>11-26</td><td>갓김치 5kg</td><td>37,900</td><td class="up">+5,649</td><td><span class="badge b-ok">배송완료</span></td></tr>
           <tr><td>11-28</td><td>갓김치 2kg</td><td>16,900</td><td class="up">+3,342</td><td><span class="badge b-ok">배송완료</span></td></tr>
-          <tr><td>12-01</td><td>고들빼기 2kg</td><td>25,900</td><td class="up">+4,045</td><td><span class="badge b-wait">12-02 출고</span></td></tr>
+          <tr><td>12-01</td><td>고들빼기 2kg <span class="muted">#5778239</span></td><td>25,900</td><td class="up">+4,045</td><td><span class="badge b-info">배송중</span><div class="muted" style="font-size:10.5px;margin-top:3px">CJ 6018-··-7466</div></td></tr>
         </tbody>
         <tfoot><tr><td>합계 3건</td><td>-</td><td>80,700</td><td>+13,036</td><td></td></tr></tfoot>
       </table>
@@ -410,7 +466,7 @@
         <a class="lnk alt" href="https://litt.ly/monvia" target="_blank" rel="noopener noreferrer">리틀리 입구</a>
       </div>
       <div class="grid">
-        <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">첫 주문 · 발주확인 완료</div></div>
+        <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">1호 #2026120149498931 · 배송중</div></div>
         <div class="card"><div class="k">매출</div><div class="v">37,900<small>원</small></div><div class="n">갓김치 5kg 무료배송</div></div>
         <div class="card"><div class="k">순마진</div><div class="v up">+1,811<small>원</small></div><div class="n">마진율 4.8%</div></div>
         <div class="card"><div class="k">정산예정</div><div class="v">32,811<small>원</small></div><div class="n">수수료 5,089원</div></div>
@@ -427,7 +483,8 @@
           <tr><td>태그 등록</td><td class="warn">0 → 10개씩 개선 진행중</td></tr>
           <tr><td>브랜드/제조사</td><td class="warn">미등록 → 등록 진행중</td></tr>
           <tr><td>리뷰</td><td>- <span class="muted">(집계 대기)</span></td></tr>
-          <tr><td>발송기한</td><td>12-04 23:59 <span class="muted">(12-02 출고 예정)</span></td></tr>
+          <tr><td>배송</td><td class="sky">배송중 <span class="muted" style="font-size:11.5px">· CJ 6018-··-2714 (12-02 출고)</span></td></tr>
+          <tr><td>발송기한</td><td>12-04 23:59 <span class="muted">(출고 완료)</span></td></tr>
           <tr><td>쇼핑 커넥트</td><td>3종 ON · 사용료 8%</td></tr>
           <tr><td>키워드 노출</td><td class="down">갓김치 200위 밖</td></tr>
         </tbody>
@@ -458,7 +515,7 @@
       <div class="grid">
         <div class="card"><div class="k">발행 글</div><div class="v">13<small>편</small></div><div class="n">14화까지 (12화 결번)</div></div>
         <div class="card"><div class="k">메이트 인용</div><div class="v">622<small>회</small></div><div class="n">직전 563 → +59</div></div>
-        <div class="card"><div class="k">브랜드커넥트 클릭</div><div class="v">9<small>회</small></div><div class="n">30일 · 주문 0</div></div>
+        <div class="card"><div class="k">브랜드커넥트 클릭</div><div class="v">9<small>회</small></div><div class="n">30일 · 주문 1 전환</div></div>
         <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">누적 확정 수익</div></div>
       </div>
     </div>
@@ -481,7 +538,7 @@
       <h2>수익 채널</h2>
       <ul class="list">
         <li><b><a class="sub" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a></b><span>상품 40 · 컬렉션 4 · 판매 0</span></li>
-        <li><b>브랜드 커넥트</b><span>클릭 9 · 주문 0 · 수익 0원</span></li>
+        <li><b>브랜드 커넥트</b><span class="up">첫 전환 3.7만 원 · 예상 3,000원 (12-02)</span></li>
         <li><b>쿠팡 파트너스</b><span>누적 1,211원 (주간 자동 집계)</span></li>
         <li><b>애드포스트</b><span>미가입 · 신청 보류</span></li>
         <li><b>네이버 클립</b><span>업로드 2편 · 조회 집계 대기</span></li>
@@ -658,11 +715,12 @@
   </section>
 
   <div class="note">
-    <b>데이터 기준</b> · 2026-12-01 21:20 KST 기준 실측값. 각 항목의 측정일은 섹션 제목에 표기.<br>
+    <b>데이터 기준</b> · 2026-12-02 KST 기준 실측값. 각 항목의 측정일은 섹션 제목에 표기.<br>
     <b>표기 원칙</b> · 확인된 값만 숫자로 표기하고, 아직 집계되지 않은 항목은 <b>-</b> 또는 <b>집계 대기</b>로 둡니다.<br>
-    <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소·주문번호, 사업자등록번호, 계좌번호를 넣지 않습니다. 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
+    <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소, 사업자등록번호, 계좌번호를 넣지 않습니다. 주문번호는 본인 주문 식별용 스토어 번호만 쓰고, 택배 송장번호는 가운데 자리를 가려 표기합니다(조회 불가). 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
     <b>바로가기</b> · 채널 이름·카드·🔗 칩은 각 채널의 실제 사이트로 새 탭 연결됩니다. 주문·판매자센터·비즈프로필 같은 관리자 화면은 이 브라우저에 남아 있는 로그인 세션으로 열리며, 세션이 만료되면 해당 사이트 로그인 화면이 뜹니다.<br>
-    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다.
+    <b>앱 설치</b> · 안드로이드 Chrome에서 상단 <b>앱으로 설치하기</b>를 누르거나 메뉴 ⋮ → <b>홈 화면에 추가</b>를 선택하면 주소창 없는 앱처럼 실행됩니다.<br>
+    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다. 스케줄 탭은 scheduled-actions 정의를 그대로 읽어 표시합니다.
   </div>
 
 </div>
@@ -672,17 +730,21 @@
   var bar = document.getElementById('tabbar');
   var tabs = bar.querySelectorAll('.tab');
   var panels = document.querySelectorAll('.panel');
-  function show(id){
+  function show(id, scroll){
+    if (!document.getElementById('p-' + id)) return;
     for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].dataset.t === id);
     for (var j=0;j<panels.length;j++) panels[j].classList.toggle('on', panels[j].id === 'p-' + id);
-    window.scrollTo({top:0,behavior:'smooth'});
+    if (scroll !== false) window.scrollTo({top:0,behavior:'smooth'});
   }
   bar.addEventListener('click', function(e){
     var b = e.target.closest('.tab');
     if(b) show(b.dataset.t);
   });
   var h = (location.hash||'').replace('#','');
-  if (h && document.getElementById('p-' + h)) show(h);
+  if (h) show(h, false);
+  window.addEventListener('hashchange', function(){
+    show((location.hash||'').replace('#',''), false);
+  });
 
   // 좁은 화면에서 표가 페이지를 밀지 않도록 표마다 가로 스크롤 래퍼를 씌운다
   var tables = document.querySelectorAll('table');
@@ -693,6 +755,96 @@
     box.className = 'tscroll';
     el.parentNode.insertBefore(box, el);
     box.appendChild(el);
+  }
+
+  /* ---------- 전체 스케줄 ---------- */
+  var SCH = null, filter = 'all';
+  var schBody = document.getElementById('schBody');
+  var schSum = document.getElementById('schSum');
+  var schNote = document.getElementById('schNote');
+  var LABEL = {active:'활성', paused:'일시정지', done:'종료'};
+  var BADGE = {active:'b-ok', paused:'b-off', done:'b-wait'};
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
+    });
+  }
+  function renderSch(){
+    if (!SCH) return;
+    var c = SCH.counts;
+    var keys = [['all','전체',c.total],['active','활성',c.active],['paused','일시정지',c.paused],['done','종료',c.done]];
+    schSum.innerHTML = keys.map(function(k){
+      return '<button data-f="'+k[0]+'" class="'+(filter===k[0]?'on':'')+'">'+k[1]+' '+k[2]+'</button>';
+    }).join('');
+
+    var groups = filter === 'all' ? ['active','paused','done'] : [filter];
+    var html = '';
+    groups.forEach(function(g){
+      var arr = SCH.items.filter(function(i){ return i.status === g; });
+      if (!arr.length) return;
+      html += '<div class="sec"><div class="schgroup">' + LABEL[g] + '<span class="cnt">' + arr.length + '</span></div><ul class="slist">';
+      arr.forEach(function(i){
+        html += '<li' + (g === 'active' ? '' : ' class="off"') + '>' +
+          '<div class="srow"><b>' + esc(i.title) + '</b><span class="badge ' + BADGE[g] + '">' + LABEL[g] + '</span></div>' +
+          '<div class="smeta"><span>' + esc(i.repeat) + '</span>' +
+          (i.next ? '<span class="nx">다음 ' + esc(i.next) + '</span>' : '') +
+          '</div></li>';
+      });
+      html += '</ul></div>';
+    });
+    schBody.innerHTML = html || '<p class="hint">해당하는 스케줄이 없습니다.</p>';
+  }
+  schSum.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    filter = b.dataset.f;
+    renderSch();
+  });
+  fetch('./schedules.json', {cache:'no-store'})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      SCH = d;
+      schNote.textContent = 'scheduled-actions 정의 ' + d.counts.total + '건 · 기준 ' + d.generated_at +
+        ' KST · 활성 ' + d.counts.active + ' · 일시정지 ' + d.counts.paused + ' · 종료 ' + d.counts.done;
+      renderSch();
+    })
+    .catch(function(){
+      schNote.textContent = '스케줄 데이터를 불러오지 못했습니다. 새로고침하거나 인터넷 연결을 확인해 주세요.';
+    });
+
+  /* ---------- 앱 설치 (PWA) ---------- */
+  var installBox = document.getElementById('installBox');
+  var installBtn = document.getElementById('installBtn');
+  var installHint = document.getElementById('installHint');
+  var deferred = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches ||
+                   window.matchMedia('(display-mode: minimal-ui)').matches ||
+                   window.navigator.standalone === true;
+  if (standalone) installBox.style.display = 'none';
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    installBtn.hidden = false;
+    installHint.hidden = true;
+  });
+  installBtn.addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(c){
+      if (c.outcome === 'accepted') installBox.style.display = 'none';
+      deferred = null;
+      installBtn.hidden = true;
+    });
+  });
+  window.addEventListener('appinstalled', function(){ installBox.style.display = 'none'; });
+  if (!standalone) setTimeout(function(){ if (installBtn.hidden) installHint.hidden = false; }, 2500);
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(function(){});
+    });
   }
 })();
 </script>

@@ -1,0 +1,575 @@
+{
+ "generated_at": "2026-12-02 12:24",
+ "counts": {
+  "total": 94,
+  "active": 33,
+  "paused": 59,
+  "done": 2
+ },
+ "items": [
+  {
+   "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
+   "status": "active",
+   "repeat": "매일 12:30 / 매일 21:30",
+   "next": "12-02 12:34"
+  },
+  {
+   "title": "📦 구글 포토 Takeout 완료 감시 및 MYBOX 이전",
+   "status": "active",
+   "repeat": "1시간 간격",
+   "next": "12-02 12:43"
+  },
+  {
+   "title": "🥬 김치 공장 6곳 회신 감시",
+   "status": "active",
+   "repeat": "1시간 간격",
+   "next": "12-02 13:06"
+  },
+  {
+   "title": "🎁 케넨 피클 후기 이벤트 당첨 재확인",
+   "status": "active",
+   "repeat": "1회 · 12-02 18:00",
+   "next": "12-02 18:04"
+  },
+  {
+   "title": "📊 일일 통합 사업 점검·정산",
+   "status": "active",
+   "repeat": "주 2회 · 수·일 22:30",
+   "next": "12-02 22:34"
+  },
+  {
+   "title": "☀️ 아침 브리핑",
+   "status": "active",
+   "repeat": "매일 05:37",
+   "next": "12-03 05:37"
+  },
+  {
+   "title": "📝 네이버 블로그·쇼핑 커넥트 정기 포스팅",
+   "status": "active",
+   "repeat": "평일 월~금 11:00",
+   "next": "12-03 11:04"
+  },
+  {
+   "title": "🥬 김치총각 정기 소식·쿠폰 발행",
+   "status": "active",
+   "repeat": "주 3회 · 화·목·토 15:00",
+   "next": "12-03 15:04"
+  },
+  {
+   "title": "🇹🇷 애터미 인스타·스레드 정기 포스팅",
+   "status": "active",
+   "repeat": "주 3회 · 수·금·일 02:00",
+   "next": "12-04 02:02"
+  },
+  {
+   "title": "🔥 귀뚜라미 AI 숏폼 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-04 10:00",
+   "next": "12-04 10:00"
+  },
+  {
+   "title": "💬 판판셀러 문의 답변 확인",
+   "status": "active",
+   "repeat": "1회 · 12-04 10:00",
+   "next": "12-04 10:02"
+  },
+  {
+   "title": "🥕 당근 몬비아몰 시즌 특가 순차 등록",
+   "status": "active",
+   "repeat": "주 1회 · 금 19:30",
+   "next": "12-04 19:32"
+  },
+  {
+   "title": "🚌 저상좌석버스 사뿐버스 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-07 10:00",
+   "next": "12-07 10:00"
+  },
+  {
+   "title": "🌍 RouteNote 음원 심사 결과 확인",
+   "status": "active",
+   "repeat": "1회 · 12-08 10:00",
+   "next": "12-08 10:02"
+  },
+  {
+   "title": "🐣 서울미래인재재단 이어 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-10 10:00",
+   "next": "12-10 10:00"
+  },
+  {
+   "title": "🎁 Insta360 당첨 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-10 10:00",
+   "next": "12-10 10:01"
+  },
+  {
+   "title": "🎁 삼성 갤럭시 Z 폴드8 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-10 10:00 / 1회 · 12-10 19:00",
+   "next": "12-10 10:01"
+  },
+  {
+   "title": "💰 김치총각 정산 입금 확인",
+   "status": "active",
+   "repeat": "1회 · 12-10 10:00",
+   "next": "12-10 10:01"
+  },
+  {
+   "title": "🎬 서울 로컬브랜드 AI 영상 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-11 10:00",
+   "next": "12-11 10:02"
+  },
+  {
+   "title": "📝 힐링충남 공모전 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-15 10:00",
+   "next": "12-15 10:05"
+  },
+  {
+   "title": "🏆 매경 AI 광고 공모전 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-16 10:00",
+   "next": "12-16 10:03"
+  },
+  {
+   "title": "🎨 밀양아리랑대축제 AI 포스터 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-18 10:00",
+   "next": "12-18 10:02"
+  },
+  {
+   "title": "🏆 2040 여수 혁신제안 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-21 10:00",
+   "next": "12-21 10:02"
+  },
+  {
+   "title": "👑 단종문화제 슬로건 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-24 10:00",
+   "next": "12-24 10:04"
+  },
+  {
+   "title": "✍️ 손바닥문학상 냉매 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-28 10:00",
+   "next": "12-28 10:00"
+  },
+  {
+   "title": "🎨 한국연구재단 50주년 엠블럼 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 12-28 10:00",
+   "next": "12-28 10:00"
+  },
+  {
+   "title": "💰 2027 소상공인 통합공고·노란우산 확인",
+   "status": "active",
+   "repeat": "1회 · 2027-01-04 09:30",
+   "next": "2027-01-04 09:31"
+  },
+  {
+   "title": "🍜 푸슐랭 짧은 글 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 2027-01-18 10:00",
+   "next": "2027-01-18 10:00"
+  },
+  {
+   "title": "📸 한중일 사진 공모전 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 2027-01-22 10:00",
+   "next": "2027-01-22 10:00"
+  },
+  {
+   "title": "🌷 1004섬 분재정원 발표 확인",
+   "status": "active",
+   "repeat": "1회 · 2027-02-01 10:00",
+   "next": "2027-02-01 10:00"
+  },
+  {
+   "title": "🚀 NASA 2075 공모전 발표 결과 확인",
+   "status": "active",
+   "repeat": "1회 · 2027-02-16 10:00",
+   "next": "2027-02-16 10:05"
+  },
+  {
+   "title": "💰 여수 청년 소상공인 컨설팅 공고 확인",
+   "status": "active",
+   "repeat": "1회 · 2027-03-02 09:30",
+   "next": "2027-03-02 09:30"
+  },
+  {
+   "title": "💰 판판대로 온라인판로 지원 확인",
+   "status": "active",
+   "repeat": "1회 · 2027-07-26 09:30",
+   "next": "2027-07-26 09:30"
+  },
+  {
+   "title": "⏰ 출근 모닝콜 알람",
+   "status": "paused",
+   "repeat": "1회 · 11-27 06:10",
+   "next": null
+  },
+  {
+   "title": "✉️ 여수농협 갓김치 위탁 메일 팔로업",
+   "status": "paused",
+   "repeat": "1회 · 11-24 09:30",
+   "next": null
+  },
+  {
+   "title": "❄️ 빙렬 4집 유약 위의 눈 4채널 업로드",
+   "status": "paused",
+   "repeat": "1회 · 11-30 12:00",
+   "next": null
+  },
+  {
+   "title": "🇹🇷 인스타 계정 재고 확인",
+   "status": "paused",
+   "repeat": "1회 · 11-21 15:50",
+   "next": null
+  },
+  {
+   "title": "🇹🇷 인스타 알고리즘 워밍업",
+   "status": "paused",
+   "repeat": "매일 14:30 / 매일 23:15",
+   "next": null
+  },
+  {
+   "title": "🌅 일시정지 스케줄 자동 복구",
+   "status": "paused",
+   "repeat": "1회 · 11-24 04:05",
+   "next": null
+  },
+  {
+   "title": "🍀 오늘 클립 챌린지 11월 첫 참여 업로드",
+   "status": "paused",
+   "repeat": "1회 · 11-28 14:00",
+   "next": null
+  },
+  {
+   "title": "🎁 매일 출석체크 및 포인트 적립",
+   "status": "paused",
+   "repeat": "매일 09:00",
+   "next": null
+  },
+  {
+   "title": "🎁 케넨 피클 후기 이벤트 당첨 확인",
+   "status": "paused",
+   "repeat": "1회 · 12-01 21:00",
+   "next": null
+  },
+  {
+   "title": "🎤 여성 랩 부캐 시안·1집 Suno 생성",
+   "status": "paused",
+   "repeat": "1회 · 11-30 13:00",
+   "next": null
+  },
+  {
+   "title": "🎨 문경 AI 영상 접수확인 회신 체크",
+   "status": "paused",
+   "repeat": "1회 · 12-01 10:00",
+   "next": null
+  },
+  {
+   "title": "🎨 영암왕인문화축제 접수확인 회신 체크",
+   "status": "paused",
+   "repeat": "1회 · 11-30 15:00",
+   "next": null
+  },
+  {
+   "title": "🎬 야자실 유튜브 인증 승인 감시",
+   "status": "paused",
+   "repeat": "30분 간격",
+   "next": null
+  },
+  {
+   "title": "🎬 유튜브 6화 고정댓글 등록",
+   "status": "paused",
+   "repeat": "1회 · 11-26 19:05",
+   "next": null
+  },
+  {
+   "title": "🎬 유튜브 7화 댓글 등록",
+   "status": "paused",
+   "repeat": "1회 · 11-28 19:05",
+   "next": null
+  },
+  {
+   "title": "🎬 유튜브 지구인 1화 공개·조회 확인",
+   "status": "paused",
+   "repeat": "1회 · 11-16 19:20",
+   "next": null
+  },
+  {
+   "title": "🎬 유튜브 지구인 채널 관리",
+   "status": "paused",
+   "repeat": "주 3회 · 화·목·토 10:00",
+   "next": null
+  },
+  {
+   "title": "🎬 춘천MBC AI영상 공모전 Flow 영상 제작",
+   "status": "paused",
+   "repeat": "1회 · 11-30 16:00",
+   "next": null
+  },
+  {
+   "title": "🎬 춘천MBC AI영상 접수확인 체크",
+   "status": "paused",
+   "repeat": "1회 · 12-01 18:00 / 1회 · 12-03 10:00",
+   "next": null
+  },
+  {
+   "title": "🎬 춘천MBC Flow 정지 3컷 업그레이드 및 제출 준비",
+   "status": "paused",
+   "repeat": "1회 · 12-01 08:00",
+   "next": null
+  },
+  {
+   "title": "🏠 여수 청약·LH 공고 확인",
+   "status": "paused",
+   "repeat": "주 1회 · 월 09:30",
+   "next": null
+  },
+  {
+   "title": "🏥 실손24 평일 전자청구 재개 및 서류보완 확인",
+   "status": "paused",
+   "repeat": "1회 · 11-30 12:30",
+   "next": null
+  },
+  {
+   "title": "🏬 몬비아몰 본사 신상품 동기화 및 품절 관리",
+   "status": "paused",
+   "repeat": "주 1회 · 월 09:30",
+   "next": null
+  },
+  {
+   "title": "👧 장기실종아동 공식서식 다운로드",
+   "status": "paused",
+   "repeat": "1회 · 11-30 08:30",
+   "next": null
+  },
+  {
+   "title": "💬 네이버 고객센터 가입제한 상담",
+   "status": "paused",
+   "repeat": "1회 · 11-27 09:05",
+   "next": null
+  },
+  {
+   "title": "💰 정부지원금·환급금 가이드 제작·크몽 등록",
+   "status": "paused",
+   "repeat": "1회 · 11-22 14:00",
+   "next": null
+  },
+  {
+   "title": "📄 앤텔레콤 가입사실확인서 감시",
+   "status": "paused",
+   "repeat": "30분 간격",
+   "next": null
+  },
+  {
+   "title": "📊 김치총각 당근광고 3일 성과분석",
+   "status": "paused",
+   "repeat": "1회 · 11-30 10:00",
+   "next": null
+  },
+  {
+   "title": "📒 크몽 디지털 템플릿·리서치 상품 추가 등록",
+   "status": "paused",
+   "repeat": "1회 · 11-19 14:00",
+   "next": null
+  },
+  {
+   "title": "📘 페이스북 Koreli Partner ↔ 인스타 연동 재시도",
+   "status": "paused",
+   "repeat": "1회 · 11-28 15:00",
+   "next": null
+  },
+  {
+   "title": "📘 페이스북 Koreli Partner ↔ 인스타 연동 재시도 2차",
+   "status": "paused",
+   "repeat": "1회 · 11-30 15:00",
+   "next": null
+  },
+  {
+   "title": "📙 위탁판매·쇼핑커넥트 전자책 제작·크몽 등록",
+   "status": "paused",
+   "repeat": "1회 · 11-17 13:45",
+   "next": null
+  },
+  {
+   "title": "📞 보험 4사 해지환급금·특약 전화 확인",
+   "status": "paused",
+   "repeat": "1회 · 11-30 10:40",
+   "next": null
+  },
+  {
+   "title": "📞 소셜바이오(나유선김치) 8종 위탁 전화 문의",
+   "status": "paused",
+   "repeat": "1회 · 12-02 10:00",
+   "next": null
+  },
+  {
+   "title": "📞 여수 김치 위탁 전화 재시도",
+   "status": "paused",
+   "repeat": "1회 · 11-17 13:10",
+   "next": null
+  },
+  {
+   "title": "📞 여수농협 카톡 발주·포장 조건 재전화",
+   "status": "paused",
+   "repeat": "1회 · 12-01 13:10",
+   "next": null
+  },
+  {
+   "title": "📞 여수시보건소 여수중앙병원 진료기록 이관 문의",
+   "status": "paused",
+   "repeat": "1회 · 11-30 09:46",
+   "next": null
+  },
+  {
+   "title": "📞 영암왕인문화축제 접수 재확인 전화",
+   "status": "paused",
+   "repeat": "1회 · 12-01 10:00",
+   "next": null
+  },
+  {
+   "title": "📩 네이버 가입제한 해제 답변 감시",
+   "status": "paused",
+   "repeat": "1시간 간격",
+   "next": null
+  },
+  {
+   "title": "📸 욜로범 인스타 사진 취미 포스팅",
+   "status": "paused",
+   "repeat": "주 3회 · 월·수·금 19:00",
+   "next": null
+  },
+  {
+   "title": "📸 크라우드픽 2차 사진 업로드",
+   "status": "paused",
+   "repeat": "주 1회 · 목 10:00",
+   "next": null
+  },
+  {
+   "title": "🔄 NH농협생명 내보험찾아줌 재조회",
+   "status": "paused",
+   "repeat": "1회 · 11-30 20:30",
+   "next": null
+  },
+  {
+   "title": "🔍 내보험찾아줌 숨은 보험금 조회",
+   "status": "paused",
+   "repeat": "1회 · 11-29 20:30",
+   "next": null
+  },
+  {
+   "title": "🚌 영진자동차학원 1종대형 야간반·총액 확인",
+   "status": "paused",
+   "repeat": "1회 · 11-30 13:30",
+   "next": null
+  },
+  {
+   "title": "🛍️ 쿠팡 10호 스레드 13시 15분 발행",
+   "status": "paused",
+   "repeat": "1회 · 11-23 13:15",
+   "next": null
+  },
+  {
+   "title": "🛍️ 쿠팡 파트너스 스레드 자동 포스팅",
+   "status": "paused",
+   "repeat": "매일 12:30",
+   "next": null
+  },
+  {
+   "title": "🛒 스마트스토어 몬비아몰 심사 확인 및 도서산간 배송비 설정",
+   "status": "paused",
+   "repeat": "1회 · 11-27 10:00",
+   "next": null
+  },
+  {
+   "title": "🛒 판판셀러 신청 최종 마무리",
+   "status": "paused",
+   "repeat": "1회 · 11-20 10:30",
+   "next": null
+  },
+  {
+   "title": "🛒 판판셀러 심사 결과 확인",
+   "status": "paused",
+   "repeat": "1회 · 12-01 10:00",
+   "next": null
+  },
+  {
+   "title": "🤖 1인 셀러 AI 프롬프트집 제작·크몽 등록",
+   "status": "paused",
+   "repeat": "1회 · 11-21 14:00",
+   "next": null
+  },
+  {
+   "title": "🥕 여수 당근정 카페 일일 운영 및 소통",
+   "status": "paused",
+   "repeat": "매일 10:00 / 매일 17:15",
+   "next": null
+  },
+  {
+   "title": "🥬 김치 공장 톡톡 리마인드·추가 문의",
+   "status": "paused",
+   "repeat": "1회 · 11-18 10:15",
+   "next": null
+  },
+  {
+   "title": "🥬 당근 2호주문(5747286) 송장 확인·등록",
+   "status": "paused",
+   "repeat": "1회 · 11-30 14:30",
+   "next": null
+  },
+  {
+   "title": "🥬 당근 3호주문(5778239) 송장 확인·등록",
+   "status": "paused",
+   "repeat": "1회 · 12-02 14:30",
+   "next": null
+  },
+  {
+   "title": "🥬 당근 첫주문 송장 마감 확인",
+   "status": "paused",
+   "repeat": "1회 · 11-27 17:30",
+   "next": null
+  },
+  {
+   "title": "🥬 스마트스토어 1호주문(2026120149498931) 송장 확인·등록",
+   "status": "paused",
+   "repeat": "1회 · 12-02 14:30",
+   "next": null
+  },
+  {
+   "title": "🧵 스레드 수익화 전자책 제작·크몽 등록",
+   "status": "paused",
+   "repeat": "1회 · 11-20 14:00",
+   "next": null
+  },
+  {
+   "title": "🧵 스레드 스하리·반하리 소통",
+   "status": "paused",
+   "repeat": "매일 20:05",
+   "next": null
+  },
+  {
+   "title": "🧵 스레드 일상·공감 자동 포스팅",
+   "status": "paused",
+   "repeat": "매일 20:00",
+   "next": null
+  },
+  {
+   "title": "🇹🇷 애터미 11-24 02시 특별 포스팅",
+   "status": "done",
+   "repeat": "1회 · 11-24 02:00",
+   "next": null
+  },
+  {
+   "title": "🎬 애터미 UGC 릴스 영범님 버전 마저 제작",
+   "status": "done",
+   "repeat": "1회 · 11-21 09:05",
+   "next": null
+  }
+ ]
+}

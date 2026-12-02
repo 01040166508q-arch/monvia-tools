@@ -1,0 +1,56 @@
+{
+  "name": "몬비아 전산",
+  "short_name": "몬비아",
+  "description": "몬비아 사업 운영 전산 대시보드 · 채널별 매출·배송·스케줄 현황",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/monvia-tools/dashboard/",
+  "scope": "/monvia-tools/dashboard/",
+  "id": "/monvia-tools/dashboard/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#0a1018",
+  "theme_color": "#0b1220",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "전체 스케줄",
+      "short_name": "스케줄",
+      "url": "/monvia-tools/dashboard/#schedule",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "당근 주문",
+      "short_name": "당근",
+      "url": "/monvia-tools/dashboard/#dangn",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "스마트스토어",
+      "short_name": "스토어",
+      "url": "/monvia-tools/dashboard/#store",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
