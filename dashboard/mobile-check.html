@@ -17,7 +17,12 @@
       try {
         var w = f.contentWindow, d = f.contentDocument;
         var el = d.getElementById('p-schedule');
-        if (el) w.scrollTo(0, el.offsetTop - 8);
+        if (el) setTimeout(function () {
+          d.documentElement.scrollTop = el.offsetTop - 8;
+          d.body.scrollTop = el.offsetTop - 8;
+          w.scrollTo(0, el.offsetTop - 8);
+          el.scrollIntoView({ block: 'start' });
+        }, 600);
         if (location.search.indexOf('archive') >= 0) {
           var b = d.querySelector('#schSum button[data-v="archive"]');
           if (b) b.click();
