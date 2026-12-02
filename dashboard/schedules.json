@@ -1,581 +1,1073 @@
 {
- "generated_at": "2026-12-02 21:52",
+ "generated_at": "2026-12-03 05:42",
  "counts": {
   "total": 95,
-  "active": 32,
-  "paused": 61,
-  "done": 2
+  "active": 33,
+  "recurring": 9,
+  "once": 24,
+  "paused": 60,
+  "done": 2,
+  "verified_gate": 9
+ },
+ "verify": {
+  "window_days": 7,
+  "window_total": 0,
+  "counts": {
+   "verified_complete": 0,
+   "partial": 0,
+   "blocked": 0,
+   "failed": 0
+  },
+  "verified_rate": null,
+  "open_count": 0
  },
  "items": [
   {
-   "title": "🥬 김치 공장 6곳 회신 감시",
-   "status": "active",
-   "repeat": "1시간 간격",
-   "next": "12-02 22:06"
-  },
-  {
+   "folder": "🔔-채널별-신규주문-실시간-감시",
    "title": "🔔 채널별 신규 주문 실시간 감시",
-   "status": "active",
+   "status": "recurring",
    "repeat": "30분 간격",
-   "next": "12-02 22:21"
+   "next": "12-03 06:11",
+   "last_run": "12-03 05:21",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
-   "title": "📊 일일 통합 사업 점검·정산",
-   "status": "active",
-   "repeat": "주 2회 · 수·일 22:30",
-   "next": "12-02 22:34"
+   "folder": "🥬-김치-공장-회신-감시",
+   "title": "🥬 김치 공장 6곳 회신 감시",
+   "status": "recurring",
+   "repeat": "1시간 간격",
+   "next": "12-03 06:41",
+   "last_run": "12-03 05:06",
+   "runs": 10,
+   "error_runs": 0,
+   "verify": null
   },
   {
-   "title": "☀️ 아침 브리핑",
-   "status": "active",
-   "repeat": "매일 05:37",
-   "next": "12-03 05:37"
-  },
-  {
+   "folder": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
    "title": "📝 네이버 블로그·쇼핑 커넥트 정기 포스팅",
-   "status": "active",
+   "status": "recurring",
    "repeat": "평일 월~금 11:00",
-   "next": "12-03 11:04"
+   "next": "12-03 11:04",
+   "last_run": "12-02 11:04",
+   "runs": 13,
+   "error_runs": 0,
+   "verify": null
   },
   {
-   "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
-   "status": "active",
-   "repeat": "매일 12:30 / 매일 21:30",
-   "next": "12-03 12:34"
-  },
-  {
+   "folder": "🥬-김치총각-정기-소식-발행",
    "title": "🥬 김치총각 정기 소식·쿠폰 발행",
-   "status": "active",
+   "status": "recurring",
    "repeat": "주 3회 · 화·목·토 15:00",
-   "next": "12-03 15:04"
+   "next": "12-03 15:04",
+   "last_run": "12-01 15:01",
+   "runs": 5,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "💬-애터미-카페-카톡-상담-응대",
+   "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
+   "status": "recurring",
+   "repeat": "매일 21:30",
+   "next": "12-03 21:34",
+   "last_run": "12-02 21:34",
+   "runs": 11,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
    "title": "🇹🇷 애터미 인스타·스레드 정기 포스팅",
-   "status": "active",
+   "status": "recurring",
    "repeat": "주 3회 · 수·금·일 02:00",
-   "next": "12-04 02:02"
+   "next": "12-04 02:02",
+   "last_run": "12-02 02:04",
+   "runs": 5,
+   "error_runs": 0,
+   "verify": null
   },
   {
-   "title": "🔥 귀뚜라미 AI 숏폼 발표 확인",
-   "status": "active",
-   "repeat": "1회 · 12-04 10:00",
-   "next": "12-04 10:00"
+   "folder": "my-day-preparation",
+   "title": "☀️ 아침 브리핑",
+   "status": "recurring",
+   "repeat": "매일 05:37",
+   "next": "12-04 05:37",
+   "last_run": "12-03 05:37",
+   "runs": 31,
+   "error_runs": 0,
+   "verify": null
   },
   {
-   "title": "💬 판판셀러 문의 답변 확인",
-   "status": "active",
-   "repeat": "1회 · 12-04 10:00",
-   "next": "12-04 10:02"
-  },
-  {
+   "folder": "daangn-post-timed-deal",
    "title": "🥕 당근 몬비아몰 시즌 특가 순차 등록",
-   "status": "active",
+   "status": "recurring",
    "repeat": "주 1회 · 금 19:30",
-   "next": "12-04 19:32"
+   "next": "12-04 19:32",
+   "last_run": "11-27 19:35",
+   "runs": 52,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📊-일일-통합-사업-점검-정산",
+   "title": "📊 일일 통합 사업 점검·정산",
+   "status": "recurring",
+   "repeat": "주 2회 · 수·일 22:30",
+   "next": "12-06 22:33",
+   "last_run": "12-02 22:34",
+   "runs": 7,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🎁-케넨-피클후기-당첨-재확인",
+   "title": "🎁 케넨 피클 후기 이벤트 당첨 재확인",
+   "status": "once",
+   "repeat": "1회 · 12-03 12:00",
+   "next": "12-03 12:04",
+   "last_run": "12-02 18:04",
+   "runs": 2,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🔥-귀뚜라미-ai-숏폼-발표-확인",
+   "title": "🔥 귀뚜라미 AI 숏폼 발표 확인",
+   "status": "once",
+   "repeat": "1회 · 12-04 10:00",
+   "next": "12-04 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "💬-판판셀러-문의-답변-확인",
+   "title": "💬 판판셀러 문의 답변 확인",
+   "status": "once",
+   "repeat": "1회 · 12-04 10:00",
+   "next": "12-04 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🚌-저상좌석버스-사뿐버스-발표-확인",
    "title": "🚌 저상좌석버스 사뿐버스 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-07 10:00",
-   "next": "12-07 10:00"
+   "next": "12-07 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🌍-routenote-음원-심사-결과-확인",
    "title": "🌍 RouteNote 음원 심사 결과 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-08 10:00",
-   "next": "12-08 10:02"
+   "next": "12-08 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🐣-서울미래인재재단-발표-확인",
    "title": "🐣 서울미래인재재단 이어 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-10 10:00",
-   "next": "12-10 10:00"
+   "next": "12-10 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎁-insta360-당첨-발표-확인",
    "title": "🎁 Insta360 당첨 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-10 10:00",
-   "next": "12-10 10:01"
+   "next": "12-10 10:01",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎁-삼성-갤럭시-z-폴드8-발표-확인",
    "title": "🎁 삼성 갤럭시 Z 폴드8 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-10 10:00 / 1회 · 12-10 19:00",
-   "next": "12-10 10:01"
+   "next": "12-10 10:01",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "💰-김치총각-정산-입금-확인",
    "title": "💰 김치총각 정산 입금 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-10 10:00",
-   "next": "12-10 10:01"
+   "next": "12-10 10:01",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-서울-로컬브랜드-발표-확인",
    "title": "🎬 서울 로컬브랜드 AI 영상 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-11 10:00",
-   "next": "12-11 10:02"
+   "next": "12-11 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📝-힐링충남-발표-확인",
    "title": "📝 힐링충남 공모전 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-15 10:00",
-   "next": "12-15 10:05"
+   "next": "12-15 10:05",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🏆-매경-ai-광고-발표-확인",
    "title": "🏆 매경 AI 광고 공모전 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-16 10:00",
-   "next": "12-16 10:03"
+   "next": "12-16 10:03",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎨-밀양아리랑대축제-발표-확인",
    "title": "🎨 밀양아리랑대축제 AI 포스터 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-18 10:00",
-   "next": "12-18 10:02"
+   "next": "12-18 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🏆-여수-2040-발표-확인",
    "title": "🏆 2040 여수 혁신제안 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-21 10:00",
-   "next": "12-21 10:02"
+   "next": "12-21 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "👑-단종문화제-슬로건-발표-확인",
    "title": "👑 단종문화제 슬로건 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-24 10:00",
-   "next": "12-24 10:04"
+   "next": "12-24 10:04",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "✍️-손바닥문학상-냉매-발표-확인",
    "title": "✍️ 손바닥문학상 냉매 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-28 10:00",
-   "next": "12-28 10:00"
+   "next": "12-28 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎨-한국연구재단-50주년-발표-확인",
    "title": "🎨 한국연구재단 50주년 엠블럼 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 12-28 10:00",
-   "next": "12-28 10:00"
+   "next": "12-28 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "💰-2027-소상공인-통합공고-노란우산-확인",
    "title": "💰 2027 소상공인 통합공고·노란우산 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 2027-01-04 09:30",
-   "next": "2027-01-04 09:31"
+   "next": "2027-01-04 09:31",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🍜-푸슐랭-발표-확인",
    "title": "🍜 푸슐랭 짧은 글 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 2027-01-18 10:00",
-   "next": "2027-01-18 10:00"
+   "next": "2027-01-18 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📸-한중일-사진-공모전-발표-확인",
    "title": "📸 한중일 사진 공모전 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 2027-01-22 10:00",
-   "next": "2027-01-22 10:00"
+   "next": "2027-01-22 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🌷-1004섬-발표-확인",
    "title": "🌷 1004섬 분재정원 발표 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 2027-02-01 10:00",
-   "next": "2027-02-01 10:00"
+   "next": "2027-02-01 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🚀-nasa-2075-당선-발표-확인",
    "title": "🚀 NASA 2075 공모전 발표 결과 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 2027-02-16 10:00",
-   "next": "2027-02-16 10:05"
+   "next": "2027-02-16 10:05",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "💰-여수-청년-소상공인-컨설팅-공고-확인",
    "title": "💰 여수 청년 소상공인 컨설팅 공고 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 2027-03-02 09:30",
-   "next": "2027-03-02 09:30"
+   "next": "2027-03-02 09:30",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "💰-판판대로-온라인판로-지원-확인",
    "title": "💰 판판대로 온라인판로 지원 확인",
-   "status": "active",
+   "status": "once",
    "repeat": "1회 · 2027-07-26 09:30",
-   "next": "2027-07-26 09:30"
-  },
+   "next": "2027-07-26 09:30",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  }
+ ],
+ "archive": [
   {
+   "folder": "⏰-출근-모닝콜-알람",
    "title": "⏰ 출근 모닝콜 알람",
    "status": "paused",
    "repeat": "1회 · 11-27 06:10",
-   "next": null
+   "next": null,
+   "last_run": "11-27 06:10",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📞-여수농협-갓김치-위탁-재확인",
    "title": "✉️ 여수농협 갓김치 위탁 메일 팔로업",
    "status": "paused",
    "repeat": "1회 · 11-24 09:30",
-   "next": null
+   "next": null,
+   "last_run": "11-24 09:30",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "❄️-빙렬-4집-유약-위의-눈-4채널-업로드",
    "title": "❄️ 빙렬 4집 유약 위의 눈 4채널 업로드",
    "status": "paused",
    "repeat": "1회 · 11-30 12:00",
-   "next": null
+   "next": null,
+   "last_run": "11-30 12:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🇹🇷-인스타-계정-재고-확인",
    "title": "🇹🇷 인스타 계정 재고 확인",
    "status": "paused",
    "repeat": "1회 · 11-21 15:50",
-   "next": null
+   "next": null,
+   "last_run": "11-21 15:50",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🇹🇷-인스타-알고리즘-워밍업",
    "title": "🇹🇷 인스타 알고리즘 워밍업",
    "status": "paused",
    "repeat": "매일 14:30 / 매일 23:15",
-   "next": null
+   "next": null,
+   "last_run": "11-22 23:15",
+   "runs": 11,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🌅-일시정지-스케줄-자동-복구",
    "title": "🌅 일시정지 스케줄 자동 복구",
    "status": "paused",
    "repeat": "1회 · 11-24 04:05",
-   "next": null
+   "next": null,
+   "last_run": "11-24 04:05",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🍀-오늘-클립-챌린지-첫참여-업로드",
    "title": "🍀 오늘 클립 챌린지 11월 첫 참여 업로드",
    "status": "paused",
    "repeat": "1회 · 11-28 14:00",
-   "next": null
+   "next": null,
+   "last_run": "11-28 14:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎁-매일-출석체크-포인트-적립",
    "title": "🎁 매일 출석체크 및 포인트 적립",
    "status": "paused",
    "repeat": "매일 09:00",
-   "next": null
+   "next": null,
+   "last_run": "11-17 09:00",
+   "runs": 2,
+   "error_runs": 0,
+   "verify": null
   },
   {
-   "title": "🎁 케넨 피클 후기 이벤트 당첨 재확인",
-   "status": "paused",
-   "repeat": "1회 · 12-03 12:00",
-   "next": null
-  },
-  {
+   "folder": "🎁-케넨-피클후기-당첨-확인",
    "title": "🎁 케넨 피클 후기 이벤트 당첨 확인",
    "status": "paused",
    "repeat": "1회 · 12-01 21:00",
-   "next": null
+   "next": null,
+   "last_run": "12-01 21:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎤-여성-랩-부캐-시안-1집-suno-생성",
    "title": "🎤 여성 랩 부캐 시안·1집 Suno 생성",
    "status": "paused",
    "repeat": "1회 · 11-30 13:00",
-   "next": null
+   "next": null,
+   "last_run": "11-30 13:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎨-문경-ai-영상-접수확인-체크",
    "title": "🎨 문경 AI 영상 접수확인 회신 체크",
    "status": "paused",
    "repeat": "1회 · 12-01 10:00",
-   "next": null
+   "next": null,
+   "last_run": "12-01 10:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎨-영암왕인문화축제-접수확인-회신-체크",
    "title": "🎨 영암왕인문화축제 접수확인 회신 체크",
    "status": "paused",
    "repeat": "1회 · 11-30 15:00",
-   "next": null
+   "next": null,
+   "last_run": "11-30 15:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-야자실-유튜브-인증-승인-감시",
    "title": "🎬 야자실 유튜브 인증 승인 감시",
    "status": "paused",
    "repeat": "30분 간격",
-   "next": null
+   "next": null,
+   "last_run": "12-01 17:35",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-유튜브-6화-고정댓글-등록",
    "title": "🎬 유튜브 6화 고정댓글 등록",
    "status": "paused",
    "repeat": "1회 · 11-26 19:05",
-   "next": null
+   "next": null,
+   "last_run": "11-26 19:06",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-유튜브-7화-댓글-등록",
    "title": "🎬 유튜브 7화 댓글 등록",
    "status": "paused",
    "repeat": "1회 · 11-28 19:05",
-   "next": null
+   "next": null,
+   "last_run": "11-28 19:06",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-유튜브-지구인-1화-공개-확인",
    "title": "🎬 유튜브 지구인 1화 공개·조회 확인",
    "status": "paused",
    "repeat": "1회 · 11-16 19:20",
-   "next": null
+   "next": null,
+   "last_run": "11-16 19:20",
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-유튜브-지구인-채널-관리",
    "title": "🎬 유튜브 지구인 채널 관리",
    "status": "paused",
    "repeat": "주 3회 · 화·목·토 10:00",
-   "next": null
+   "next": null,
+   "last_run": "11-28 10:01",
+   "runs": 6,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-춘천mbc-flow-영상-제작",
    "title": "🎬 춘천MBC AI영상 공모전 Flow 영상 제작",
    "status": "paused",
    "repeat": "1회 · 11-30 16:00",
-   "next": null
+   "next": null,
+   "last_run": "11-30 16:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-춘천mbc-ai영상-접수확인-체크",
    "title": "🎬 춘천MBC AI영상 접수확인 체크",
    "status": "paused",
    "repeat": "1회 · 12-01 18:00 / 1회 · 12-03 10:00",
-   "next": null
+   "next": null,
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-춘천mbc-flow-업그레이드-및-제출준비",
    "title": "🎬 춘천MBC Flow 정지 3컷 업그레이드 및 제출 준비",
    "status": "paused",
    "repeat": "1회 · 12-01 08:00",
-   "next": null
+   "next": null,
+   "last_run": "12-01 08:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🏠-여수-청약-LH-공고-알림",
    "title": "🏠 여수 청약·LH 공고 확인",
    "status": "paused",
    "repeat": "주 1회 · 월 09:30",
-   "next": null
+   "next": null,
+   "last_run": "11-23 09:30",
+   "runs": 6,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🏥-실손24-평일-전자청구-재개",
    "title": "🏥 실손24 평일 전자청구 재개 및 서류보완 확인",
    "status": "paused",
    "repeat": "1회 · 11-30 12:30",
-   "next": null
+   "next": null,
+   "last_run": "11-30 12:31",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "growsell-sync-products",
    "title": "🏬 몬비아몰 본사 신상품 동기화 및 품절 관리",
    "status": "paused",
    "repeat": "주 1회 · 월 09:30",
-   "next": null
+   "next": null,
+   "last_run": "11-23 09:30",
+   "runs": 22,
+   "error_runs": 1,
+   "verify": null
   },
   {
+   "folder": "👧-장기실종아동-공식서식-다운로드",
    "title": "👧 장기실종아동 공식서식 다운로드",
    "status": "paused",
    "repeat": "1회 · 11-30 08:30",
-   "next": null
+   "next": null,
+   "last_run": "11-30 08:30",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "💬-네이버-고객센터-가입제한-상담",
    "title": "💬 네이버 고객센터 가입제한 상담",
    "status": "paused",
    "repeat": "1회 · 11-27 09:05",
-   "next": null
+   "next": null,
+   "last_run": "11-27 09:10",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "💰-정부지원금-환급금-가이드-제작-크몽-등록",
    "title": "💰 정부지원금·환급금 가이드 제작·크몽 등록",
    "status": "paused",
    "repeat": "1회 · 11-22 14:00",
-   "next": null
+   "next": null,
+   "last_run": "11-22 14:00",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📄-앤텔레콤-가입사실확인서-감시",
    "title": "📄 앤텔레콤 가입사실확인서 감시",
    "status": "paused",
    "repeat": "30분 간격",
-   "next": null
+   "next": null,
+   "last_run": "11-27 13:03",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📊-김치총각-당근광고-3일-성과분석",
    "title": "📊 김치총각 당근광고 3일 성과분석",
    "status": "paused",
    "repeat": "1회 · 11-30 10:00",
-   "next": null
+   "next": null,
+   "last_run": "11-30 10:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📒-크몽-디지털-템플릿-상품-추가-등록",
    "title": "📒 크몽 디지털 템플릿·리서치 상품 추가 등록",
    "status": "paused",
    "repeat": "1회 · 11-19 14:00",
-   "next": null
+   "next": null,
+   "last_run": "11-19 14:00",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📘-페이스북-인스타-연동-재시도",
    "title": "📘 페이스북 Koreli Partner ↔ 인스타 연동 재시도",
    "status": "paused",
    "repeat": "1회 · 11-28 15:00",
-   "next": null
+   "next": null,
+   "last_run": "11-28 15:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📘-페이스북-인스타-연동-재시도-2차",
    "title": "📘 페이스북 Koreli Partner ↔ 인스타 연동 재시도 2차",
    "status": "paused",
    "repeat": "1회 · 11-30 15:00",
-   "next": null
+   "next": null,
+   "last_run": "11-30 15:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📙-위탁판매-쇼핑커넥트-전자책-제작-크몽-등록",
    "title": "📙 위탁판매·쇼핑커넥트 전자책 제작·크몽 등록",
    "status": "paused",
    "repeat": "1회 · 11-17 13:45",
-   "next": null
+   "next": null,
+   "last_run": "11-17 13:45",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📞-보험-4사-해지환급금-특약-전화-확인",
    "title": "📞 보험 4사 해지환급금·특약 전화 확인",
    "status": "paused",
    "repeat": "1회 · 11-30 10:40",
-   "next": null
+   "next": null,
+   "last_run": "11-30 10:41",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📞-소셜바이오-8종-위탁-전화-문의",
    "title": "📞 소셜바이오(나유선김치) 8종 위탁 전화 문의",
    "status": "paused",
    "repeat": "1회 · 12-02 10:00",
-   "next": null
+   "next": null,
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📞-여수-김치-위탁-전화-재시도",
    "title": "📞 여수 김치 위탁 전화 재시도",
    "status": "paused",
    "repeat": "1회 · 11-17 13:10",
-   "next": null
+   "next": null,
+   "last_run": "11-17 13:10",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📞-여수농협-카톡-발주-포장-조건-재전화",
    "title": "📞 여수농협 카톡 발주·포장 조건 재전화",
    "status": "paused",
    "repeat": "1회 · 12-01 13:10",
-   "next": null
+   "next": null,
+   "last_run": "12-01 13:11",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📞-여수시보건소-여수중앙병원-기록-문의",
    "title": "📞 여수시보건소 여수중앙병원 진료기록 이관 문의",
    "status": "paused",
    "repeat": "1회 · 11-30 09:46",
-   "next": null
+   "next": null,
+   "last_run": "11-30 10:01",
+   "runs": 2,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📞-영암왕인문화축제-접수-재확인-전화",
    "title": "📞 영암왕인문화축제 접수 재확인 전화",
    "status": "paused",
    "repeat": "1회 · 12-01 10:00",
-   "next": null
+   "next": null,
+   "last_run": "12-01 10:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📦-구글포토-takeout-완료-감시",
    "title": "📦 구글 포토 Takeout 완료 감시 및 MYBOX 이전",
    "status": "paused",
    "repeat": "1시간 간격",
-   "next": null
+   "next": null,
+   "last_run": "12-02 16:43",
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📩-네이버-가입제한-해제-답변-감시",
    "title": "📩 네이버 가입제한 해제 답변 감시",
    "status": "paused",
    "repeat": "1시간 간격",
-   "next": null
+   "next": null,
+   "last_run": "11-27 16:08",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "📸-욜로범-인스타-사진취미-포스팅",
    "title": "📸 욜로범 인스타 사진 취미 포스팅",
    "status": "paused",
    "repeat": "주 3회 · 월·수·금 19:00",
-   "next": null
+   "next": null,
+   "last_run": "11-27 19:05",
+   "runs": 2,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "crowdpic-batch2-upload",
    "title": "📸 크라우드픽 2차 사진 업로드",
    "status": "paused",
    "repeat": "주 1회 · 목 10:00",
-   "next": null
+   "next": null,
+   "last_run": "11-26 10:01",
+   "runs": 2,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🔄-nh농협생명-내보험찾아줌-재조회",
    "title": "🔄 NH농협생명 내보험찾아줌 재조회",
    "status": "paused",
    "repeat": "1회 · 11-30 20:30",
-   "next": null
+   "next": null,
+   "last_run": "11-30 20:31",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🔍-내보험찾아줌-숨은보험금-조회",
    "title": "🔍 내보험찾아줌 숨은 보험금 조회",
    "status": "paused",
    "repeat": "1회 · 11-29 20:30",
-   "next": null
+   "next": null,
+   "last_run": "11-29 20:34",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🚌-영진자동차학원-1종대형-야간반-문의",
    "title": "🚌 영진자동차학원 1종대형 야간반·총액 확인",
    "status": "paused",
    "repeat": "1회 · 11-30 13:30",
-   "next": null
+   "next": null,
+   "last_run": "11-30 10:16",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🛍️-쿠팡-10호-스레드-13시-15분-발행",
    "title": "🛍️ 쿠팡 10호 스레드 13시 15분 발행",
    "status": "paused",
    "repeat": "1회 · 11-23 13:15",
-   "next": null
+   "next": null,
+   "last_run": "11-23 13:15",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🛍️-쿠팡-파트너스-스레드-자동-포스팅",
    "title": "🛍️ 쿠팡 파트너스 스레드 자동 포스팅",
    "status": "paused",
    "repeat": "매일 12:30",
-   "next": null
+   "next": null,
+   "last_run": "11-25 12:33",
+   "runs": 11,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🛒-스마트스토어-몬비아몰-심사-및-도서산간-설정",
    "title": "🛒 스마트스토어 몬비아몰 심사 확인 및 도서산간 배송비 설정",
    "status": "paused",
    "repeat": "1회 · 11-27 10:00",
-   "next": null
+   "next": null,
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🛒-판판셀러-신청-최종-마무리",
    "title": "🛒 판판셀러 신청 최종 마무리",
    "status": "paused",
    "repeat": "1회 · 11-20 10:30",
-   "next": null
+   "next": null,
+   "last_run": "11-20 10:30",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🛒-판판셀러-심사-결과-확인",
    "title": "🛒 판판셀러 심사 결과 확인",
    "status": "paused",
    "repeat": "1회 · 12-01 10:00",
-   "next": null
+   "next": null,
+   "last_run": "12-01 10:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🤖-1인-셀러-ai-프롬프트집-제작-크몽-등록",
    "title": "🤖 1인 셀러 AI 프롬프트집 제작·크몽 등록",
    "status": "paused",
    "repeat": "1회 · 11-21 14:00",
-   "next": null
+   "next": null,
+   "last_run": "11-21 14:00",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "yeosu-danggeun-cafe",
    "title": "🥕 여수 당근정 카페 일일 운영 및 소통",
    "status": "paused",
    "repeat": "매일 10:00 / 매일 17:15",
-   "next": null
+   "next": null,
+   "last_run": "11-16 17:15",
+   "runs": 14,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🥬-김치-공장-톡톡-리마인드-추가-문의",
    "title": "🥬 김치 공장 톡톡 리마인드·추가 문의",
    "status": "paused",
    "repeat": "1회 · 11-18 10:15",
-   "next": null
+   "next": null,
+   "last_run": "11-18 10:15",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🥬-당근-2호주문-송장-확인",
    "title": "🥬 당근 2호주문(5747286) 송장 확인·등록",
    "status": "paused",
    "repeat": "1회 · 11-30 14:30",
-   "next": null
+   "next": null,
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🥬-당근-3호주문-송장-확인",
    "title": "🥬 당근 3호주문(5778239) 송장 확인·등록",
    "status": "paused",
    "repeat": "1회 · 12-02 14:30",
-   "next": null
+   "next": null,
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🥬-당근-첫주문-송장-마감-확인",
    "title": "🥬 당근 첫주문 송장 마감 확인",
    "status": "paused",
    "repeat": "1회 · 11-27 17:30",
-   "next": null
+   "next": null,
+   "last_run": "11-27 16:35",
+   "runs": 2,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🥬-스마트스토어-1호주문-송장-확인",
    "title": "🥬 스마트스토어 1호주문(2026120149498931) 송장 확인·등록",
    "status": "paused",
    "repeat": "1회 · 12-02 14:30",
-   "next": null
+   "next": null,
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🧵-스레드-수익화-전자책-제작-크몽-등록",
    "title": "🧵 스레드 수익화 전자책 제작·크몽 등록",
    "status": "paused",
    "repeat": "1회 · 11-20 14:00",
-   "next": null
+   "next": null,
+   "last_run": "11-20 14:00",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "threads-engagement",
    "title": "🧵 스레드 스하리·반하리 소통",
    "status": "paused",
    "repeat": "매일 20:05",
-   "next": null
+   "next": null,
+   "last_run": "11-27 20:10",
+   "runs": 85,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "threads-auto-post",
    "title": "🧵 스레드 일상·공감 자동 포스팅",
    "status": "paused",
    "repeat": "매일 20:00",
-   "next": null
+   "next": null,
+   "last_run": "11-27 20:05",
+   "runs": 33,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🇹🇷-애터미-11-24-02시-특별-포스팅",
    "title": "🇹🇷 애터미 11-24 02시 특별 포스팅",
    "status": "done",
    "repeat": "1회 · 11-24 02:00",
-   "next": null
+   "next": null,
+   "last_run": "11-24 02:00",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   },
   {
+   "folder": "🎬-애터미-ugc-릴스-영범님-버전-마저-제작",
    "title": "🎬 애터미 UGC 릴스 영범님 버전 마저 제작",
    "status": "done",
    "repeat": "1회 · 11-21 09:05",
-   "next": null
+   "next": null,
+   "last_run": "11-21 09:05",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
   }
  ]
 }

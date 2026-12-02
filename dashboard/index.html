@@ -257,6 +257,20 @@
   .srow .badge{flex-shrink:0;margin-top:2px}
   .smeta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11.5px;color:var(--dim2);margin-top:5px}
   .smeta .nx{color:var(--sky);font-weight:700}
+  .smeta .warn{color:var(--amber);font-weight:700}
+  .schsum button small{font-weight:700;font-size:10.5px;color:var(--dim2);margin-left:4px}
+  .schsum button.on small{color:#8fc7b4}
+  /* Verification Gate 표시 */
+  .vsum{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
+  .vsum .vb{font-size:11px;font-weight:700;color:var(--dim2);background:var(--card2);
+    border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+  .vsum .vb b{color:var(--mint);font-weight:800}
+  .vchip{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px}
+  .v-ok{background:#0f2c22;color:var(--mint)}
+  .v-part{background:#2c2510;color:var(--amber)}
+  .v-block{background:#2a1720;color:var(--rose)}
+  .v-fail{background:#3b0d1a;color:#ff8098}
+  .v-none{background:#1c2a3d;color:#7f8ea3}
   @media (max-width:420px){
     h1{font-size:20px}.goal .big{font-size:26px}
     .card .v{font-size:19px}
@@ -377,7 +391,7 @@
   <nav class="tabs">
     <div class="row" id="tabbar">
       <button class="tab on" data-t="all">📊 전체</button>
-      <button class="tab" data-t="schedule">🗓️ 전체 스케줄</button>
+      <button class="tab" data-t="schedule">🗓️ 활성 스케줄</button>
       <button class="tab" data-t="dangn">🥕 당근</button>
       <button class="tab" data-t="store">🛒 스마트스토어</button>
       <button class="tab" data-t="blog">📝 블로그·커넥트</button>
@@ -390,8 +404,9 @@
   <!-- ============ 전체 스케줄 ============ -->
   <section class="panel" id="p-schedule">
     <div class="sec">
-      <h2>🗓️ 전체 스케줄 <span class="tag">자동 실행</span></h2>
-      <p class="hint" id="schNote">scheduled-actions 정의 기준 · 불러오는 중…</p>
+      <h2>🗓️ 활성 스케줄 <span class="tag" id="schTag">불러오는 중</span></h2>
+      <p class="hint" id="schNote">scheduled-actions 실측 + 검증 대장 기준 · 불러오는 중…</p>
+      <div class="vsum" id="verSum"></div>
       <div class="schsum" id="schSum"></div>
     </div>
     <div id="schBody"></div>
@@ -888,7 +903,7 @@
     <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소, 사업자등록번호, 계좌번호를 넣지 않습니다. 주문번호는 본인 주문 식별용 스토어 번호만 쓰고, 택배 송장번호는 가운데 자리를 가려 표기합니다(조회 불가). 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
     <b>바로가기</b> · 채널 이름·카드·🔗 칩은 각 채널의 실제 사이트로 새 탭 연결됩니다. 주문·판매자센터·비즈프로필 같은 관리자 화면은 이 브라우저에 남아 있는 로그인 세션으로 열리며, 세션이 만료되면 해당 사이트 로그인 화면이 뜹니다.<br>
     <b>앱 설치</b> · 안드로이드 Chrome에서 <b>앱으로 설치하기</b>를 누르거나 메뉴 ⋮ → <b>홈 화면에 추가</b>를 선택하면 주소창 없는 앱처럼 실행됩니다.<br>
-    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다. 스케줄 탭은 scheduled-actions 정의를 그대로 읽어 표시합니다.
+    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다. 스케줄 탭은 scheduled-actions 실측에서 <b>살아있는 33건(정기 9 + 예정 1회성 24)</b>만 보여 주고, 일시정지 60건은 ‘보관함’ 버튼으로만 열립니다. 카드의 검증 칩은 각 회차가 <code>docs/verification-ledger.jsonl</code>에 남긴 마지막 결과(검증 완료·부분/미확인·차단·실패)입니다.
   </div>
 
 </div>
@@ -1103,51 +1118,88 @@
     box.appendChild(el);
   }
 
-  /* ---------- 전체 스케줄 ---------- */
-  var SCH = null, filter = 'all';
+  /* ---------- 활성 스케줄 + Verification Gate ---------- */
+  var SCH = null, view = 'active';
   var schBody = document.getElementById('schBody');
   var schSum = document.getElementById('schSum');
   var schNote = document.getElementById('schNote');
-  var LABEL = {active:'활성', paused:'일시정지', done:'종료'};
-  var BADGE = {active:'b-ok', paused:'b-off', done:'b-wait'};
+  var verSum = document.getElementById('verSum');
+  var schTag = document.getElementById('schTag');
+  var STLABEL = {recurring:'정기', once:'예정', paused:'일시정지', done:'종료'};
+  var STCLS = {recurring:'b-ok', once:'b-info', paused:'b-off', done:'b-wait'};
+  var VLABEL = {verified_complete:'검증 완료', partial:'부분/미확인', blocked:'차단', failed:'실패'};
+  var VCLS = {verified_complete:'v-ok', partial:'v-part', blocked:'v-block', failed:'v-fail'};
+
+  function vchip(v){
+    if (!v) return '<span class="vchip v-none">검증 기록 없음</span>';
+    var lab = VLABEL[v.outcome] || esc(v.outcome);
+    var tip = (v.note || '') + (v.evidence ? ' · ' + v.evidence : '');
+    return '<span class="vchip ' + (VCLS[v.outcome] || 'v-none') + '" title="' + esc(tip) + '">' +
+      lab + (v.at ? ' · ' + esc(v.at) : '') + '</span>';
+  }
+
+  function schCard(i, off){
+    return '<li' + (off ? ' class="off"' : '') + '>' +
+      '<div class="srow"><b>' + esc(i.title) + '</b><span class="badge ' + STCLS[i.status] + '">' + STLABEL[i.status] + '</span></div>' +
+      '<div class="smeta"><span>' + esc(i.repeat) + '</span>' +
+        (i.next ? '<span class="nx">다음 ' + esc(i.next) + '</span>' : '') + '</div>' +
+      '<div class="smeta">' +
+        (i.last_run ? '<span>최근 실행 ' + esc(i.last_run) + '</span>' : '<span>실행 기록 없음</span>') +
+        (i.runs ? '<span>누적 ' + i.runs + '회</span>' : '') +
+        (i.error_runs ? '<span class="warn">오류 이력 ' + i.error_runs + '회</span>' : '') +
+        vchip(i.verify) + '</div></li>';
+  }
+
+  function schGroup(title, arr, off){
+    if (!arr.length) return '';
+    return '<div class="sec"><div class="schgroup">' + title + '<span class="cnt">' + arr.length + '</span></div><ul class="slist">' +
+      arr.map(function(i){ return schCard(i, off); }).join('') + '</ul></div>';
+  }
+
+  function renderVer(){
+    var v = SCH.verify || {}, c = v.counts || {};
+    var rate = (v.verified_rate === null || v.verified_rate === undefined) ? null : Math.round(v.verified_rate * 100);
+    verSum.innerHTML =
+      '<span class="vb">필수 검증 게이트 <b>' + SCH.counts.verified_gate + '건</b> 적용</span>' +
+      '<span class="vb">최근 ' + (v.window_days || 7) + '일 검증 <b>' + (v.window_total || 0) + '건</b>' +
+        (rate === null ? '' : ' · 성공률 <b>' + rate + '%</b>') + '</span>' +
+      '<span class="vb">미완·차단 <b>' + (v.open_count || 0) + '건</b></span>' +
+      '<span class="vb" style="color:#7f8ea3">‘검증 기록 없음’ = 게이트 도입(12-03) 후 아직 기록 없음</span>';
+  }
 
   function renderSch(){
     if (!SCH) return;
     var c = SCH.counts;
-    var keys = [['all','전체',c.total],['active','활성',c.active],['paused','일시정지',c.paused],['done','종료',c.done]];
-    schSum.innerHTML = keys.map(function(k){
-      return '<button data-f="'+k[0]+'" class="'+(filter===k[0]?'on':'')+'">'+k[1]+' '+k[2]+'</button>';
-    }).join('');
-
-    var groups = filter === 'all' ? ['active','paused','done'] : [filter];
-    var html = '';
-    groups.forEach(function(g){
-      var arr = SCH.items.filter(function(i){ return i.status === g; });
-      if (!arr.length) return;
-      html += '<div class="sec"><div class="schgroup">' + LABEL[g] + '<span class="cnt">' + arr.length + '</span></div><ul class="slist">';
-      arr.forEach(function(i){
-        html += '<li' + (g === 'active' ? '' : ' class="off"') + '>' +
-          '<div class="srow"><b>' + esc(i.title) + '</b><span class="badge ' + BADGE[g] + '">' + LABEL[g] + '</span></div>' +
-          '<div class="smeta"><span>' + esc(i.repeat) + '</span>' +
-          (i.next ? '<span class="nx">다음 ' + esc(i.next) + '</span>' : '') +
-          '</div></li>';
-      });
-      html += '</ul></div>';
-    });
-    schBody.innerHTML = html || '<p class="hint">해당하는 스케줄이 없습니다.</p>';
+    schTag.textContent = c.active + '건';
+    schSum.innerHTML =
+      '<button data-v="active" class="' + (view === 'active' ? 'on' : '') + '">살아있는 스케줄 ' + c.active +
+        '<small>정기 ' + c.recurring + ' · 예정 ' + c.once + '</small></button>' +
+      '<button data-v="archive" class="' + (view === 'archive' ? 'on' : '') + '">보관함 ' + (c.paused + c.done) +
+        '<small>일시정지 ' + c.paused + ' · 종료 ' + c.done + '</small></button>';
+    if (view === 'active') {
+      schBody.innerHTML =
+        schGroup('정기 루틴 · 검증 게이트 적용', SCH.items.filter(function(i){ return i.status === 'recurring'; }), false) +
+        schGroup('예정 1회성', SCH.items.filter(function(i){ return i.status === 'once'; }), false);
+    } else {
+      schBody.innerHTML =
+        schGroup('일시정지 · 영범님이 멈춘 ' + c.paused + '건 (건드리지 않음)', SCH.archive.filter(function(i){ return i.status === 'paused'; }), true) +
+        schGroup('종료 · 예정일이 지난 1회성', SCH.archive.filter(function(i){ return i.status === 'done'; }), true);
+    }
+    if (!schBody.innerHTML) schBody.innerHTML = '<p class="hint">해당하는 스케줄이 없습니다.</p>';
+    renderVer();
   }
   schSum.addEventListener('click', function(e){
     var b = e.target.closest('button');
     if (!b) return;
-    filter = b.dataset.f;
+    view = b.dataset.v;
     renderSch();
   });
   fetch('./schedules.json', {cache:'no-store'})
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){
       SCH = d;
-      schNote.textContent = 'scheduled-actions 정의 ' + d.counts.total + '건 · 기준 ' + d.generated_at +
-        ' KST · 활성 ' + d.counts.active + ' · 일시정지 ' + d.counts.paused + ' · 종료 ' + d.counts.done;
+      schNote.textContent = '살아있는 스케줄 ' + d.counts.active + '건(정기 ' + d.counts.recurring + ' + 예정 ' + d.counts.once +
+        ') · 일시정지 ' + d.counts.paused + '건은 보관함으로 분리 · 기준 ' + d.generated_at + ' KST';
       renderSch();
     })
     .catch(function(){

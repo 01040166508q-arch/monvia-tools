@@ -35,7 +35,7 @@
   ],
   "shortcuts": [
     {
-      "name": "전체 스케줄",
+      "name": "활성 스케줄",
       "short_name": "스케줄",
       "url": "/monvia-tools/dashboard/#schedule",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]

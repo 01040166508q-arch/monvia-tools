@@ -1,0 +1,17 @@
+{
+ "generated_at": "2026-12-03T05:42:27+09:00",
+ "window_days": 7,
+ "ledger_total": 0,
+ "window_total": 0,
+ "counts": {
+  "verified_complete": 0,
+  "partial": 0,
+  "blocked": 0,
+  "failed": 0
+ },
+ "verified_rate": null,
+ "open_count": 0,
+ "open_items": [],
+ "last_by_schedule": {},
+ "gate_schedules": 9
+}
