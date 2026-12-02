@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-03 05:42",
+ "generated_at": "2026-12-03 07:15",
  "counts": {
-  "total": 95,
-  "active": 33,
+  "total": 96,
+  "active": 34,
   "recurring": 9,
-  "once": 24,
-  "paused": 60,
-  "done": 2,
+  "once": 25,
+  "paused": 62,
+  "done": 0,
   "verified_gate": 9
  },
  "verify": {
@@ -27,8 +27,8 @@
    "title": "🔔 채널별 신규 주문 실시간 감시",
    "status": "recurring",
    "repeat": "30분 간격",
-   "next": "12-03 06:11",
-   "last_run": "12-03 05:21",
+   "next": "12-03 07:11",
+   "last_run": "12-03 07:11",
    "runs": 1,
    "error_runs": 0,
    "verify": null
@@ -38,8 +38,8 @@
    "title": "🥬 김치 공장 6곳 회신 감시",
    "status": "recurring",
    "repeat": "1시간 간격",
-   "next": "12-03 06:41",
-   "last_run": "12-03 05:06",
+   "next": "12-03 07:41",
+   "last_run": "12-03 06:41",
    "runs": 10,
    "error_runs": 0,
    "verify": null
@@ -149,6 +149,17 @@
    "status": "once",
    "repeat": "1회 · 12-04 10:00",
    "next": "12-04 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "📦-구글포토-takeout-pc-다운로드-리마인드",
+   "title": "📦 구글 포토 Takeout PC 다운로드 리마인드",
+   "status": "once",
+   "repeat": "1회 · 12-04 12:15 / 1회 · 12-04 18:10",
+   "next": "12-04 12:15",
    "last_run": null,
    "runs": 0,
    "error_runs": 0,
@@ -421,6 +432,17 @@
    "verify": null
   },
   {
+   "folder": "🇹🇷-애터미-11-24-02시-특별-포스팅",
+   "title": "🇹🇷 애터미 11-24 02시 특별 포스팅",
+   "status": "paused",
+   "repeat": "1회 · 11-24 02:00",
+   "next": null,
+   "last_run": "11-24 02:00",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
    "folder": "🇹🇷-인스타-계정-재고-확인",
    "title": "🇹🇷 인스타 계정 재고 확인",
    "status": "paused",
@@ -515,6 +537,17 @@
    "repeat": "1회 · 11-30 15:00",
    "next": null,
    "last_run": "11-30 15:01",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🎬-애터미-ugc-릴스-영범님-버전-마저-제작",
+   "title": "🎬 애터미 UGC 릴스 영범님 버전 마저 제작",
+   "status": "paused",
+   "repeat": "1회 · 11-21 09:05",
+   "next": null,
+   "last_run": "11-21 09:05",
    "runs": 1,
    "error_runs": 0,
    "verify": null
@@ -1044,28 +1077,6 @@
    "next": null,
    "last_run": "11-27 20:05",
    "runs": 33,
-   "error_runs": 0,
-   "verify": null
-  },
-  {
-   "folder": "🇹🇷-애터미-11-24-02시-특별-포스팅",
-   "title": "🇹🇷 애터미 11-24 02시 특별 포스팅",
-   "status": "done",
-   "repeat": "1회 · 11-24 02:00",
-   "next": null,
-   "last_run": "11-24 02:00",
-   "runs": 1,
-   "error_runs": 0,
-   "verify": null
-  },
-  {
-   "folder": "🎬-애터미-ugc-릴스-영범님-버전-마저-제작",
-   "title": "🎬 애터미 UGC 릴스 영범님 버전 마저 제작",
-   "status": "done",
-   "repeat": "1회 · 11-21 09:05",
-   "next": null,
-   "last_run": "11-21 09:05",
-   "runs": 1,
    "error_runs": 0,
    "verify": null
   }

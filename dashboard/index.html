@@ -126,6 +126,9 @@
   .bar{height:10px;background:#0a1620;border-radius:99px;overflow:hidden;margin:12px 0 8px;border:1px solid #1b2a3a}
   .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--mint2),var(--mint));border-radius:99px;min-width:5px}
   .goal .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+  .goal .tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .goal .tiers span{font-size:10.8px;color:var(--dim);background:#0d1a24;border:1px solid #1b2a3a;border-radius:7px;padding:4px 8px;line-height:1.35}
+  .goal .tiers b{color:#bfe6d8;font-weight:800;margin-right:3px}
   /* summary cards */
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-top:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
@@ -134,6 +137,10 @@
   .card .v small{font-size:12px;font-weight:600;color:var(--dim2);margin-left:2px}
   .card .n{font-size:11.5px;color:var(--dim2);margin-top:3px}
   .up{color:var(--mint)}.down{color:var(--rose)}.warn{color:var(--amber)}.sky{color:var(--sky)}
+  /* V5.1: 측정하지 않은 값은 0이 아니라 '데이터 미확인' */
+  .unk{color:#8b9bb0;font-weight:700;font-size:11px;white-space:nowrap}
+  td .unk,li .unk{font-size:10.8px}
+  .card .v.unk{font-size:15px;letter-spacing:-.01em}
   /* tabs */
   .tabs{position:sticky;top:0;z-index:20;background:rgba(10,16,24,.92);backdrop-filter:blur(10px);
     margin:20px -14px 0;padding:10px 14px;border-bottom:1px solid var(--line);overflow-x:auto;
@@ -285,10 +292,10 @@
     <div class="brand">
       <span class="dot"></span>MONVIA · 사업 운영 현황
       <span class="live"><i></i>LIVE</span>
-      <span class="stamp" style="font-size:10.5px;color:#6b7c93">21:53 기준</span>
+      <span class="stamp" style="font-size:10.5px;color:#6b7c93">12-03 07:30 갱신</span>
     </div>
     <h1>몬비아 사업 <b>전산 대시보드</b></h1>
-    <div class="sub">기준일 2026-12-02 (수) · 채널별 핵심 지표 · 고객 개인정보 미포함</div>
+    <div class="sub">기준일 2026-12-03 (목) · 채널 수치는 12-02 21:52~21:53 실측 · 고객 개인정보 미포함</div>
     <div class="sub" style="margin-top:4px">채널 이름이나 <b style="color:#9fd9c0">🔗 칩</b>을 누르면 해당 사이트가 새 탭으로 열립니다</div>
 
     <!-- 신규 주문 발생 배너 (주문접수·배송준비가 있을 때만 깜빡임) -->
@@ -305,48 +312,63 @@
     </div>
   </header>
 
-  <!-- 월 목표 -->
+  <!-- 목표 (V5.0 + V5.1 표기 통일) -->
   <div class="goal">
     <div class="top">
-      <span class="lbl">🎯 월 순수익 목표</span>
-      <span class="val">12월 누적 순이익 <b class="up">5,856원</b> <span style="font-size:11px">(+브랜드커넥트 예상 3,000)</span></span>
+      <span class="lbl">🎯 목표 · V5.1 정산 기준</span>
+      <span class="val">정산 완료 <b class="down">0원</b> <span style="font-size:11px">· 예상 수익은 달성률에 넣지 않음</span></span>
     </div>
-    <div class="big">10,000,000<small>원</small></div>
-    <div class="bar"><i style="width:0.06%"></i></div>
-    <div class="foot"><span>달성률 0.06%</span><span>남은 금액 9,994,144원</span></div>
+    <div class="big">858,800<small>원</small></div>
+    <div class="bar"><i style="width:0%"></i></div>
+    <div class="foot"><span>1차 30일 현실 목표 · 달성 0%</span><span>남은 금액 858,800원</span></div>
+    <div class="tiers">
+      <span><b>1차 30일</b>858,800원 · 첫 확정 정산</span>
+      <span><b>V5.0 월 목표</b>5,000,000원 · 90일 로드맵</span>
+      <span><b>확장 목표</b>10,000,000원 · 11-18 설정(보류)</span>
+    </div>
   </div>
 
-  <!-- 요약 -->
+  <!-- 요약 (V5.1 2·3항: 예상 / 확정 / 지출 분리) -->
   <div class="grid">
     <div class="card">
-      <div class="k">이번 달 매출 (12월)</div>
-      <div class="v">63,800<small>원</small></div>
-      <div class="n">주문 2건 · 11월 매출 54,800원</div>
+      <div class="k">정산 완료 금액</div>
+      <div class="v down">0<small>원</small></div>
+      <div class="n">당근 3건·스토어 1건 구매확정 전</div>
+    </div>
+    <div class="card">
+      <div class="k">구매확정 대기 예상 순마진</div>
+      <div class="v up">+14,847<small>원</small></div>
+      <div class="n">계산치 · 예상 정산 113,847원 (성공 아님)</div>
+    </div>
+    <div class="card">
+      <div class="k">쿠팡 확정 매출</div>
+      <div class="v">1,211<small>원</small></div>
+      <div class="n">11월 리포트 확정 · 입금 데이터 미확인</div>
+    </div>
+    <div class="card">
+      <div class="k">기록된 현금지출</div>
+      <div class="v down">116,590<small>원</small></div>
+      <div class="n">일일 73,600 + 광고 15,000 + 구독 27,990</div>
+    </div>
+    <div class="card">
+      <div class="k">실현 순이익 (확정 기준)</div>
+      <div class="v down">−115,379<small>원</small></div>
+      <div class="n">1,211 − 116,590 · 12월 광고 6,801 제외</div>
     </div>
     <div class="card">
       <div class="k">누적 매출 (11~12월)</div>
       <div class="v">118,600<small>원</small></div>
-      <div class="n">당근 80,700 · 스토어 37,900</div>
-    </div>
-    <div class="card">
-      <div class="k">누적 순마진</div>
-      <div class="v up">+14,847<small>원</small></div>
-      <div class="n">마진율 12.5% · 브랜드커넥트 3,000 별도</div>
-    </div>
-    <div class="card">
-      <div class="k">정산액 합계 (상품)</div>
-      <div class="v">110,847<small>원</small></div>
-      <div class="n">수수료 7,753원 차감 · 쿠팡 1,211 별도</div>
+      <div class="n">당근 80,700 · 스토어 37,900 (결제 기준)</div>
     </div>
     <div class="card">
       <div class="k">주문 건수</div>
       <div class="v">4<small>건</small></div>
-      <div class="n">배송완료 3 · 배송중 1 (21:53 확인)</div>
+      <div class="n">배송완료 3 · 배송중 1 (12-02 21:53)</div>
     </div>
     <div class="card">
-      <div class="k">당근 광고</div>
-      <div class="v warn">광고중<small>12-05까지</small></div>
-      <div class="n">7일 지출 6,801원 · 캐시 12,962원</div>
+      <div class="k">방문·클릭 지표</div>
+      <div class="v unk">데이터 미확인</div>
+      <div class="n">크몽 노출 · 클립 조회 · 크리에이터샵 클릭</div>
     </div>
   </div>
 
@@ -360,8 +382,8 @@
     </div>
     <div class="mon">
       <span>신규주문 <b id="monNew">0</b> · 배송준비 <b id="monReady">0</b> · 배송중 <b>1</b></span>
-      <span>주문 감시 <b>30분 간격</b> (다음 22:21)</span>
-      <span>정산 점검 <b>오늘 22:30</b></span>
+      <span>주문 감시 <b>30분 간격</b> 가동 중</span>
+      <span>정산 점검 <b>오늘 22:30</b> · V5.1 10항목</span>
     </div>
     <div class="nfilter" id="nfilter">
       <button data-c="all" class="on">전체</button>
@@ -415,21 +437,55 @@
   <!-- ============ 전체 ============ -->
   <section class="panel on" id="p-all">
     <div class="sec">
-      <h2>채널별 매출 · 순마진 <span class="tag">실측</span></h2>
-      <p class="hint">결제일 기준 · 2026-11-26 ~ 12-01 누적</p>
+      <h2>채널별 매출·정산 <span class="tag">예상 / 확정 분리</span></h2>
+      <p class="hint">결제일 기준 · 2026-11-26 ~ 12-02 · <b>정산 완료</b>는 구매확정 후 실제 입금된 금액만 셈합니다</p>
       <table>
-        <thead><tr><th>채널</th><th>주문</th><th>매출</th><th>순마진</th></tr></thead>
+        <thead><tr><th>채널</th><th>주문</th><th>매출(결제)</th><th>정산 완료</th><th>순마진</th></tr></thead>
         <tbody>
-          <tr><td><span class="ch ch-dangn">당근 김치총각</span> <a class="sub" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">주문</a></td><td>3건</td><td>80,700</td><td class="up">+13,036</td></tr>
-          <tr><td><span class="ch ch-naver">네이버 스마트스토어</span> <a class="sub" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">몬비아몰</a></td><td>1건</td><td>37,900</td><td class="up">+1,811</td></tr>
-          <tr><td><span class="ch ch-connect">쇼핑커넥트</span> <span class="muted">13화 갓김치</span></td><td>1건</td><td>37,000</td><td class="up">+3,000</td></tr>
-          <tr><td><span class="ch ch-kmong">크몽</span> <span class="muted">몬비아글방</span></td><td>0건</td><td>0</td><td>0</td></tr>
-          <tr><td><span class="ch ch-etc">쿠팡 파트너스</span> <span class="muted">(누적)</span></td><td>-</td><td>-</td><td class="up">+1,211</td></tr>
-          <tr><td><span class="ch ch-etc">당근 몬비아</span> <span class="muted">(그로우셀)</span></td><td>0건</td><td>0</td><td>0</td></tr>
+          <tr><td><span class="ch ch-dangn">당근 김치총각</span> <a class="sub" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">주문</a></td><td>3건</td><td>80,700</td><td class="down">0</td><td class="up">+13,036 <span class="unk">예상</span></td></tr>
+          <tr><td><span class="ch ch-naver">네이버 스마트스토어</span> <a class="sub" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">몬비아몰</a></td><td>1건</td><td>37,900</td><td class="down">0</td><td class="up">+1,811 <span class="unk">예상</span></td></tr>
+          <tr><td><span class="ch ch-connect">쇼핑커넥트</span> <span class="muted">13화 갓김치</span></td><td>1건</td><td>37,000</td><td class="down">0</td><td class="up">+3,000 <span class="unk">예상</span></td></tr>
+          <tr><td><span class="ch ch-etc">쿠팡 파트너스</span> <span class="muted">11월 4건</span></td><td>4건</td><td>40,350</td><td>1,211 <span class="unk">입금 미확인</span></td><td class="up">+1,211 <span class="unk">확정</span></td></tr>
+          <tr><td><span class="ch ch-kmong">크몽</span> <span class="muted">몬비아글방</span></td><td>0건</td><td>0</td><td>0</td><td class="unk">노출·클릭 데이터 미확인</td></tr>
+          <tr><td><span class="ch ch-etc">당근 몬비아</span> <span class="muted">(그로우셀)</span></td><td>0건</td><td>0</td><td>0</td><td class="unk">조회 데이터 미확인</td></tr>
         </tbody>
-        <tfoot><tr><td>합계</td><td>5건</td><td>155,600</td><td>+16,058</td></tr></tfoot>
+        <tfoot><tr><td>합계</td><td>9건</td><td>195,950</td><td>1,211</td><td>+19,058</td></tr></tfoot>
       </table>
-      <p class="hint" style="margin-top:8px">합계 순마진은 실현 4건(14,847원) + 쿠팡 1,211원. 쇼핑커넥트 3,000원은 예상 수익이라 따로 표기합니다.</p>
+      <p class="hint" style="margin-top:8px">순마진 합계 19,058원 = <b>확정 1,211원</b>(쿠팡·입금 미확인) + <b>예상 17,847원</b>(김치·스토어 14,847 + 쇼핑커넥트 3,000). 김치·스토어 4건은 전부 <b>구매확정 전</b>이라 정산 완료 0원입니다. 쿠팡 40,350원은 고객 결제액이고 수수료 1,211원만 우리 몫입니다.</p>
+    </div>
+
+    <div class="sec">
+      <h2>V5.1 퍼널 <span class="tag">방문 → 실제 순이익</span></h2>
+      <p class="hint"><b>데이터 미확인</b>은 0이 아니라 <b>측정하지 않았다</b>는 뜻입니다</p>
+      <table>
+        <thead><tr><th>단계</th><th>블로그</th><th>스마트스토어</th><th>당근 김치</th><th>크리에이터샵·제휴</th><th>크몽</th></tr></thead>
+        <tbody>
+          <tr><td>방문자</td><td>일 조회 약 20</td><td>12-01 6</td><td>7일 129 <span class="muted">(64+65)</span></td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td></tr>
+          <tr><td>상품 클릭</td><td>30일 11</td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td></tr>
+          <tr><td>주문</td><td>1건</td><td>1건</td><td>3건</td><td>1건</td><td>0건</td></tr>
+          <tr><td>확정 매출</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>정산 완료</td><td class="down">0</td><td class="down">0 <span class="unk">예정 32,811</span></td><td class="down">0 <span class="unk">예정 78,036</span></td><td class="down">0</td><td>0</td></tr>
+          <tr><td>실제 순이익</td><td class="down">0</td><td class="down">0</td><td class="down">0</td><td class="down">0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>정산 원장 <span class="tag">예상 vs 확정</span></h2>
+      <p class="hint">구매확정 전 금액은 “정산 예정”으로만 적습니다 · 정산 완료 합계 0원</p>
+      <table>
+        <thead><tr><th>건</th><th>채널</th><th>결제</th><th>상태</th><th>정산 예정</th><th>예상 순이익</th></tr></thead>
+        <tbody>
+          <tr><td>#5732969</td><td>당근</td><td>37,900</td><td>배송완료</td><td class="unk">36,649 · 12-09경</td><td class="up">+5,649</td></tr>
+          <tr><td>#5747286</td><td>당근</td><td>16,900</td><td>배송완료</td><td class="unk">16,342</td><td class="up">+3,342</td></tr>
+          <tr><td>#5778239</td><td>당근</td><td>25,900</td><td>배송완료</td><td class="unk">25,045</td><td class="up">+4,045</td></tr>
+          <tr><td>#2026120149498931</td><td>스마트스토어</td><td>37,900</td><td>배송중</td><td class="unk">32,811</td><td class="up">+1,811</td></tr>
+          <tr><td>13화 갓김치</td><td>브랜드 커넥트</td><td>37,000</td><td>결제완료</td><td class="unk">3,000</td><td class="up">+3,000</td></tr>
+          <tr><td>11월 4건</td><td>쿠팡 파트너스</td><td>40,350</td><td>리포트 확정</td><td class="unk">입금일 미확인</td><td class="up">+1,211 <span class="unk">확정</span></td></tr>
+        </tbody>
+        <tfoot><tr><td>합계</td><td>6건</td><td>195,950</td><td>정산 완료 0</td><td>113,847 예상</td><td>+19,058</td></tr></tfoot>
+      </table>
+      <p class="hint" style="margin-top:8px">1호(#5732969)는 정산 예상일 12-09 · 2·3호·스토어는 구매확정 전입니다. 19,058원은 <b>예상</b>이고 수익으로 분류하지 않습니다.</p>
     </div>
 
     <div class="sec">
@@ -579,8 +635,8 @@
       <div class="grid">
         <div class="card"><div class="k">주문</div><div class="v">3<small>건</small></div><div class="n">배송완료 3 · 진행중 0</div></div>
         <div class="card"><div class="k">매출</div><div class="v">80,700<small>원</small></div><div class="n">객단가 26,900원</div></div>
-        <div class="card"><div class="k">순마진</div><div class="v up">+13,036<small>원</small></div><div class="n">마진율 16.2%</div></div>
-        <div class="card"><div class="k">정산액</div><div class="v">78,036<small>원</small></div><div class="n">수수료 3.3% 차감</div></div>
+        <div class="card"><div class="k">예상 순마진</div><div class="v up">+13,036<small>원</small></div><div class="n">마진율 16.2% · 구매확정 전</div></div>
+        <div class="card"><div class="k">정산 예정</div><div class="v">78,036<small>원</small></div><div class="n">정산 완료 0원 · 1호 12-09경</div></div>
       </div>
     </div>
 
@@ -639,7 +695,7 @@
       <div class="grid">
         <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">#2026120149498931 · 배송중</div></div>
         <div class="card"><div class="k">매출</div><div class="v">37,900<small>원</small></div><div class="n">갓김치 5kg 무료배송</div></div>
-        <div class="card"><div class="k">순마진</div><div class="v up">+1,811<small>원</small></div><div class="n">마진율 4.8%</div></div>
+        <div class="card"><div class="k">예상 순마진</div><div class="v up">+1,811<small>원</small></div><div class="n">마진율 4.8% · 구매확정 전</div></div>
         <div class="card"><div class="k">정산예정</div><div class="v">32,811<small>원</small></div><div class="n">센터 표시 0원(구매확정 전)</div></div>
       </div>
     </div>
@@ -709,7 +765,7 @@
         <div class="card"><div class="k">발행 글</div><div class="v">14<small>편</small></div><div class="n">15화까지 (12화 결번)</div></div>
         <div class="card"><div class="k">메이트 인용</div><div class="v">665<small>회</small></div><div class="n">직전 622 → +43</div></div>
         <div class="card"><div class="k">쇼핑커넥트 전환</div><div class="v">1<small>건</small></div><div class="n">13화 갓김치 3.7만 원</div></div>
-        <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">누적 확정 수익</div></div>
+        <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">11월 확정 · 입금 데이터 미확인</div></div>
       </div>
     </div>
 
@@ -732,10 +788,10 @@
     <div class="sec">
       <h2>수익 채널</h2>
       <ul class="list">
-        <li><b><a class="sub" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a></b><span>상품 40 · 컬렉션 4 · 판매 0</span></li>
+        <li><b><a class="sub" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a></b><span>상품 72 · 컬렉션 4 · <i class="unk">클릭·판매 데이터 미확인</i></span></li>
         <li><b>쇼핑 커넥트</b><span class="up">1건 전환 · 37,000원 · 예상 3,000원</span></li>
         <li><b>애드포스트</b><span class="warn">가입·미디어 검수 신청 완료 → 심사 중</span></li>
-        <li><b>쿠팡 파트너스</b><span>누적 1,211원 (주간 자동 집계)</span></li>
+        <li><b>쿠팡 파트너스</b><span>1,211원 확정 (11월·입금 미확인)</span></li>
         <li><b>네이버 클립</b><span>15화 클립 공개 업로드 완료</span></li>
       </ul>
     </div>
@@ -858,6 +914,7 @@
           <tr><td>게시글 / 댓글</td><td>6편 / 0건</td></tr>
           <tr><td>카톡 채널 챗봇</td><td>v1.2 · 연중무휴 · 블록 9</td></tr>
           <tr><td>상담 응대</td><td>매일 2회 (12:30 · 21:30)</td></tr>
+          <tr><td>카톡 관리자 인증</td><td class="down">9회 연속 차단 · 대표 폰 인증 필요</td></tr>
           <tr><td>최근 신규 문의</td><td>0건 <span class="muted">(12-02 21:30 점검)</span></td></tr>
         </tbody>
       </table>
@@ -899,11 +956,11 @@
   <div class="note">
     <b>데이터 기준</b> · 2026-12-02 21:52~21:53 KST 실측(스마트스토어센터·당근 판매자센터·당근 광고관리) 및 같은 날 작업 보고. 각 항목의 측정일은 섹션 제목에 표기.<br>
     <b>알림 피드 작동 방식</b> · 이 페이지는 정적 페이지라 채널들을 실시간으로 직접 조회하지 않습니다. 빨간 LIVE 뱃지는 <b>감시가 돌고 있다는 표시</b>이고, 항목마다 마지막 확인 시각을 적었습니다. 실제 실시간 감시는 두 갈래입니다 — ① 스마트스토어 센터 <b>모바일 SMS + 앱 푸시</b>(12-02 켬 · 주문은 10분 간격 취합, 21~09시는 에티켓 모드로 SMS만 쉼) ② <b>채널별 신규 주문 실시간 감시</b> 스케줄(30분 간격, 네이버 메일에서 스마트스토어·크몽 주문 메일을 0크레딧으로 확인, 새 주문이 있을 때만 알림).<br>
-    <b>표기 원칙</b> · 확인된 값만 숫자로 표기하고, 아직 집계되지 않은 항목은 <b>-</b> 또는 <b>집계 대기</b>로 둡니다. 예상 수익(쇼핑커넥트 3,000원)은 실현치와 섞지 않고 따로 표기합니다.<br>
+    <b>표기 원칙 (V5.1)</b> · ① <b>예상 ≠ 확정</b>: 구매확정·정산 전 금액은 “예상”으로만 적고 정산 완료에 넣지 않습니다(현재 정산 완료 0원). ② <b>측정하지 않은 값은 0이 아니라 “데이터 미확인”</b>으로 적습니다. ③ 매출은 주문·결제·확정·정산을 구분해 씁니다. ④ 목표는 <b>1차 30일 858,800원 / V5.0 5,000,000원(90일 로드맵) / 확장 10,000,000원</b> 세 단계로 통일했습니다.<br>
     <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소, 사업자등록번호, 계좌번호를 넣지 않습니다. 주문번호는 본인 주문 식별용 스토어 번호만 쓰고, 택배 송장번호는 가운데 자리를 가려 표기합니다(조회 불가). 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
     <b>바로가기</b> · 채널 이름·카드·🔗 칩은 각 채널의 실제 사이트로 새 탭 연결됩니다. 주문·판매자센터·비즈프로필 같은 관리자 화면은 이 브라우저에 남아 있는 로그인 세션으로 열리며, 세션이 만료되면 해당 사이트 로그인 화면이 뜹니다.<br>
     <b>앱 설치</b> · 안드로이드 Chrome에서 <b>앱으로 설치하기</b>를 누르거나 메뉴 ⋮ → <b>홈 화면에 추가</b>를 선택하면 주소창 없는 앱처럼 실행됩니다.<br>
-    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다. 스케줄 탭은 scheduled-actions 실측에서 <b>살아있는 33건(정기 9 + 예정 1회성 24)</b>만 보여 주고, 일시정지 60건은 ‘보관함’ 버튼으로만 열립니다. 카드의 검증 칩은 각 회차가 <code>docs/verification-ledger.jsonl</code>에 남긴 마지막 결과(검증 완료·부분/미확인·차단·실패)입니다.
+    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다. 스케줄 탭은 scheduled-actions 실측에서 <b>살아있는 스케줄(정기 + 예정 1회성)</b>만 보여 주고, 일시정지·종료는 ‘보관함’ 버튼으로만 열립니다(건수는 <code>schedules.json</code> 생성 시점 자동 집계 — 화면의 카운트 참조). 카드의 검증 칩은 각 회차가 <code>docs/verification-ledger.jsonl</code>에 남긴 마지막 결과(검증 완료·부분/미확인·차단·실패)입니다.
   </div>
 
 </div>
@@ -916,25 +973,25 @@
       ch:'naver', chName:'네이버 스마트스토어', cls:'naver',
       item:'여수농협 돌산 갓김치 5kg', qty:'1개',
       time:'12-01', id:'#2026120149498931', pay:'37,900원',
-      state:'배송중', ship:'CJ 6018-2029-2714 (12-02 출고)', note:'정산예정 32,811원 · 순마진 +1,811'
+      state:'배송중', ship:'CJ 6018-2029-2714 (12-02 출고)', note:'정산예정 32,811원 · 예상 순마진 +1,811'
     },
     {
       ch:'dangn', chName:'당근 김치총각', cls:'dangn',
       item:'여수농협 고들빼기김치 2kg', qty:'1개',
       time:'12-01 11:25', id:'#5778239', pay:'25,900원',
-      state:'배송완료', ship:'CJ 601802837466', note:'정산 25,045원 · 순마진 +4,045'
+      state:'배송완료', ship:'CJ 601802837466', note:'정산예정 25,045원 · 예상 순마진 +4,045'
     },
     {
       ch:'dangn', chName:'당근 김치총각', cls:'dangn',
       item:'여수농협 갓김치 2kg', qty:'1개',
       time:'11-28', id:'#5747286', pay:'16,900원',
-      state:'배송완료', ship:'송장 확인 완료', note:'순마진 +3,342'
+      state:'배송완료', ship:'송장 확인 완료', note:'정산예정 16,342원 · 예상 순마진 +3,342'
     },
     {
       ch:'dangn', chName:'당근 김치총각', cls:'dangn',
       item:'여수농협 돌산 갓김치 5kg', qty:'1개',
       time:'11-26 18:51', id:'#5732969', pay:'37,900원',
-      state:'배송완료', ship:'CJ 601729151745', note:'순마진 +5,649'
+      state:'배송완료', ship:'CJ 601729151745', note:'정산예정 36,649원(12-09경) · 예상 순마진 +5,649'
     },
     {
       ch:'connect', chName:'쇼핑커넥트', cls:'connect',
@@ -973,29 +1030,23 @@
 
   /* ================= 데이터: 통합 알림 피드 ================= */
   var FEED = [
-    {c:'order', ic:'🛒', ch:'naver', chName:'스마트스토어', msg:'<b>갓김치 5kg 37,900원</b> 배송중 · CJ 6018-2029-2714', tm:'21:53 확인'},
-    {c:'order', ic:'🥕', ch:'dangn', chName:'당근 김치총각', msg:'<b>고들빼기 2kg 25,900원</b> 배송완료 (12-02 도착)', tm:'21:52 확인'},
-    {c:'order', ic:'🔗', ch:'connect', chName:'쇼핑커넥트', msg:'13화 갓김치 <b>1건 결제 37,000원</b> · 예상 수익 3,000원', tm:'12-02'},
-    {c:'order', ic:'🛒', ch:'naver', chName:'스마트스토어', msg:'판매 상품 <b>7종</b>으로 확대 — 총각김치·썰은포기·석박지·깍두기 4종 추가', tm:'12-02'},
-    {c:'order', ic:'📣', ch:'dangn', chName:'당근 광고', msg:'김치총각 #1 <b>광고 재개</b> · 일 5,000원, 12-05 23:59까지 · 캐시 12,962원', tm:'12-02 05:29'},
-
-    {c:'blog', ic:'📝', ch:'connect', chName:'블로그', msg:'<b>15화(무탈 습식족욕기)</b> 발행 완료 · 제휴 링크 전수 점검·수정 완료', tm:'12:44'},
+    {c:'order', ic:'🧾', ch:'etc', chName:'정산', msg:'<b>정산 완료 0원</b> · 구매확정 대기 예상순마진 14,847원 · 쿠팡 확정매출 1,211원(입금 미확인) · 기록 현금지출 116,590원', tm:'12-03 07:30'},
+    {c:'sch', ic:'🎯', ch:'etc', chName:'목표', msg:'목표 표기 통일 — 1차 30일 <b>858,800원</b> · V5.0 <b>500만 원</b>(90일 로드맵) · 확장 <b>1,000만 원</b>', tm:'12-03 07:30'},
+    {c:'order', ic:'🥕', ch:'dangn', chName:'당근 김치총각', msg:'1호 <b>#5732969</b> 정산 예정 <b>36,649원</b> · 12-09경 입금 → 그때 \'정산 완료\'로 확정', tm:'12-09 예정'},
+    {c:'order', ic:'🛒', ch:'naver', chName:'스마트스토어', msg:'<b>갓김치 5kg 37,900원</b> 배송중 · CJ 6018-2029-2714 · 구매확정 전(정산 예정 32,811)', tm:'12-02 21:53'},
+    {c:'order', ic:'🥕', ch:'dangn', chName:'당근 김치총각', msg:'<b>고들빼기 2kg 25,900원</b> 배송완료 · 구매확정 전(정산 예정 25,045)', tm:'12-02'},
+    {c:'order', ic:'🔗', ch:'connect', chName:'쇼핑커넥트', msg:'13화 갓김치 <b>1건 결제 37,000원</b> · 예상 수익 3,000원(구매확정 전)', tm:'12-02'},
+    {c:'blog', ic:'🖼️', ch:'connect', chName:'크리에이터샵', msg:'제휴 상품 <b>72개</b>로 확장 · 클릭·전환 <b>데이터 미확인</b>', tm:'12-03 06:57'},
+    {c:'blog', ic:'📝', ch:'connect', chName:'블로그', msg:'16화 <b>11:00 임시저장 예정</b> · 발행은 영범님 직접(평일 11시 루틴)', tm:'11:00 예정'},
     {c:'blog', ic:'📈', ch:'connect', chName:'블로그', msg:'네이버 메이트 인용 <b>665회</b> (직전 622 → +43)', tm:'12-02'},
-    {c:'blog', ic:'💰', ch:'connect', chName:'애드포스트', msg:'가입 + <b>미디어 검수 신청 완료</b> — 심사 중 (수입 자동지급·최소 5만 원)', tm:'12-02'},
-    {c:'blog', ic:'🎬', ch:'connect', chName:'네이버 클립', msg:'15화 15초 클립 공개 업로드 · naver.me/5aj4gHMh', tm:'12-02'},
-
-    {c:'sns', ic:'📸', ch:'brand', chName:'@koreli_partner_tr', msg:'튀르키예 <b>릴스 02:00 정기 발행</b> 완료 (조회 8) · 신규 DM 0', tm:'02:00'},
-    {c:'sns', ic:'🎵', ch:'brand', chName:'빙렬·야자실', msg:'빙렬 7집·야자실 3집 <b>무손실 WAV 수령</b> · 4채널 업로드 진행', tm:'12-02 05:17'},
-    {c:'sns', ic:'⏳', ch:'brand', chName:'RouteNote', msg:'빙렬·야자실 <b>6곡 심사 대기</b> · 승인 시 33개 스토어', tm:'12-02'},
-
-    {c:'sch', ic:'⏰', ch:'etc', chName:'스케줄', msg:'<b>오늘 22:30</b> 일일 통합 사업 점검·정산 예정', tm:'22:30'},
-    {c:'sch', ic:'🔔', ch:'etc', chName:'주문 감시', msg:'채널별 신규 주문 실시간 감시 <b>30분 간격</b> 가동 · 다음 22:21', tm:'21:52'},
-    {c:'sch', ic:'☀️', ch:'etc', chName:'스케줄', msg:'내일 <b>05:37 아침 브리핑</b> · 11:00 블로그 16화 · 김치총각 소식 15:00', tm:'12-03'},
-    {c:'sch', ic:'⚠️', ch:'naver', chName:'센터 공지', msg:'12-03 <b>03:30~05:00 스마트스토어 시스템 작업</b> — 그 시간 주문·정산 확인 지연', tm:'12-03'},
-
-    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>깨노니 CM송 힙합/트랩 C트랙 영상 완성</b> · 검수 대기', tm:'12-02'},
-    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>호남권 반도체 네이밍</b> 신청서 준비 완료 · 제출 대기', tm:'12-02'},
-    {c:'contest', ic:'📅', ch:'etc', chName:'발표', msg:'<b>12-04 귀뚜라미 AI 숏폼</b> 발표 D-2', tm:'12-04'}
+    {c:'blog', ic:'💰', ch:'connect', chName:'애드포스트', msg:'가입 + <b>미디어 검수 대기</b>(5영업일) — 12-09 결과 확인 등록 필요', tm:'12-02'},
+    {c:'sns', ic:'📸', ch:'brand', chName:'@koreli_partner_tr', msg:'튀르키예 <b>릴스 02:00 정기 발행</b> 완료(조회 8) · 신규 DM 0', tm:'12-02 02:00'},
+    {c:'sns', ic:'⏳', ch:'brand', chName:'RouteNote', msg:'빙렬·야자실 <b>6곡 심사 대기</b> · 12-08 결과 확인 예약', tm:'12-02'},
+    {c:'sch', ic:'⏰', ch:'etc', chName:'스케줄', msg:'<b>오늘 22:30</b> 통합 정산 — V5.1 10항목 템플릿 첫 적용', tm:'22:30 예정'},
+    {c:'sch', ic:'🔔', ch:'etc', chName:'주문 감시', msg:'채널별 신규 주문 감시 <b>30분 간격</b> · 공장 회신 1시간 · 0크레딧', tm:'가동 중'},
+    {c:'sch', ic:'⚠️', ch:'etc', chName:'카톡 채널', msg:'관리자 인증 <b>9회 연속 차단</b> — 대표 폰 인증번호 1회 필요(국내 애터미 상담 0)', tm:'12-02'},
+    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>12-04 귀뚜라미 AI 숏폼</b> 발표 D-1', tm:'12-04'},
+    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'깨노니 CM송 C트랙 완성·검수 대기 / 호남권 반도체 신청서 제출 대기', tm:'12-02'}
   ];
 
   var CAT = {
