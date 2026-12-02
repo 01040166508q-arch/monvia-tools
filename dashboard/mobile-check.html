@@ -11,5 +11,19 @@
 </head>
 <body>
   <iframe id="frame" src="./index.html#schedule" title="390x844 preview"></iframe>
+  <script>
+    var f = document.getElementById('frame');
+    f.addEventListener('load', function () {
+      try {
+        var w = f.contentWindow, d = f.contentDocument;
+        var el = d.getElementById('p-schedule');
+        if (el) w.scrollTo(0, el.offsetTop - 8);
+        if (location.search.indexOf('archive') >= 0) {
+          var b = d.querySelector('#schSum button[data-v="archive"]');
+          if (b) b.click();
+        }
+      } catch (e) { document.title = 'ERR ' + e.message; }
+    });
+  </script>
 </body>
 </html>
