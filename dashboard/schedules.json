@@ -1,35 +1,23 @@
 {
- "generated_at": "2026-12-02 12:24",
+ "generated_at": "2026-12-02 21:52",
  "counts": {
-  "total": 94,
-  "active": 33,
-  "paused": 59,
+  "total": 95,
+  "active": 32,
+  "paused": 61,
   "done": 2
  },
  "items": [
   {
-   "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
-   "status": "active",
-   "repeat": "매일 12:30 / 매일 21:30",
-   "next": "12-02 12:34"
-  },
-  {
-   "title": "📦 구글 포토 Takeout 완료 감시 및 MYBOX 이전",
-   "status": "active",
-   "repeat": "1시간 간격",
-   "next": "12-02 12:43"
-  },
-  {
    "title": "🥬 김치 공장 6곳 회신 감시",
    "status": "active",
    "repeat": "1시간 간격",
-   "next": "12-02 13:06"
+   "next": "12-02 22:06"
   },
   {
-   "title": "🎁 케넨 피클 후기 이벤트 당첨 재확인",
+   "title": "🔔 채널별 신규 주문 실시간 감시",
    "status": "active",
-   "repeat": "1회 · 12-02 18:00",
-   "next": "12-02 18:04"
+   "repeat": "30분 간격",
+   "next": "12-02 22:21"
   },
   {
    "title": "📊 일일 통합 사업 점검·정산",
@@ -48,6 +36,12 @@
    "status": "active",
    "repeat": "평일 월~금 11:00",
    "next": "12-03 11:04"
+  },
+  {
+   "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
+   "status": "active",
+   "repeat": "매일 12:30 / 매일 21:30",
+   "next": "12-03 12:34"
   },
   {
    "title": "🥬 김치총각 정기 소식·쿠폰 발행",
@@ -254,6 +248,12 @@
    "next": null
   },
   {
+   "title": "🎁 케넨 피클 후기 이벤트 당첨 재확인",
+   "status": "paused",
+   "repeat": "1회 · 12-03 12:00",
+   "next": null
+  },
+  {
    "title": "🎁 케넨 피클 후기 이벤트 당첨 확인",
    "status": "paused",
    "repeat": "1회 · 12-01 21:00",
@@ -431,6 +431,12 @@
    "title": "📞 영암왕인문화축제 접수 재확인 전화",
    "status": "paused",
    "repeat": "1회 · 12-01 10:00",
+   "next": null
+  },
+  {
+   "title": "📦 구글 포토 Takeout 완료 감시 및 MYBOX 이전",
+   "status": "paused",
+   "repeat": "1시간 간격",
    "next": null
   },
   {

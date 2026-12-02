@@ -20,6 +20,7 @@
     --bg:#0a1018; --bg2:#0f1724; --card:#141d2b; --card2:#182233;
     --line:#243043; --txt:#eaf0f7; --dim:#94a3b8; --dim2:#6b7c93;
     --mint:#3ddc97; --mint2:#12b981; --amber:#ffb020; --sky:#5aa9ff; --rose:#ff6b8a; --violet:#a78bfa;
+    --naver:#03c75a; --dangn:#ff6f0f; --kmong:#3ea6ff; --connect:#a78bfa; --brand:#ff7ac0;
     --radius:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -36,11 +37,82 @@
   .wrap{max-width:760px;margin:0 auto;padding:0 14px}
   /* header */
   header{padding:22px 0 14px}
-  .brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+  .brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:.02em;flex-wrap:wrap}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
   h1{font-size:23px;line-height:1.28;margin:8px 0 4px;letter-spacing:-.02em}
   h1 b{color:var(--mint)}
   .sub{font-size:12.5px;color:var(--dim)}
+  /* LIVE 뱃지 */
+  .live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.1em;
+    color:#fff;background:#e11d48;padding:3px 7px;border-radius:6px;box-shadow:0 0 14px rgba(225,29,72,.5)}
+  .live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:dotpulse 1.2s infinite}
+  @keyframes dotpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}70%{box-shadow:0 0 0 6px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  /* 신규 주문 배너 */
+  .alertbar{display:none;margin-top:14px;background:linear-gradient(100deg,#7f1d1d,#b91c1c 60%,#7f1d1d);
+    border:1px solid #ef4444;border-radius:14px;padding:12px 14px;animation:blink 1.5s infinite}
+  .alertbar.on{display:block}
+  @keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{box-shadow:0 0 24px 3px rgba(239,68,68,.65)}}
+  .alertbar .hd{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:#fff}
+  .alertbar .hd span.cnt{background:#fff;color:#b91c1c;border-radius:99px;padding:0 8px;font-size:12px}
+  .alertbar .body{font-size:12px;color:#ffe4e6;margin-top:5px;line-height:1.55}
+  /* 알림 센터 */
+  .ncenter{margin-top:14px;border:1px solid #35202c;border-radius:var(--radius);
+    background:linear-gradient(170deg,#1d1119 0%,#101a27 55%,#101a27 100%);padding:14px}
+  .ncenter .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ncenter .title{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:900}
+  .ncenter .stamp{font-size:10.5px;color:var(--dim2)}
+  .ncenter .mon{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;color:var(--dim2);margin-top:7px}
+  .ncenter .mon b{color:#9fd9c0;font-weight:700}
+  .nfilter{display:flex;gap:6px;overflow-x:auto;margin:11px -2px 2px;padding:0 2px 3px;scrollbar-width:none}
+  .nfilter::-webkit-scrollbar{display:none}
+  .nfilter button{white-space:nowrap;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;
+    padding:6px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
+  .nfilter button.on{background:#2a1220;border-color:#7f2d47;color:#ffb3c6}
+  ul.feed{list-style:none;margin:9px 0 0;padding:0}
+  ul.feed li{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #1d2839}
+  ul.feed li:last-child{border-bottom:0}
+  ul.feed .ic{font-size:14px;line-height:1.3;flex-shrink:0;width:18px;text-align:center}
+  ul.feed .tx{flex:1;min-width:0}
+  ul.feed .ln1{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px}
+  ul.feed .msg{font-size:12.6px;line-height:1.45;color:#dbe5f1}
+  ul.feed .msg b{color:#fff}
+  ul.feed .tm{font-size:10.5px;color:var(--dim2);white-space:nowrap}
+  .emptyfeed{font-size:12px;color:var(--dim2);padding:10px 0}
+  /* 채널 뱃지 */
+  .ch{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap;
+    border:1px solid transparent;letter-spacing:-.01em}
+  .ch-naver{background:#072a18;color:#4ade80;border-color:#1c6b3c}
+  .ch-dangn{background:#331a09;color:#ffa156;border-color:#7a3d15}
+  .ch-kmong{background:#082236;color:#7cc9ff;border-color:#1b4d6e}
+  .ch-connect{background:#211738;color:#c9b0ff;border-color:#4c3a7a}
+  .ch-brand{background:#36112c;color:#ff9ad5;border-color:#7a2a62}
+  .ch-etc{background:#1c2a3d;color:var(--dim);border-color:#2b3d55}
+  /* 카테고리 뱃지 */
+  .cat{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:#1c2a3d;color:var(--dim)}
+  .cat-order{background:#0d2b22;color:#5fe0a8}
+  .cat-blog{background:#101f36;color:#8fc4ff}
+  .cat-sns{background:#2b1030;color:#f0a6e8}
+  .cat-sch{background:#2b2410;color:#ffd166}
+  .cat-contest{background:#2d1a0e;color:#ffb27a}
+  /* 주문 카드 */
+  .orders{display:grid;gap:9px;margin-top:10px}
+  .ord{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:11px 12px}
+  .ord.naver{border-left-color:var(--naver)}
+  .ord.dangn{border-left-color:var(--dangn)}
+  .ord.connect{border-left-color:var(--connect)}
+  .ord.brand{border-left-color:var(--brand)}
+  .ord.kmong{border-left-color:var(--kmong)}
+  .ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .ord .it{font-size:14px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+  .ord .it small{font-size:11.5px;font-weight:700;color:var(--dim2);margin-left:4px}
+  .ord .meta{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--dim2);margin-top:5px}
+  .ord .meta b{color:var(--txt);font-weight:700}
+  /* 매출 요약(채널별) */
+  .chsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:10px}
+  .chsum .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .chsum .box .k{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px}
+  .chsum .box .v{font-size:17px;font-weight:800;margin-top:4px}
+  .chsum .box .n{font-size:10.5px;color:var(--dim2);margin-top:2px}
   /* goal */
   .goal{
     margin-top:16px;background:linear-gradient(160deg,#132a25 0%,#101a29 70%);
@@ -106,6 +178,7 @@
   .b-wait{background:#2c2510;color:var(--amber)}
   .b-off{background:#2a1720;color:var(--rose)}
   .b-info{background:#132538;color:var(--sky)}
+  .b-live{background:#3b0d1a;color:#ff8098}
   /* channel site links */
   a.chip{text-decoration:none}
   a.chip:hover{border-color:#2f7259;color:var(--mint);background:#132a22}
@@ -168,10 +241,45 @@
 <div class="wrap">
 
   <header>
-    <div class="brand"><span class="dot"></span>MONVIA · 사업 운영 현황</div>
+    <div class="brand">
+      <span class="dot"></span>MONVIA · 사업 운영 현황
+      <span class="live"><i></i>LIVE</span>
+      <span class="stamp" style="font-size:10.5px;color:#6b7c93">21:53 기준</span>
+    </div>
     <h1>몬비아 사업 <b>전산 대시보드</b></h1>
     <div class="sub">기준일 2026-12-02 (수) · 채널별 핵심 지표 · 고객 개인정보 미포함</div>
     <div class="sub" style="margin-top:4px">채널 이름이나 <b style="color:#9fd9c0">🔗 칩</b>을 누르면 해당 사이트가 새 탭으로 열립니다</div>
+
+    <!-- 신규 주문 발생 배너 (주문접수·배송준비가 있을 때만 깜빡임) -->
+    <div class="alertbar" id="newOrderBanner">
+      <div class="hd">🚨 신규 주문 발생 <span class="cnt" id="newOrderCount">0</span></div>
+      <div class="body" id="newOrderBody"></div>
+    </div>
+
+    <!-- ===== 통합 실시간 알림 피드 ===== -->
+    <div class="ncenter" id="ncenter">
+      <div class="head">
+        <div class="title"><span class="live"><i></i>LIVE</span> 통합 알림 피드
+          <span class="badge b-live" id="feedCount">0</span>
+        </div>
+        <div class="stamp" id="feedStamp">마지막 확인 12-02 21:53</div>
+      </div>
+      <div class="mon">
+        <span>신규주문 <b id="monNew">0</b> · 배송준비 <b id="monReady">0</b> · 배송중 <b>1</b></span>
+        <span>주문 감시 <b>30분 간격</b> (다음 22:21)</span>
+        <span>정산 점검 <b>오늘 22:30</b></span>
+      </div>
+      <div class="nfilter" id="nfilter">
+        <button data-c="all" class="on">전체</button>
+        <button data-c="order">🛒 주문·매출</button>
+        <button data-c="blog">📝 블로그·수익</button>
+        <button data-c="sns">📸 인스타·SNS</button>
+        <button data-c="sch">⏰ 스케줄</button>
+        <button data-c="contest">🏆 공모전</button>
+      </div>
+      <ul class="feed" id="feedList"></ul>
+    </div>
+
     <div class="install" id="installBox">
       <div class="tx"><b>📲 앱으로 설치하면</b> 주소창 없이 전체화면으로 열리고, 홈화면 아이콘으로 바로 실행됩니다.</div>
       <button id="installBtn" hidden>앱으로 설치하기</button>
@@ -184,7 +292,7 @@
   <div class="goal">
     <div class="top">
       <span class="lbl">🎯 월 순수익 목표</span>
-      <span class="val">12월 누적 순이익 <b class="up">5,856원</b></span>
+      <span class="val">12월 누적 순이익 <b class="up">5,856원</b> <span style="font-size:11px">(+브랜드커넥트 예상 3,000)</span></span>
     </div>
     <div class="big">10,000,000<small>원</small></div>
     <div class="bar"><i style="width:0.06%"></i></div>
@@ -206,23 +314,36 @@
     <div class="card">
       <div class="k">누적 순마진</div>
       <div class="v up">+14,847<small>원</small></div>
-      <div class="n">마진율 12.5% · 정산 반영 전 포함</div>
+      <div class="n">마진율 12.5% · 브랜드커넥트 3,000 별도</div>
     </div>
     <div class="card">
       <div class="k">정산액 합계 (상품)</div>
       <div class="v">110,847<small>원</small></div>
-      <div class="n">수수료 2,664 + 5,089원 차감 · 쿠팡 1,211 별도</div>
+      <div class="n">수수료 7,753원 차감 · 쿠팡 1,211 별도</div>
     </div>
     <div class="card">
       <div class="k">주문 건수</div>
       <div class="v">4<small>건</small></div>
-      <div class="n">배송완료 2 · 배송중 2 (12-02)</div>
+      <div class="n">배송완료 3 · 배송중 1 (21:53 확인)</div>
     </div>
     <div class="card">
-      <div class="k">광고비 (당근)</div>
-      <div class="v warn">15,300<small>원</small></div>
-      <div class="n">캐시 잔액 0원 · 집행 종료</div>
+      <div class="k">당근 광고</div>
+      <div class="v warn">광고중<small>12-05까지</small></div>
+      <div class="n">7일 지출 6,801원 · 캐시 12,962원</div>
     </div>
+  </div>
+
+  <!-- ===== 주문 현황 (채널 뱃지) ===== -->
+  <div class="sec">
+    <h2>📦 주문 현황 <span class="tag">채널 · 품목 · 일시 · 상태</span></h2>
+    <p class="hint">주문이 어느 채널로 들어왔는지 뱃지 색으로 구분됩니다 · 12-02 21:53 실측</p>
+    <div class="chsum">
+      <div class="box"><div class="k"><span class="ch ch-naver">네이버 스마트스토어</span></div><div class="v">1<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">37,900원 · 배송중 1</div></div>
+      <div class="box"><div class="k"><span class="ch ch-dangn">당근 김치총각</span></div><div class="v">3<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">80,700원 · 배송완료 3</div></div>
+      <div class="box"><div class="k"><span class="ch ch-connect">쇼핑커넥트</span></div><div class="v">1<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">37,000원 · 수익 3,000</div></div>
+      <div class="box"><div class="k"><span class="ch ch-kmong">크몽</span></div><div class="v">0<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">주문 메일 감시 중</div></div>
+    </div>
+    <div class="orders" id="orderList"></div>
   </div>
 
   <!-- 탭 -->
@@ -257,22 +378,25 @@
       <table>
         <thead><tr><th>채널</th><th>주문</th><th>매출</th><th>순마진</th></tr></thead>
         <tbody>
-          <tr><td><a class="sub" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">당근 김치총각</a></td><td>3건</td><td>80,700</td><td class="up">+13,036</td></tr>
-          <tr><td><a class="sub" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스마트스토어 몬비아몰</a></td><td>1건</td><td>37,900</td><td class="up">+1,811</td></tr>
-          <tr><td><a class="sub" href="https://partners.coupang.com" target="_blank" rel="noopener noreferrer">쿠팡 파트너스</a> <span class="muted">(누적)</span></td><td>-</td><td>-</td><td class="up">+1,211</td></tr>
-          <tr><td><a class="sub" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">당근 몬비아</a> <span class="muted">(그로우셀)</span></td><td>0건</td><td>0</td><td>0</td></tr>
+          <tr><td><span class="ch ch-dangn">당근 김치총각</span> <a class="sub" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">주문</a></td><td>3건</td><td>80,700</td><td class="up">+13,036</td></tr>
+          <tr><td><span class="ch ch-naver">네이버 스마트스토어</span> <a class="sub" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">몬비아몰</a></td><td>1건</td><td>37,900</td><td class="up">+1,811</td></tr>
+          <tr><td><span class="ch ch-connect">쇼핑커넥트</span> <span class="muted">13화 갓김치</span></td><td>1건</td><td>37,000</td><td class="up">+3,000</td></tr>
+          <tr><td><span class="ch ch-kmong">크몽</span> <span class="muted">몬비아글방</span></td><td>0건</td><td>0</td><td>0</td></tr>
+          <tr><td><span class="ch ch-etc">쿠팡 파트너스</span> <span class="muted">(누적)</span></td><td>-</td><td>-</td><td class="up">+1,211</td></tr>
+          <tr><td><span class="ch ch-etc">당근 몬비아</span> <span class="muted">(그로우셀)</span></td><td>0건</td><td>0</td><td>0</td></tr>
         </tbody>
-        <tfoot><tr><td>합계</td><td>4건</td><td>118,600</td><td>+16,058</td></tr></tfoot>
+        <tfoot><tr><td>합계</td><td>5건</td><td>155,600</td><td>+16,058</td></tr></tfoot>
       </table>
+      <p class="hint" style="margin-top:8px">합계 순마진은 실현 4건(14,847원) + 쿠팡 1,211원. 쇼핑커넥트 3,000원은 예상 수익이라 따로 표기합니다.</p>
     </div>
 
     <div class="sec">
       <h2>지금 가장 중요한 것</h2>
       <ul class="list">
-        <li><b>스마트스토어 1호 주문 배송중</b><span>CJ 6018-··-2714 · 갓김치 5kg</span></li>
-        <li><b>당근 김치총각 3호 배송중</b><span>CJ 6018-··-7466 · 고들빼기 2kg</span></li>
-        <li><b>브랜드 커넥트 첫 전환</b><span>3.7만 원 · 예상 수수료 3,000원</span></li>
-        <li><b>광고캐시 소진(0원)</b><span>재집행 전 충전 필요</span></li>
+        <li><b><span class="ch ch-naver">스마트스토어</span> 1호 배송중</b><span>CJ 6018-··-2714 · 갓김치 5kg</span></li>
+        <li><b><span class="ch ch-dangn">당근</span> 3호 배송완료</b><span>고들빼기 2kg · 12-02 도착</span></li>
+        <li><b><span class="ch ch-connect">쇼핑커넥트</span> 첫 전환</b><span>13화 갓김치 3.7만 원 · 예상 3,000원</span></li>
+        <li><b>오늘 22:30 일일 통합 정산</b><span>주문 감시 30분 간격 가동 중</span></li>
       </ul>
     </div>
 
@@ -280,8 +404,8 @@
       <h2>채널 운영 상태</h2>
       <div class="chips">
         <a class="chip on" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">당근 김치총각 · 판매중</a>
-        <a class="chip on" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스마트스토어 · 판매중 3종</a>
-        <a class="chip on" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">블로그 · 평일 11시</a>
+        <a class="chip on" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스마트스토어 · 판매중 7종</a>
+        <a class="chip on" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">블로그 · 15화 발행</a>
         <a class="chip on" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬 · 음원 유통</a>
         <a class="chip on" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">공모전 · 12월 집중</a>
         <a class="chip" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">유튜브 지구인 · 일시정지</a>
@@ -311,7 +435,7 @@
         </div>
         <div class="linkcard">
           <div class="t">🛒 스마트스토어 · 몬비아몰</div>
-          <div class="d">여수농협 김치 3종</div>
+          <div class="d">여수농협 김치 3종 + 신규 4종</div>
           <div class="links">
             <a class="lnk" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스토어</a>
             <a class="lnk alt" href="https://talk.naver.com/ct/w2o9dre" target="_blank" rel="noopener noreferrer">톡톡</a>
@@ -398,7 +522,7 @@
   <!-- ============ 당근 ============ -->
   <section class="panel" id="p-dangn">
     <div class="sec">
-      <h2>🥕 당근 · 김치총각 / 몬비아 <span class="tag">12-01 21:13</span></h2>
+      <h2>🥕 당근 · 김치총각 / 몬비아 <span class="tag">12-02 21:52</span></h2>
       <p class="hint">여수농협 돌산갓김치 직배송 위탁 판매</p>
       <div class="links">
         <a class="lnk" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">김치총각 주문 관리</a>
@@ -407,7 +531,7 @@
         <a class="lnk alt" href="https://growsell.shop/monvia" target="_blank" rel="noopener noreferrer">몬비아몰(그로우셀)</a>
       </div>
       <div class="grid">
-        <div class="card"><div class="k">주문</div><div class="v">3<small>건</small></div><div class="n">배송완료 2 · 배송중 1</div></div>
+        <div class="card"><div class="k">주문</div><div class="v">3<small>건</small></div><div class="n">배송완료 3 · 진행중 0</div></div>
         <div class="card"><div class="k">매출</div><div class="v">80,700<small>원</small></div><div class="n">객단가 26,900원</div></div>
         <div class="card"><div class="k">순마진</div><div class="v up">+13,036<small>원</small></div><div class="n">마진율 16.2%</div></div>
         <div class="card"><div class="k">정산액</div><div class="v">78,036<small>원</small></div><div class="n">수수료 3.3% 차감</div></div>
@@ -418,27 +542,28 @@
       <h2>주문 내역 <span class="tag">개인정보 제외</span></h2>
       <p class="hint">수령인·연락처·주소는 넣지 않습니다</p>
       <table>
-        <thead><tr><th>일자</th><th>품목</th><th>결제</th><th>순마진</th><th>상태</th></tr></thead>
+        <thead><tr><th>주문일시</th><th>품목</th><th>결제</th><th>순마진</th><th>상태</th></tr></thead>
         <tbody>
-          <tr><td>11-26</td><td>갓김치 5kg</td><td>37,900</td><td class="up">+5,649</td><td><span class="badge b-ok">배송완료</span></td></tr>
-          <tr><td>11-28</td><td>갓김치 2kg</td><td>16,900</td><td class="up">+3,342</td><td><span class="badge b-ok">배송완료</span></td></tr>
-          <tr><td>12-01</td><td>고들빼기 2kg <span class="muted">#5778239</span></td><td>25,900</td><td class="up">+4,045</td><td><span class="badge b-info">배송중</span><div class="muted" style="font-size:10.5px;margin-top:3px">CJ 6018-··-7466</div></td></tr>
+          <tr><td>11.26 18:51</td><td>여수농협 돌산 갓김치 5kg <span class="muted">#5732969</span></td><td>37,900</td><td class="up">+5,649</td><td><span class="badge b-ok">배송완료</span><div class="muted" style="font-size:10.5px;margin-top:3px">CJ 6017-··-1745</div></td></tr>
+          <tr><td>11-28</td><td>여수농협 갓김치 2kg <span class="muted">#5747286</span></td><td>16,900</td><td class="up">+3,342</td><td><span class="badge b-ok">배송완료</span></td></tr>
+          <tr><td>12.01 11:25</td><td>여수농협 고들빼기김치 2kg <span class="muted">#5778239</span></td><td>25,900</td><td class="up">+4,045</td><td><span class="badge b-ok">배송완료</span><div class="muted" style="font-size:10.5px;margin-top:3px">CJ 6018-··-7466</div></td></tr>
         </tbody>
         <tfoot><tr><td>합계 3건</td><td>-</td><td>80,700</td><td>+13,036</td><td></td></tr></tfoot>
       </table>
+      <p class="hint" style="margin-top:8px">당근 판매자센터 실측: 진행중 2건(전체) — 결제완료 0 · 배송준비 0 · 배송중 0 · <b>배송완료 2</b>. 11-28 주문은 지난 주문에 들어가 있습니다.</p>
     </div>
 
     <div class="sec">
-      <h2>광고 성과 <span class="tag">12-01 실측</span></h2>
+      <h2>광고 성과 <span class="tag">김치총각 #1 · 12-02 21:52</span></h2>
       <table>
         <thead><tr><th>캠페인</th><th>노출</th><th>클릭</th><th>CTR</th><th>지출</th></tr></thead>
         <tbody>
-          <tr><td>김치총각 #1</td><td>2,353</td><td>16</td><td>0.68%</td><td>4,763</td></tr>
-          <tr><td>몬비아 #1 <span class="muted">(선반)</span></td><td>3,398</td><td>86</td><td class="sky">2.53%</td><td>10,537</td></tr>
+          <tr><td>김치총각 #1 <span class="badge b-ok">광고중</span></td><td>3,085</td><td>19</td><td>0.62%</td><td>6,801</td></tr>
+          <tr><td>몬비아 #1~#6 <span class="badge b-off">전부 OFF</span></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
         </tbody>
-        <tfoot><tr><td>합계</td><td>5,751</td><td>102</td><td>1.77%</td><td>15,300</td></tr></tfoot>
+        <tfoot><tr><td>합계</td><td>3,085</td><td>19</td><td>0.62%</td><td>6,801</td></tr></tfoot>
       </table>
-      <p class="hint" style="margin-top:8px">잔액 0원 · 11-28 캐시 소진으로 조기 종료 · 몬비아 #1 클릭단가 122원(김치총각 298원)</p>
+      <p class="hint" style="margin-top:8px">최근 7일 성과 · 반응(주문·채팅) 1건 · 하루예산 5,000원 · 종료 12-05 23:59 · <b>광고캐시 잔액 12,962원</b>(자동충전 미설정)</p>
     </div>
 
     <div class="sec">
@@ -457,8 +582,8 @@
   <!-- ============ 스마트스토어 ============ -->
   <section class="panel" id="p-store">
     <div class="sec">
-      <h2>🛒 스마트스토어 · 몬비아몰 <span class="tag">12-01 21:20</span></h2>
-      <p class="hint">여수농협 김치 3종 · 쇼핑 커넥트 연동</p>
+      <h2>🛒 스마트스토어 · 몬비아몰 <span class="tag">12-02 21:53</span></h2>
+      <p class="hint">여수농협 김치 3종 + 신규 4종 = 판매중 7종 · 쇼핑 커넥트 연동 · <b class="up">SMS 알림 ON</b></p>
       <div class="links">
         <a class="lnk" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">몬비아몰 스토어</a>
         <a class="lnk alt" href="https://talk.naver.com/ct/w2o9dre" target="_blank" rel="noopener noreferrer">톡톡 상담</a>
@@ -466,38 +591,60 @@
         <a class="lnk alt" href="https://litt.ly/monvia" target="_blank" rel="noopener noreferrer">리틀리 입구</a>
       </div>
       <div class="grid">
-        <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">1호 #2026120149498931 · 배송중</div></div>
+        <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">#2026120149498931 · 배송중</div></div>
         <div class="card"><div class="k">매출</div><div class="v">37,900<small>원</small></div><div class="n">갓김치 5kg 무료배송</div></div>
         <div class="card"><div class="k">순마진</div><div class="v up">+1,811<small>원</small></div><div class="n">마진율 4.8%</div></div>
-        <div class="card"><div class="k">정산예정</div><div class="v">32,811<small>원</small></div><div class="n">수수료 5,089원</div></div>
+        <div class="card"><div class="k">정산예정</div><div class="v">32,811<small>원</small></div><div class="n">센터 표시 0원(구매확정 전)</div></div>
       </div>
     </div>
 
     <div class="sec">
-      <h2>운영 지표</h2>
+      <h2>운영 지표 <span class="tag">12.01~12.02 기준</span></h2>
       <table>
         <thead><tr><th>항목</th><th>값</th></tr></thead>
         <tbody>
-          <tr><td>30일 방문</td><td>22건 <span class="muted">(전부 최근 1주)</span></td></tr>
-          <tr><td>판매중 상품</td><td>3종</td></tr>
-          <tr><td>태그 등록</td><td class="warn">0 → 10개씩 개선 진행중</td></tr>
-          <tr><td>브랜드/제조사</td><td class="warn">미등록 → 등록 진행중</td></tr>
-          <tr><td>리뷰</td><td>- <span class="muted">(집계 대기)</span></td></tr>
+          <tr><td>오늘 주문 상태</td><td>신규 0 · 배송준비 0 · <b class="sky">배송중 1</b> · 배송완료 0</td></tr>
+          <tr><td>방문 (12.01)</td><td>6건 · 상품결제 1건 · 전환율 16.7%</td></tr>
+          <tr><td>판매중 상품</td><td>7종 · 품절 0 · 등록 한도 1,000</td></tr>
+          <tr><td>등록정보 검토</td><td class="warn">주요정보 5건 (상품명·태그 0)</td></tr>
+          <tr><td>리뷰</td><td>새 리뷰 0 <span class="muted">(최근 30일 리뷰 조회 없음)</span></td></tr>
           <tr><td>배송</td><td class="sky">배송중 <span class="muted" style="font-size:11.5px">· CJ 6018-··-2714 (12-02 출고)</span></td></tr>
           <tr><td>발송기한</td><td>12-04 23:59 <span class="muted">(출고 완료)</span></td></tr>
+          <tr><td>카테고리 순위</td><td>고들빼기 788위 · 갓김치 932/931위</td></tr>
+          <tr><td>키워드 노출</td><td class="down">200위 안에 노출 상품 없음</td></tr>
+          <tr><td>판매자 등급</td><td>씨앗 · 페널티 0점</td></tr>
+          <tr><td>미확인 알림</td><td class="warn">6건</td></tr>
           <tr><td>쇼핑 커넥트</td><td>3종 ON · 사용료 8%</td></tr>
-          <tr><td>키워드 노출</td><td class="down">갓김치 200위 밖</td></tr>
+          <tr><td>모바일 알림</td><td class="up">SMS ON · 주문/고객문의 ON <span class="muted">(12-02 저장)</span></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="sec">
+      <h2>판매 상품 7종</h2>
+      <table>
+        <thead><tr><th>상품</th><th>판매가</th></tr></thead>
+        <tbody>
+          <tr><td>여수농협 돌산 갓김치 2kg·3kg <span class="muted">13893870821 · 그룹</span></td><td>16,900~</td></tr>
+          <tr><td>여수농협 돌산 갓김치 5kg <span class="muted">13893875158</span></td><td>37,900</td></tr>
+          <tr><td>여수농협 돌산 고들빼기김치 2kg·3kg <span class="muted">13895218581 · 그룹</span></td><td>25,900~</td></tr>
+          <tr><td>국민쿡 총각김치 3kg <span class="muted">신규</span></td><td>18,900</td></tr>
+          <tr><td>국민쿡 썰은포기김치 5kg <span class="muted">신규</span></td><td>27,900</td></tr>
+          <tr><td>황쉐프 석박지 4kg <span class="muted">신규</span></td><td>21,900</td></tr>
+          <tr><td>실비깍두기 900g <span class="muted">신규</span></td><td>22,900</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:8px">가격은 2kg 옵션 기준(3kg은 옵션 추가금). 갓김치·고들빼기는 한 그룹상품이라 <b>등록 7건</b>으로 집계됩니다 — 센터 21:50 등록 상품 7개·판매중 7 확인.</p>
+    </div>
+
+    <div class="sec">
       <h2>진행 중 작업</h2>
       <ul class="list">
-        <li><b>상품명 키워드 보강</b><span>3종 · 국산/산지직송/전라도</span></li>
-        <li><b>태그 10개씩 등록</b><span>3종</span></li>
+        <li><b>상품명 키워드 보강</b><span>7종 · 국산/산지직송/전라도</span></li>
+        <li><b>태그 10개씩 등록</b><span>7종</span></li>
         <li><b>알림받기 1,000원 쿠폰</b><span>상품할인 쿠폰</span></li>
-        <li><b>송장 확인·발송처리</b><span>12-02 14:30 자동 확인</span></li>
+        <li><b>미확인 알림 6건 처리</b><span>센터 알림함</span></li>
+        <li><b>12-03 03:30~05:00 시스템 작업</b><span>센터 공지 · 그 시간 주문 확인 지연</span></li>
       </ul>
     </div>
   </section>
@@ -505,31 +652,33 @@
   <!-- ============ 블로그 ============ -->
   <section class="panel" id="p-blog">
     <div class="sec">
-      <h2>📝 블로그 · 쇼핑 커넥트 <span class="tag">12-01 18:30</span></h2>
-      <p class="hint">생활메모 · 정보글 평일 11시 (수요일 제휴)</p>
+      <h2>📝 블로그 · 쇼핑 커넥트 <span class="tag">12-02 12:44</span></h2>
+      <p class="hint">생활메모 · 15화(제휴) 발행 · 평일 11시 (수요일 제휴)</p>
       <div class="links">
         <a class="lnk" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">생활메모 블로그</a>
         <a class="lnk alt" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a>
         <a class="lnk alt" href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener noreferrer">크몽 몬비아글방</a>
       </div>
       <div class="grid">
-        <div class="card"><div class="k">발행 글</div><div class="v">13<small>편</small></div><div class="n">14화까지 (12화 결번)</div></div>
-        <div class="card"><div class="k">메이트 인용</div><div class="v">622<small>회</small></div><div class="n">직전 563 → +59</div></div>
-        <div class="card"><div class="k">브랜드커넥트 클릭</div><div class="v">9<small>회</small></div><div class="n">30일 · 주문 1 전환</div></div>
+        <div class="card"><div class="k">발행 글</div><div class="v">14<small>편</small></div><div class="n">15화까지 (12화 결번)</div></div>
+        <div class="card"><div class="k">메이트 인용</div><div class="v">665<small>회</small></div><div class="n">직전 622 → +43</div></div>
+        <div class="card"><div class="k">쇼핑커넥트 전환</div><div class="v">1<small>건</small></div><div class="n">13화 갓김치 3.7만 원</div></div>
         <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">누적 확정 수익</div></div>
       </div>
     </div>
 
     <div class="sec">
-      <h2>트래픽</h2>
+      <h2>15화 · 제휴 글 <span class="tag">12-02</span></h2>
       <table>
         <thead><tr><th>항목</th><th>값</th></tr></thead>
         <tbody>
-          <tr><td>최근 2주 조회</td><td>106회</td></tr>
-          <tr><td>주간 검색 유입 비중</td><td class="up">64.91%</td></tr>
-          <tr><td>일 최고 조회 (11-26)</td><td>20회</td></tr>
-          <tr><td>인기 글</td><td>7화 22 · 6화 21 · 8화 15</td></tr>
-          <tr><td>14화 (12-01 발행)</td><td>5시간 내 검색 1위 + AI 인용</td></tr>
+          <tr><td>제목</td><td style="text-align:left">족욕기 추천, 26,800원 살 때 확인할 3가지</td></tr>
+          <tr><td>상품</td><td>무탈 습식족욕기 26,800원 · 수수료 16%</td></tr>
+          <tr><td>제휴 링크</td><td>naver.me/GWWD4Vhe</td></tr>
+          <tr><td>링크 점검</td><td class="up">전수 수정 완료</td></tr>
+          <tr><td>발행</td><td>12-02 12:44 (영범님 직접 발행)</td></tr>
+          <tr><td>클립</td><td>15초 영상 공개 · naver.me/5aj4gHMh</td></tr>
+          <tr><td>예상 수수료</td><td>4,288원 (전환 시)</td></tr>
         </tbody>
       </table>
     </div>
@@ -538,10 +687,10 @@
       <h2>수익 채널</h2>
       <ul class="list">
         <li><b><a class="sub" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a></b><span>상품 40 · 컬렉션 4 · 판매 0</span></li>
-        <li><b>브랜드 커넥트</b><span class="up">첫 전환 3.7만 원 · 예상 3,000원 (12-02)</span></li>
+        <li><b>쇼핑 커넥트</b><span class="up">1건 전환 · 37,000원 · 예상 3,000원</span></li>
+        <li><b>애드포스트</b><span class="warn">가입·미디어 검수 신청 완료 → 심사 중</span></li>
         <li><b>쿠팡 파트너스</b><span>누적 1,211원 (주간 자동 집계)</span></li>
-        <li><b>애드포스트</b><span>미가입 · 신청 보류</span></li>
-        <li><b>네이버 클립</b><span>업로드 2편 · 조회 집계 대기</span></li>
+        <li><b>네이버 클립</b><span>15화 클립 공개 업로드 완료</span></li>
       </ul>
     </div>
   </section>
@@ -549,7 +698,7 @@
   <!-- ============ 음원 ============ -->
   <section class="panel" id="p-music">
     <div class="sec">
-      <h2>🎵 음원 · 유튜브 <span class="tag">12-01</span></h2>
+      <h2>🎵 음원 · 유튜브 <span class="tag">12-02</span></h2>
       <p class="hint">빙렬 BINGRYEOL · 야자실 YAJASIL · 지구인</p>
       <div class="links">
         <a class="lnk" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬 유튜브</a>
@@ -559,10 +708,10 @@
         <a class="lnk alt" href="https://www.instagram.com/yolo_beom_/" target="_blank" rel="noopener noreferrer">인스타 @yolo_beom_</a>
       </div>
       <div class="grid">
-        <div class="card"><div class="k">빙렬</div><div class="v">5<small>곡</small></div><div class="n">+ 2곡 제작중 (6·7집)</div></div>
-        <div class="card"><div class="k">야자실</div><div class="v">2<small>곡</small></div><div class="n">+ 1곡 제작중 (3집)</div></div>
+        <div class="card"><div class="k">빙렬</div><div class="v">7<small>곡</small></div><div class="n">7집 WAV 수령 완료</div></div>
+        <div class="card"><div class="k">야자실</div><div class="v">3<small>곡</small></div><div class="n">3집 D트랙 확정</div></div>
+        <div class="card"><div class="k">RouteNote 심사</div><div class="v warn">6<small>곡</small></div><div class="n">승인 시 33개 스토어</div></div>
         <div class="card"><div class="k">번외 싱글</div><div class="v">1<small>곡</small></div><div class="n">자작곡 (개인 명의)</div></div>
-        <div class="card"><div class="k">음원 유통 심사중</div><div class="v">3<small>곡</small></div><div class="n">RouteNote 검토</div></div>
       </div>
     </div>
 
@@ -572,7 +721,7 @@
         <thead><tr><th>항목</th><th>값</th></tr></thead>
         <tbody>
           <tr><td>유통사</td><td>RouteNote (무료 · 수익 85%)</td></tr>
-          <tr><td>심사중</td><td>3곡 <span class="muted">(승인 시 33개 스토어)</span></td></tr>
+          <tr><td>심사 대기</td><td class="warn">6곡 <span class="muted">(빙렬·야자실)</span></td></tr>
           <tr><td>확인 예정</td><td>12-08 자동 확인</td></tr>
           <tr><td>음원 수익</td><td>- <span class="muted">(심사·정산 전)</span></td></tr>
           <tr><td>배포 채널</td><td>유튜브·인스타·페이스북·틱톡 4곳</td></tr>
@@ -591,36 +740,36 @@
           <tr><td>28일 시청시간</td><td>7.0시간</td></tr>
           <tr><td>게시 영상</td><td>8편 (Shorts)</td></tr>
           <tr><td>1위 영상</td><td>1화 1,256회</td></tr>
-          <tr><td>시청자 댓글</td><td>0건</td></tr>
         </tbody>
       </table>
-      <p class="hint" style="margin-top:8px">11-27부터 정기 운영 일시정지 · 음원 채널에 집중</p>
-    </div>
-
-    <div class="sec">
-      <h2>빙렬 · 야자실 조회</h2>
-      <ul class="list">
-        <li><b>빙렬 1집 쇼츠</b><span>600회 돌파 (4시간, 11-29)</span></li>
-        <li><b>빙렬 유튜브</b><span>조회 집계 대기</span></li>
-        <li><b>야자실 틱톡</b><span>조회 집계 대기</span></li>
-      </ul>
+      <p class="hint" style="margin-top:8px">11-27부터 정기 운영 일시정지 · 음원 채널에 집중 (깨노니 CM송 A안 영상만 예외 업로드)</p>
     </div>
   </section>
 
   <!-- ============ 공모전 ============ -->
   <section class="panel" id="p-contest">
     <div class="sec">
-      <h2>🏆 온라인 공모전 <span class="tag">12-01</span></h2>
+      <h2>🏆 온라인 공모전 <span class="tag">12-02</span></h2>
       <p class="hint">본인 명의 제출 · 중복 수상 제한 확인 후 진행</p>
       <div class="links">
         <a class="lnk" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">공모전 인스타 @lit_calendar</a>
       </div>
       <div class="grid">
         <div class="card"><div class="k">출품 완료</div><div class="v">17<small>건</small></div><div class="n">11-24~25 4건 · 11-29 13건</div></div>
-        <div class="card"><div class="k">발표 대기</div><div class="v">17<small>건</small></div><div class="n">발표일 확정 12건 (12-04 ~ 2027-02)</div></div>
-        <div class="card"><div class="k">다음 발표</div><div class="v">12-04<small>D-3</small></div><div class="n">귀뚜라미 AI 숏폼</div></div>
-        <div class="card"><div class="k">제작 진행</div><div class="v">6<small>건</small></div><div class="n">12-06 ~ 12-31 마감</div></div>
+        <div class="card"><div class="k">제작·접수 진행</div><div class="v">2<small>건</small></div><div class="n">깨노니 CM송 · 호남권 반도체</div></div>
+        <div class="card"><div class="k">다음 발표</div><div class="v">12-04<small>D-2</small></div><div class="n">귀뚜라미 AI 숏폼</div></div>
+        <div class="card"><div class="k">발표 대기</div><div class="v">17<small>건</small></div><div class="n">12-04 ~ 2027-02</div></div>
       </div>
+    </div>
+
+    <div class="sec">
+      <h2>진행 건</h2>
+      <ul class="list">
+        <li><b>깨노니 CM송 가요제</b><span class="up">A안 펑키디스코 영상 완성 · 접수 대기</span></li>
+        <li><b>호남권 반도체 네이밍</b><span class="up">신청서 준비 완료 · 제출 대기</span></li>
+        <li><b>손바닥문학상 『냉매』</b><span>12-06 마감</span></li>
+        <li><b>춘천MBC AI 영상</b><span>12-10 18:00 마감</span></li>
+      </ul>
     </div>
 
     <div class="sec">
@@ -643,24 +792,12 @@
         </tbody>
       </table>
     </div>
-
-    <div class="sec">
-      <h2>마감 임박 · 제작중</h2>
-      <ul class="list">
-        <li><b>손바닥문학상 『냉매』</b><span>12-06 마감</span></li>
-        <li><b>춘천MBC AI 영상</b><span>12-10 18:00 마감</span></li>
-        <li><b>장기실종아동 캠페인</b><span>12-15 23:59 마감</span></li>
-        <li><b>1004섬 분재정원</b><span>12-23 18:00 마감</span></li>
-        <li><b>SCENE 숏드라마 「04:17」</b><span>12-31 마감</span></li>
-        <li><b>푸슐랭 짧은 글</b><span>12-31 마감</span></li>
-      </ul>
-    </div>
   </section>
 
   <!-- ============ 애터미 ============ -->
   <section class="panel" id="p-atomy">
     <div class="sec">
-      <h2>🌿 애터미 · 국내 <span class="tag">11-29</span></h2>
+      <h2>🌿 애터미 · 국내 <span class="tag">12-02</span></h2>
       <p class="hint">똑똑한 애터미 생활 (카페 + 카톡 챗봇)</p>
       <div class="links">
         <a class="lnk" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener noreferrer">네이버 카페</a>
@@ -675,7 +812,7 @@
           <tr><td>게시글 / 댓글</td><td>6편 / 0건</td></tr>
           <tr><td>카톡 채널 챗봇</td><td>v1.2 · 연중무휴 · 블록 9</td></tr>
           <tr><td>상담 응대</td><td>매일 2회 (12:30 · 21:30)</td></tr>
-          <tr><td>최근 신규 문의</td><td>0건</td></tr>
+          <tr><td>최근 신규 문의</td><td>0건 <span class="muted">(12-02 21:30 점검)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -691,13 +828,12 @@
       <table>
         <thead><tr><th>항목</th><th>값</th></tr></thead>
         <tbody>
-          <tr><td>인스타 팔로워</td><td>11명 <span class="muted">(11-27)</span></td></tr>
-          <tr><td>30일 릴스 조회</td><td>728회 <span class="muted">(11-24)</span></td></tr>
+          <tr><td>인스타 팔로워</td><td>13명 <span class="muted">(12-02)</span></td></tr>
+          <tr><td>최신 릴스</td><td class="up">12-02 02:00 발행 · 조회 8</td></tr>
           <tr><td>정기 포스팅</td><td>화·목·토 (한국 수·금·일 02:00)</td></tr>
           <tr><td>구글 블로그</td><td>1편 · 색인 요청 완료</td></tr>
           <tr><td>WhatsApp 채널</td><td>팔로워 0명</td></tr>
-          <tr><td>페이스북 페이지</td><td>개설 · 첫 글 고정</td></tr>
-          <tr><td>신규 인바운드 DM</td><td>0건 <span class="muted">(11-24)</span></td></tr>
+          <tr><td>신규 인바운드 DM</td><td>0건 <span class="muted">(12-02)</span></td></tr>
           <tr><td>유료 광고</td><td class="down">게재 제한 · 이의신청 대기</td></tr>
         </tbody>
       </table>
@@ -715,11 +851,12 @@
   </section>
 
   <div class="note">
-    <b>데이터 기준</b> · 2026-12-02 KST 기준 실측값. 각 항목의 측정일은 섹션 제목에 표기.<br>
-    <b>표기 원칙</b> · 확인된 값만 숫자로 표기하고, 아직 집계되지 않은 항목은 <b>-</b> 또는 <b>집계 대기</b>로 둡니다.<br>
+    <b>데이터 기준</b> · 2026-12-02 21:52~21:53 KST 실측(스마트스토어센터·당근 판매자센터·당근 광고관리) 및 같은 날 작업 보고. 각 항목의 측정일은 섹션 제목에 표기.<br>
+    <b>알림 피드 작동 방식</b> · 이 페이지는 정적 페이지라 채널들을 실시간으로 직접 조회하지 않습니다. 빨간 LIVE 뱃지는 <b>감시가 돌고 있다는 표시</b>이고, 항목마다 마지막 확인 시각을 적었습니다. 실제 실시간 감시는 두 갈래입니다 — ① 스마트스토어 센터 <b>모바일 SMS + 앱 푸시</b>(12-02 켬 · 주문은 10분 간격 취합, 21~09시는 에티켓 모드로 SMS만 쉼) ② <b>채널별 신규 주문 실시간 감시</b> 스케줄(30분 간격, 네이버 메일에서 스마트스토어·크몽 주문 메일을 0크레딧으로 확인, 새 주문이 있을 때만 알림).<br>
+    <b>표기 원칙</b> · 확인된 값만 숫자로 표기하고, 아직 집계되지 않은 항목은 <b>-</b> 또는 <b>집계 대기</b>로 둡니다. 예상 수익(쇼핑커넥트 3,000원)은 실현치와 섞지 않고 따로 표기합니다.<br>
     <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소, 사업자등록번호, 계좌번호를 넣지 않습니다. 주문번호는 본인 주문 식별용 스토어 번호만 쓰고, 택배 송장번호는 가운데 자리를 가려 표기합니다(조회 불가). 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
     <b>바로가기</b> · 채널 이름·카드·🔗 칩은 각 채널의 실제 사이트로 새 탭 연결됩니다. 주문·판매자센터·비즈프로필 같은 관리자 화면은 이 브라우저에 남아 있는 로그인 세션으로 열리며, 세션이 만료되면 해당 사이트 로그인 화면이 뜹니다.<br>
-    <b>앱 설치</b> · 안드로이드 Chrome에서 상단 <b>앱으로 설치하기</b>를 누르거나 메뉴 ⋮ → <b>홈 화면에 추가</b>를 선택하면 주소창 없는 앱처럼 실행됩니다.<br>
+    <b>앱 설치</b> · 안드로이드 Chrome에서 <b>앱으로 설치하기</b>를 누르거나 메뉴 ⋮ → <b>홈 화면에 추가</b>를 선택하면 주소창 없는 앱처럼 실행됩니다.<br>
     <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다. 스케줄 탭은 scheduled-actions 정의를 그대로 읽어 표시합니다.
   </div>
 
@@ -727,6 +864,153 @@
 
 <script>
 (function(){
+  /* ================= 데이터: 주문 ================= */
+  var ORDERS = [
+    {
+      ch:'naver', chName:'네이버 스마트스토어', cls:'naver',
+      item:'여수농협 돌산 갓김치 5kg', qty:'1개',
+      time:'12-01', id:'#2026120149498931', pay:'37,900원',
+      state:'배송중', ship:'CJ 6018-2029-2714 (12-02 출고)', note:'정산예정 32,811원 · 순마진 +1,811'
+    },
+    {
+      ch:'dangn', chName:'당근 김치총각', cls:'dangn',
+      item:'여수농협 고들빼기김치 2kg', qty:'1개',
+      time:'12-01 11:25', id:'#5778239', pay:'25,900원',
+      state:'배송완료', ship:'CJ 601802837466', note:'정산 25,045원 · 순마진 +4,045'
+    },
+    {
+      ch:'dangn', chName:'당근 김치총각', cls:'dangn',
+      item:'여수농협 갓김치 2kg', qty:'1개',
+      time:'11-28', id:'#5747286', pay:'16,900원',
+      state:'배송완료', ship:'송장 확인 완료', note:'순마진 +3,342'
+    },
+    {
+      ch:'dangn', chName:'당근 김치총각', cls:'dangn',
+      item:'여수농협 돌산 갓김치 5kg', qty:'1개',
+      time:'11-26 18:51', id:'#5732969', pay:'37,900원',
+      state:'배송완료', ship:'CJ 601729151745', note:'순마진 +5,649'
+    },
+    {
+      ch:'connect', chName:'쇼핑커넥트', cls:'connect',
+      item:'갓김치 1건 (블로그 13화)', qty:'1건',
+      time:'12-02', id:'브랜드 커넥트', pay:'37,000원',
+      state:'결제완료', ship:'수익 정산 대기', note:'예상 수익 3,000원 (실현 전)'
+    }
+  ];
+
+  var STATE_CLASS = {'주문접수':'b-live','결제완료':'b-live','배송준비':'b-wait','배송중':'b-info','배송완료':'b-ok','취소':'b-off'};
+  var STATE_ORDER = {'주문접수':0,'결제완료':1,'배송준비':2,'배송중':3,'배송완료':4,'취소':5};
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
+    });
+  }
+
+  function renderOrders(){
+    var box = document.getElementById('orderList');
+    var arr = ORDERS.slice().sort(function(a,b){
+      var d = (STATE_ORDER[a.state]||9) - (STATE_ORDER[b.state]||9);
+      return d !== 0 ? d : a.time < b.time ? 1 : -1;
+    });
+    box.innerHTML = arr.map(function(o){
+      return '<div class="ord ' + o.cls + '">' +
+        '<div class="top"><span class="ch ch-' + o.ch + '">' + esc(o.chName) + '</span>' +
+        '<span class="badge ' + (STATE_CLASS[o.state]||'b-info') + '">' + esc(o.state) + '</span></div>' +
+        '<div class="it">' + esc(o.item) + ' <small>' + esc(o.qty) + '</small></div>' +
+        '<div class="meta"><span>주문 <b>' + esc(o.time) + '</b></span><span>' + esc(o.id) + '</span>' +
+        '<span>' + esc(o.pay) + '</span></div>' +
+        '<div class="meta"><span>' + esc(o.ship) + '</span><span>' + esc(o.note) + '</span></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  /* ================= 데이터: 통합 알림 피드 ================= */
+  var FEED = [
+    {c:'order', ic:'🛒', ch:'naver', chName:'스마트스토어', msg:'<b>갓김치 5kg 37,900원</b> 배송중 · CJ 6018-2029-2714', tm:'21:53 확인'},
+    {c:'order', ic:'🥕', ch:'dangn', chName:'당근 김치총각', msg:'<b>고들빼기 2kg 25,900원</b> 배송완료 (12-02 도착)', tm:'21:52 확인'},
+    {c:'order', ic:'🔗', ch:'connect', chName:'쇼핑커넥트', msg:'13화 갓김치 <b>1건 결제 37,000원</b> · 예상 수익 3,000원', tm:'12-02'},
+    {c:'order', ic:'🛒', ch:'naver', chName:'스마트스토어', msg:'판매 상품 <b>7종</b>으로 확대 — 총각김치·썰은포기·석박지·깍두기 4종 추가', tm:'12-02'},
+    {c:'order', ic:'📣', ch:'dangn', chName:'당근 광고', msg:'김치총각 #1 <b>광고 재개</b> · 일 5,000원, 12-05 23:59까지 · 캐시 12,962원', tm:'12-02 05:29'},
+
+    {c:'blog', ic:'📝', ch:'connect', chName:'블로그', msg:'<b>15화(무탈 습식족욕기)</b> 발행 완료 · 제휴 링크 전수 점검·수정 완료', tm:'12:44'},
+    {c:'blog', ic:'📈', ch:'connect', chName:'블로그', msg:'네이버 메이트 인용 <b>665회</b> (직전 622 → +43)', tm:'12-02'},
+    {c:'blog', ic:'💰', ch:'connect', chName:'애드포스트', msg:'가입 + <b>미디어 검수 신청 완료</b> — 심사 중 (수입 자동지급·최소 5만 원)', tm:'12-02'},
+    {c:'blog', ic:'🎬', ch:'connect', chName:'네이버 클립', msg:'15화 15초 클립 공개 업로드 · naver.me/5aj4gHMh', tm:'12-02'},
+
+    {c:'sns', ic:'📸', ch:'brand', chName:'@koreli_partner_tr', msg:'튀르키예 <b>릴스 02:00 정기 발행</b> 완료 (조회 8) · 신규 DM 0', tm:'02:00'},
+    {c:'sns', ic:'🎵', ch:'brand', chName:'빙렬·야자실', msg:'빙렬 7집·야자실 3집 <b>무손실 WAV 수령</b> · 4채널 업로드 진행', tm:'12-02 05:17'},
+    {c:'sns', ic:'⏳', ch:'brand', chName:'RouteNote', msg:'빙렬·야자실 <b>6곡 심사 대기</b> · 승인 시 33개 스토어', tm:'12-02'},
+
+    {c:'sch', ic:'⏰', ch:'etc', chName:'스케줄', msg:'<b>오늘 22:30</b> 일일 통합 사업 점검·정산 예정', tm:'22:30'},
+    {c:'sch', ic:'🔔', ch:'etc', chName:'주문 감시', msg:'채널별 신규 주문 실시간 감시 <b>30분 간격</b> 가동 · 다음 22:21', tm:'21:52'},
+    {c:'sch', ic:'☀️', ch:'etc', chName:'스케줄', msg:'내일 <b>05:37 아침 브리핑</b> · 11:00 블로그 16화 · 김치총각 소식 15:00', tm:'12-03'},
+    {c:'sch', ic:'⚠️', ch:'naver', chName:'센터 공지', msg:'12-03 <b>03:30~05:00 스마트스토어 시스템 작업</b> — 그 시간 주문·정산 확인 지연', tm:'12-03'},
+
+    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>깨노니 CM송 영상 완성</b> (A안 펑키디스코 120BPM) · 접수 대기', tm:'12-02'},
+    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>호남권 반도체 네이밍</b> 신청서 준비 완료 · 제출 대기', tm:'12-02'},
+    {c:'contest', ic:'📅', ch:'etc', chName:'발표', msg:'<b>12-04 귀뚜라미 AI 숏폼</b> 발표 D-2', tm:'12-04'}
+  ];
+
+  var CAT = {
+    order:{cls:'cat-order', name:'🛒 주문·매출'},
+    blog:{cls:'cat-blog', name:'📝 블로그·수익'},
+    sns:{cls:'cat-sns', name:'📸 인스타·SNS'},
+    sch:{cls:'cat-sch', name:'⏰ 스케줄'},
+    contest:{cls:'cat-contest', name:'🏆 공모전'}
+  };
+  var feedFilter = 'all';
+
+  function renderFeed(){
+    var list = document.getElementById('feedList');
+    var arr = FEED.filter(function(f){ return feedFilter === 'all' || f.c === feedFilter; });
+    if (!arr.length){ list.innerHTML = '<li class="emptyfeed">해당 카테고리 소식이 없습니다.</li>'; return; }
+    list.innerHTML = arr.map(function(f){
+      var cat = CAT[f.c] || CAT.order;
+      return '<li>' +
+        '<span class="ic">' + f.ic + '</span>' +
+        '<span class="tx"><span class="ln1">' +
+          '<span class="cat ' + cat.cls + '">' + cat.name + '</span>' +
+          '<span class="ch ch-' + f.ch + '">' + esc(f.chName) + '</span>' +
+        '</span>' +
+        '<div class="msg">' + f.msg + '</div></span>' +
+        '<span class="tm">' + esc(f.tm) + '</span>' +
+        '</li>';
+    }).join('');
+  }
+
+  document.getElementById('feedCount').textContent = FEED.length;
+  document.getElementById('nfilter').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    feedFilter = b.dataset.c;
+    var bs = this.querySelectorAll('button');
+    for (var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i] === b);
+    renderFeed();
+  });
+
+  /* 신규 주문 배너: 주문접수·배송준비·결제완료 상태가 있을 때만 깜빡임 */
+  function renderBanner(){
+    var hot = ORDERS.filter(function(o){ return o.state === '주문접수' || o.state === '배송준비'; });
+    var bar = document.getElementById('newOrderBanner');
+    var cnt = document.getElementById('newOrderCount');
+    var body = document.getElementById('newOrderBody');
+    document.getElementById('monNew').textContent = String(ORDERS.filter(function(o){ return o.state === '주문접수'; }).length);
+    document.getElementById('monReady').textContent = String(ORDERS.filter(function(o){ return o.state === '배송준비'; }).length);
+    if (!hot.length){ bar.classList.remove('on'); return; }
+    cnt.textContent = hot.length;
+    body.innerHTML = hot.map(function(o){
+      return '<span class="ch ch-' + o.ch + '">' + esc(o.chName) + '</span> ' +
+             esc(o.item) + ' · ' + esc(o.pay) + ' · <b>' + esc(o.state) + '</b> <span style="opacity:.8">(' + esc(o.time) + ')</span>';
+    }).join('<br>');
+    bar.classList.add('on');
+  }
+
+  renderOrders();
+  renderFeed();
+  renderBanner();
+
+  /* ================= 탭 ================= */
   var bar = document.getElementById('tabbar');
   var tabs = bar.querySelectorAll('.tab');
   var panels = document.querySelectorAll('.panel');
@@ -765,11 +1049,6 @@
   var LABEL = {active:'활성', paused:'일시정지', done:'종료'};
   var BADGE = {active:'b-ok', paused:'b-off', done:'b-wait'};
 
-  function esc(s){
-    return String(s).replace(/[&<>"]/g, function(c){
-      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
-    });
-  }
   function renderSch(){
     if (!SCH) return;
     var c = SCH.counts;
