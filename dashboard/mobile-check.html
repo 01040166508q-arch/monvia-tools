@@ -24,8 +24,11 @@
           el.scrollIntoView({ block: 'start' });
         }, 600);
         if (location.search.indexOf('archive') >= 0) {
-          var b = d.querySelector('#schSum button[data-v="archive"]');
-          if (b) b.click();
+          var tries = 0;
+          var t = setInterval(function () {
+            var b = d.querySelector('#schSum button[data-v="archive"]');
+            if (b || ++tries > 20) { clearInterval(t); if (b) b.click(); }
+          }, 250);
         }
       } catch (e) { document.title = 'ERR ' + e.message; }
     });
