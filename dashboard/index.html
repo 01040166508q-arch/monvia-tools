@@ -256,30 +256,6 @@
       <div class="body" id="newOrderBody"></div>
     </div>
 
-    <!-- ===== 통합 실시간 알림 피드 ===== -->
-    <div class="ncenter" id="ncenter">
-      <div class="head">
-        <div class="title"><span class="live"><i></i>LIVE</span> 통합 알림 피드
-          <span class="badge b-live" id="feedCount">0</span>
-        </div>
-        <div class="stamp" id="feedStamp">마지막 확인 12-02 21:53</div>
-      </div>
-      <div class="mon">
-        <span>신규주문 <b id="monNew">0</b> · 배송준비 <b id="monReady">0</b> · 배송중 <b>1</b></span>
-        <span>주문 감시 <b>30분 간격</b> (다음 22:21)</span>
-        <span>정산 점검 <b>오늘 22:30</b></span>
-      </div>
-      <div class="nfilter" id="nfilter">
-        <button data-c="all" class="on">전체</button>
-        <button data-c="order">🛒 주문·매출</button>
-        <button data-c="blog">📝 블로그·수익</button>
-        <button data-c="sns">📸 인스타·SNS</button>
-        <button data-c="sch">⏰ 스케줄</button>
-        <button data-c="contest">🏆 공모전</button>
-      </div>
-      <ul class="feed" id="feedList"></ul>
-    </div>
-
     <div class="install" id="installBox">
       <div class="tx"><b>📲 앱으로 설치하면</b> 주소창 없이 전체화면으로 열리고, 홈화면 아이콘으로 바로 실행됩니다.</div>
       <button id="installBtn" hidden>앱으로 설치하기</button>
@@ -331,6 +307,30 @@
       <div class="v warn">광고중<small>12-05까지</small></div>
       <div class="n">7일 지출 6,801원 · 캐시 12,962원</div>
     </div>
+  </div>
+
+  <!-- ===== 통합 실시간 알림 피드 (전체매출 요약 아래) ===== -->
+  <div class="ncenter" id="ncenter">
+    <div class="head">
+      <div class="title"><span class="live"><i></i>LIVE</span> 통합 알림 피드
+        <span class="badge b-live" id="feedCount">0</span>
+      </div>
+      <div class="stamp" id="feedStamp">마지막 확인 12-02 21:53</div>
+    </div>
+    <div class="mon">
+      <span>신규주문 <b id="monNew">0</b> · 배송준비 <b id="monReady">0</b> · 배송중 <b>1</b></span>
+      <span>주문 감시 <b>30분 간격</b> (다음 22:21)</span>
+      <span>정산 점검 <b>오늘 22:30</b></span>
+    </div>
+    <div class="nfilter" id="nfilter">
+      <button data-c="all" class="on">전체</button>
+      <button data-c="order">🛒 주문·매출</button>
+      <button data-c="blog">📝 블로그·수익</button>
+      <button data-c="sns">📸 인스타·SNS</button>
+      <button data-c="sch">⏰ 스케줄</button>
+      <button data-c="contest">🏆 공모전</button>
+    </div>
+    <ul class="feed" id="feedList"></ul>
   </div>
 
   <!-- ===== 주문 현황 (채널 뱃지) ===== -->
@@ -742,7 +742,7 @@
           <tr><td>1위 영상</td><td>1화 1,256회</td></tr>
         </tbody>
       </table>
-      <p class="hint" style="margin-top:8px">11-27부터 정기 운영 일시정지 · 음원 채널에 집중 (깨노니 CM송 A안 영상만 예외 업로드)</p>
+      <p class="hint" style="margin-top:8px">11-27부터 정기 운영 일시정지 · 음원 채널에 집중 (깨노니 CM송 C트랙 영상만 예외 업로드)</p>
     </div>
   </section>
 
@@ -765,7 +765,7 @@
     <div class="sec">
       <h2>진행 건</h2>
       <ul class="list">
-        <li><b>깨노니 CM송 가요제</b><span class="up">A안 펑키디스코 영상 완성 · 접수 대기</span></li>
+        <li><b>깨노니 CM송 가요제</b><span class="up">힙합/트랩 C트랙 영상 완성 · 검수 대기</span></li>
         <li><b>호남권 반도체 네이밍</b><span class="up">신청서 준비 완료 · 제출 대기</span></li>
         <li><b>손바닥문학상 『냉매』</b><span>12-06 마감</span></li>
         <li><b>춘천MBC AI 영상</b><span>12-10 18:00 마감</span></li>
@@ -947,7 +947,7 @@
     {c:'sch', ic:'☀️', ch:'etc', chName:'스케줄', msg:'내일 <b>05:37 아침 브리핑</b> · 11:00 블로그 16화 · 김치총각 소식 15:00', tm:'12-03'},
     {c:'sch', ic:'⚠️', ch:'naver', chName:'센터 공지', msg:'12-03 <b>03:30~05:00 스마트스토어 시스템 작업</b> — 그 시간 주문·정산 확인 지연', tm:'12-03'},
 
-    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>깨노니 CM송 영상 완성</b> (A안 펑키디스코 120BPM) · 접수 대기', tm:'12-02'},
+    {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>깨노니 CM송 힙합/트랩 C트랙 영상 완성</b> · 검수 대기', tm:'12-02'},
     {c:'contest', ic:'🏆', ch:'etc', chName:'공모전', msg:'<b>호남권 반도체 네이밍</b> 신청서 준비 완료 · 제출 대기', tm:'12-02'},
     {c:'contest', ic:'📅', ch:'etc', chName:'발표', msg:'<b>12-04 귀뚜라미 AI 숏폼</b> 발표 D-2', tm:'12-04'}
   ];
