@@ -1,53 +1,182 @@
 {
-  "updated_at": "2026-12-03 17:30",
-  "note": "빙렬 24시간 플레이리스트 자동화 라인 상태. 생성 스크립트: scripts/build_music_playlist.py, 라이브러리: work/music-artist/playlist_library.json",
+  "updated_at": "2026-12-03 18:05",
+  "data_class": "실측",
+  "test_data_policy": "실제 실행·측정한 값만 기록. 렌더·업로드하지 않은 항목은 '편성만 검증'·'미검증'으로 구분하고, 예상 수익은 실제 수익으로 표기하지 않는다.",
+  "source": {
+    "script": "scripts/build_music_playlist.py",
+    "library": "work/music-artist/playlist_library.json",
+    "library_dir": "work/music-artist/library",
+    "plan_out": "work/music-artist/plan_out",
+    "build_report": "work/music-artist/playlist_build_report.json"
+  },
   "library": {
-    "tracks_playable": 5,
-    "tracks_total": 6,
+    "tracks_registered": 7,
+    "tracks_playable": 6,
     "excluded_free_plan": 5,
-    "total_audio_minutes": 16.6,
-    "weights": {
-      "lofi": 0.4,
-      "jazz": 0.3,
-      "piano": 0.2,
-      "ambient": 0.1
+    "disabled": 1,
+    "playable_minutes": 20.73,
+    "scan": {
+      "ok": 7,
+      "warn": 0,
+      "fail": 0,
+      "missing": 0,
+      "duplicates": 0
     },
-    "genre_gap": "lofi/jazz/piano/ambient 정식 곡 0곡 — 현재는 근사 배치(rock ballad→piano, citypop→jazz, boom-bap→lofi)"
-  },
-  "last_build": {
-    "file": "work/music-artist/playlist_out/playlist_60min.mp4",
-    "duration_sec": 3600.0,
-    "video": "1920x1080 30fps h264",
-    "audio": "aac 48k",
-    "lufs": -14.1,
-    "size_mb": 502.1,
-    "silence_ge3s": 0,
-    "decode_errors": 0,
-    "sample": "work/music-artist/playlist_out/playlist_test_sample.mp4"
-  },
-  "quality_scan": {
-    "ok": 6,
-    "warn": 0,
-    "fail": 0,
-    "clipping_samples": 0,
-    "duplicates": 0
-  },
-  "live": {
-    "platform": "youtube",
-    "channel": "@bingryeol",
-    "access_requested_at": "2026-12-03 17:23",
-    "available_at": "2026-12-04 17:23",
-    "sender": "미구축(PC OBS 또는 VPS 필요)"
-  },
-  "cost": {
-    "monthly_fixed_krw": 16500,
-    "streaming_extra_krw": {
-      "pc_obs_electricity": "12000~18000 추정",
-      "vps_hetzner_cx23": 9300
+    "weights_target_pct": {
+      "lofi": 40,
+      "jazz": 30,
+      "piano": 20,
+      "ambient": 10
+    },
+    "weight_check": "ambient 0곡 — 목표 40/30/20/10 중 10% 미충족. 남은 장르에 비례 재분배(실효 44.4/33.3/22.2).",
+    "ep8": {
+      "id": "bingryeol_ep8",
+      "genre": "lofi",
+      "license": "suno_pro",
+      "duration_sec": 245.28,
+      "format": "wav pcm_s16le 44.1kHz/16bit",
+      "lufs": -14.0,
+      "true_peak_db": -1.2,
+      "scan_status": "ok",
+      "path": "work/music-artist/bingryeol_ep8/master_16bit_44k.wav",
+      "note": "원본 무수정(md5 f6e0f06e…). 라이브러리는 심링크 참조."
     }
   },
+  "genres": {
+    "lofi": {
+      "label": "Lo-fi 힙합",
+      "target_pct": 40,
+      "registered": 3,
+      "playable": 3
+    },
+    "jazz": {
+      "label": "카페 재즈",
+      "target_pct": 30,
+      "registered": 1,
+      "playable": 1
+    },
+    "piano": {
+      "label": "피아노",
+      "target_pct": 20,
+      "registered": 3,
+      "playable": 2
+    },
+    "ambient": {
+      "label": "앰비언트",
+      "target_pct": 10,
+      "registered": 0,
+      "playable": 0
+    }
+  },
+  "playlists": {
+    "60min": {
+      "status": "렌더·검증 완료",
+      "file": "work/music-artist/playlist_out/playlist_60min.mp4",
+      "duration_sec": 3600.0,
+      "size_mb": 502.1,
+      "segments": 19,
+      "shares_pct": {
+        "lofi": 42.6,
+        "jazz": 33.1,
+        "piano": 24.3
+      },
+      "min_repeat_gap": 1,
+      "check": "WARN(ambient 0곡·반복간격)",
+      "built_at": "2026-12-03 17:20"
+    },
+    "120min": {
+      "status": "편성만 검증(렌더 없음)",
+      "file": null,
+      "planned_min": 119.58,
+      "segments": 36,
+      "shares_pct": {
+        "lofi": 43.6,
+        "jazz": 32.0,
+        "piano": 24.4
+      },
+      "min_repeat_gap": 1,
+      "check": "WARN(ambient 0곡·반복간격)"
+    },
+    "180min": {
+      "status": "편성만 검증(렌더 없음)",
+      "file": null,
+      "planned_min": 180.0,
+      "segments": 55,
+      "shares_pct": {
+        "lofi": 44.2,
+        "jazz": 33.6,
+        "piano": 22.2
+      },
+      "min_repeat_gap": 1,
+      "check": "WARN(ambient 0곡·반복간격)"
+    }
+  },
+  "youtube": {
+    "upload_test": {
+      "status": "성공(비공개)",
+      "video_id": "URX5ceaX7Ws",
+      "url": "https://youtu.be/URX5ceaX7Ws",
+      "privacy": "비공개",
+      "duration_sec": 77,
+      "resolution": "1920x1080",
+      "audio": "AAC 48kHz",
+      "thumbnail": "업로드 완료",
+      "audience": "아동용 아님",
+      "copyright_check": "발견된 문제 없음(검토 탭) · 소유권 주장 없음",
+      "checked_at": "2026-12-03 17:53",
+      "evidence": [
+        "browser/yt_private_checks_passed_20261203-2026-12-03-175203.png",
+        "browser/yt_private_upload_details_20261203-2026-12-03-175256.png",
+        "browser/yt_private_no_copyright_claims_20261203-2026-12-03-175305.png",
+        "browser/yt_content_list_private_20261203-2026-12-03-175319.png"
+      ],
+      "note": "공개·예약 전환 안 함. 자동 업로드(API)는 미구축 — 스튜디오 수동 업로드로만 실증."
+    },
+    "live": {
+      "status": "12-04 17:23 해금 대기",
+      "verified": false,
+      "access_requested_at": "2026-12-03 17:23",
+      "available_at": "2026-12-04 17:23",
+      "sender": "미구축(PC OBS 또는 VPS 필요)",
+      "evidence": "browser/bingryeol_live_access_20261203-2026-12-03-172332.png"
+    }
+  },
+  "incidents": {
+    "status": "미연결",
+    "monitoring": "미구축(송출 환경 없음)",
+    "history": [],
+    "note": "7·8단계(24시간 송출·장애 복구)는 이 환경에서 실행 불가. 장애/복구 이력 없음 — 임의로 만들지 않음."
+  },
+  "cost": {
+    "monthly_production_krw": 16500,
+    "monthly_streaming_krw": 0,
+    "monthly_total_krw": 16500,
+    "breakdown": {
+      "suno_pro": 16500,
+      "server": 0,
+      "storage": 0
+    },
+    "note": "Suno Pro 월 16,500원(부가세 포함, 갱신 12-30). 서버·유료 스트리밍 미도입."
+  },
   "revenue": {
-    "confirmed_krw": 0,
-    "note": "YPP 미충족 — 구독 7명. 라이브 시청시간은 공개 VOD로 저장된 경우에만 YPP 시청시간에 반영"
-  }
+    "actual_krw": 0,
+    "expected_krw": null,
+    "net_profit_krw": -16500,
+    "note": "YPP 미충족(구독 7명)으로 유튜브 수익 0. RouteNote 정산 전 음원 유통 수익 0. 실제 수익만 표기."
+  },
+  "recent_errors": [
+    {
+      "at": "2026-12-03 17:50",
+      "item": "120분 편성 +2.5분 초과",
+      "status": "해결",
+      "detail": "마지막 곡을 남은 길이에 맞춰 자르도록 수정(30초 미만이면 종료) → 119.58분"
+    },
+    {
+      "at": "2026-12-03 18:00",
+      "item": "ambient 0곡 / jazz 1곡 반복간격 1곡",
+      "status": "미해결(구조적)",
+      "detail": "곡 추가 없이는 40/30/20/10·간격 확보 불가. 곡 라이브러리 확장이 남은 과제."
+    }
+  ],
+  "last_work_at": "2026-12-03 18:05"
 }

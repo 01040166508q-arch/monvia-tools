@@ -800,6 +800,11 @@
   <!-- ============ 음원 ============ -->
   <section class="panel" id="p-music">
     <div class="sec">
+      <h2>📻 24시간 플레이리스트 자동화 <span class="tag">실측</span></h2>
+      <p class="hint">생성기 <code>scripts/build_music_playlist.py</code> · 데이터 <code>dashboard/music.json</code>에서 실시간 로드 · <b>실측/미검증 구분 표기</b></p>
+      <div id="musicLive"><p class="hint">music.json 불러오는 중…</p></div>
+    </div>
+    <div class="sec">
       <h2>🎵 음원 · 유튜브 <span class="tag">12-02</span></h2>
       <p class="hint">빙렬 BINGRYEOL · 야자실 YAJASIL · 지구인</p>
       <div class="links">
@@ -1256,6 +1261,101 @@
     .catch(function(){
       schNote.textContent = '스케줄 데이터를 불러오지 못했습니다. 새로고침하거나 인터넷 연결을 확인해 주세요.';
     });
+
+  /* ---------- 음원·유튜브 24시간 플레이리스트 (music.json) ---------- */
+  (function(){
+    var box = document.getElementById('musicLive');
+    if (!box) return;
+    function esc2(s){
+      return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
+      });
+    }
+    function shareStr(o){
+      if (!o) return '—';
+      return Object.keys(o).map(function(k){ return k + ' ' + o[k] + '%'; }).join(' · ');
+    }
+    function card(k, v, n){
+      return '<div class="card"><div class="k">' + k + '</div><div class="v">' + v +
+             '</div><div class="n">' + n + '</div></div>';
+    }
+    function renderMusic(d){
+      var L = d.library || {}, G = d.genres || {}, P = d.playlists || {}, Y = d.youtube || {};
+      var C = d.cost || {}, R = d.revenue || {}, I = d.incidents || {};
+      var gl = [['lofi','Lo-fi 힙합'],['jazz','카페 재즈'],['piano','피아노'],['ambient','앰비언트']];
+      var gRows = gl.map(function(x){
+        var b = G[x[0]] || {};
+        var miss = (b.playable || 0) === 0;
+        return '<tr><td>' + x[1] + ' <span class="muted">' + x[0] + '</span></td><td>' +
+          (b.target_pct == null ? '—' : b.target_pct + '%') + '</td><td>' +
+          (b.registered == null ? '—' : b.registered) + ' / ' + (b.playable == null ? '—' : b.playable) +
+          '</td><td class="' + (miss ? 'warn' : 'up') + '">' +
+          (miss ? '보유 곡 0 — 목표 미충족' : '정상') + '</td></tr>';
+      }).join('');
+      var pRows = [['60min','1시간'],['120min','2시간'],['180min','3시간']].map(function(x){
+        var p = P[x[0]] || {};
+        var dur = p.duration_sec ? (p.duration_sec / 60).toFixed(2) + '분(실측)' :
+                  (p.planned_min ? p.planned_min + '분(편성)' : '—');
+        return '<tr><td>' + x[1] + '</td><td class="' + (p.file ? 'up' : 'warn') + '">' +
+          esc2(p.status || '—') + '</td><td>' + dur + '</td><td>' + esc2(shareStr(p.shares_pct)) +
+          '</td><td>' + esc2(p.check || '—') + '</td></tr>';
+      }).join('');
+      var U = Y.upload_test || {}, V = Y.live || {};
+      var uLink = U.url ? '<a class="sub" href="' + esc2(U.url) + '" target="_blank" rel="noopener noreferrer">' + esc2(U.video_id || U.url) + '</a>' : '—';
+      var eRows = (d.recent_errors || []).map(function(e){
+        return '<li><b>' + esc2(e.item) + '</b><span class="' + (/해결/.test(e.status) ? 'up' : 'warn') + '">' +
+          esc2(e.at) + ' · ' + esc2(e.status) + '</span><br><span class="muted">' + esc2(e.detail) + '</span></li>';
+      }).join('');
+      box.innerHTML =
+        '<div class="grid">' +
+          card('전체 음원', (L.tracks_registered || 0) + '<small>곡</small>',
+               '편성 가능 ' + (L.tracks_playable || 0) + '곡 · 검사 OK ' + (L.scan ? L.scan.ok : 0) + ' · 중복 ' + (L.scan ? L.scan.duplicates : 0)) +
+          card('음원 길이', (L.playable_minutes == null ? '—' : L.playable_minutes) + '<small>분</small>',
+               '곡 추가 없이 1시간을 채우면 반복 재생됨') +
+          card('플레이리스트', '1<small>편</small>', '60분 렌더 완료 · 2·3시간은 편성만 검증') +
+          card('유튜브 라이브', '<span style="font-size:15px">' + esc2(V.status || '미검증') + '</span>',
+               '송출기 미구축(PC OBS 또는 VPS 필요)') +
+        '</div>' +
+        '<h2 style="margin-top:16px">장르별 음원 <span class="tag">' + esc2(d.data_class || '') + '</span></h2>' +
+        '<table><thead><tr><th>장르</th><th>목표 비중</th><th>등록 / 편성 가능</th><th>상태</th></tr></thead><tbody>' + gRows + '</tbody></table>' +
+        '<p class="hint" style="margin-top:6px">' + esc2(L.weight_check || '') + '</p>' +
+        '<h2 style="margin-top:16px">플레이리스트 현황</h2>' +
+        '<table><thead><tr><th>편성</th><th>상태</th><th>길이</th><th>실제 비중</th><th>검증</th></tr></thead><tbody>' + pRows + '</tbody></table>' +
+        '<h2 style="margin-top:16px">유튜브</h2>' +
+        '<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody>' +
+          '<tr><td>업로드 테스트 <span class="muted">(테스트 데이터)</span></td><td class="up">' + esc2(U.status || '미검증') +
+            ' · ' + esc2(U.privacy || '') + ' · ' + esc2(U.duration_sec ? U.duration_sec + '초' : '') + ' · ' + esc2(U.resolution || '') + '</td></tr>' +
+          '<tr><td>테스트 영상</td><td>' + uLink + '</td></tr>' +
+          '<tr><td>저작권 검사</td><td class="up">' + esc2(U.copyright_check || '미검증') + '</td></tr>' +
+          '<tr><td>썸네일·메타데이터</td><td>' + esc2(U.thumbnail || '미검증') + ' · 아동용 ' + esc2(U.audience || '—') + '</td></tr>' +
+          '<tr><td>라이브 방송 <span class="muted">(실제 데이터)</span></td><td class="warn">' + esc2(V.status || '미검증') +
+            (V.available_at ? ' (' + esc2(V.available_at) + ')' : '') + '</td></tr>' +
+        '</tbody></table>' +
+        '<h2 style="margin-top:16px">장애 · 자동 복구</h2>' +
+        '<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody>' +
+          '<tr><td>모니터링</td><td class="warn">' + esc2(I.status || '미연결') + '</td></tr>' +
+          '<tr><td>복구 이력</td><td>' + ((I.history && I.history.length) ? I.history.length + '건' : '이력 없음(송출 환경 미구축)') + '</td></tr>' +
+        '</tbody></table>' +
+        '<h2 style="margin-top:16px">비용 · 수익</h2>' +
+        '<table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody>' +
+          '<tr><td>월 제작비</td><td>' + Number(C.monthly_production_krw || 0).toLocaleString() + '원</td></tr>' +
+          '<tr><td>월 송출비</td><td>' + Number(C.monthly_streaming_krw || 0).toLocaleString() + '원 <span class="muted">(서버 미도입)</span></td></tr>' +
+          '<tr><td>실제 수익</td><td>' + Number(R.actual_krw || 0).toLocaleString() + '원</td></tr>' +
+          '<tr><td>실제 순이익</td><td class="' + ((R.net_profit_krw || 0) < 0 ? 'warn' : 'up') + '">' + Number(R.net_profit_krw || 0).toLocaleString() + '원</td></tr>' +
+          '<tr><td>예상 수익</td><td>' + (R.expected_krw == null ? '미산정 <span class="muted">(실제 수익과 구분)</span>' : Number(R.expected_krw).toLocaleString() + '원') + '</td></tr>' +
+        '</tbody></table>' +
+        '<p class="hint" style="margin-top:6px">' + esc2(R.note || '') + '</p>' +
+        '<h2 style="margin-top:16px">최근 오류 · 작업 시간</h2>' +
+        '<ul class="list">' + (eRows || '<li>기록 없음</li>') + '</ul>' +
+        '<p class="hint" style="margin-top:6px">기준 ' + esc2(d.updated_at || '') + ' KST · 최근 작업 ' + esc2(d.last_work_at || '') + ' · ' + esc2(d.test_data_policy || '') + '</p>';
+    }
+    fetch('./music.json', {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(renderMusic)
+      .catch(function(){
+        box.innerHTML = '<p class="hint">music.json을 불러오지 못했습니다. 새로고침하거나 인터넷 연결을 확인해 주세요.</p>';
+      });
+  })();
 
   /* ---------- 앱 설치 (PWA) ---------- */
   var installBox = document.getElementById('installBox');

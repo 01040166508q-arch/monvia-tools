@@ -1,12 +1,13 @@
 /* 몬비아 전산 PWA 서비스워커
    범위: /monvia-tools/dashboard/ 안에서만 동작합니다. */
-const CACHE = 'monvia-dashboard-v8';
+const CACHE = 'monvia-dashboard-v9';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './feed.json',
   './schedules.json',
+  './music.json',
   './verify.json',
   './icon-192.png',
   './icon-512.png',
@@ -82,7 +83,7 @@ self.addEventListener('fetch', (event) => {
   }
   // 스케줄·피드·검증 데이터는 항상 최신 우선
   if (url.pathname.endsWith('/schedules.json') || url.pathname.endsWith('/feed.json') ||
-      url.pathname.endsWith('/verify.json')) {
+      url.pathname.endsWith('/music.json') || url.pathname.endsWith('/verify.json')) {
     event.respondWith(networkFirst(req));
     return;
   }
