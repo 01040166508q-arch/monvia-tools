@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 18:05",
+  "updated_at": "2026-12-03 18:10",
   "data_class": "실측",
   "test_data_policy": "실제 실행·측정한 값만 기록. 렌더·업로드하지 않은 항목은 '편성만 검증'·'미검증'으로 구분하고, 예상 수익은 실제 수익으로 표기하지 않는다.",
   "source": {
@@ -121,7 +121,7 @@
       "resolution": "1920x1080",
       "audio": "AAC 48kHz",
       "thumbnail": "업로드 완료",
-      "audience": "아동용 아님",
+      "audience": "아님",
       "copyright_check": "발견된 문제 없음(검토 탭) · 소유권 주장 없음",
       "checked_at": "2026-12-03 17:53",
       "evidence": [
