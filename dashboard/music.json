@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-12-03 17:30",
+  "note": "빙렬 24시간 플레이리스트 자동화 라인 상태. 생성 스크립트: scripts/build_music_playlist.py, 라이브러리: work/music-artist/playlist_library.json",
+  "library": {
+    "tracks_playable": 5,
+    "tracks_total": 6,
+    "excluded_free_plan": 5,
+    "total_audio_minutes": 16.6,
+    "weights": {
+      "lofi": 0.4,
+      "jazz": 0.3,
+      "piano": 0.2,
+      "ambient": 0.1
+    },
+    "genre_gap": "lofi/jazz/piano/ambient 정식 곡 0곡 — 현재는 근사 배치(rock ballad→piano, citypop→jazz, boom-bap→lofi)"
+  },
+  "last_build": {
+    "file": "work/music-artist/playlist_out/playlist_60min.mp4",
+    "duration_sec": 3600.0,
+    "video": "1920x1080 30fps h264",
+    "audio": "aac 48k",
+    "lufs": -14.1,
+    "size_mb": 502.1,
+    "silence_ge3s": 0,
+    "decode_errors": 0,
+    "sample": "work/music-artist/playlist_out/playlist_test_sample.mp4"
+  },
+  "quality_scan": {
+    "ok": 6,
+    "warn": 0,
+    "fail": 0,
+    "clipping_samples": 0,
+    "duplicates": 0
+  },
+  "live": {
+    "platform": "youtube",
+    "channel": "@bingryeol",
+    "access_requested_at": "2026-12-03 17:23",
+    "available_at": "2026-12-04 17:23",
+    "sender": "미구축(PC OBS 또는 VPS 필요)"
+  },
+  "cost": {
+    "monthly_fixed_krw": 16500,
+    "streaming_extra_krw": {
+      "pc_obs_electricity": "12000~18000 추정",
+      "vps_hetzner_cx23": 9300
+    }
+  },
+  "revenue": {
+    "confirmed_krw": 0,
+    "note": "YPP 미충족 — 구독 7명. 라이브 시청시간은 공개 VOD로 저장된 경우에만 YPP 시청시간에 반영"
+  }
+}
