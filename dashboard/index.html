@@ -1313,8 +1313,8 @@
           card('음원 길이', (L.playable_minutes == null ? '—' : L.playable_minutes) + '<small>분</small>',
                '곡 추가 없이 1시간을 채우면 반복 재생됨') +
           card('플레이리스트', '1<small>편</small>', '60분 렌더 완료 · 2·3시간은 편성만 검증') +
-          card('유튜브 라이브', '<span style="font-size:13px">' + esc2(V.status || '미검증') + '</span>',
-               '송출기 미구축(PC OBS 또는 VPS 필요)') +
+          card('유튜브 라이브', '<span style="font-size:14px">' + esc2((V.status || '미검증').replace(' 해금 대기', '')) + '</span>',
+               ((V.status || '').indexOf('해금 대기') >= 0 ? '해금 대기 · ' : '') + '송출기 미구축(PC OBS/VPS)') +
         '</div>' +
         '<h2 style="margin-top:16px">장르별 음원 <span class="tag">' + esc2(d.data_class || '') + '</span></h2>' +
         '<table><thead><tr><th>장르</th><th>목표 비중</th><th>등록 / 편성 가능</th><th>상태</th></tr></thead><tbody>' + gRows + '</tbody></table>' +
