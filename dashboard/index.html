@@ -208,6 +208,23 @@
   td a.sub::after{content:"↗";font-size:9px;margin-left:4px;opacity:.6;color:var(--dim2)}
   td a.sub:hover{color:var(--mint);border-bottom-color:var(--mint)}
   td a.sub:hover::after{color:var(--mint);opacity:1}
+  /* 최상단 📦 당근 앵글 주문서 바로가기 */
+  a.quickorder{display:flex;align-items:center;gap:12px;margin:12px 0 2px;padding:14px 15px;
+    border-radius:16px;text-decoration:none;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(100deg,#f2600c 0%,#ff7a1f 48%,#ffab2e 100%);
+    border:1px solid #ffb26b;box-shadow:0 8px 24px rgba(255,111,15,.26)}
+  a.quickorder::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(100deg,rgba(255,255,255,.2),rgba(255,255,255,0) 46%)}
+  a.quickorder .qo-ic{font-size:26px;line-height:1;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28))}
+  a.quickorder .qo-tx{flex:1;min-width:0}
+  a.quickorder .qo-t{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+  a.quickorder .qo-d{display:block;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.94);
+    margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  a.quickorder .qo-go{flex-shrink:0;font-size:12px;font-weight:900;background:rgba(0,0,0,.24);
+    border-radius:99px;padding:7px 11px;white-space:nowrap}
+  a.quickorder:active{transform:translateY(1px)}
+  @media (max-width:400px){a.quickorder .qo-t{font-size:14.5px}a.quickorder .qo-go{display:none}}
   /* 채널 바로가기 — 옆으로 밀어 보는 가로 목록 */
   .railwrap{position:relative;margin:0 -14px}
   .railwrap::after{content:"";position:absolute;top:0;right:0;bottom:6px;width:38px;pointer-events:none;
@@ -287,6 +304,16 @@
 </head>
 <body>
 <div class="wrap">
+
+  <!-- 📦 당근 앵글 주문서 바로가기 (최상단) -->
+  <a class="quickorder" href="https://script.google.com/macros/s/AKfycby35l-lvSbun4nYM_GrqqezPK84zUNqp5VSm4Wgn-ZpqnGhjbQY6c2UNtyRoaj7U9WK9Q/exec" target="_blank" rel="noopener" aria-label="당근 앵글 주문서 (좋아서사요) 새 창에서 열기">
+    <span class="qo-ic" aria-hidden="true">📦</span>
+    <span class="qo-tx">
+      <b class="qo-t">당근 앵글 주문서 (좋아서사요)</b>
+      <span class="qo-d">당근 중고거래 앵글 주문서 · 새 창에서 열기</span>
+    </span>
+    <span class="qo-go">주문서 열기 ↗</span>
+  </a>
 
   <header>
     <div class="brand">
