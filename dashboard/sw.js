@@ -1,6 +1,6 @@
 /* 몬비아 전산 PWA 서비스워커
    범위: /monvia-tools/dashboard/ 안에서만 동작합니다. */
-const CACHE = 'monvia-dashboard-v12';
+const CACHE = 'monvia-dashboard-v13';
 const SHELL = [
   './',
   './index.html',
