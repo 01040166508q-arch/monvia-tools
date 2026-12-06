@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-06T19:31:34+09:00",
+ "generated_at": "2026-12-06T22:36:28+09:00",
  "window_days": 7,
- "ledger_total": 13,
- "window_total": 13,
+ "ledger_total": 15,
+ "window_total": 15,
  "counts": {
   "verified_complete": 9,
-  "partial": 3,
+  "partial": 5,
   "blocked": 1,
   "failed": 0
  },
- "verified_rate": 0.692,
- "open_count": 4,
+ "verified_rate": 0.6,
+ "open_count": 6,
  "open_items": [
   {
    "schedule_id": "💬-애터미-카페-카톡-상담-응대",
@@ -35,6 +35,18 @@
    "run_at": "2026-12-06T02:36:46+09:00",
    "outcome": "partial",
    "note": "Marine Göz Bandı E00464 릴스 17.78s(02:19, AI라벨 OFF)+스레드 글(02:21, Cilt Bakımı)+현지 답글 4건. 인스타 DM 신규 문의 0. 미완: Blogger(구글 세션 만료·볼트 비밀번호 없음 auth_expired), WhatsApp 채널(QR auth_expired), threads @yolo_beom_ 복구 불가(비밀번호 없음) → koreli_partner_tr로 유지"
+  },
+  {
+   "schedule_id": "💬-애터미-카페-카톡-상담-응대",
+   "run_at": "2026-12-06T21:36:28+09:00",
+   "outcome": "partial",
+   "note": "신규 고객 문의 0건·응대 0건. 미확인: 카톡 1:1(관리자 추가 인증 12회 연속)·WhatsApp Web QR 세션 해제 2일째"
+  },
+  {
+   "schedule_id": "📊-일일-통합-사업-점검-정산",
+   "run_at": "2026-12-06T22:36:27+09:00",
+   "outcome": "partial",
+   "note": "게시 9건(유튜브3·클립2·인스타2·스레드1·Blogger1)·공모전 2건 제출·래피드 전자책 8종·설문 2,849P·보물찾기 17건·미니앱 2개. 신규 주문 0건·정산 완료 0원·비용 6,900원·순이익 -6,900원. 미확인: 유튜브/스레드/인스타 지표, 크몽·당근 문의(브라우저 미사용)"
   }
  ],
  "last_by_schedule": {
@@ -74,12 +86,19 @@
    "note": "에넥스 누룽지 압력밥솥 1.9L · 79,900원 무료배송 · 소식+[가격] 판매중 확인"
   },
   "💬-애터미-카페-카톡-상담-응대": {
-   "run_at": "2026-12-05T21:37:39+09:00",
+   "run_at": "2026-12-06T21:36:28+09:00",
    "outcome": "partial",
-   "evidence_url_or_id": "Gmail/카페/Blogger/인스타/스레드 신규0건 확인; 카톡(관리자인증) 및 WhatsApp(세션해제) 미확인",
+   "evidence_url_or_id": "gog gmail(forms/blogger 알림 0) · cafe.naver.com/smartatomylife 글6/댓글0(/4,/6 직접 확인)·카페채팅 참여중 0 · korelipartnertr.blogspot.com feeds/comments totalResults 0 · instagram @koreli_partner_tr DM3(기존)·요청2(기존)·새 댓글 0 · threads Dgkzem1kcc2 답글 0",
    "error_count": 0,
-   "note": "12-05 21:35 점검: 확인 5채널 신규 0건, WhatsApp Web 세션 끊김 + 카톡 추가인증 대기"
+   "note": "신규 고객 문의 0건·응대 0건. 미확인: 카톡 1:1(관리자 추가 인증 12회 연속)·WhatsApp Web QR 세션 해제 2일째"
+  },
+  "📊-일일-통합-사업-점검-정산": {
+   "run_at": "2026-12-06T22:36:27+09:00",
+   "outcome": "partial",
+   "evidence_url_or_id": "docs/daily-business-ledger.md §2026-12-06 · gog gmail 24h 9건/Google Play 영수증 GPA.3329-7094-4950-09791 · naver-mail INBOX·청구·결제·네이버쇼핑·쿠팡·세금계산서 12-05 이후 0건 · dashboard feed.json 12-06 19:30",
+   "error_count": 3,
+   "note": "게시 9건(유튜브3·클립2·인스타2·스레드1·Blogger1)·공모전 2건 제출·래피드 전자책 8종·설문 2,849P·보물찾기 17건·미니앱 2개. 신규 주문 0건·정산 완료 0원·비용 6,900원·순이익 -6,900원. 미확인: 유튜브/스레드/인스타 지표, 크몽·당근 문의(브라우저 미사용)"
   }
  },
- "gate_schedules": 12
+ "gate_schedules": 15
 }
