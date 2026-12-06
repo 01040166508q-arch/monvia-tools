@@ -292,10 +292,10 @@
     <div class="brand">
       <span class="dot"></span>MONVIA · 사업 운영 현황
       <span class="live"><i></i>LIVE</span>
-      <span class="stamp" style="font-size:10.5px;color:#6b7c93">12-03 07:30 갱신</span>
+      <span class="stamp" style="font-size:10.5px;color:#6b7c93">12-06 19:30 갱신</span>
     </div>
     <h1>몬비아 사업 <b>전산 대시보드</b></h1>
-    <div class="sub">기준일 2026-12-03 (목) · 채널 수치는 12-02 21:52~21:53 실측 · 고객 개인정보 미포함</div>
+    <div class="sub">기준일 2026-12-06 (일) · 스케줄·검증은 19:31 재생성 · 매출은 12-02 실측 + 12-06 확인 · 고객 개인정보 미포함</div>
     <div class="sub" style="margin-top:4px">채널 이름이나 <b style="color:#9fd9c0">🔗 칩</b>을 누르면 해당 사이트가 새 탭으로 열립니다</div>
 
     <!-- 신규 주문 발생 배너 (주문접수·배송준비가 있을 때만 깜빡임) -->
@@ -343,7 +343,7 @@
     <div class="card">
       <div class="k">쿠팡 확정 매출</div>
       <div class="v">1,211<small>원</small></div>
-      <div class="n">11월 리포트 확정 · 입금 데이터 미확인</div>
+      <div class="n">11월 리포트 확정 · <b>12월 0원</b> · 입금 데이터 미확인</div>
     </div>
     <div class="card">
       <div class="k">기록된 현금지출</div>
@@ -765,7 +765,7 @@
         <div class="card"><div class="k">발행 글</div><div class="v">14<small>편</small></div><div class="n">15화까지 (12화 결번)</div></div>
         <div class="card"><div class="k">메이트 인용</div><div class="v">665<small>회</small></div><div class="n">직전 622 → +43</div></div>
         <div class="card"><div class="k">쇼핑커넥트 전환</div><div class="v">1<small>건</small></div><div class="n">13화 갓김치 3.7만 원</div></div>
-        <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">11월 확정 · 입금 데이터 미확인</div></div>
+        <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">11월 확정 · 12월 0원 · 입금 미확인</div></div>
       </div>
     </div>
 
@@ -791,7 +791,7 @@
         <li><b><a class="sub" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a></b><span>상품 72 · 컬렉션 4 · <i class="unk">클릭·판매 데이터 미확인</i></span></li>
         <li><b>쇼핑 커넥트</b><span class="up">1건 전환 · 37,000원 · 예상 3,000원</span></li>
         <li><b>애드포스트</b><span class="warn">가입·미디어 검수 신청 완료 → 심사 중</span></li>
-        <li><b>쿠팡 파트너스</b><span>1,211원 확정 (11월·입금 미확인)</span></li>
+        <li><b>쿠팡 파트너스</b><span>누적 1,211원 확정 (11월·입금 미확인) · 12월 0원</span></li>
         <li><b>네이버 클립</b><span>15화 클립 공개 업로드 완료</span></li>
       </ul>
     </div>
@@ -959,7 +959,7 @@
   </section>
 
   <div class="note">
-    <b>데이터 기준</b> · 채널 수치는 2026-12-02 21:52~21:53 KST 실측(스마트스토어센터·당근 판매자센터·당근 광고관리) 및 같은 날 작업 보고. 스케줄·검증 집계(`schedules.json`·`verify.json`)는 2026-12-03 07:15 `gen-schedules.py` 로 재생성했습니다. 각 항목의 측정일은 섹션 제목에 표기.<br>
+    <b>데이터 기준</b> · 매출·주문 수치는 2026-12-02 21:52~21:53 KST 실측(스마트스토어센터·당근 판매자센터·당근 광고관리)에 2026-12-06 19:30 확인분(쿠팡 파트너스 12월 0원·누적 1,211원, 정산 입금 일정)을 반영했습니다. 스케줄·검증 집계(`schedules.json`·`verify.json`)는 2026-12-06 19:31 `gen-schedules.py` 로 재생성했습니다. 각 항목의 측정일은 섹션 제목에 표기.<br>
     <b>알림 피드 작동 방식</b> · 이 페이지는 정적 페이지라 채널들을 실시간으로 직접 조회하지 않습니다. 빨간 LIVE 뱃지는 <b>감시가 돌고 있다는 표시</b>이고, 항목마다 마지막 확인 시각을 적었습니다. 실제 실시간 감시는 두 갈래입니다 — ① 스마트스토어 센터 <b>모바일 SMS + 앱 푸시</b>(12-02 켬 · 주문은 10분 간격 취합, 21~09시는 에티켓 모드로 SMS만 쉼) ② <b>채널별 신규 주문 실시간 감시</b> 스케줄(30분 간격, 네이버 메일에서 스마트스토어·크몽 주문 메일을 0크레딧으로 확인, 새 주문이 있을 때만 알림).<br>
     <b>표기 원칙 (V5.1)</b> · ① <b>예상 ≠ 확정</b>: 구매확정·정산 전 금액은 “예상”으로만 적고 정산 완료에 넣지 않습니다(현재 정산 완료 0원). ② <b>측정하지 않은 값은 0이 아니라 “데이터 미확인”</b>으로 적습니다. ③ 매출은 주문·결제·확정·정산을 구분해 씁니다. ④ 목표는 <b>1차 30일 858,800원 / V5.0 5,000,000원(90일 로드맵) / 확장 10,000,000원</b> 세 단계로 통일했습니다.<br>
     <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소, 사업자등록번호, 계좌번호를 넣지 않습니다. 주문번호는 본인 주문 식별용 스토어 번호만 쓰고, 택배 송장번호는 가운데 자리를 가려 표기합니다(조회 불가). 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>

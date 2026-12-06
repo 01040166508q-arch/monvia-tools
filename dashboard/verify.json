@@ -1,17 +1,85 @@
 {
- "generated_at": "2026-12-03T07:15:58+09:00",
+ "generated_at": "2026-12-06T19:31:34+09:00",
  "window_days": 7,
- "ledger_total": 0,
- "window_total": 0,
+ "ledger_total": 13,
+ "window_total": 13,
  "counts": {
-  "verified_complete": 0,
-  "partial": 0,
-  "blocked": 0,
+  "verified_complete": 9,
+  "partial": 3,
+  "blocked": 1,
   "failed": 0
  },
- "verified_rate": null,
- "open_count": 0,
- "open_items": [],
- "last_by_schedule": {},
- "gate_schedules": 9
+ "verified_rate": 0.692,
+ "open_count": 4,
+ "open_items": [
+  {
+   "schedule_id": "💬-애터미-카페-카톡-상담-응대",
+   "run_at": "2026-12-04T21:37:00+09:00",
+   "outcome": "blocked",
+   "note": "신규 고객 문의 0건·응대 0건 · 카톡 10회 연속 미확인(이메일 인증 옵션 없음 확인) · 카페 채팅 캡차로 미확인 · Gmail needs_reauth로 메일 알림 미확인"
+  },
+  {
+   "schedule_id": "my-day-preparation",
+   "run_at": "2026-12-05T05:42:08+09:00",
+   "outcome": "partial",
+   "note": "토요일 아침 브리핑 완료, 기기캘린더만 앱 미연결로 미확인"
+  },
+  {
+   "schedule_id": "💬-애터미-카페-카톡-상담-응대",
+   "run_at": "2026-12-05T21:37:39+09:00",
+   "outcome": "partial",
+   "note": "12-05 21:35 점검: 확인 5채널 신규 0건, WhatsApp Web 세션 끊김 + 카톡 추가인증 대기"
+  },
+  {
+   "schedule_id": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
+   "run_at": "2026-12-06T02:36:46+09:00",
+   "outcome": "partial",
+   "note": "Marine Göz Bandı E00464 릴스 17.78s(02:19, AI라벨 OFF)+스레드 글(02:21, Cilt Bakımı)+현지 답글 4건. 인스타 DM 신규 문의 0. 미완: Blogger(구글 세션 만료·볼트 비밀번호 없음 auth_expired), WhatsApp 채널(QR auth_expired), threads @yolo_beom_ 복구 불가(비밀번호 없음) → koreli_partner_tr로 유지"
+  }
+ ],
+ "last_by_schedule": {
+  "📝-네이버-블로그-쇼핑커넥트-정기-포스팅": {
+   "run_at": "2026-12-04T11:28:52+09:00",
+   "outcome": "verified_complete",
+   "evidence_url_or_id": "실업급여 신청 방법, 퇴직 후 12개월 안에 확인할 3가지 (임시저장 1개·2026.12.04 11:25)",
+   "error_count": 0,
+   "note": "17화 실업급여 정보글 임시저장 확인 · 태그5·이미지3·내부링크2·대표이미지 확인 · 이웃 댓글 3건"
+  },
+  "🥬-김치총각-정기-소식-발행": {
+   "run_at": "2026-12-05T15:10:08+09:00",
+   "outcome": "verified_complete",
+   "evidence_url_or_id": "6b13aa9ec9ad3ea5b53fb369",
+   "error_count": 0,
+   "note": "고들빼기 2kg·고들빼기 좋아하세요? 여수농협 25,900원·쿠폰형·조회0/채팅0"
+  },
+  "🇹🇷-애터미-인스타-스레드-정기-포스팅": {
+   "run_at": "2026-12-06T08:12:00+09:00",
+   "outcome": "verified_complete",
+   "evidence_url_or_id": "https://korelipartnertr.blogspot.com/2026/12/marine-goz-band-yorumu-60-adet-20-30.html",
+   "error_count": 0,
+   "note": "12-06 08:05~08:12 Blogger E00464 마무리: 볼트 google.com 비밀번호로 로그인 복구 후 글 발행(제목 46자·검색설명 136자·라벨 4개). 주입본 FNV 해시 34646eb3 원본 일치·U+FFFD 0. 라이브 검증: 공식사진 3장·링크 6종+내부링크 1·H2 6/H3 4·Tanıtım 고지·meta description 반영. 남은 것: WhatsApp 채널 공유(QR 세션 만료, 미접촉)"
+  },
+  "my-day-preparation": {
+   "run_at": "2026-12-06T05:40:43+09:00",
+   "outcome": "verified_complete",
+   "evidence_url_or_id": "Gmail 5건·Naver 2건·Calendar(12/06~13 0건)·Drive 0건·GitHub 0건·여수날씨(비99%, 14~19℃, 대기질좋음) 실측",
+   "error_count": 0,
+   "note": "12/06 아침 브리핑 완료(레진 유출·신복위 12회차·새벽 애터미 릴스/스레드 완료 및 Blogger 구글 로그인 대기 안내)"
+  },
+  "daangn-post-timed-deal": {
+   "run_at": "2026-12-04T19:42:01+09:00",
+   "outcome": "verified_complete",
+   "evidence_url_or_id": "6b129898659b48c3264645a7",
+   "error_count": 0,
+   "note": "에넥스 누룽지 압력밥솥 1.9L · 79,900원 무료배송 · 소식+[가격] 판매중 확인"
+  },
+  "💬-애터미-카페-카톡-상담-응대": {
+   "run_at": "2026-12-05T21:37:39+09:00",
+   "outcome": "partial",
+   "evidence_url_or_id": "Gmail/카페/Blogger/인스타/스레드 신규0건 확인; 카톡(관리자인증) 및 WhatsApp(세션해제) 미확인",
+   "error_count": 0,
+   "note": "12-05 21:35 점검: 확인 5채널 신규 0건, WhatsApp Web 세션 끊김 + 카톡 추가인증 대기"
+  }
+ },
+ "gate_schedules": 12
 }

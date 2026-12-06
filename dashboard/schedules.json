@@ -1,68 +1,46 @@
 {
- "generated_at": "2026-12-03 07:15",
+ "generated_at": "2026-12-06 19:31",
  "counts": {
-  "total": 96,
-  "active": 34,
-  "recurring": 9,
-  "once": 25,
-  "paused": 62,
+  "total": 110,
+  "active": 41,
+  "recurring": 12,
+  "once": 29,
+  "paused": 69,
   "done": 0,
-  "verified_gate": 9
+  "verified_gate": 12
  },
  "verify": {
   "window_days": 7,
-  "window_total": 0,
+  "window_total": 13,
   "counts": {
-   "verified_complete": 0,
-   "partial": 0,
-   "blocked": 0,
+   "verified_complete": 9,
+   "partial": 3,
+   "blocked": 1,
    "failed": 0
   },
-  "verified_rate": null,
-  "open_count": 0
+  "verified_rate": 0.692,
+  "open_count": 4
  },
  "items": [
-  {
-   "folder": "🔔-채널별-신규주문-실시간-감시",
-   "title": "🔔 채널별 신규 주문 실시간 감시",
-   "status": "recurring",
-   "repeat": "30분 간격",
-   "next": "12-03 07:11",
-   "last_run": "12-03 07:11",
-   "runs": 1,
-   "error_runs": 0,
-   "verify": null
-  },
   {
    "folder": "🥬-김치-공장-회신-감시",
    "title": "🥬 김치 공장 6곳 회신 감시",
    "status": "recurring",
    "repeat": "1시간 간격",
-   "next": "12-03 07:41",
-   "last_run": "12-03 06:41",
+   "next": "12-06 19:46",
+   "last_run": "12-06 18:46",
    "runs": 10,
    "error_runs": 0,
    "verify": null
   },
   {
-   "folder": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
-   "title": "📝 네이버 블로그·쇼핑 커넥트 정기 포스팅",
+   "folder": "🔔-채널별-신규주문-실시간-감시",
+   "title": "🔔 채널별 신규 주문 실시간 감시",
    "status": "recurring",
-   "repeat": "평일 월~금 11:00",
-   "next": "12-03 11:04",
-   "last_run": "12-02 11:04",
-   "runs": 13,
-   "error_runs": 0,
-   "verify": null
-  },
-  {
-   "folder": "🥬-김치총각-정기-소식-발행",
-   "title": "🥬 김치총각 정기 소식·쿠폰 발행",
-   "status": "recurring",
-   "repeat": "주 3회 · 화·목·토 15:00",
-   "next": "12-03 15:04",
-   "last_run": "12-01 15:01",
-   "runs": 5,
+   "repeat": "30분 간격",
+   "next": "12-06 19:52",
+   "last_run": "12-06 19:22",
+   "runs": 1,
    "error_runs": 0,
    "verify": null
   },
@@ -71,44 +49,16 @@
    "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
    "status": "recurring",
    "repeat": "매일 21:30",
-   "next": "12-03 21:34",
-   "last_run": "12-02 21:34",
-   "runs": 11,
+   "next": "12-06 21:33",
+   "last_run": "12-05 21:35",
+   "runs": 13,
    "error_runs": 0,
-   "verify": null
-  },
-  {
-   "folder": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
-   "title": "🇹🇷 애터미 인스타·스레드 정기 포스팅",
-   "status": "recurring",
-   "repeat": "주 3회 · 수·금·일 02:00",
-   "next": "12-04 02:02",
-   "last_run": "12-02 02:04",
-   "runs": 5,
-   "error_runs": 0,
-   "verify": null
-  },
-  {
-   "folder": "my-day-preparation",
-   "title": "☀️ 아침 브리핑",
-   "status": "recurring",
-   "repeat": "매일 05:37",
-   "next": "12-04 05:37",
-   "last_run": "12-03 05:37",
-   "runs": 31,
-   "error_runs": 0,
-   "verify": null
-  },
-  {
-   "folder": "daangn-post-timed-deal",
-   "title": "🥕 당근 몬비아몰 시즌 특가 순차 등록",
-   "status": "recurring",
-   "repeat": "주 1회 · 금 19:30",
-   "next": "12-04 19:32",
-   "last_run": "11-27 19:35",
-   "runs": 52,
-   "error_runs": 0,
-   "verify": null
+   "verify": {
+    "outcome": "partial",
+    "at": "12-05 21:37",
+    "note": "12-05 21:35 점검: 확인 5채널 신규 0건, WhatsApp Web 세션 끊김 + 카톡 추가인증 대기",
+    "evidence": "Gmail/카페/Blogger/인스타/스레드 신규0건 확인; 카톡(관리자인증) 및 WhatsApp(세션해제) 미확인"
+   }
   },
   {
    "folder": "📊-일일-통합-사업-점검-정산",
@@ -122,46 +72,137 @@
    "verify": null
   },
   {
-   "folder": "🎁-케넨-피클후기-당첨-재확인",
-   "title": "🎁 케넨 피클 후기 이벤트 당첨 재확인",
-   "status": "once",
-   "repeat": "1회 · 12-03 12:00",
-   "next": "12-03 12:04",
-   "last_run": "12-02 18:04",
-   "runs": 2,
+   "folder": "my-day-preparation",
+   "title": "☀️ 아침 브리핑",
+   "status": "recurring",
+   "repeat": "매일 05:37",
+   "next": "12-07 05:37",
+   "last_run": "12-06 05:37",
+   "runs": 35,
    "error_runs": 0,
-   "verify": null
+   "verify": {
+    "outcome": "verified_complete",
+    "at": "12-06 05:40",
+    "note": "12/06 아침 브리핑 완료(레진 유출·신복위 12회차·새벽 애터미 릴스/스레드 완료 및 Blogger 구글 로그인 대기 안내)",
+    "evidence": "Gmail 5건·Naver 2건·Calendar(12/06~13 0건)·Drive 0건·GitHub 0건·여수날씨(비99%, 14~19℃, 대기질좋음) 실측"
+   }
   },
   {
-   "folder": "🔥-귀뚜라미-ai-숏폼-발표-확인",
-   "title": "🔥 귀뚜라미 AI 숏폼 발표 확인",
-   "status": "once",
-   "repeat": "1회 · 12-04 10:00",
-   "next": "12-04 10:00",
+   "folder": "🎬-지구인-2d-만화-쇼핑쇼츠-정기-제작",
+   "title": "🎬 지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드",
+   "status": "recurring",
+   "repeat": "주 3회 · 월·수·금 10:00",
+   "next": "12-07 10:04",
    "last_run": null,
    "runs": 0,
    "error_runs": 0,
    "verify": null
   },
   {
-   "folder": "💬-판판셀러-문의-답변-확인",
-   "title": "💬 판판셀러 문의 답변 확인",
-   "status": "once",
-   "repeat": "1회 · 12-04 10:00",
-   "next": "12-04 10:02",
+   "folder": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
+   "title": "📝 네이버 블로그·쇼핑 커넥트 정기 포스팅",
+   "status": "recurring",
+   "repeat": "평일 월~금 11:00",
+   "next": "12-07 11:04",
+   "last_run": "12-04 11:02",
+   "runs": 15,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "verified_complete",
+    "at": "12-04 11:28",
+    "note": "17화 실업급여 정보글 임시저장 확인 · 태그5·이미지3·내부링크2·대표이미지 확인 · 이웃 댓글 3건",
+    "evidence": "실업급여 신청 방법, 퇴직 후 12개월 안에 확인할 3가지 (임시저장 1개·2026.12.04 11:25)"
+   }
+  },
+  {
+   "folder": "🎵-빙렬-주간-발매-루틴",
+   "title": "🎵 빙렬 주간 발매 루틴",
+   "status": "recurring",
+   "repeat": "주 1회 · 화 10:00",
+   "next": "12-08 10:02",
    "last_run": null,
    "runs": 0,
    "error_runs": 0,
    "verify": null
   },
   {
-   "folder": "📦-구글포토-takeout-pc-다운로드-리마인드",
-   "title": "📦 구글 포토 Takeout PC 다운로드 리마인드",
-   "status": "once",
-   "repeat": "1회 · 12-04 12:15 / 1회 · 12-04 18:10",
-   "next": "12-04 12:15",
+   "folder": "🥬-김치총각-정기-소식-발행",
+   "title": "🥬 김치총각 정기 소식·쿠폰 발행",
+   "status": "recurring",
+   "repeat": "주 3회 · 화·목·토 15:00",
+   "next": "12-08 15:02",
+   "last_run": "12-05 15:05",
+   "runs": 7,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "verified_complete",
+    "at": "12-05 15:10",
+    "note": "고들빼기 2kg·고들빼기 좋아하세요? 여수농협 25,900원·쿠폰형·조회0/채팅0",
+    "evidence": "6b13aa9ec9ad3ea5b53fb369"
+   }
+  },
+  {
+   "folder": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
+   "title": "🇹🇷 애터미 인스타·스레드 정기 포스팅",
+   "status": "recurring",
+   "repeat": "주 3회 · 수·금·일 02:00",
+   "next": "12-09 02:04",
+   "last_run": "12-06 02:03",
+   "runs": 7,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "verified_complete",
+    "at": "12-06 08:12",
+    "note": "12-06 08:05~08:12 Blogger E00464 마무리: 볼트 google.com 비밀번호로 로그인 복구 후 글 발행(제목 46자·검색설명 136자·라벨 4개). 주입본 FNV 해시 34646eb3 원본 일치·U+FFFD 0. 라이브 검증: 공식사진 3장·링크 6종+내부링크 1·H2 6/H3 4·Tanıtım 고지·meta description 반영. 남은 것: WhatsApp 채널 공유(QR 세션 만료, 미접촉)",
+    "evidence": "https://korelipartnertr.blogspot.com/2026/12/marine-goz-band-yorumu-60-adet-20-30.html"
+   }
+  },
+  {
+   "folder": "daangn-post-timed-deal",
+   "title": "🥕 당근 몬비아몰 시즌 특가 순차 등록",
+   "status": "recurring",
+   "repeat": "주 1회 · 금 19:30",
+   "next": "12-11 19:32",
+   "last_run": "12-04 19:32",
+   "runs": 53,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "verified_complete",
+    "at": "12-04 19:42",
+    "note": "에넥스 누룽지 압력밥솥 1.9L · 79,900원 무료배송 · 소식+[가격] 판매중 확인",
+    "evidence": "6b129898659b48c3264645a7"
+   }
+  },
+  {
+   "folder": "🌍-유통-정산-월간-점검",
+   "title": "🌍 유통·정산 월간 점검",
+   "status": "recurring",
+   "repeat": "monthly",
+   "next": "2027-01-01 10:05",
    "last_run": null,
    "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🎬-하나씩-실제-모션-업그레이드-2차",
+   "title": "🎬 하나씩 실제 모션 업그레이드 2차",
+   "status": "once",
+   "repeat": "1회 · 12-07 08:00",
+   "next": "12-07 08:04",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🏦-토스뱅크-회신-확인",
+   "title": "🏦 토스뱅크·KB국민은행 압류해제 회신 체크",
+   "status": "once",
+   "repeat": "1회 · 12-07 10:00",
+   "next": "12-07 10:00",
+   "last_run": "12-04 10:00",
+   "runs": 1,
    "error_runs": 0,
    "verify": null
   },
@@ -171,6 +212,17 @@
    "status": "once",
    "repeat": "1회 · 12-07 10:00",
    "next": "12-07 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🏆-알짜-챔피언-회신-확인",
+   "title": "🏆 알짜 챔피언 회신 확인",
+   "status": "once",
+   "repeat": "1회 · 12-08 10:00",
+   "next": "12-08 10:00",
    "last_run": null,
    "runs": 0,
    "error_runs": 0,
@@ -265,6 +317,17 @@
    "verify": null
   },
   {
+   "folder": "🔖-경찰청-인권-슬로건-발표-확인",
+   "title": "🔖 경찰청 인권 슬로건 발표 확인",
+   "status": "once",
+   "repeat": "1회 · 12-18 10:00",
+   "next": "12-18 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
    "folder": "🎨-밀양아리랑대축제-발표-확인",
    "title": "🎨 밀양아리랑대축제 AI 포스터 발표 확인",
    "status": "once",
@@ -276,11 +339,44 @@
    "verify": null
   },
   {
+   "folder": "🏷️-호남-반도체-명칭-발표-확인",
+   "title": "🏷️ 호남 반도체 명칭 발표 확인",
+   "status": "once",
+   "repeat": "1회 · 12-18 10:00",
+   "next": "12-18 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🎄-경상북도-ai캐롤-발표-확인",
+   "title": "🎄 경상북도 AI 캐롤송 발표 확인",
+   "status": "once",
+   "repeat": "1회 · 12-21 10:00",
+   "next": "12-21 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
    "folder": "🏆-여수-2040-발표-확인",
    "title": "🏆 2040 여수 혁신제안 발표 확인",
    "status": "once",
    "repeat": "1회 · 12-21 10:00",
    "next": "12-21 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🌱-한전kps-환경사랑-발표-확인",
+   "title": "🌱 한전KPS 환경사랑 공모전 발표 확인",
+   "status": "once",
+   "repeat": "1회 · 12-24 10:00",
+   "next": "12-24 10:04",
    "last_run": null,
    "runs": 0,
    "error_runs": 0,
@@ -314,6 +410,17 @@
    "status": "once",
    "repeat": "1회 · 12-28 10:00",
    "next": "12-28 10:00",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🎤-야자실-4집-wav-리필-착수",
+   "title": "🎤 야자실 4집 WAV 리필 착수",
+   "status": "once",
+   "repeat": "1회 · 12-30 10:00",
+   "next": "12-30 10:05",
    "last_run": null,
    "runs": 0,
    "error_runs": 0,
@@ -399,13 +506,24 @@
  ],
  "archive": [
   {
+   "folder": "⏰-6시20분-추가-모닝콜",
+   "title": "⏰ 6시 20분 추가 모닝콜",
+   "status": "paused",
+   "repeat": "1회 · 12-04 06:20",
+   "next": null,
+   "last_run": "12-04 06:20",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
    "folder": "⏰-출근-모닝콜-알람",
    "title": "⏰ 출근 모닝콜 알람",
    "status": "paused",
-   "repeat": "1회 · 11-27 06:10",
+   "repeat": "1회 · 12-04 06:50",
    "next": null,
-   "last_run": "11-27 06:10",
-   "runs": 1,
+   "last_run": "12-04 06:50",
+   "runs": 3,
    "error_runs": 0,
    "verify": null
   },
@@ -494,6 +612,17 @@
    "next": null,
    "last_run": "11-17 09:00",
    "runs": 2,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🎁-케넨-피클후기-당첨-재확인",
+   "title": "🎁 케넨 피클 후기 이벤트 당첨 재확인",
+   "status": "paused",
+   "repeat": "1회 · 12-05 12:00",
+   "next": null,
+   "last_run": "12-05 12:05",
+   "runs": 5,
    "error_runs": 0,
    "verify": null
   },
@@ -641,6 +770,17 @@
    "verify": null
   },
   {
+   "folder": "🎬-하나씩-실제모션-업그레이드",
+   "title": "🎬 하나씩 실제 모션 업그레이드",
+   "status": "paused",
+   "repeat": "1회 · 12-06 08:00",
+   "next": null,
+   "last_run": "12-06 08:03",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
    "folder": "🏠-여수-청약-LH-공고-알림",
    "title": "🏠 여수 청약·LH 공고 확인",
    "status": "paused",
@@ -691,6 +831,17 @@
    "repeat": "1회 · 11-27 09:05",
    "next": null,
    "last_run": "11-27 09:10",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "💬-판판셀러-문의-답변-확인",
+   "title": "💬 판판셀러 문의 답변 확인",
+   "status": "paused",
+   "repeat": "1회 · 12-04 10:00",
+   "next": null,
+   "last_run": "12-04 10:02",
    "runs": 1,
    "error_runs": 0,
    "verify": null
@@ -839,6 +990,28 @@
    "verify": null
   },
   {
+   "folder": "📡-유튜브-라이브-pc-obs-테스트",
+   "title": "📡 유튜브 라이브 PC OBS 테스트",
+   "status": "paused",
+   "repeat": "1회 · 12-04 17:25",
+   "next": null,
+   "last_run": "12-04 17:25",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "📦-구글포토-takeout-pc-다운로드-리마인드",
+   "title": "📦 구글 포토 Takeout PC 다운로드 리마인드",
+   "status": "paused",
+   "repeat": "1회 · 12-04 12:15 / 1회 · 12-04 18:10",
+   "next": null,
+   "last_run": "12-04 18:10",
+   "runs": 2,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
    "folder": "📦-구글포토-takeout-완료-감시",
    "title": "📦 구글 포토 Takeout 완료 감시 및 MYBOX 이전",
    "status": "paused",
@@ -901,6 +1074,17 @@
    "next": null,
    "last_run": "11-29 20:34",
    "runs": 1,
+   "error_runs": 0,
+   "verify": null
+  },
+  {
+   "folder": "🔥-귀뚜라미-ai-숏폼-발표-확인",
+   "title": "🔥 귀뚜라미 AI 숏폼 발표 확인",
+   "status": "paused",
+   "repeat": "1회 · 12-04 18:00",
+   "next": null,
+   "last_run": "12-04 18:00",
+   "runs": 2,
    "error_runs": 0,
    "verify": null
   },
