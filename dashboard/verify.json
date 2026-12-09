@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-09T22:47:05+09:00",
+ "generated_at": "2026-12-09T22:47:24+09:00",
  "window_days": 7,
- "ledger_total": 31,
- "window_total": 31,
+ "ledger_total": 32,
+ "window_total": 32,
  "counts": {
   "verified_complete": 22,
-  "partial": 7,
+  "partial": 8,
   "blocked": 2,
   "failed": 0
  },
- "verified_rate": 0.71,
- "open_count": 9,
+ "verified_rate": 0.688,
+ "open_count": 10,
  "open_items": [
   {
    "schedule_id": "💬-애터미-카페-카톡-상담-응대",
@@ -65,6 +65,12 @@
    "run_at": "2026-12-08T15:05:38+09:00",
    "outcome": "blocked",
    "note": "env_limit: 주간 사용량 한도 소진으로 12-08 15:00 서브에이전트 미실행"
+  },
+  {
+   "schedule_id": "📊-일일-통합-사업-점검-정산",
+   "run_at": "2026-12-09T22:47:21+09:00",
+   "outcome": "partial",
+   "note": "12-09 마감: 신규주문 0·확정정산 36,650(김치총각 1호)·지출 4,600(초기화 티켓)·순이익 원가전 +32,050·신규문의 0·크몽 NEW/응답률0%/주문0/비승인1 재제출대기·스마트스토어 판매중9(10kg·세트)·G마켓 앰버서더 발표 미도착(개별안내·인스타 DM은 2FA로 미확인)"
   }
  ],
  "last_by_schedule": {
@@ -111,11 +117,11 @@
    "note": "6개 채널 전부 확인·신규 고객 문의 0건, 미확인 없음(카톡 1:1·카페 채팅 정상 열람)"
   },
   "📊-일일-통합-사업-점검-정산": {
-   "run_at": "2026-12-06T22:36:27+09:00",
+   "run_at": "2026-12-09T22:47:21+09:00",
    "outcome": "partial",
-   "evidence_url_or_id": "docs/daily-business-ledger.md §2026-12-06 · gog gmail 24h 9건/Google Play 영수증 GPA.3329-7094-4950-09791 · naver-mail INBOX·청구·결제·네이버쇼핑·쿠팡·세금계산서 12-05 이후 0건 · dashboard feed.json 12-06 19:30",
-   "error_count": 3,
-   "note": "게시 9건(유튜브3·클립2·인스타2·스레드1·Blogger1)·공모전 2건 제출·래피드 전자책 8종·설문 2,849P·보물찾기 17건·미니앱 2개. 신규 주문 0건·정산 완료 0원·비용 6,900원·순이익 -6,900원. 미확인: 유튜브/스레드/인스타 지표, 크몽·당근 문의(브라우저 미사용)"
+   "evidence_url_or_id": "docs/daily-business-ledger.md 2026-12-09 마감 섹션(/seller/order-list·/seller/dashboard·/inboxes·bizprofile 4146791 홈/order·business-chat·sell.smartstore 대시보드 22:44·Gmail 15건+스팸8건+네이버 4폴더)",
+   "error_count": 0,
+   "note": "12-09 마감: 신규주문 0·확정정산 36,650(김치총각 1호)·지출 4,600(초기화 티켓)·순이익 원가전 +32,050·신규문의 0·크몽 NEW/응답률0%/주문0/비승인1 재제출대기·스마트스토어 판매중9(10kg·세트)·G마켓 앰버서더 발표 미도착(개별안내·인스타 DM은 2FA로 미확인)"
   },
   "🥬-김치-공장-회신-감시": {
    "run_at": "2026-12-09T08:14:25+09:00",
