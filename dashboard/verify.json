@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-06T22:36:28+09:00",
+ "generated_at": "2026-12-09T22:47:05+09:00",
  "window_days": 7,
- "ledger_total": 15,
- "window_total": 15,
+ "ledger_total": 31,
+ "window_total": 31,
  "counts": {
-  "verified_complete": 9,
-  "partial": 5,
-  "blocked": 1,
+  "verified_complete": 22,
+  "partial": 7,
+  "blocked": 2,
   "failed": 0
  },
- "verified_rate": 0.6,
- "open_count": 6,
+ "verified_rate": 0.71,
+ "open_count": 9,
  "open_items": [
   {
    "schedule_id": "💬-애터미-카페-카톡-상담-응대",
@@ -47,36 +47,54 @@
    "run_at": "2026-12-06T22:36:27+09:00",
    "outcome": "partial",
    "note": "게시 9건(유튜브3·클립2·인스타2·스레드1·Blogger1)·공모전 2건 제출·래피드 전자책 8종·설문 2,849P·보물찾기 17건·미니앱 2개. 신규 주문 0건·정산 완료 0원·비용 6,900원·순이익 -6,900원. 미확인: 유튜브/스레드/인스타 지표, 크몽·당근 문의(브라우저 미사용)"
+  },
+  {
+   "schedule_id": "💬-애터미-카페-카톡-상담-응대",
+   "run_at": "2026-12-07T21:44:14+09:00",
+   "outcome": "partial",
+   "note": "신규 고객 문의 0건·응대 0건. 미확인: 카톡 1:1(관리자 추가 인증 13회 연속)·WhatsApp QR 세션 3일째·스레드 프로필 404(계정 조회 불가)"
+  },
+  {
+   "schedule_id": "🎵-빙렬-주간-발매-루틴",
+   "run_at": "2026-12-08T10:12:25+09:00",
+   "outcome": "partial",
+   "note": "2회차 · 성과 실측 완료(유튜브 구독7/영상11·틱톡 팔로워223·인스타 742·클립 18) · 8집 게이트 G4 유통 미제출·G5 유튜브/인스타/클립 미게시(틱톡만 12-07)로 미통과 → 신곡 생성 중단"
+  },
+  {
+   "schedule_id": "🥬-김치총각-정기-소식-발행",
+   "run_at": "2026-12-08T15:05:38+09:00",
+   "outcome": "blocked",
+   "note": "env_limit: 주간 사용량 한도 소진으로 12-08 15:00 서브에이전트 미실행"
   }
  ],
  "last_by_schedule": {
   "📝-네이버-블로그-쇼핑커넥트-정기-포스팅": {
-   "run_at": "2026-12-04T11:28:52+09:00",
+   "run_at": "2026-12-09T11:42:42+09:00",
    "outcome": "verified_complete",
-   "evidence_url_or_id": "실업급여 신청 방법, 퇴직 후 12개월 안에 확인할 3가지 (임시저장 1개·2026.12.04 11:25)",
+   "evidence_url_or_id": "과메기 야채세트 추천, 36,500원 살 때 확인할 3가지 (쪽수·꽁치·보관) / 임시저장 목록 1개·11:30 작성중 / 클립 https://naver.me/G5k4ehvi",
    "error_count": 0,
-   "note": "17화 실업급여 정보글 임시저장 확인 · 태그5·이미지3·내부링크2·대표이미지 확인 · 이웃 댓글 3건"
+   "note": "20화 제휴 임시저장(11:32, 서버 재확인) + 15초 클립 공개 등록 + 이웃 댓글 3건, 성과 3종 기록"
   },
   "🥬-김치총각-정기-소식-발행": {
-   "run_at": "2026-12-05T15:10:08+09:00",
+   "run_at": "2026-12-08T16:53:52+09:00",
    "outcome": "verified_complete",
-   "evidence_url_or_id": "6b13aa9ec9ad3ea5b53fb369",
+   "evidence_url_or_id": "6b17b72c6b8865fe7e83df2d",
    "error_count": 0,
-   "note": "고들빼기 2kg·고들빼기 좋아하세요? 여수농협 25,900원·쿠폰형·조회0/채팅0"
+   "note": "갓김치 2kg·쿠폰첨부형·소식 16:52:52 · 발행 직후 조회0/채팅0/관심0/댓글1(작성자), 12-05 특가 15·고들빼기 4, 단골 4"
   },
   "🇹🇷-애터미-인스타-스레드-정기-포스팅": {
-   "run_at": "2026-12-06T08:12:00+09:00",
+   "run_at": "2026-12-09T02:33:36+09:00",
    "outcome": "verified_complete",
-   "evidence_url_or_id": "https://korelipartnertr.blogspot.com/2026/12/marine-goz-band-yorumu-60-adet-20-30.html",
+   "evidence_url_or_id": "https://www.instagram.com/p/Dgshe7nExkP/ · https://www.threads.com/@koreli_partner_tr/post/Dgsh0PgI7ic · https://korelipartnertr.blogspot.com/2026/12/absolute-bb-yorumu-33-ml-spf50-ve-iki.html",
    "error_count": 0,
-   "note": "12-06 08:05~08:12 Blogger E00464 마무리: 볼트 google.com 비밀번호로 로그인 복구 후 글 발행(제목 46자·검색설명 136자·라벨 4개). 주입본 FNV 해시 34646eb3 원본 일치·U+FFFD 0. 라이브 검증: 공식사진 3장·링크 6종+내부링크 1·H2 6/H3 4·Tanıtım 고지·meta description 반영. 남은 것: WhatsApp 채널 공유(QR 세션 만료, 미접촉)"
+   "note": "Absolute BB(E00289, 748,64 TL) 6장 캐러셀 02:18 KST · AI라벨 OFF · 스레드 02:21+답글 3건 · Blogger 02:26 · WhatsApp 채널 02:30 / 신규 DM 0 / threads @yolo_beom_ 원복은 2FA(SMS 3217) 필요"
   },
   "my-day-preparation": {
-   "run_at": "2026-12-06T05:40:43+09:00",
+   "run_at": "2026-12-09T05:42:06+09:00",
    "outcome": "verified_complete",
-   "evidence_url_or_id": "Gmail 5건·Naver 2건·Calendar(12/06~13 0건)·Drive 0건·GitHub 0건·여수날씨(비99%, 14~19℃, 대기질좋음) 실측",
+   "evidence_url_or_id": "handoffs/☀️-아침-스캔-18: Gmail·Calendar·Drive·Naver·GitHub·Yeosu Weather",
    "error_count": 0,
-   "note": "12/06 아침 브리핑 완료(레진 유출·신복위 12회차·새벽 애터미 릴스/스레드 완료 및 Blogger 구글 로그인 대기 안내)"
+   "note": "12-09 아침 브리핑 완료(여수 이슬비 96%, 국산김치.com 회신·중소기업 숏폼 회신·앵글 발주·보안 2건 전달)"
   },
   "daangn-post-timed-deal": {
    "run_at": "2026-12-04T19:42:01+09:00",
@@ -86,11 +104,11 @@
    "note": "에넥스 누룽지 압력밥솥 1.9L · 79,900원 무료배송 · 소식+[가격] 판매중 확인"
   },
   "💬-애터미-카페-카톡-상담-응대": {
-   "run_at": "2026-12-06T21:36:28+09:00",
-   "outcome": "partial",
-   "evidence_url_or_id": "gog gmail(forms/blogger 알림 0) · cafe.naver.com/smartatomylife 글6/댓글0(/4,/6 직접 확인)·카페채팅 참여중 0 · korelipartnertr.blogspot.com feeds/comments totalResults 0 · instagram @koreli_partner_tr DM3(기존)·요청2(기존)·새 댓글 0 · threads Dgkzem1kcc2 답글 0",
+   "run_at": "2026-12-09T21:40:41+09:00",
+   "outcome": "verified_complete",
+   "evidence_url_or_id": "gmail:forms/blogger 0(gog newer_than:2d 4건 모두 무관) | cafe.naver.com/smartatomylife 글6/댓글0(/6 조회1·댓글0·좋아요0)+카페채팅 '참여 중인 채팅이 없습니다' | 카톡 space10807686 1:1채팅 1건(11-27 본인테스트)·미응대0 | blogger feeds/comments totalResults 0 | instagram @koreli_partner_tr DM3·요청2 기존, 신규알림0 | threads Dgsh0PgI7ic·Dgkzem1kcc2·DgfpOfgIye4 모두 '아직 답글이 없습니다' | whatsapp web 연결정상 대화2(Instagram·Facebook 시스템) 인바운드0",
    "error_count": 0,
-   "note": "신규 고객 문의 0건·응대 0건. 미확인: 카톡 1:1(관리자 추가 인증 12회 연속)·WhatsApp Web QR 세션 해제 2일째"
+   "note": "6개 채널 전부 확인·신규 고객 문의 0건, 미확인 없음(카톡 1:1·카페 채팅 정상 열람)"
   },
   "📊-일일-통합-사업-점검-정산": {
    "run_at": "2026-12-06T22:36:27+09:00",
@@ -98,7 +116,21 @@
    "evidence_url_or_id": "docs/daily-business-ledger.md §2026-12-06 · gog gmail 24h 9건/Google Play 영수증 GPA.3329-7094-4950-09791 · naver-mail INBOX·청구·결제·네이버쇼핑·쿠팡·세금계산서 12-05 이후 0건 · dashboard feed.json 12-06 19:30",
    "error_count": 3,
    "note": "게시 9건(유튜브3·클립2·인스타2·스레드1·Blogger1)·공모전 2건 제출·래피드 전자책 8종·설문 2,849P·보물찾기 17건·미니앱 2개. 신규 주문 0건·정산 완료 0원·비용 6,900원·순이익 -6,900원. 미확인: 유튜브/스레드/인스타 지표, 크몽·당근 문의(브라우저 미사용)"
+  },
+  "🥬-김치-공장-회신-감시": {
+   "run_at": "2026-12-09T08:14:25+09:00",
+   "outcome": "verified_complete",
+   "evidence_url_or_id": "<20261209081107.PNRvlY-vT3CmSyCsjv6tyQ@loh4818.hanmail.net> / loh4818@hanmail.net",
+   "error_count": 0,
+   "note": "소셜바이오 단가 미충족(10kg 31,000원 이하 불가) 정중 사양 회신 확인"
+  },
+  "🎵-빙렬-주간-발매-루틴": {
+   "run_at": "2026-12-08T10:12:25+09:00",
+   "outcome": "partial",
+   "evidence_url_or_id": "work/music-artist/bingryeol_performance_log.md",
+   "error_count": 0,
+   "note": "2회차 · 성과 실측 완료(유튜브 구독7/영상11·틱톡 팔로워223·인스타 742·클립 18) · 8집 게이트 G4 유통 미제출·G5 유튜브/인스타/클립 미게시(틱톡만 12-07)로 미통과 → 신곡 생성 중단"
   }
  },
- "gate_schedules": 15
+ "gate_schedules": 16
 }
