@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>운세마을 — 동네 골목 쉼터</title>
+  <meta name="description" content="링크 하나로 들어오는 3D 운세마을. 사주·타로·손금·궁합, 이웃과 함께 걷는 골목." />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <!-- 상단 바 -->
+    <header id="topbar">
+      <div class="brand">🌙 운세마을</div>
+      <label class="room-picker">
+        <select id="roomSelect" aria-label="골목 선택"></select>
+      </label>
+      <div id="presence" title="같은 골목 접속자">접속 중…</div>
+      <button id="soundBtn" class="icon-btn" aria-label="소리 켜기/끄기">🔇</button>
+      <button id="fortuneBtn" class="primary-btn">운세 보기</button>
+    </header>
+
+    <!-- 하단 행동 바 -->
+    <nav id="actionbar" aria-label="이곳에서 할 일">
+      <button data-action="greet">🙇 인사</button>
+      <button data-action="sit">🪑 앉기</button>
+      <button data-action="coffee">☕ 캔커피</button>
+      <button data-action="heart">💛 하트</button>
+      <button data-action="dance">💃 춤</button>
+      <button id="memoBtn">📌 메모</button>
+    </nav>
+
+    <!-- 채팅 -->
+    <form id="chatbar">
+      <input id="chatInput" maxlength="200" placeholder="이웃에게 한마디 (말풍선으로 떠요)" autocomplete="off" />
+      <button type="submit">보내기</button>
+    </form>
+
+    <!-- 줌 -->
+    <div id="zoombar">
+      <button id="zoomIn" aria-label="확대">＋</button>
+      <button id="zoomOut" aria-label="축소">－</button>
+    </div>
+
+    <!-- 조이스틱 (모바일) -->
+    <div id="joystick" aria-hidden="true"><div id="joystickKnob"></div></div>
+
+    <!-- 운세/결제 패널 -->
+    <section id="panel" hidden>
+      <div class="panel-head">
+        <strong id="panelTitle">운세마을</strong>
+        <button id="panelClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="tabs" id="panelTabs">
+        <button data-tab="today" class="active">오늘의 운세</button>
+        <button data-tab="saju">사주</button>
+        <button data-tab="tarot">타로</button>
+        <button data-tab="palm">손금</button>
+        <button data-tab="match">궁합</button>
+        <button data-tab="gift">💝 마음 전하기</button>
+        <button data-tab="expert">전문상담</button>
+        <button data-tab="board">메모·방명록</button>
+      </div>
+      <div id="panelBody"></div>
+    </section>
+
+    <!-- 토스트 -->
+    <div id="toast" hidden></div>
+
+    <!-- 입장 화면 -->
+    <section id="entry">
+      <div class="entry-card">
+        <h1>🌙 운세마을</h1>
+        <p>동네 골목과 쉼터를 준비하고 있어요.<br />이름표만 정하면 바로 들어갈 수 있어요.</p>
+        <input id="nameInput" maxlength="20" placeholder="이름표 (예: 따뜻한 유자차)" />
+        <div class="color-row" id="colorRow"></div>
+        <button id="enterBtn" class="primary-btn big">마을 들어가기</button>
+        <p class="hint">PC: WASD/방향키 이동 · 드래그 시점 · 휠 줌<br />모바일: 왼쪽 조이스틱 · 오른쪽 드래그 시점</p>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

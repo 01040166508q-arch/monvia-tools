@@ -1,0 +1,1 @@
+{"dependencies":{"three":"^0.170.0"},"devDependencies":{"vite":"^6.0.0"},"name":"unse-maeul-client","private":true,"scripts":{"build":"vite build","dev":"vite --host 0.0.0.0 --port 5173","preview":"vite preview --port 4173"},"type":"module","version":"1.0.0"}
