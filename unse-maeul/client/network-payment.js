@@ -39,33 +39,44 @@
     '@media (max-width:700px){#toast{top:calc(164px + env(safe-area-inset-top,0px))}}';
   document.head.appendChild(style);
 
+  /* 원본의 한/영 언어 선택을 따라가요 (원본 문구는 원본 번역기가, 이 레이어 문구는 여기서) */
+  function isEn() { return document.documentElement.lang === 'en' || window.__unseLang === 'en'; }
+  function L(ko, en) { return isEn() ? en : ko; }
+
   var badge = document.createElement('div');
   badge.id = 'unseNetBadge';
-  badge.textContent = '🌐 실시간 연결 준비 중…';
+  badge.setAttribute('data-no-i18n', '');
+  badge.textContent = L('🌐 실시간 연결 준비 중…', '🌐 Connecting…');
   document.body.appendChild(badge);
 
   var payBtn = document.createElement('button');
   payBtn.id = 'unsePayBtn';
   payBtn.type = 'button';
-  payBtn.textContent = '💝 마음전달 · 이용권';
+  payBtn.setAttribute('data-no-i18n', '');
+  payBtn.textContent = L('💝 마음전달 · 이용권', '💝 Gifts · Pass');
   document.body.appendChild(payBtn);
 
   var PRODUCTS = [
-    { id: 'gift-heart', name: '💝 마음전달 기프트 (하트 메시지)', amount: 1900 },
-    { id: 'gift-coffee', name: '☕ 마음전달 기프트 (커피 한 잔 마음)', amount: 1900 },
-    { id: 'gift-flower', name: '🌸 마음전달 기프트 (꽃 한 송이 마음)', amount: 1900 },
-    { id: 'expert-ticket', name: '🧑‍🏫 전문상담가 이용권 1,900원', amount: 1900 }
+    { id: 'gift-heart', ko: '💝 마음전달 기프트 (하트 메시지)', en: '💝 Heart message gift', amount: 1900 },
+    { id: 'gift-coffee', ko: '☕ 마음전달 기프트 (커피 한 잔 마음)', en: '☕ Coffee gift', amount: 1900 },
+    { id: 'gift-flower', ko: '🌸 마음전달 기프트 (꽃 한 송이 마음)', en: '🌸 Flower gift', amount: 1900 },
+    { id: 'expert-ticket', ko: '🧑‍🏫 전문상담가 이용권 1,900원', en: '🧑‍🏫 Expert consultation pass 1,900 KRW', amount: 1900 }
   ];
   var panel = document.createElement('div');
   panel.id = 'unsePayPanel';
-  panel.innerHTML = '<h3>💝 마음전달 · 전문상담 이용권</h3>' +
-    '<p>마음전달 기프트는 이웃에게 보내는 비환전성 선물·메시지 아이템이에요. ' +
-    '전문상담가 이용권은 비의료 고민대화/운세 콘텐츠 이용권이에요. <span id="unseBalance"></span></p>' +
-    PRODUCTS.map(function (p) {
-      return '<div class="unseItem"><span>' + p.name + '<br><b>' + p.amount.toLocaleString() + '원</b></span>' +
-        '<button type="button" data-product="' + p.id + '">결제</button></div>';
-    }).join('') +
-    '<div id="unsePayMsg"></div>';
+  panel.setAttribute('data-no-i18n', '');
+  function panelHTML() {
+    return '<h3>' + L('💝 마음전달 · 전문상담 이용권', '💝 Gifts & expert consultation') + '</h3>' +
+      '<p>' + L('마음전달 기프트는 이웃에게 보내는 비환전성 선물·메시지 아이템이에요. 전문상담가 이용권은 비의료 고민대화/운세 콘텐츠 이용권이에요.',
+        'Gifts are non-exchangeable in-app items you send to a neighbor. The expert pass covers non-medical counseling and fortune content.') +
+      ' <span id="unseBalance"></span></p>' +
+      PRODUCTS.map(function (p) {
+        return '<div class="unseItem"><span>' + L(p.ko, p.en) + '<br><b>' + p.amount.toLocaleString() + L('원', ' KRW') + '</b></span>' +
+          '<button type="button" data-product="' + p.id + '">' + L('결제', 'Pay') + '</button></div>';
+      }).join('') +
+      '<div id="unsePayMsg"></div>';
+  }
+  panel.innerHTML = panelHTML();
   document.body.appendChild(panel);
   payBtn.addEventListener('click', function () {
     panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
@@ -90,6 +101,20 @@
     });
   } catch (e) {}
   syncPayVisibility();
+
+  /* 원본 언어 토글이 바뀌면 이 레이어 문구도 같이 바뀌게 */
+  function applyOwnLang() {
+    payBtn.textContent = L('💝 마음전달 · 이용권', '💝 Gifts · Pass');
+    panel.innerHTML = panelHTML();
+    if (lastCount === null) badge.textContent = L('🌐 실시간 연결 준비 중…', '🌐 Connecting…');
+    else setBadge(lastCount);
+    refreshBalance();
+  }
+  try {
+    new MutationObserver(applyOwnLang).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['lang']
+    });
+  } catch (e) {}
 
   function payMsg(t) { var el = document.getElementById('unsePayMsg'); if (el) el.textContent = t; }
   window.addEventListener('resize', syncPayVisibility);
@@ -152,8 +177,10 @@
   if (/[?&]paid=/.test(location.search)) { refreshBalance(); payMsg('✅ 결제가 확인됐어요.'); panel.style.display = 'block'; }
 
   /* ---------- 실시간 WebSocket ---------- */
+  var lastCount = null;
   function setBadge(count) {
-    badge.textContent = '🌐 ' + room + '번 골목 · 실시간 접속 ' + count + '명';
+    lastCount = count;
+    badge.textContent = L('🌐 ' + room + '번 골목 · 실시간 접속 ' + count + '명', '🌐 Alley ' + room + ' · ' + count + ' online');
     var vc = document.getElementById('visitorCount'); if (vc) vc.textContent = count;
     var vo = document.getElementById('vOnline'); if (vo) vo.textContent = count + '명';
   }
@@ -247,7 +274,7 @@
       '&clientId=' + encodeURIComponent(clientId) + '&name=' + encodeURIComponent(name));
     ws.onmessage = function (ev) { try { onMessage(JSON.parse(ev.data)); } catch (e) {} };
     ws.onclose = function () {
-      badge.textContent = '🌐 실시간 연결 끊김 · 다시 연결 중…';
+      badge.textContent = L('🌐 실시간 연결 끊김 · 다시 연결 중…', '🌐 Disconnected · reconnecting…');
       clearTimeout(reconnectTimer);
       reconnectTimer = setTimeout(function () { if (entered) connect(room); }, 2500);
     };
