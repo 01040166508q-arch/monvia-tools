@@ -228,7 +228,30 @@
   #farewell h2{margin:0;font-size:30px}
   #farewell p{margin:0;color:#ffe9cf;font-size:15px;line-height:1.8}
   #farewell button{padding:13px 36px;border-radius:999px;background:#fdf3e3;color:#43304a;font-weight:800;font-size:16px}
-  #errBox{position:fixed;left:12px;right:12px;top:90px;z-index:99;display:none;background:#5a1f2a;color:#ffe3e3;padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.6}
+  #errBox{position:fixed;left:12px;right:12px;top:90px;z-index:99;display:none;background:#5a1f2a;color:#ffe3e3;padding:12px 52px 12px 16px;border-radius:12px;font-size:13px;line-height:1.6}
+  /* 좁은/낮은 화면(768×378, 480×236 등) 겹침 방지 */
+  @media (max-height:460px){
+    #zoomBox{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px));right:8px;gap:3px}
+    #zoomBox button{width:34px;min-height:28px;font-size:13px}
+    #chatBtn{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 9px}
+    #soundBtn{bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 9px}
+    #toast{top:calc(64px + env(safe-area-inset-top,0px));max-width:calc(100vw - 120px)}
+    #visitorBtn{top:calc(58px + env(safe-area-inset-top,0px))}
+    #actionBar{bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:5px 8px 4px}
+    #actionBar .cap{display:none}
+    .actBtn{min-width:52px;padding:5px 6px 4px;font-size:10.5px}
+    .actBtn .ic{font-size:15px}
+    #joyBase{width:92px;height:92px;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #spotBtn{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .panel{max-height:calc(100vh - 16px);overflow-y:auto}
+  }
+  @media (max-width:560px){
+    #topbar{padding-left:8px;padding-right:8px;gap:6px}
+    .topBtn{padding:5px 8px;font-size:10px}
+    .topBtn .ic{font-size:14px}
+    #toast{max-width:calc(100vw - 24px)}
+  }
+  #errBox button{position:absolute;top:6px;right:8px;width:36px;height:36px;min-height:36px;padding:0;border-radius:10px;background:rgba(255,255,255,.14);color:#ffe3e3;font-size:16px;font-weight:900}
 
 
   /* ---------- 운세마을 ---------- */
@@ -1469,7 +1492,7 @@
   </div>
   <p style="margin-bottom:8px;font-weight:700;color:#fdf3e3">화질</p>
   <div class="row" id="qualRow">
-    <button class="chip" data-q="low">가볍게</button>
+    <button class="chip" data-q="low">가벼운 화질 (그림자 끄기)</button>
     <button class="chip sel" data-q="high">선명하게</button>
   </div>
   <p style="margin:16px 0 8px;font-weight:700;color:#fdf3e3">🧭 아바타 방향 전환</p>
@@ -1627,7 +1650,7 @@
     </div>
   </div>
   <div id="chatTargetLine">말을 걸면 <b>가까운 이웃 아바타</b>가 답해줘요</div>
-  <div id="socialPrivacyNote">🔒 대화는 마을 아바타와만 이뤄지고 실제 사람에게 전송되지 않아요. 그래도 전화번호·주소 같은 개인정보는 적지 마세요.</div>
+  <div id="socialPrivacyNote">🔒 같은 골목에 접속한 이웃과는 실시간으로 대화가 오가요. 전화번호·주소 같은 개인정보는 적지 마세요.</div>
   <div id="socialChatLog" aria-live="polite"></div>
   <div id="quickPhrases">
     <button type="button">안녕하세요 👋</button>
@@ -2115,7 +2138,7 @@
       <label class="f" for="detailQ" style="margin-top:16px">가장 궁금한 것 한 가지</label>
       <textarea id="detailQ" rows="3" maxlength="160" placeholder="예: 올해 이직해도 괜찮을지, 시기와 조심할 점까지 자세히 알고 싶어요"></textarea>
       <button class="fbtn primary" id="detailBtn" type="button" style="margin-top:16px;width:100%">1,900원으로 상세 풀이 신청하기</button>
-      <p class="note" style="margin-top:10px">결제창 연동 준비 중이라 지금은 신청서만 만들어요. 신청서를 만들었다고 결제되지는 않고, 결제창이 열리면 그때 1,900원이에요.</p>
+      <p class="note" style="margin-top:10px">아래 신청서를 만든 뒤 결제 버튼을 누르면 나이스페이 결제창이 열려요. 결제를 마쳐야 상세 풀이가 시작돼요.</p>
       <div class="result" id="detailResult"></div>
       <div class="detailPrice" style="margin-top:24px">
         <div class="amt">4,900<small>원</small></div>
@@ -2126,7 +2149,7 @@
         </ul>
       </div>
       <button class="fbtn violet" id="passBtn" type="button" style="margin-top:14px;width:100%">🎟️ 하루 패스 4,900원으로 신청하기</button>
-      <p class="note" style="margin-top:10px">하루 패스도 결제창 연동 준비 중이라 지금은 신청서만 만들어요. 신청했다고 결제되지는 않아요.</p>
+      <p class="note" style="margin-top:10px">아래 신청서를 만든 뒤 결제 버튼을 누르면 나이스페이 결제창이 열려요. 결제를 마쳐야 하루 패스가 적용돼요.</p>
       <div class="result" id="passResult"></div>
     </div>
 
@@ -2568,7 +2591,7 @@
         <p class="note" style="margin-top:12px">환불 기준: 시작하지 않은 연장은 전액 환불, 시작된 연장은 전문가 귀책(연결 실패·무단 종료)이 아니면 환불되지 않아요. 추가 질문 답변은 24시간, 심층 리포트는 48시간 안에 제공하며 기한을 넘기면 해당 항목을 환불해요. 플랫폼 수수료(완료 시 10%, 건당 최대 5,000원)는 결제 금액에 포함돼 따로 붙지 않아요.</p>
       </div>
 
-      <div class="betaBox" id="betaOps">
+      <div class="betaBox" id="betaOps" style="display:none" aria-hidden="true">
         <h4>🌙 베타 운영 콘솔 · 섭외부터 공식 운영 준비</h4>
         <p class="note" style="margin:0">전문가 섭외 신청 → 서류 자동 확인 → 운영자 최종 승인 → 분야별 라이브 일정 자동 편성 → 상담 신청 자동 배정까지 한곳에서 돌려요. 🔒 신청 정보는 서버로 보내지 않고 <b>이 기기·이번 접속에서만</b> 다뤄요. 공식 오픈 전에는 아래 운영 데이터 파일로 백업해 두고, 실제 접수·결제·라이브 송출은 서버 연동 후 열어요.</p>
         <div class="betaStats">
@@ -2698,9 +2721,16 @@
 <script src="data:application/javascript;base64,Lyog64+Z64SkIOqzqOuqqSDsibzthLAg4oCUIOuEpO2KuOybjO2BrCDroIjsnbTslrQgKDHri6jqs4Q6IOuhnOy7rCDsoITsmqkpCiAgIOydtO2bhCBXZWJTb2NrZXQg7Iuk7Iuc6rCEIOychOy5mCDqs7XsnKDrpbwg67aZ7J28IOuVjCDsnbQg7YyM7J2866eMIOq1kOyytO2VmOuptCDrkKnri4jri6QuCiAgIOyduO2EsO2OmOydtOyKpDogY29ubmVjdChjaGFubmVsKSwgc2VuZFN0YXRlKHN0YXRlKSwgb25SZW1vdGUoY2IpLCBkaXNjb25uZWN0KCkgKi8KKGZ1bmN0aW9uICgpIHsKICAndXNlIHN0cmljdCc7CiAgdmFyIGxpc3RlbmVycyA9IFtdOwogIHdpbmRvdy5OZXRMYXllciA9IHsKICAgIGNvbm5lY3RlZDogZmFsc2UsCiAgICBjaGFubmVsOiAxLAogICAgY29ubmVjdDogZnVuY3Rpb24gKGNoYW5uZWwpIHsKICAgICAgdGhpcy5jaGFubmVsID0gY2hhbm5lbCB8fCAxOwogICAgICB0aGlzLmNvbm5lY3RlZCA9IHRydWU7IC8vIFRPRE86IG5ldyBXZWJTb2NrZXQoJ3dzczovLy4uLi93cz9jaGFubmVsPScgKyB0aGlzLmNoYW5uZWwpCiAgICAgIHJldHVybiBQcm9taXNlLnJlc29sdmUoeyBjaGFubmVsOiB0aGlzLmNoYW5uZWwsIG1vZGU6ICdsb2NhbCcgfSk7CiAgICB9LAogICAgc2VuZFN0YXRlOiBmdW5jdGlvbiAoc3RhdGUpIHsKICAgICAgLy8gVE9ETzogc29ja2V0LnNlbmQoSlNPTi5zdHJpbmdpZnkoeyB0eXBlOiAnc3RhdGUnLCAuLi5zdGF0ZSB9KSkKICAgICAgdGhpcy5fbGFzdFN0YXRlID0gc3RhdGU7CiAgICB9LAogICAgb25SZW1vdGU6IGZ1bmN0aW9uIChjYikgeyBsaXN0ZW5lcnMucHVzaChjYik7IH0sCiAgICBfZW1pdFJlbW90ZTogZnVuY3Rpb24gKG1zZykgeyBsaXN0ZW5lcnMuZm9yRWFjaChmdW5jdGlvbiAoY2IpIHsgY2IobXNnKTsgfSk7IH0sCiAgICBkaXNjb25uZWN0OiBmdW5jdGlvbiAoKSB7IHRoaXMuY29ubmVjdGVkID0gZmFsc2U7IH0KICB9Owp9KSgpOwo="></script>
 <script>
 'use strict';
-window.addEventListener('error',function(e){var b=document.getElementById('errBox');b.style.display='block';b.textContent='잠시 문제가 생겼어요: '+(e.message||'알 수 없는 오류');});
+var __errTimer=0;
+window.addEventListener('error',function(e){var b=document.getElementById('errBox');if(!b)return;
+  b.innerHTML='';var msg=document.createElement('span');
+  msg.textContent='잠시 문제가 생겼어요: '+(e.message||'알 수 없는 오류');
+  var x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','오류 안내 닫기');
+  x.addEventListener('click',function(){b.style.display='none';clearTimeout(__errTimer);});
+  b.appendChild(msg);b.appendChild(x);b.style.display='block';
+  clearTimeout(__errTimer);__errTimer=setTimeout(function(){b.style.display='none';},6000);});
 /* 🔒 개인정보 보호: 저장 안 함 모드면 이 기기에 남은 개인정보부터 지우고, 이후 저장을 막아요 */
-window.UnsePrivacy={noSave:false,keys:['unse-profile-v1','unse-look-v1','unse-friends-v1']};
+window.UnsePrivacy={noSave:false,keys:['unse-profile-v1','unse-look-v1','unse-friends-v1','unse-memos-v1']};
 try{
   if(localStorage.getItem('unse-privacy-v1')==='nosave'){
     window.UnsePrivacy.noSave=true;
@@ -6021,14 +6051,20 @@ setInterval(function(){
   var next=applyAtmosphere(false);
   if(entered&&prev&&next!==prev)toast('시간이 흘러 '+next+' 분위기가 됐어요');
 },60000);
+/* 모바일·태블릿은 기본 가벼운 화질로 시작해요 (설정에서 선명하게 바꿀 수 있어요) */
+if(document.body.classList.contains('touch')){
+  renderer.setPixelRatio(1);sun.castShadow=false;renderer.shadowMap.enabled=false;
+  document.querySelectorAll('#qualRow .chip').forEach(function(c){
+    c.classList.toggle('sel',c.dataset.q==='low');});
+}
 document.querySelectorAll('#qualRow .chip').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('#qualRow .chip').forEach(function(c){c.classList.remove('sel');});
     b.classList.add('sel');
     window.__qualManual=true;
-    if(b.dataset.q==='low'){renderer.setPixelRatio(1);sun.castShadow=false;}
-    else{renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-      sun.castShadow=true;renderer.shadowMap.needsUpdate=true;}
+    if(b.dataset.q==='low'){renderer.setPixelRatio(1);sun.castShadow=false;renderer.shadowMap.enabled=false;}
+    else{renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.3));
+      renderer.shadowMap.enabled=true;sun.castShadow=true;renderer.shadowMap.needsUpdate=true;}
     toast(b.dataset.q==='low'?'가볍게 보여 드릴게요':'선명하게 보여 드릴게요');
   });
 });
@@ -6111,7 +6147,15 @@ function addMemo(text,mine){
 document.getElementById('memoSubmit').addEventListener('click',function(){
   var input=document.getElementById('memoInput'),text=input.value.trim();
   if(!text){toast('한 줄만 적어 주세요 📝');input.focus();return;}
-  addMemo(text,true);input.value='';
+  addMemo(text,true);
+  /* 입력칸을 비우기 전에 서버로 먼저 보내요 (비운 뒤 읽으면 전송이 안 됐어요) */
+  try{if(window.NetLayer&&window.NetLayer.sendMemo)window.NetLayer.sendMemo(text);}catch(e){}
+  /* 🔒 저장 안 함 모드에서는 메모를 기기에 남기지 않아요 */
+  if(!(window.UnsePrivacy&&window.UnsePrivacy.noSave)){
+    try{var saved=JSON.parse(localStorage.getItem('unse-memos-v1')||'[]');
+      saved.unshift(text);localStorage.setItem('unse-memos-v1',JSON.stringify(saved.slice(0,30)));}catch(e){}
+  }
+  input.value='';
   var item=document.createElement('div');item.textContent='📌 '+text;
   document.getElementById('memoList').prepend(item);
   initAudio();blip(1046,0.35,0.04);
@@ -6122,6 +6166,19 @@ document.getElementById('memoInput').addEventListener('keydown',function(e){
   if(e.key==='Enter')document.getElementById('memoSubmit').click();
   e.stopPropagation();
 });
+/* 새로고침·재입장해도 메모 목록 복원 (서버 welcome 메모와 중복은 문구로 걸러요) */
+(function restoreMemos(){
+  if(window.UnsePrivacy&&window.UnsePrivacy.noSave)return;
+  try{
+    var saved=JSON.parse(localStorage.getItem('unse-memos-v1')||'[]');
+    var list=document.getElementById('memoList');if(!list||!saved.length)return;
+    saved.slice().reverse().forEach(function(t){
+      var dup=false;list.querySelectorAll('div').forEach(function(d){if(d.textContent.indexOf(t)>=0)dup=true;});
+      if(dup)return;
+      var item=document.createElement('div');item.textContent='📌 '+t;list.prepend(item);
+    });
+  }catch(e){}
+})();
 
 /* ================= 아바타 꾸미기 ================= */
 var dressingOpen=false;
@@ -6445,8 +6502,10 @@ document.getElementById('randomLookBtn').addEventListener('click',function(){
   toast('새 모습 완성! 마음에 들어요? 🎲');
 });
 document.getElementById('resetLookBtn').addEventListener('click',function(){
-  var keepName=custom.name,keepFace=custom.face||'';
-  custom=JSON.parse(JSON.stringify(LOOK_DEFAULT));custom.name=keepName;custom.face=keepFace;
+  var keepName=custom.name;
+  custom=JSON.parse(JSON.stringify(LOOK_DEFAULT));custom.name=keepName;custom.face='';
+  faceSourceImg=null;
+  try{if(typeof clearPalmPhoto==='function')clearPalmPhoto();}catch(e){}
   applyCustom();syncDressUI();
   initAudio();blip(587,0.3,0.04);
   toast('처음 모습으로 돌아왔어요 👕');
@@ -7405,7 +7464,7 @@ function animate(){
         if(++qualityGood>=2){
           qualityGood=0;qualityLevel--;
           renderer.setPixelRatio(qualityLevel===0?Math.min(window.devicePixelRatio||1,1.3):Math.min(window.devicePixelRatio||1,1.05));
-          if(qualityLevel<2&&renderer.shadowMap.enabled){
+          if(qualityLevel<2&&renderer.shadowMap.enabled&&!window.__qualManual){
             sun.castShadow=true;renderer.shadowMap.needsUpdate=true;}
         }
       }else qualityGood=0;
@@ -7756,6 +7815,11 @@ addEventListener('resize',function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function josa(word,withBatchim,withoutBatchim){
+  var c=String(word||'').charCodeAt(String(word||'').length-1);
+  if(c>=0xAC00&&c<=0xD7A3)return ((c-0xAC00)%28!==0)?withBatchim:withoutBatchim;
+  return withoutBatchim;
+}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
 function seeded(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646}}
@@ -7822,7 +7886,7 @@ $('fNav').addEventListener('click',function(e){
 /* 상단 항목: 손가락·마우스로 끌어서 옆으로 슬라이드 (포인터+터치, 관성 포함) */
 (function(){
   var nav=$('fNav');if(!nav)return;
-  var down=false,source='',startX=0,startScroll=0,dragged=0,lastX=0,lastT=0,vel=0,momentumId=0;
+  var down=false,source='',startX=0,startScroll=0,dragged=0,lastX=0,lastT=0,vel=0,momentumId=0,pointerId=null,captured=false;
   function stopMomentum(){if(momentumId){cancelAnimationFrame(momentumId);momentumId=0;}}
   function dragStart(x,src){
     stopMomentum();
@@ -7834,13 +7898,17 @@ $('fNav').addEventListener('click',function(e){
     if(!down)return;
     var dx=x-startX,now=performance.now();
     if(Math.abs(dx)>dragged)dragged=Math.abs(dx);
+    /* 몇 px 이상 실제로 끌 때만 포인터를 잡아요 — 단순 클릭/탭은 탭 버튼으로 그대로 전달돼요 */
+    if(source==='pointer'&&!captured&&dragged>6&&pointerId!==null){
+      captured=true;try{nav.setPointerCapture(pointerId);}catch(err){}
+    }
     if(now>lastT)vel=(x-lastX)/(now-lastT); /* px/ms */
     lastX=x;lastT=now;
     if(dragged>3)nav.scrollLeft=startScroll-dx;
   }
   function dragEnd(){
     if(!down)return;
-    down=false;source='';nav.classList.remove('dragging');
+    down=false;source='';pointerId=null;captured=false;nav.classList.remove('dragging');
     if(dragged>8){
       var block=function(ev){ev.preventDefault();ev.stopPropagation();};
       nav.addEventListener('click',block,{capture:true,once:true});
@@ -7860,8 +7928,8 @@ $('fNav').addEventListener('click',function(e){
   }
   nav.addEventListener('pointerdown',function(e){
     if(e.button!==undefined&&e.button!==0)return;
+    pointerId=e.pointerId;captured=false;
     dragStart(e.clientX,'pointer');
-    try{nav.setPointerCapture(e.pointerId);}catch(err){}
   });
   nav.addEventListener('pointermove',function(e){if(source==='pointer')dragMove(e.clientX);});
   nav.addEventListener('pointerup',function(){if(source==='pointer')dragEnd();});
@@ -9546,30 +9614,19 @@ $("detailBtn").addEventListener("click",function(){
     +'<div class="tileRow"><b>궁금한 것</b><span>'+esc(q)+'</span></div>'
     +'<div class="tileRow"><b>금액</b><span><strong>1,900원</strong> · 기본 풀이는 무료</span></div>'
     +'<div class="tileRow"><b>결제수단</b><span>카드 · 카카오페이 · 네이버페이 · 토스페이 · 계좌이체</span></div>'
-    +'<div class="tileRow"><b>상태</b><span>결제창 연동 준비 중 · 아직 결제되지 않았어요</span></div>'
-    +'<div class="tileSteps"><div class="done">① 신청서 만들기</div><div class="now">② 결제창 열리면 1,900원 결제</div><div>③ 상세 풀이 받기</div></div>'
-    +'<p class="note" style="margin-top:12px">신청서를 저장하거나 복사해 두세요. 결제창이 열리면 이 신청번호로 이어서 결제할 수 있게 만들 거예요.</p>'
+    +'<div class="tileRow"><b>상태</b><span>결제 전 · 아래 결제 버튼으로 나이스페이 결제창을 열어주세요</span></div>'
+    +'<div class="tileSteps"><div class="done">① 신청서 만들기</div><div class="now">② 결제창에서 1,900원 결제</div><div>③ 상세 풀이 받기</div></div>'
+    +'<p class="note" style="margin-top:12px">신청서를 저장하거나 복사해 두세요. 결제 버튼을 누르면 나이스페이 결제창이 열리고, 결제가 끝나면 바로 이용할 수 있어요.</p>'
     +'<div class="realBtns"><button type="button" data-act="save">신청서 저장</button>'
     +'<button type="button" class="ghost" data-act="copy">신청서 복사</button></div>';
   r.classList.add("show");chimeArp();
   var text="[운세마을 상세 풀이 신청서]\n신청번호: "+orderNo+"\n풀이 종류: "+detailKind+" 상세 풀이"
     +"\n신청자: "+who+(birth?" ("+birth+")":"")+"\n궁금한 것: "+q
-    +"\n금액: 1,900원\n결제수단: 카드, 카카오페이, 네이버페이, 토스페이, 계좌이체\n상태: 결제창 연동 준비 중 (아직 결제되지 않음)";
+    +"\n금액: 1,900원\n결제수단: 카드, 카카오페이, 네이버페이, 토스페이, 계좌이체\n상태: 결제 전 (결제 버튼으로 나이스페이 결제창에서 결제)";
   r.querySelector('[data-act="save"]').addEventListener("click",function(){
     downloadText("상세풀이-신청서-"+orderNo+".txt",text);tapBell();
   });
   r.querySelector('[data-act="copy"]').addEventListener("click",function(){copyText(text,this);});
-  giftOrders.unshift({no:orderNo,icon:cartItems()[0].g.icon,
-    name:cartItems().map(function(x){return giftBrand(x.g)+" "+x.g.name;}).join(", "),
-    qty:cartCount(),amount:amount,to:to,send:giftSend});
-  var ob=$("giftOrders");
-  if(ob)ob.innerHTML=giftOrders.map(function(o){
-    return '<div class="giftSummary" style="margin-top:10px"><div class="tileRow"><b>신청번호</b><span>'+esc(o.no)+'</span></div>'
-      +'<div class="tileRow"><b>선물</b><span>'+o.icon+" "+esc(o.name)+" × "+o.qty+'개</span></div>'
-      +'<div class="tileRow"><b>받는 사람</b><span>'+esc(o.to)+" · "+esc(o.send)+'</span></div>'
-      +'<div class="tileRow"><b>총 금액</b><span><strong>'+esc(o.amount)+'</strong></span></div>'
-      +'<div class="tileRow"><b>상태</b><span>신청 완료 · 결제·발송 연동 대기</span></div></div>';
-  }).join("");
   setTimeout(function(){r.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})},120);
 });
 
@@ -9586,14 +9643,14 @@ function makeTicketResult(elId,prefix,title,amount,benefit){
     +'<div class="tileRow"><b>혜택</b><span>'+esc(benefit)+'</span></div>'
     +'<div class="tileRow"><b>금액</b><span><strong>'+amount+'</strong></span></div>'
     +'<div class="tileRow"><b>결제수단</b><span>카드 · 카카오페이 · 네이버페이 · 토스페이 · 계좌이체</span></div>'
-    +'<div class="tileRow"><b>상태</b><span>결제창 연동 준비 중 · 아직 결제되지 않았어요</span></div>'
-    +'<div class="tileSteps"><div class="done">① 신청서 만들기</div><div class="now">② 결제창 열리면 '+amount+' 결제</div><div>③ 바로 이용하기</div></div>'
-    +'<p class="note" style="margin-top:12px">신청서를 저장하거나 복사해 두세요. 결제창이 열리면 이 신청번호로 이어서 결제할 수 있게 만들 거예요.</p>'
+    +'<div class="tileRow"><b>상태</b><span>결제 전 · 아래 결제 버튼으로 나이스페이 결제창을 열어주세요</span></div>'
+    +'<div class="tileSteps"><div class="done">① 신청서 만들기</div><div class="now">② 결제창에서 '+amount+' 결제</div><div>③ 바로 이용하기</div></div>'
+    +'<p class="note" style="margin-top:12px">신청서를 저장하거나 복사해 두세요. 결제 버튼을 누르면 나이스페이 결제창이 열리고, 결제가 끝나면 바로 이용할 수 있어요.</p>'
     +'<div class="realBtns"><button type="button" data-act="save">신청서 저장</button>'
     +'<button type="button" class="ghost" data-act="copy">신청서 복사</button></div>';
   r.classList.add("show");chimeArp();
   var text="[운세마을 "+title+" 신청서]\n신청번호: "+orderNo+"\n신청자: "+who
-    +"\n혜택: "+benefit+"\n금액: "+amount+"\n결제수단: 카드, 카카오페이, 네이버페이, 토스페이, 계좌이체\n상태: 결제창 연동 준비 중 (아직 결제되지 않음)";
+    +"\n혜택: "+benefit+"\n금액: "+amount+"\n결제수단: 카드, 카카오페이, 네이버페이, 토스페이, 계좌이체\n상태: 결제 전 (결제 버튼으로 나이스페이 결제창에서 결제)";
   r.querySelector('[data-act="save"]').addEventListener("click",function(){
     downloadText(title+"-신청서-"+orderNo+".txt",text);tapBell();
   });
@@ -10045,7 +10102,7 @@ $("giftBtn").addEventListener("click",function(){
     +'<div class="tileRow"><b>총 금액</b><span><strong>'+amount+'</strong></span></div>'
     +'<div class="tileRow"><b>결제수단</b><span>'+esc(payLabel)+'</span></div>'
     +'<div class="tileRow"><b>상태</b><span>결제·기프티콘 발송 연동 준비 중 · 아직 결제/발송되지 않았어요</span></div>'
-    +'<div class="tileSteps"><div class="done">① 마음 전하기 신청서</div><div class="now">② 결제창 열리면 '+amount+' 결제</div><div>③ 카드와 함께 기프티콘 발송</div></div>'
+    +'<div class="tileSteps"><div class="done">① 마음 전하기 신청서</div><div class="now">② 결제창에서 '+amount+' 결제</div><div>③ 카드와 함께 기프티콘 발송</div></div>'
     +'<p class="note" style="margin-top:12px">신청서를 저장하거나 복사해 두세요. 연동이 열리면 이 신청번호로 이어서 결제하고 바로 전할 수 있게 만들 거예요.</p>'
     +'<div class="realBtns"><button type="button" data-act="save">신청서 저장</button>'
     +'<button type="button" class="ghost" data-act="copy">신청서 복사</button></div>';
@@ -11649,9 +11706,9 @@ function proTarotHtml(){
       :"드러난 흐름과 막힌 흐름이 섞여 있어요. 역방향 카드의 자리부터 풀면 전체가 움직입니다.")+"</li>"
     +"<li><strong>수비학 합산</strong> — 세 카드 번호 합 "+sum+", 퀸트 카드(합을 22로 나눈 나머지)는 "
     +TAROT[quint][1]+"이에요. 질문 전체를 관통하는 숨은 주제는 '"+TAROT[quint][3]+"'입니다.</li>"
-    +"<li><strong>흐름 읽기</strong> — 과거의 "+TAROT[picked[0].idx][1]+"이(가) 만든 조건 위에서, 현재의 "
-    +TAROT[picked[1].idx][1]+"이(가) 핵심 과제를 보여주고, 미래의 "+TAROT[picked[2].idx][1]
-    +"은(는) 지금 방향을 유지했을 때의 도착점이에요. 도착점은 바꿀 수 있고, 현재 카드가 그 지렛대입니다.</li></ul>"
+    +"<li><strong>흐름 읽기</strong> — 과거의 "+TAROT[picked[0].idx][1]+josa(TAROT[picked[0].idx][1],'이','가')+" 만든 조건 위에서, 현재의 "
+    +TAROT[picked[1].idx][1]+josa(TAROT[picked[1].idx][1],'이','가')+" 핵심 과제를 보여주고, 미래의 "+TAROT[picked[2].idx][1]+josa(TAROT[picked[2].idx][1],'은','는')
+    +" 지금 방향을 유지했을 때의 도착점이에요. 도착점은 바꿀 수 있고, 현재 카드가 그 지렛대입니다.</li></ul>"
     +proNote("정확도 안내 — 이 점집은 메이저 아르카나 22장만 사용해요. 정식 라이더-웨이트 덱은 마이너 아르카나 56장을 더한 78장이라, "
       +"일상적인 사건의 디테일은 실제 상담에서 더 풍부해집니다. 역방향 확률은 약 28%로 설정했어요. "
       +"타로는 미래를 확정하는 도구가 아니라, 질문을 다른 각도에서 보게 하는 상징 언어입니다.");
@@ -11782,8 +11839,8 @@ function proMbtiHtml(el){
       return [roles[i],"<strong>"+f+"</strong>",PRO_FUNC[f]];
     }))
     +"<h4>강점·주의점·성장 방향</h4><ul>"
-    +"<li><strong>강점</strong> — "+PRO_FUNC[stack[0]]+". 여기에 "+stack[1]+"이(가) 받쳐줘서 자기 방식으로 결과를 만들어요.</li>"
-    +"<li><strong>스트레스 신호</strong> — 지치면 열등 기능 "+stack[3]+"이(가) 과해져요. 평소와 다른 극단적인 모습이 나오면 쉬어야 한다는 신호입니다.</li>"
+    +"<li><strong>강점</strong> — "+PRO_FUNC[stack[0]]+". 여기에 "+stack[1]+josa(stack[1],'이','가')+" 받쳐줘서 자기 방식으로 결과를 만들어요.</li>"
+    +"<li><strong>스트레스 신호</strong> — 지치면 열등 기능 "+stack[3]+josa(stack[3],'이','가')+" 과해져요. 평소와 다른 극단적인 모습이 나오면 쉬어야 한다는 신호입니다.</li>"
     +"<li><strong>성장 방향</strong> — 3차 기능 "+stack[2]+"을(를) 취미처럼 가볍게 연습하면 삶의 폭이 넓어져요.</li>"
     +"<li><strong>잘 맞는 일</strong> — "+PRO_MBTI_JOBS[type]+"에서 강점이 드러나기 쉬워요. 유형이 직업을 정하지는 않지만, 일하는 방식의 힌트는 됩니다.</li>"
     +"<li><strong>관계 팁</strong> — 반대 축의 사람과는 '틀린' 게 아니라 '다른 순서로 생각하는' 거예요. 결론보다 과정을 먼저 공유하면 갈등이 줄어요.</li></ul>"
@@ -11844,11 +11901,11 @@ function proGenericHtml(kind){
     detail:["상세 풀이 전문 안내","결제 전에 꼭 확인할 것들",
       "<ul><li><strong>포함 범위</strong> — 상세 풀이는 기본 풀이에 흐름(대운·세운), 시기, 실천 조언을 더한 구성이에요. 신청서에 궁금한 것을 구체적으로 적을수록 답이 정확해집니다.</li>"
       +"<li><strong>질문 잘 쓰는 법</strong> — '올해 운세'보다 '올해 이직 시기와 조심할 점'처럼 분야와 시기를 좁히면 풀이의 밀도가 달라져요.</li>"
-      +"<li><strong>결제 상태</strong> — 아직 결제창 연동 준비 중이라 지금은 신청서만 만들어져요. 결제가 되지 않은 상태이니 안심하세요.</li>"
+      +"<li><strong>결제 상태</strong> — 결제 버튼을 누르면 나이스페이 결제창이 열려요. 결제창에서 승인까지 마쳐야 결제가 완료돼요.</li>"
       +"<li><strong>환불 기준</strong> — 결제창이 열리면 풀이 제공 전 취소·환불 조건을 결제 화면에서 먼저 확인하세요.</li></ul>"],
     pass:["하루 패스 전문 안내","하루 패스로 열리는 것들",
       "<ul><li>하루 패스는 상세 풀이·상세 매칭을 하루 동안 여러 번 여는 이용권이에요.</li>"
-      +"<li>결제창 연동 준비 중이라 지금은 신청서만 만들어지고, 실제 결제는 이뤄지지 않아요.</li>"
+      +"<li>결제 버튼을 누르면 나이스페이 결제창이 열리고, 승인까지 마쳐야 실제 결제가 완료돼요.</li>"
       +"<li>이용 시작 시점과 만료 시각, 환불 조건은 결제 화면에서 먼저 확인하세요.</li></ul>"],
     gift:["마음 전하기 전문 안내","기프티콘 구매 전 확인할 것들",
       "<ul><li><strong>가격 기준</strong> — 표시 가격은 브랜드 정가 기준이에요. 실제 판매가는 제휴 조건에 따라 달라질 수 있으니 결제 화면의 최종 금액을 확인하세요.</li>"
@@ -11861,7 +11918,7 @@ function proGenericHtml(kind){
       +"<li><strong>만남 안전</strong> — 첫 만남은 낮 시간, 사람 많은 공공장소에서, 지인에게 일정과 장소를 알리고 나가세요.</li></ul>"],
     matchDetail:["상세 매칭 전문 안내","결제 전에 확인할 것들",
       "<ul><li>상세 매칭은 기본 후보에 궁합 심층 분석과 대화 주제 추천을 더한 구성이에요.</li>"
-      +"<li>결제창 연동 준비 중이라 지금은 신청서만 만들어지고 실제 결제는 이뤄지지 않아요.</li></ul>"],
+      +"<li>결제 버튼을 누르면 나이스페이 결제창이 열리고, 승인까지 마쳐야 실제 결제가 완료돼요.</li></ul>"],
     expert:["전문가 연결 전문 안내","상담 신청 전 확인할 것들",
       "<ul><li><strong>상담 준비</strong> — 생년월일시(양력/음력 구분), 궁금한 분야, 결정해야 할 시기를 정리해 가면 상담 밀도가 높아져요.</li>"
       +"<li><strong>전문가 검증</strong> — 경력·자격 증빙, 상담 분야, 수수료와 환불 조건을 신청 전에 확인하세요. 운세마을 전문가 정보 항목에 검증 기준이 정리돼 있어요.</li>"
@@ -11970,7 +12027,7 @@ var PRO_GUIDES={
     ["기본 풀이와 상세 풀이의 차이",
      "<p>기본 풀이는 사주 구조와 올해 흐름의 요약이에요. 상세 풀이는 대운·세운의 시기, 분야별(재물·직업·연애·건강) 심층 해석, 실천 조언까지 다룹니다. 질문이 구체적일수록 상세 풀이의 가치가 커져요.</p>"],
     ["가격과 결제 상태",
-     "<p>상세 풀이 1,900원, 하루 패스 4,900원이에요. 지금은 결제창 연동 준비 중이라 신청서만 만들어지고 실제 결제는 이뤄지지 않습니다. 연동 후에는 환불 조건을 결제 화면에서 먼저 확인하세요.</p>"],
+     "<p>상세 풀이 1,900원, 하루 패스 4,900원이에요. 결제 버튼을 누르면 나이스페이 결제창이 열립니다. 환불 조건을 결제 화면에서 먼저 확인하세요.</p>"],
     ["분야별 권장 상담료",
      "<p>손금·관상 10분 7,900원·20분 11,900원·30분 15,900원, 타로 10분 7,900원·20분 13,900원·30분 18,900원, 기도·축원 10분 7,900원·20분 12,900원·30분 17,900원, 종합 운세 10분 8,900원·20분 14,900원·30분 19,900원, 사주·궁합 10분 9,900원·20분 16,900원·30분 21,900원이에요. 처음이면 10분으로 시작해 필요할 때만 연장하세요.</p>"],
     ["좋은 상담을 받는 법",
@@ -12229,7 +12286,7 @@ proInjectGuides();
 <script>
 /* ================= 🔒 개인정보 보호 센터 (설정) ================= */
 (function(){
-  var P=window.UnsePrivacy||(window.UnsePrivacy={noSave:false,keys:['unse-profile-v1','unse-look-v1','unse-friends-v1']});
+  var P=window.UnsePrivacy||(window.UnsePrivacy={noSave:false,keys:['unse-profile-v1','unse-look-v1','unse-friends-v1','unse-memos-v1']});
   var statusEl=document.getElementById('privacyStatus');
   var noSaveBtn=document.getElementById('noSaveBtn');
   var wipeBtn=document.getElementById('wipeBtn');
@@ -12385,7 +12442,7 @@ var DICT={
 '사진 포즈':'Photo pose','졸기':'Doze off','밀어서 올리고 내리기':'Slide up and down',
 '💬 골목 대화':'💬 Alley chat','💬 대화':'💬 Chat','👥 이웃 · 친구':'👥 Neighbors · Friends',
 '말을 걸면':'Say something and','가까운 이웃 아바타':'a nearby neighbor avatar','가 답해줘요':'will reply',
-'🔒 대화는 마을 아바타와만 이뤄지고 실제 사람에게 전송되지 않아요. 그래도 전화번호·주소 같은 개인정보는 적지 마세요.':'🔒 Chat stays with village avatars and is never sent to a real person. Still, please do not type personal details like phone numbers or addresses.',
+'🔒 같은 골목에 접속한 이웃과는 실시간으로 대화가 오가요. 전화번호·주소 같은 개인정보는 적지 마세요.':'🔒 Chat is shared in real time with neighbors in the same alley. Please do not type personal details like phone numbers or addresses.',
 '안녕하세요 👋':'Hello 👋','오늘 운세 봤어요? 🔮':'Did you check today’s fortune? 🔮',
 '커피 한잔 어때요? ☕':'How about a coffee? ☕','옷 멋져요! 👕':'Nice outfit! 👕',
 '같이 춤춰요 💃':'Let’s dance 💃','기도 올렸어요 🙏':'I made a prayer 🙏','보내기':'Send',
@@ -12556,12 +12613,12 @@ var DICT={
 '으로 정했어요.':'.','어떤 풀이를 자세히 볼까요?':'Which reading shall we deepen?','🔮 종합':'🔮 Overall',
 '☰ 사주':'☰ Saju','☾ 타로':'☾ Tarot','♥ 궁합':'♥ Compatibility','✦ 오늘의 운세':'✦ Today’s fortune',
 '가장 궁금한 것 한 가지':'The one thing you most want to know','1,900원으로 상세 풀이 신청하기':'Apply for a detailed reading — ₩1,900',
-'결제창 연동 준비 중이라 지금은 신청서만 만들어요. 신청서를 만들었다고 결제되지는 않고, 결제창이 열리면 그때 1,900원이에요.':'Payment is still being connected, so for now this only creates an application. Creating it does not charge you; it will be ₩1,900 when the payment window opens.',
+'아래 신청서를 만든 뒤 결제 버튼을 누르면 나이스페이 결제창이 열려요. 결제를 마쳐야 상세 풀이가 시작돼요.':'After creating the application below, tap the payment button to open the NicePay window. Your detailed reading starts once payment is complete.',
 '🎟️ 하루 패스':'🎟️ Day pass','— 하루 동안 상세 풀이와 상세 매칭을 이용해요':'— Detailed readings and matching for one day',
 '전문가 상담':'Expert consultation','10% 할인':'10% off',
 '기본 운세·사주·타로·궁합·인연 찾기는 원래대로 무료예요':'Basic fortune, saju, tarot, compatibility, and match-finding stay free',
 '🎟️ 하루 패스 4,900원으로 신청하기':'🎟️ Apply for the day pass — ₩4,900',
-'하루 패스도 결제창 연동 준비 중이라 지금은 신청서만 만들어요. 신청했다고 결제되지는 않아요.':'The day pass payment is also still being connected, so this only creates an application. Applying does not charge you.',
+'아래 신청서를 만든 뒤 결제 버튼을 누르면 나이스페이 결제창이 열려요. 결제를 마쳐야 하루 패스가 적용돼요.':'After creating the application below, tap the payment button to open the NicePay window. The day pass applies once payment is complete.',
 '운세마을 기프티콘 전문몰':'Fortune Village gifticon store','📍 운세마을 안내소 옆 · 마음 전하기':'📍 Beside the info desk · Send a gift',
 '기프티콘 전문몰':'Gifticon store',
 '생일·기념일·감사·응원하는 날, 커피 한 잔부터 선물세트까지 마음과 함께 전해요. 결제는':'For birthdays, anniversaries, thanks, and encouragement — from a coffee to a gift set, sent with your heart. Payment will be accepted by',
