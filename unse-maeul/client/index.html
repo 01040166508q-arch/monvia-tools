@@ -1537,7 +1537,7 @@
       </div>
     </div>
     <div class="dSec">
-      <h3>얼굴 사진 <small>사진을 아바타 얼굴에, 동물 모습에선 가슴 배지로 붙여요</small></h3>
+      <h3>얼굴 사진 <small>사진을 아바타 얼굴에, 동물 모습에선 머리 옆 배지로 붙여요</small></h3>
       <div class="faceRow">
         <img id="facePreview" alt="아바타 얼굴 사진 미리보기" />
         <div id="facePlaceholder">🙂</div>
@@ -1552,7 +1552,7 @@
         <label><span>좌우</span><input type="range" id="faceX" min="-40" max="40" value="0" aria-label="얼굴 사진 좌우 위치" /></label>
         <label><span>위아래</span><input type="range" id="faceY" min="-40" max="40" value="0" aria-label="얼굴 사진 위아래 위치" /></label>
       </div>
-      <p id="faceStatus">정면 얼굴이 크게 나온 사진이 잘 맞아요. 🔒 사진은 서버에 올라가지 않고, 위치정보 같은 원본 정보를 지운 얼굴 부분만 이 기기에 저장돼요.</p>
+      <p id="faceStatus">정면 얼굴이 크게 나온 사진이 잘 맞아요. 🔒 원본 사진은 서버에 저장되지 않고 이 기기에만 있어요. 같은 골목에 있는 사람에게는 아주 작은 썸네일로만 보여요.</p>
     </div>
     <div class="dSec"><h3>상의 색</h3><div class="swatches" id="topSwatches"></div></div>
     <div class="dSec"><h3>하의 색</h3><div class="swatches" id="bottomSwatches"></div></div>
@@ -6209,7 +6209,7 @@ document.querySelectorAll('#accRow .chip').forEach(function(b){
                fox:'여우',panda:'판다',turtle:'거북이',frog:'개구리'};
     note.textContent=custom.form==='human'
       ?'사람 모습이에요. 동물로 바꾸면 몸 전체가 동물로 바뀌고, 털 색은 아래 모자·후드 색으로 바꿀 수 있어요.'
-      :names[custom.form]+' 모습이에요. 색은 아래 모자·후드 색과 상의 색으로 바꿔 보세요. 첨부한 사진은 이 모습에서도 가슴 배지로 보이고, 사람으로 돌아오면 얼굴 사진과 머리 스타일이 그대로 돌아와요.';
+      :names[custom.form]+' 모습이에요. 색은 아래 모자·후드 색과 상의 색으로 바꿔 보세요. 첨부한 사진은 이 모습에서도 머리 옆 사진 배지로 보이고, 사람으로 돌아오면 얼굴 사진과 머리 스타일이 그대로 돌아와요.';
   }
   syncFaceUI();
 }
@@ -6294,25 +6294,50 @@ function setMeshFace(mesh,ring,dataUrl){
   };
   img.src=want;
 }
-/* 동물 아바타: 가슴 앞면에 사진 배지를 만들어요 (사람 얼굴 메시는 동물일 때 숨겨져요) */
+/* 동물 아바타: 머리 옆에 사진 배지(작은 원형 사진)를 띄워 어느 각도에서도 보이게 */
 function ensureAnimalFaceBadge(p){
   var form=p.avatarForm||'human';
   var body=p.animalBodies&&p.animalBodies[form];
   if(!body||!body.bodyG||!body.conf)return null;
   if(body.faceBadge)return body.faceBadge;
   var c=body.conf;
-  var g=new THREE.Group();
-  g.position.set(0,-c.body*0.3,c.body*c.long*0.92+0.02);
-  body.bodyG.add(g);
-  var disc=new THREE.Mesh(new THREE.CircleGeometry(c.body*0.34,28),
-    new THREE.MeshBasicMaterial({transparent:true}));
-  disc.position.set(0,0,0.012);disc.visible=false;g.add(disc);
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(c.body*0.34,0.013,8,30),
-    new THREE.MeshStandardMaterial({color:0xe8c476,roughness:0.35,metalness:0.35,
-      emissive:0xc99b45,emissiveIntensity:0.35}));
-  ring.visible=false;g.add(ring);
-  body.faceBadge={group:g,disc:disc,ring:ring};
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthWrite:false}));
+  var size=c.body*0.95;
+  sp.scale.set(size,size,1);
+  sp.position.set(c.body*1.12,c.body*0.22,c.body*0.45);
+  sp.visible=false;
+  body.bodyG.add(sp);
+  body.faceBadge={sprite:sp};
   return body.faceBadge;
+}
+/* 원형 사진 + 금테 배지 텍스처 */
+function setBadgeSprite(sprite,dataUrl){
+  if(!sprite)return;
+  var want=dataUrl||'';
+  if(want===sprite.userData.faceUrl&&(!!want||!sprite.visible))return;
+  sprite.userData.faceUrl=want;
+  if(!want){
+    sprite.visible=false;
+    if(sprite.material.map){sprite.material.map.dispose();
+      sprite.material.map=null;sprite.material.needsUpdate=true;}
+    return;
+  }
+  var img=new Image();
+  img.onload=function(){
+    if(sprite.userData.faceUrl!==want)return;
+    var cv=document.createElement('canvas');cv.width=cv.height=128;
+    var g=cv.getContext('2d');
+    g.save();g.beginPath();g.arc(64,64,57,0,Math.PI*2);g.closePath();g.clip();
+    var side=Math.min(img.naturalWidth,img.naturalHeight)||1;
+    g.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,7,7,114,114);
+    g.restore();
+    g.beginPath();g.arc(64,64,58,0,Math.PI*2);g.lineWidth=6;g.strokeStyle='#e8c476';g.stroke();
+    var tex=new THREE.CanvasTexture(cv);
+    tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;
+    if(sprite.material.map)sprite.material.map.dispose();
+    sprite.material.map=tex;sprite.material.needsUpdate=true;sprite.visible=true;
+  };
+  img.src=want;
 }
 /* 지금 모습(사람/동물)에 맞는 곳에 사진을 보여줘요 */
 function refreshPersonFace(p){
@@ -6321,12 +6346,12 @@ function refreshPersonFace(p){
   var human=(p.avatarForm||'human')==='human';
   setMeshFace(p.faceMesh,p.faceRing,human?url:'');
   var badge=human?null:ensureAnimalFaceBadge(p);
-  setMeshFace(badge?badge.disc:null,badge?badge.ring:null,human?'':url);
+  setBadgeSprite(badge?badge.sprite:null,human?'':url);
   /* 다른 동물 모습에 붙어 있던 배지는 숨긴다 */
   Object.keys(p.animalBodies||{}).forEach(function(k){
     var b=p.animalBodies[k];
     if(!b||!b.faceBadge||b.faceBadge===badge)return;
-    setMeshFace(b.faceBadge.disc,b.faceBadge.ring,'');
+    setBadgeSprite(b.faceBadge.sprite,'');
   });
 }
 window.refreshPersonFace=refreshPersonFace;
@@ -7161,7 +7186,7 @@ window.__wipeVillageData=function(){
   setNickname('조용한 손님');
   var nick=document.getElementById('nickInput');if(nick)nick.value='조용한 손님';
   var fs=document.getElementById('faceStatus');
-  if(fs)fs.textContent='사진을 지웠어요. 🔒 사진은 서버에 올라가지 않고, 위치정보 같은 원본 정보를 지운 얼굴 부분만 이 기기에 저장돼요.';
+  if(fs)fs.textContent='사진을 지웠어요. 🔒 원본 사진은 서버에 저장되지 않고 이 기기에만 있어요.';
   updateFriendCount();renderNeighbors();updateChatTargetLine();updateVisitorUI();
 };
 
@@ -12341,10 +12366,10 @@ var DICT={
 '동물로도 변신할 수 있어요':'You can become an animal too','사람':'Human','고양이':'Cat','강아지':'Dog',
 '토끼':'Rabbit','곰':'Bear','갈매기':'Seagull','여우':'Fox','판다':'Panda','거북이':'Turtle','개구리':'Frog',
 '사람 모습이에요. 동물로 바꾸면 몸 전체가 동물로 바뀌고, 털 색은 아래 모자·후드 색으로 바꿀 수 있어요.':'Human form. Switch to an animal and the whole body changes; fur color follows the hat/hood color below.',
-'이름표':'Name tag','적용':'Apply','얼굴 사진':'Face photo','사진을 아바타 얼굴에, 동물 모습에선 가슴 배지로 붙여요':'Put a photo on your avatar’s face (a chest badge in animal form)',
+'이름표':'Name tag','적용':'Apply','얼굴 사진':'Face photo','사진을 아바타 얼굴에, 동물 모습에선 머리 옆 배지로 붙여요':'Put a photo on your avatar’s face (a badge beside the head in animal form)',
 '📷 얼굴 사진 첨부':'📷 Add a face photo','사진 빼고 원래 얼굴로':'Remove photo, back to the original face',
 '확대':'Zoom','좌우':'Left–right','위아래':'Up–down',
-'정면 얼굴이 크게 나온 사진이 잘 맞아요. 🔒 사진은 서버에 올라가지 않고, 위치정보 같은 원본 정보를 지운 얼굴 부분만 이 기기에 저장돼요.':'A front-facing photo with a large face works best. 🔒 The photo never goes to a server; only the cropped face, with metadata removed, is saved on this device.',
+'정면 얼굴이 크게 나온 사진이 잘 맞아요. 🔒 원본 사진은 서버에 저장되지 않고 이 기기에만 있어요. 같은 골목에 있는 사람에게는 아주 작은 썸네일로만 보여요.':'A front-facing photo with a large face works best. 🔒 The original photo is never stored on a server; it stays on this device. Only a tiny thumbnail is shown to people in the same alley.',
 '상의 색':'Top color','하의 색':'Bottom color','머리 스타일':'Hair style','🧢 캡모자':'🧢 Cap',
 '🎿 비니':'🎿 Beanie','🧥 후드':'🧥 Hood','💇 머리카락':'💇 Hair','모자·후드 색':'Hat / hood color',
 '머리카락일 땐 머리 색':'Hair color when wearing hair','신발 색':'Shoe color','액세서리':'Accessories',
