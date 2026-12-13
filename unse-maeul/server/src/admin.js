@@ -104,7 +104,7 @@ export const ADMIN_HTML = `<!doctype html>
   <section class="card" id="loginCard">
     <h2>🔐 관리자 비밀번호</h2>
     <p class="small muted" style="margin:0">비밀번호는 이 화면 안에서만 쓰이고 저장되지 않습니다. 새로고침하면 다시 입력해 주세요.</p>
-    <form id="loginForm" autocomplete="off">
+    <form id="loginForm" autocomplete="off" onsubmit="return false">
       <label class="f" for="pw">비밀번호</label>
       <input type="password" id="pw" name="pw" placeholder="관리자 비밀번호" autocomplete="current-password">
       <div class="row" style="margin-top:14px">
@@ -375,7 +375,7 @@ export const ADMIN_HTML = `<!doctype html>
   }
 
   function deleteFeedback(id) {
-    if (!confirm('이 피드백을 지울까요? 되돌릴 수 없어요.\n' + id)) return;
+    if (!confirm('이 피드백을 지울까요? 되돌릴 수 없어요 · ' + id)) return;
     msg('지우는 중…', false, 'msg2');
     call('/api/admin/feedback/delete', { id: id }).then(function (d) {
       if (!d.ok) { msg(d.error || '지우지 못했어요.', true, 'msg2'); return; }

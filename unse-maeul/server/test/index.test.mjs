@@ -12,6 +12,7 @@
  */
 import assert from 'node:assert/strict';
 import worker, { Ledger, VillageRoom, joinAlertText, nextJoinLog, notifyJoin, telegramFeedbackText, solapiAuthHeader, buildSolapiMessage, solapiText } from '../src/index.js';
+import { ADMIN_HTML } from '../src/admin.js';
 
 const ORIGIN = 'https://unse-maeul.test';
 let passed = 0, failed = 0;
@@ -859,6 +860,18 @@ await okAsync('health: feedback / joinAlerts 표시', async () => {
   assert.equal(d.joinAlerts, true);
   const none = await jsonOf(await api(makeEnv().env, ctx(), '/api/health'));
   assert.equal(none.joinAlerts, false);
+});
+
+console.log('\n[11] 관리자 페이지 인라인 스크립트 문법 · 비밀번호 유출 방지');
+await okAsync('/admin 인라인 스크립트가 문법 오류 없이 파싱된다', async () => {
+  const m = ADMIN_HTML.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(m, '인라인 스크립트가 있어야 해요');
+  new Function(m[1]); // 문법 오류면 throw
+  assert.ok(m[1].includes('deleteFeedback'));
+  assert.ok(m[1].includes('feedbackRow'));
+});
+await okAsync('로그인 폼은 JS 가 깨져도 GET 으로 비밀번호를 URL 에 남기지 않는다', async () => {
+  assert.ok(/<form id="loginForm"[^>]*onsubmit="return false"/.test(ADMIN_HTML));
 });
 
 console.log('\n' + (failed === 0 ? '✅ ALL PASSED' : '❌ FAILED') + ' — ' + passed + ' passed, ' + failed + ' failed');
