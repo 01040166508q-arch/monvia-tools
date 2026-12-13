@@ -180,7 +180,9 @@
   var lastCount = null;
   function setBadge(count) {
     lastCount = count;
-    badge.textContent = L('🌐 ' + room + '번 골목 · 실시간 접속 ' + count + '명', '🌐 Alley ' + room + ' · ' + count + ' online');
+    /* 접속 인원은 원본 상단 접속 뱃지(👥 접속 N명)에 그대로 반영되고,
+       이 오버레이 뱃지는 구역 이름표와 겹치므로 연결되면 숨겨요 (끊김만 알림) */
+    badge.style.display = 'none';
     var vc = document.getElementById('visitorCount'); if (vc) vc.textContent = count;
     var vo = document.getElementById('vOnline'); if (vo) vo.textContent = count + '명';
   }
@@ -274,6 +276,7 @@
       '&clientId=' + encodeURIComponent(clientId) + '&name=' + encodeURIComponent(name));
     ws.onmessage = function (ev) { try { onMessage(JSON.parse(ev.data)); } catch (e) {} };
     ws.onclose = function () {
+      badge.style.display = '';
       badge.textContent = L('🌐 실시간 연결 끊김 · 다시 연결 중…', '🌐 Disconnected · reconnecting…');
       clearTimeout(reconnectTimer);
       reconnectTimer = setTimeout(function () { if (entered) connect(room); }, 2500);
