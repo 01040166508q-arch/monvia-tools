@@ -704,8 +704,12 @@ await okAsync('얼굴 사진 썸네일: 같은 방 사람에게만 전달 · 형
   assert.equal(room.peers.get(a).face, face);
   await room.webSocketMessage(a, JSON.stringify({ type: 'face', face: 'data:text/html;base64,AAAA' }));
   await room.webSocketMessage(a, JSON.stringify({ type: 'face', face: 'data:image/jpeg;base64,' + 'A'.repeat(7000) }));
+  assert.equal(sentB.length, 1, 'html·너무 큰 사진은 무시');
+  /* 사진을 빼면 빈 값으로 다른 사람 화면에서도 지운다 */
   await room.webSocketMessage(a, JSON.stringify({ type: 'face', face: '' }));
-  assert.equal(sentB.length, 1, 'html·너무 큰 사진·빈 값은 무시');
+  assert.equal(sentB.length, 2);
+  assert.equal(JSON.parse(sentB[1]).face, '');
+  assert.equal(room.peers.get(a).face, '');
 });
 
 console.log('\n[10] 불편해요 피드백 — 저장 · 관리자 조회 · 상태/삭제 · 알림');

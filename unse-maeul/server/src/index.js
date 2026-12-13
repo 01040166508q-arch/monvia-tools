@@ -536,9 +536,15 @@ export class VillageRoom {
       return;
     }
 
-    /* 같은 골목 사람들에게만 보이는 얼굴 사진 썸네일 (64px JPEG, 8KB 메시지 제한 내) */
+    /* 같은 골목 사람들에게만 보이는 얼굴 사진 썸네일 (64px JPEG, 8KB 메시지 제한 내)
+     * 빈 값은 '사진을 뺐다'는 뜻이라 다른 화면에서도 지운다. */
     if (m.type === 'face') {
       const face = String(m.face || '');
+      if (face === '') {
+        me.face = '';
+        this.broadcast({ type: 'face', id: me.id, face: '' }, ws);
+        return;
+      }
       if (face.length > 6500 || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(face)) return;
       me.face = face;
       this.broadcast({ type: 'face', id: me.id, face }, ws);

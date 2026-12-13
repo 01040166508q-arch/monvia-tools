@@ -74,7 +74,12 @@
   }
   function sendFace(force) {
     ensureFaceThumb(function (thumb) {
-      if (!thumb || thumb.length > 7000) return;
+      if (!thumb) {
+        /* 사진을 뺐으면 다른 사람 화면에서도 지우게 알린다 */
+        if (lastSentFace !== '') { lastSentFace = ''; send({ type: 'face', face: '' }); }
+        return;
+      }
+      if (thumb.length > 7000) return;
       if (!force && thumb === lastSentFace) return;
       lastSentFace = thumb;
       send({ type: 'face', face: thumb });
@@ -925,10 +930,11 @@
   function applyPeerFace(id, face) {
     var e = peers[id];
     if (!e) return;
-    if (!/^data:image\/(jpeg|png|webp);base64,/.test(String(face)) || String(face).length > 7000) return;
-    e.face = face;
+    var v = String(face == null ? '' : face);
+    if (v && (!/^data:image\/(jpeg|png|webp);base64,/.test(v) || v.length > 7000)) return;
+    if (v) e.face = v; else delete e.face;
     if (e.person && typeof window.setAvatarFace === 'function') {
-      try { window.setAvatarFace(e.person, face); } catch (err) {}
+      try { window.setAvatarFace(e.person, v); } catch (err) {}
     }
   }
 
@@ -1001,7 +1007,7 @@
       }
       if (m.left) removePeer(m.left);
     } else if (m.type === 'face') {
-      if (m.id && m.face) applyPeerFace(m.id, m.face);
+      if (m.id && typeof m.face === 'string') applyPeerFace(m.id, m.face);
     } else if (m.type === 'state') {
       var e = ensurePeer(m.id, m.name, m.state && m.state.look);
       if (e) e.target = m.state;
