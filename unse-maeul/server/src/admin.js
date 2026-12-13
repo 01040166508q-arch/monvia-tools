@@ -263,12 +263,14 @@ export const ADMIN_HTML = `<!doctype html>
 
   /* ---------- 목록 ---------- */
   function statusBar(kind, row) {
-    var list = kind === 'consult' ? ['접수완료', '배정완료', '상담완료'] : ['접수완료', '봉안완료'];
-    var cur = row.status || (kind === 'tile' ? '접수완료' : '접수완료');
+    var list = kind === 'consult' ? ['접수완료', '배정완료', '상담완료']
+      : (kind === 'feedback' ? ['접수완료', '확인완료'] : ['접수완료', '봉안완료']);
+    var cur = row.status || '접수완료';
+    var key = row.orderNo || row.id || '';
     return '<div class="status">' + list.map(function (s) {
       var on = cur === s;
       return '<button type="button" class="sm' + (on ? '' : ' ghost') + '" aria-pressed="' + (on ? 'true' : 'false') +
-        '" data-kind="' + kind + '" data-no="' + esc(row.orderNo) + '" data-status="' + esc(s) + '">' + esc(s) + '</button>';
+        '" data-kind="' + kind + '" data-no="' + esc(key) + '" data-status="' + esc(s) + '">' + esc(s) + '</button>';
     }).join('') + '</div>';
   }
   function pill(status) {

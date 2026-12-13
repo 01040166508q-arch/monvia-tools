@@ -870,6 +870,12 @@ await okAsync('/admin 인라인 스크립트가 문법 오류 없이 파싱된�
   assert.ok(m[1].includes('deleteFeedback'));
   assert.ok(m[1].includes('feedbackRow'));
 });
+await okAsync('피드백 상태 버튼은 접수완료/확인완료이고 row.id 를 쓴다', async () => {
+  const m = ADMIN_HTML.match(/<script>([\s\S]*?)<\/script>/);
+  const js = m[1];
+  assert.ok(js.includes("kind === 'feedback' ? ['접수완료', '확인완료']"), '피드백 상태 목록');
+  assert.ok(js.includes('row.orderNo || row.id'), '피드백은 id 로 상태를 바꿔야 해요');
+});
 await okAsync('로그인 폼은 JS 가 깨져도 GET 으로 비밀번호를 URL 에 남기지 않는다', async () => {
   assert.ok(/<form id="loginForm"[^>]*onsubmit="return false"/.test(ADMIN_HTML));
 });
