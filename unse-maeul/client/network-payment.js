@@ -36,7 +36,14 @@
     /* 다른 창(꾸미기·설정·운세마을·접속자 등)이 열려 있으면 결제 버튼·창은 숨김 — 창과 겹치지 않게 */
     'body.unsePanelOpen #unsePayBtn,body.unsePanelOpen #unsePayPanel{display:none!important}' +
     /* 좁은 화면에서는 알림(toast)이 버튼 아래로 내려오게 */
-    '@media (max-width:700px){#toast{top:calc(164px + env(safe-area-inset-top,0px))}}';
+    '@media (max-width:700px){#toast{top:calc(164px + env(safe-area-inset-top,0px))}}' +
+    /* 온라인 기왓장: 3D 기도터에 올라간 소원 기왓장 목록 */
+    '.unseTileRow{padding:9px 11px;margin:6px 0;background:rgba(255,243,227,.08);border-radius:11px;border-left:3px solid rgba(255,179,107,.6)}' +
+    '.unseTileTop{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px}' +
+    '.unseTileTop b{font-size:13px}.unseTileTop span{font-size:12px;color:#ffd9a0;font-weight:900;white-space:nowrap}' +
+    '.unseTileWish{font-size:13px;margin-top:3px;line-height:1.45;color:#fdf3e3}' +
+    '.unseTileMeta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;opacity:.7}' +
+    '.unseTileEmpty{font-size:12px;opacity:.75;margin:4px 0;color:#fdf3e3}';
   document.head.appendChild(style);
 
   /* 원본의 한/영 언어 선택을 따라가요 (원본 문구는 원본 번역기가, 이 레이어 문구는 여기서) */
@@ -109,6 +116,14 @@
     if (lastCount === null) badge.textContent = L('🌐 실시간 연결 준비 중…', '🌐 Connecting…');
     else setBadge(lastCount);
     refreshBalance();
+    // 온라인 기왓장: 목록·확인서 문구도 언어를 따라가요 (스크롤 이동 없이 다시 그림)
+    if (typeof renderTiles === 'function') renderTiles();
+    if (lastTile && typeof showTileConfirmation === 'function') {
+      var fb = document.getElementById('fBody');
+      var scrollTop = fb ? fb.scrollTop : 0;
+      showTileConfirmation(lastTile, true);
+      if (fb) fb.scrollTop = scrollTop;
+    }
   }
   try {
     new MutationObserver(applyOwnLang).observe(document.documentElement, {
@@ -173,8 +188,227 @@
     var b = e.target.closest && e.target.closest('[data-product]');
     if (b) buy(b.getAttribute('data-product'));
   });
-  // 나이스페이 return 후 ?paid=orderId 로 돌아오면 잔액 갱신
-  if (/[?&]paid=/.test(location.search)) { refreshBalance(); payMsg('✅ 결제가 확인됐어요.'); panel.style.display = 'block'; }
+  /* ---------- 온라인 기왓장 (나이스페이 실결제 + 서버 저장 + 3D 기도터 모두에게 공유) ---------- */
+  var TILE_THEME_LABEL = {
+    moonlight: { ko: '달빛 소원 기와', en: 'Moonlight wish tile', emoji: '🌙' },
+    sunrise:   { ko: '해돋이 기와', en: 'Sunrise tile', emoji: '🌅' },
+    health:    { ko: '건강·평안 기와', en: 'Health & peace tile', emoji: '💪' },
+    wealth:    { ko: '사업·재물 기와', en: 'Business & wealth tile', emoji: '💰' },
+    love:      { ko: '인연·가족 기와', en: 'Love & family tile', emoji: '💞' },
+    study:     { ko: '학업·합격 기와', en: 'Study & exam tile', emoji: '📚' },
+    peace:     { ko: '마음 평안 기와', en: 'Peace of mind tile', emoji: '🕊️' },
+    thanks:    { ko: '감사·축원 기와', en: 'Gratitude & blessing tile', emoji: '🙏' }
+  };
+  var tilesCache = [], tileSeen = {}, lastTile = null;
+
+  function escH(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function themeInfo(t) {
+    return TILE_THEME_LABEL[(t && t.theme) || 'moonlight'] ||
+      { ko: (t && t.themeName) || '소원 기와', en: (t && t.themeName) || 'Wish tile', emoji: '🏯' };
+  }
+  function themeText(t) { var i = themeInfo(t); return i.emoji + ' ' + L(i.ko, i.en); }
+  function wonText(n) {
+    return Number(n || 0).toLocaleString(isEn() ? 'en-US' : 'ko-KR') + L('원', ' KRW');
+  }
+  function tileHint(t) { var el = document.getElementById('tileHint'); if (el) el.textContent = t || ''; }
+  function focusEl(id) { var el = document.getElementById(id); if (el && el.focus) { try { el.focus(); } catch (e) {} } }
+
+  /* 3D 기도터에 한 장씩 봉안 (같은 접수번호는 한 번만) */
+  function addTileToScene(t) {
+    if (!t || !t.orderNo || tileSeen[t.orderNo]) return;
+    tileSeen[t.orderNo] = true;
+    try {
+      if (typeof window.addTilePrayer === 'function') window.addTilePrayer(t.name || L('소원', 'Wish'));
+    } catch (e) {}
+  }
+  function renderTiles() {
+    var box = document.getElementById('tileList'); if (!box) return;
+    if (!tilesCache.length) {
+      box.innerHTML = '<p class="unseTileEmpty">' +
+        L('아직 봉안된 기왓장이 없어요. 첫 기왓장의 주인이 되어 보세요.',
+          'No tiles enshrined yet. Be the first to place one.') + '</p>';
+      return;
+    }
+    box.innerHTML = tilesCache.slice(0, 100).map(function (t) {
+      return '<div class="unseTileRow">' +
+        '<div class="unseTileTop"><b>' + escH(themeText(t)) + '</b><span>' + escH(wonText(t.amount)) + '</span></div>' +
+        '<div class="unseTileWish">“' + escH(t.wish) + '”</div>' +
+        '<div class="unseTileMeta"><span>' + escH(t.name) + '</span><span>' + escH(t.orderNo) + '</span></div>' +
+        '</div>';
+    }).join('');
+  }
+  function upsertTile(t) {
+    if (!t || !t.orderNo) return;
+    tilesCache = [t].concat(tilesCache.filter(function (x) { return x.orderNo !== t.orderNo; }));
+    renderTiles();
+  }
+  function loadTiles() {
+    fetch('/api/tiles').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.tiles) return;
+      tilesCache = d.tiles;
+      tilesCache.forEach(addTileToScene);
+      renderTiles();
+    }).catch(function () { renderTiles(); });
+  }
+
+  function copyTileText(text, btn) {
+    if (typeof window.copyText === 'function') { window.copyText(text, btn); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { if (btn) { var o = btn.textContent; btn.textContent = L('복사됐어요 ✓', 'Copied ✓'); setTimeout(function () { btn.textContent = o; }, 1800); } }).catch(function () {});
+    }
+  }
+  function saveTileText(name, text) {
+    if (typeof window.downloadText === 'function') { window.downloadText(name, text); return; }
+    try {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+    } catch (e) {}
+  }
+  function tileReceiptText(t) {
+    var when = '';
+    try { when = new Date(t.createdAt).toLocaleString(isEn() ? 'en-US' : 'ko-KR'); } catch (e) {}
+    return L('[운세마을 온라인 기왓장 봉안 확인서]', '[Fortune Village online roof-tile receipt]') + '\n' +
+      L('접수번호: ', 'Receipt no.: ') + t.orderNo + '\n' +
+      L('기와 테마: ', 'Tile theme: ') + themeText(t) + '\n' +
+      L('봉안자: ', 'Name: ') + t.name + '\n' +
+      L('소원: ', 'Wish: ') + t.wish + '\n' +
+      L('봉안 금액: ', 'Amount: ') + wonText(t.amount) + '\n' +
+      L('봉안 일시: ', 'Enshrined at: ') + when + '\n';
+  }
+
+  /* 결제 승인 후: 접수번호 확인서 + 3D 기도터 + 목록에 즉시 반영 */
+  function showTileConfirmation(t, noScroll) {
+    if (!t || !t.orderNo) return;
+    lastTile = t;
+    addTileToScene(t);
+    upsertTile(t);
+    var box = document.getElementById('tileSummary'); if (!box) return;
+    var when = '';
+    try {
+      when = new Date(t.createdAt).toLocaleString(isEn() ? 'en-US' : 'ko-KR',
+        { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (e) {}
+    box.innerHTML = '<h4>' + L('🏯 기왓장 봉안 확인서', '🏯 Roof-tile enshrinement receipt') + '</h4>' +
+      '<div class="tileRow"><b>' + L('접수번호', 'Receipt no.') + '</b><span>' + escH(t.orderNo) + '</span></div>' +
+      '<div class="tileRow"><b>' + L('기와 테마', 'Tile theme') + '</b><span>' + escH(themeText(t)) + '</span></div>' +
+      '<div class="tileRow"><b>' + L('봉안자', 'Name') + '</b><span>' + escH(t.name) + '</span></div>' +
+      '<div class="tileRow"><b>' + L('소원', 'Wish') + '</b><span>' + escH(t.wish) + '</span></div>' +
+      '<div class="tileRow"><b>' + L('봉안 금액', 'Amount') + '</b><span>' + escH(wonText(t.amount)) + '</span></div>' +
+      '<div class="tileRow"><b>' + L('봉안 일시', 'Enshrined at') + '</b><span>' + escH(when) + '</span></div>' +
+      '<div class="realBtns">' +
+      '<button type="button" data-tile="copy">' + L('📋 확인서 복사', '📋 Copy receipt') + '</button>' +
+      '<button type="button" class="ghost" data-tile="save">' + L('확인서 저장', 'Save receipt') + '</button>' +
+      '</div>' +
+      '<p class="note" style="margin-top:10px">' +
+      L('기도터에 실제로 봉안됐어요. 접수번호로 봉안 내역을 확인할 수 있어요.',
+        'It is enshrined at the prayer spot. Keep the receipt number to check it later.') + '</p>';
+    box.classList.add('show');
+    var copyBtn = box.querySelector('[data-tile="copy"]');
+    var saveBtn = box.querySelector('[data-tile="save"]');
+    if (copyBtn) copyBtn.addEventListener('click', function () { copyTileText(tileReceiptText(t), copyBtn); });
+    if (saveBtn) saveBtn.addEventListener('click', function () {
+      saveTileText('운세마을-기왓장-봉안-확인서-' + t.orderNo + '.txt', tileReceiptText(t));
+    });
+    if (!noScroll) {
+      setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 120);
+    }
+  }
+
+  function showTileByOrder(orderNo) {
+    if (!orderNo) return;
+    fetch('/api/tiles?orderNo=' + encodeURIComponent(orderNo)).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.tiles || !d.tiles[0]) return;
+      try { if (window.openFortune) window.openFortune('prayer'); } catch (e) {}
+      setTimeout(function () {
+        showTileConfirmation(d.tiles[0]);
+        var sec = document.getElementById('tileSection');
+        if (sec && sec.scrollIntoView) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+      }, 420);
+    }).catch(function () {});
+  }
+
+  /* 결제 생성 → 나이스페이 결제창(또는 Mock) */
+  function payTile(p) {
+    p = p || {};
+    var name = String(p.name || '').trim();
+    var phone = String(p.phone || '').trim();
+    var wish = String(p.wish || '').trim();
+    var theme = String(p.theme || 'moonlight');
+    var amount = parseInt(p.amount, 10) || 1000;
+    if (!name) {
+      tileHint(L('봉안자 이름을 먼저 넣어주세요. ⭐ 내 정보를 넣었다면 자동으로 채워져요.',
+        'Please enter the name for your tile. ⭐ Saved info fills it in.'));
+      focusEl('tileName'); return;
+    }
+    if (!wish) {
+      tileHint(L('기왓장에 새길 소원을 한 줄 적어주세요.', 'Write a one-line wish for your tile.'));
+      focusEl('tileWish'); return;
+    }
+    if (phone && phone.replace(/[^0-9]/g, '').length < 9) {
+      tileHint(L('연락처 숫자를 확인해 주세요. 비워두어도 결제할 수 있어요.',
+        'Check the contact number, or leave it empty.'));
+      focusEl('tilePhone'); return;
+    }
+    tileHint(L('결제창을 준비하고 있어요…', 'Preparing the payment window…'));
+    fetch('/api/payments/create', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        productId: 'wish_tile', amount: amount, theme: theme,
+        applicantName: name, phone: phone, wish: wish,
+        clientId: clientId, room: room
+      })
+    }).then(function (r) { return r.json(); }).then(function (order) {
+      if (!order || !order.orderId) throw new Error((order && order.error) || L('주문을 만들지 못했어요.', 'Could not create the order.'));
+      if (order.mock) {
+        return fetch('/api/payments/confirm', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ orderId: order.orderId, clientId: clientId, room: room, mock: true })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (!res.ok) throw new Error(res.error || L('Mock 결제 실패', 'Mock payment failed'));
+          tileHint(L('✅ (Mock) 기왓장이 봉안됐어요. 실제 청구는 없었어요.',
+            '✅ (Mock) Tile enshrined. Nothing was charged.'));
+          if (res.tile) showTileConfirmation(res.tile);
+        });
+      }
+      return loadNicePay().then(function () {
+        if (!window.AUTHNICE) throw new Error(L('결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not load the payment module. Please try again shortly.'));
+        window.AUTHNICE.requestPay({
+          clientId: order.clientKey,
+          method: 'card',
+          orderId: order.orderId,
+          amount: order.amount,
+          goodsName: order.goodsName,
+          returnUrl: location.origin + '/api/payments/return',
+          fnError: function (e) {
+            tileHint(L('결제 오류: ', 'Payment error: ') + ((e && e.errorMsg) || L('취소됐어요', 'cancelled')));
+          }
+        });
+      });
+    }).catch(function (e) { tileHint('⚠️ ' + (e && e.message ? e.message : e)); });
+  }
+  window.UnseTiles = { pay: payTile, refresh: loadTiles, show: showTileByOrder };
+
+  // 나이스페이 return 후 ?paid=... 처리 (기왓장 / 기프트·이용권)
+  (function handlePaidReturn() {
+    if (!/[?&]paid=/.test(location.search)) return;
+    var m = location.search.match(/[?&]tileOrder=([^&]+)/);
+    if (m) { showTileByOrder(decodeURIComponent(m[1])); return; }
+    if (/[?&]paid=fail/.test(location.search)) {
+      tileHint(L('결제가 완료되지 않았어요. 다시 시도해 주세요.', 'Payment was not completed. Please try again.'));
+      var sec = document.getElementById('tileSection');
+      if (sec && sec.scrollIntoView) setTimeout(function () { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 300);
+      return;
+    }
+    refreshBalance(); payMsg('✅ 결제가 확인됐어요.'); panel.style.display = 'block';
+  })();
+  loadTiles();
 
   /* ---------- 실시간 WebSocket ---------- */
   var lastCount = null;
@@ -243,6 +477,14 @@
       var pe = peers[m.id];
       if (pe && pe.person && typeof window.showBubble === 'function') {
         try { window.showBubble(pe.person, m.text || '', 5); } catch (err) {}
+      }
+    } else if (m.type === 'tile_added') {
+      if (m.tile) {
+        addTileToScene(m.tile);
+        upsertTile(m.tile);
+        if (typeof window.addChatMsg === 'function')
+          window.addChatMsg('sys', '', L('🏯 ', '🏯 ') + (m.tile.name || L('이웃', 'A neighbor')) +
+            L('님의 소원 기왓장이 기도터에 봉안됐어요.', ' placed a wish tile at the prayer spot.'));
       }
     } else if (m.type === 'memo') {
       appendMemo(m.memo, false);

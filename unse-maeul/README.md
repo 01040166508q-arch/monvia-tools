@@ -56,7 +56,21 @@ README.md
 | 마음전달 기프트 (하트/커피/꽃 메시지) | 1,900원 | 이웃에게 보내는 비환전성 선물·메시지 아이템 |
 | 전문상담가 이용권 | 1,900원 | 비의료 고민대화/운세 콘텐츠 이용권 |
 
-흐름: 결제 버튼 → `POST /api/payments/prepare` (주문번호 생성, 원장 DO 저장) →
+온라인 기왓장 (`wish_tile`): 결제가 끝나면 3D 기도터에 봉안되고 서버에 저장되어 모든 접속자에게 보여요.
+
+| 봉안 금액 | 1,000원 / 1,900원 / 3,000원 / 5,000원 / 10,000원 (서버 허용 목록) |
+|---|---|
+| 테마 | 달빛 소원 · 해돋이 · 건강·평안 · 사업·재물 · 인연·가족 · 학업·합격 · 마음 평안 · 감사·축원 |
+| 저장 | `Ledger` DO `tiles` (최근 300건 보관, 공개 목록은 최근 100건) |
+| 접수번호 | `GWYYYYMMDD-XXXX` |
+| 공개 범위 | 테마·이름·소원·금액·시각만 공개, **연락처는 공개하지 않음** |
+
+흐름: 결제 버튼 → `POST /api/payments/create` → 나이스페이먼츠 결제창 → `/api/payments/return`
+→ 서버 승인 검증 → `Ledger` 에 기왓장 저장 + `GW` 접수번호 발급 → 같은 방에 `tile_added`
+브로드캐스트 → 접속자 모두의 3D 기도터(`addTilePrayer`)와 「기도터에 올라간 소원 기왓장」 목록에 즉시 반영.
+페이지 진입 시 `GET /api/tiles` 로 이미 봉안된 기왓장을 불러옵니다.
+
+기존 기프트/이용권 흐름: 결제 버튼 → `POST /api/payments/prepare` (주문번호 생성, 원장 DO 저장) →
 나이스페이먼츠 결제창(`AUTHNICE.requestPay`) → `returnUrl` `/api/payments/return` →
 서버가 Secret Key로 승인 API(`POST https://api.nicepay.co.kr/v1/payments/{tid}`) 검증
 (`resultCode=0000`, `status=paid`, 주문번호·금액 대조) → 원장에 지급(중복 confirm 시
@@ -65,6 +79,7 @@ README.md
 - 키는 환경변수로 분리: `NICEPAY_CLIENT_KEY`, `NICEPAY_SECRET_KEY`.
 - **키가 없으면 Mock 결제 모드**: 실제 청구 없이 prepare → confirm → 지급 흐름만 테스트됩니다.
 - `GET /api/payments/balance?clientId=...` 로 보유 기프트/이용권 조회.
+- `GET /api/tiles` 로 온라인 기왓장 공개 목록 조회 (`?orderNo=GW...` 단건 조회).
 - `GET /api/health` 로 서버·Mock 여부 확인.
 
 ## 로컬 실행
