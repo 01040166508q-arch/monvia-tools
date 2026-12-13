@@ -60,7 +60,7 @@
     { id: 'gift-heart', ko: '💝 마음전달 기프트 (하트 메시지)', en: '💝 Heart message gift', amount: 1900 },
     { id: 'gift-coffee', ko: '☕ 마음전달 기프트 (커피 한 잔 마음)', en: '☕ Coffee gift', amount: 1900 },
     { id: 'gift-flower', ko: '🌸 마음전달 기프트 (꽃 한 송이 마음)', en: '🌸 Flower gift', amount: 1900 },
-    { id: 'expert-ticket', ko: '🧑‍🏫 전문상담가 이용권 1,900원', en: '🧑‍🏫 Expert consultation pass 1,900 KRW', amount: 1900 }
+    { id: 'expert-ticket', ko: '🧑‍🏫 전문상담가 이용권 1,900원', en: '🧑‍🏫 Expert consultation pass', amount: 1900 }
   ];
   var panel = document.createElement('div');
   panel.id = 'unsePayPanel';
@@ -123,7 +123,7 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var el = document.getElementById('unseBalance');
-        if (el && d && d.balance) el.textContent = '보유: 기프트 ' + (d.balance.gift || 0) + '개 · 이용권 ' + (d.balance.ticket || 0) + '장';
+        if (el && d && d.balance) el.textContent = L('보유: 기프트 ' + (d.balance.gift || 0) + '개 · 이용권 ' + (d.balance.ticket || 0) + '장', 'Balance: ' + (d.balance.gift || 0) + ' gifts · ' + (d.balance.ticket || 0) + ' passes');
       }).catch(function () {});
   }
 
