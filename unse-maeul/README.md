@@ -3,14 +3,17 @@
 처음 만든 원본 `동네 골목 쉼터(운세마을)` 앱을 **단 한 줄도 새로 짜거나 단순화하거나
 교체하지 않고 100% 그대로 유지**한 채, 서버/결제 연동만 추가로 붙인 프로젝트입니다.
 
-## 원본 무수정 원칙
+## 원본 유지 원칙 (UI 최소 수정)
 
-- `client/index.html` 은 Muse Space에서 내보낸 원본
-  (`dongne-golmog-swimteo.html`)을 **바이트 단위로 그대로 복사**한 파일입니다.
-- 원본 SHA-256 체크섬 (복사본과 동일함을 `cmp` + `sha256sum` 으로 검증함):
+- `client/index.html` 은 Muse Space에서 내보낸 원본 (`dongne-golmog-swimteo.html`)을 기준으로 하며,
+  씬·캐릭터·NPC·메타 모드·모든 운세 기능은 손대지 않았습니다. 서버·결제 연동은
+  `client/network-payment.js` 주입 레이어에서만 하고, 원본 파일은 아래 **한 가지 UI 변경**만 했습니다.
+  - 2026-12-13: `전문가 연결` + `실제 전문가 정보` 두 탭을 **`전문가 상담` 한 탭으로 통합**
+    (전문가 카드 위 → 신청·결제 폼 아래, 희망 전문가 선택 단계 추가, `data-view="experts"` 제거).
+- 현재 SHA-256 (2026-12-13 통합 반영본):
 
   ```
-  106c8252fa34be646480af6b12d5b3bfe558a2042b9e33ae7304708998976044  client/index.html
+  906d493fb8a98d1c72b2640d41ef1795e6953ebd84131db0c2f6c3fb648d66e3  client/index.html
   ```
 
 - 겨울 낮 눈 내리는 3D 골목 쉼터 씬(27번 마을버스 표지판, 버스정류장, 골목 건물·벤치·조명),
@@ -82,12 +85,53 @@ README.md
 - `GET /api/tiles` 로 온라인 기왓장 공개 목록 조회 (`?orderNo=GW...` 단건 조회).
 - `GET /api/health` 로 서버·Mock 여부 확인.
 
+## 전문가 상담 (expert_consult) · 관리자 페이지
+
+`전문가 상담` 탭 하나에서 **전문가 정보 확인 → 희망 전문가 선택 → 상담료 결제 → 접수**까지 이어집니다.
+
+| 분야 | 10분 | 20분 | 30분 |
+|---|---|---|---|
+| 사주 명리 | 9,900 | 16,900 | 21,900 |
+| 타로 | 7,900 | 13,900 | 18,900 |
+| 손금·관상 | 7,900 | 11,900 | 15,900 |
+| 궁합 | 9,900 | 16,900 | 21,900 |
+| 기도·축원 | 7,900 | 12,900 | 17,900 |
+| 종합 운세 | 8,900 | 14,900 | 19,900 |
+
+- 금액은 `POST /api/payments/create` (`productId: 'expert_consult'`) 에서 서버 `EXPERT_FIELDS`
+  가격표로 **다시 계산**합니다 (클라이언트 금액 조작 불가). 분야 이름은 `타로` / `타로 전문가` 둘 다 허용.
+- 검증 항목: 분야 · 시간(10/20/30) · 방식(채팅/음성/영상, 1개 이상) · 희망 시간대 · 신청자 이름 · 연락처(9자리 이상) · 고민(2자 이상).
+- 희망 전문가: 소비자가 직접 고른 전문가(`selectedExpert`, `selectedExpertId`) 또는 `자동 배정`(무관).
+  승인 전문가가 없는 분야는 `분야 배정 대기`로 접수되고, 전문가가 등록되면 우선 연결됩니다.
+- 결제 승인 후 `Ledger` DO 에 `consultations` 목록 + `consult:<EX…>` 단건으로 저장,
+  **`EXYYYYMMDD-XXXX` 접수번호** 발급. 중복 confirm 은 접수번호를 그대로 돌려줍니다.
+- `GET /api/consultations?orderNo=EX…` 는 **연락처를 뺀** 확인서용 단건 조회입니다.
+- 관리자: `GET /admin` (비밀번호 입력) · `GET|POST /api/admin/orders` · `POST /api/admin/orders/status`.
+  인증은 `X-Admin-Password` 또는 `Authorization: Bearer <ADMIN_PASSWORD>`, 실패 시 401,
+  `ADMIN_PASSWORD` 가 없으면 503. 상태값은 상담 `접수완료/배정완료/상담완료`, 기왓장 `접수완료/봉안완료`.
+- 관리자 페이지는 30초 자동 갱신(끄기 가능) · 미처리(접수완료) 배지 · 새 접수 배너 + 브라우저 알림을 제공합니다.
+
+## 결제 완료 알림 (텔레그램 · 솔라피 문자/알림톡 · 웹훅)
+
+결제 승인 즉시 `ctx.waitUntil` 로 비동기 발송하며, 설정이 없으면 조용히 건너뜁니다.
+
+| 채널 | 환경변수 | 내용 |
+|---|---|---|
+| 웹훅 | `NOTIFY_WEBHOOK_URL` | `{event:'consult.paid'|'tile.paid'|'payment.paid', …}` JSON POST |
+| 텔레그램 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID`(쉼표), `EXPERT_TELEGRAM_MAP`(JSON) | `[운세마을 새 결제 · 접수]` + 접수번호·금액·신청자·연락처·분야·고민·`/admin` 링크 |
+| 솔라피 | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`, `SOLAPI_SENDER`, `ADMIN_SMS_PHONE`(쉼표), `EXPERT_PHONE_MAP`(JSON), 선택 `SOLAPI_PFID`+`SOLAPI_TEMPLATE_ID` | 회원 1건 = `send-many/detail` 1회, `ATA`(알림톡) 또는 `SMS`/`LMS` |
+
+- 텔레그램/문자 모두 **관리자 + 선택·배정된 전문가**에게 동시 발송하고 chat_id/번호 중복은 제거합니다.
+- 알림톡 템플릿 변수: `#{구분}`, `#{접수번호}`, `#{금액}`, `#{신청자}`, `#{전문가}`.
+- `GET /api/health` 의 `telegram`, `sms`, `webhook`, `admin` 값으로 설정 여부를 확인할 수 있습니다.
+
 ## 로컬 실행
 
 ```bash
 npm install
 npm run dev        # wrangler dev --local, http://localhost:8787
 npm run check      # 문법 검사 + 원본 체크섬 출력
+npm test           # 서버 단위 테스트 (가격표·EX 접수번호·관리자 인증·알림 payload/서명)
 ```
 
 ## 배포 (Cloudflare)

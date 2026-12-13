@@ -13,7 +13,15 @@
  * - POST /api/payments/nicepay-return  위 returnUrl 의 별칙
  * - GET  /api/payments/balance  보유 기프트/이용권
  * - GET  /api/tiles             온라인 기왓장 공개 목록 (최근 100건, 연락처 제외) / ?orderNo= 단건
+ * - POST /api/payments/create   productId: 'expert_consult' — 전문가 상담 (분야·시간으로 서버가 금액 계산)
+ * - GET  /api/consultations     ?orderNo=EX… 단건 (연락처 제외) — 결제 완료 확인서 화면용
+ * - GET|POST /api/admin/orders  관리자: 기왓장 + 전문가 상담 접수 내역 (X-Admin-Password / Bearer)
+ * - POST /api/admin/orders/status  관리자: 접수완료 / 배정완료 / 상담완료 상태 변경
+ * - GET  /admin                 관리자 페이지 (비밀번호 입력 → 접수 확인·상태 변경)
  * - GET  /api/health
+ *
+ * NOTIFY_WEBHOOK_URL 이 설정되어 있으면 새 결제(기왓장·상담) 완료 시 JSON 을 비동기 전송한다.
+ * ADMIN_PASSWORD 가 없으면 /api/admin/* 는 503 으로 거절한다.
  *
  * 온라인 기왓장(wish_tile): 결제 승인 완료 시 Ledger 가 기왓장을 저장하고 GW 접수번호를
  * 발급하며, 방(room)에 tile_added 를 브로드캐스트해 접속자 모두의 3D 기도터·목록에 반영한다.
@@ -21,6 +29,10 @@
  *
  * NICEPAY_CLIENT_KEY / NICEPAY_SECRET_KEY 가 없으면 Mock 결제 모드(실제 청구 없음).
  */
+import { ADMIN_HTML } from './admin.js';
+
+/* 테스트용 내부 함수 노출 (알림 포맷·서명 검증) */
+export { solapiAuthHeader, buildSolapiMessage, solapiText, telegramText, notifySms, notifyTelegram };
 
 const PRODUCTS = {
   'gift-heart':    { name: '마음전달 기프트 (하트 메시지)', amount: 1900, kind: 'gift' },
@@ -46,6 +58,52 @@ const TILE_AMOUNTS = [1000, 1900, 3000, 5000, 10000];
 const TILE_LIST_LIMIT = 100; // 공개 목록 최대 100건
 const TILE_KEEP = 300;       // 저장은 300건까지 보관
 
+/* 전문가 상담 (expert_consult): 분야 · 시간별 상담료는 서버가 직접 계산한다 (클라이언트 금액 조작 불가).
+ * 화면(client)의 분야 이름은 '타로 전문가' 처럼 뒤에 '전문가'가 붙으므로 두 형태 모두 받는다. */
+const EXPERT_FIELDS = {
+  '사주 명리':   { name: '사주 명리 전문가', prices: { 10: 9900,  20: 16900, 30: 21900 } },
+  '타로':        { name: '타로 전문가',      prices: { 10: 7900,  20: 13900, 30: 18900 } },
+  '손금·관상':   { name: '손금·관상 전문가', prices: { 10: 7900,  20: 11900, 30: 15900 } },
+  '궁합':        { name: '궁합 전문가',      prices: { 10: 9900,  20: 16900, 30: 21900 } },
+  '기도·축원':   { name: '기도·축원 전문가', prices: { 10: 7900,  20: 12900, 30: 17900 } },
+  '종합 운세':   { name: '종합 운세 전문가', prices: { 10: 8900,  20: 14900, 30: 19900 } },
+};
+const EXPERT_MINUTES = [10, 20, 30];
+const EXPERT_MODES = ['채팅 상담', '음성 상담', '영상 상담'];
+const EXPERT_TIMES = ['오전', '오후', '저녁', '밤'];
+const CONSULT_KEEP = 300;          // 상담 접수 보관 건수
+const CONSULT_STATUSES = ['접수완료', '배정완료', '상담완료'];
+const TILE_STATUSES = ['접수완료', '봉안완료'];
+
+/* '타로' / '타로 전문가' 둘 다 같은 분야로 맞춘다 */
+function expertFieldKey(raw) {
+  const v = clean(raw, 40).trim();
+  if (!v) return null;
+  if (EXPERT_FIELDS[v]) return v;
+  const base = v.replace(/\s*전문가\s*$/, '').trim();
+  if (EXPERT_FIELDS[base]) return base;
+  for (const k of Object.keys(EXPERT_FIELDS)) if (EXPERT_FIELDS[k].name === v) return k;
+  return null;
+}
+
+/* 공개용 상담 접수: 연락처(phone)는 포함하지 않는다 */
+const publicConsultation = (c) => c && ({
+  orderNo: c.orderNo,
+  field: c.field,
+  minutes: c.minutes,
+  amount: c.amount,
+  modes: c.modes || [],
+  preferredTime: c.preferredTime || '',
+  applicantName: c.applicantName,
+  topic: c.topic,
+  assignedExpert: c.assignedExpert || '',
+  selectedExpert: c.selectedExpert || '',
+  selectedExpertId: c.selectedExpertId || 0,
+  status: c.status || '접수완료',
+  createdAt: c.createdAt,
+  paidAt: c.paidAt || c.createdAt,
+});
+
 /* 공개용 기왓장: 연락처(phone)는 절대 포함하지 않는다 */
 const publicTile = (t) => t && ({
   orderNo: t.orderNo,
@@ -62,6 +120,234 @@ const json = (obj, status = 200) =>
 
 const clampRoom = (v) => Math.max(1, Math.min(99, parseInt(v, 10) || 1));
 const clean = (v, n) => String(v == null ? '' : v).slice(0, n);
+const digits = (v) => String(v == null ? '' : v).replace(/[^0-9]/g, '');
+
+/* 길이까지 흔들리지 않는 비밀번호 비교 (조기 반환 없이 전체를 훑는다) */
+function safeEqual(a, b) {
+  const x = String(a == null ? '' : a), y = String(b == null ? '' : b);
+  const n = Math.max(x.length, y.length);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < n; i++) diff |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
+/* 관리자 인증: Authorization: Bearer <pw> 또는 X-Admin-Password: <pw> */
+function adminDenied(request, env) {
+  if (!env.ADMIN_PASSWORD) {
+    return json({ ok: false, error: '관리자 비밀번호가 아직 설정되지 않았어요 (ADMIN_PASSWORD)' }, 503);
+  }
+  const auth = request.headers.get('authorization') || '';
+  const given = (auth.replace(/^Bearer\s+/i, '').trim() || (request.headers.get('x-admin-password') || '').trim());
+  if (!safeEqual(given, env.ADMIN_PASSWORD)) return json({ ok: false, error: '비밀번호가 맞지 않아요' }, 401);
+  return null;
+}
+
+/* 새 결제 알림: NOTIFY_WEBHOOK_URL 이 있을 때만, 응답을 기다리지 않고 보낸다 */
+function notifyWebhook(env, ctx, payload) {
+  const url = env.NOTIFY_WEBHOOK_URL;
+  if (!url || !/^https?:\/\//i.test(String(url))) return;
+  try {
+    ctx.waitUntil(fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json; charset=utf-8' },
+      body: JSON.stringify(Object.assign({ at: new Date().toISOString() }, payload)),
+    }).catch(() => {}));
+  } catch (e) { /* 알림 실패는 결제 결과에 영향을 주지 않는다 */ }
+}
+
+/* ================= 텔레그램 봇 푸시 (관리자 + 배정 전문가 동시 알림) =================
+ * TELEGRAM_BOT_TOKEN(Secret) + TELEGRAM_ADMIN_CHAT_ID(쉼표로 여러 개)
+ * + 전문가 chat_id는 EXPERT_TELEGRAM_MAP(JSON: {"달빛선생":"123456789"}) 또는
+ *   신청 시 받은 expertTelegramChatId 로 찾는다. 토큰/챗ID가 없으면 조용히 건너뛴다. */
+const DEFAULT_BASE_URL = 'https://unse-maeul.01040166508q.workers.dev';
+
+function telegramChatIds(v) {
+  return String(v == null ? '' : v).split(',').map((s) => s.trim()).filter(Boolean);
+}
+
+function expertChatFromMap(raw, name) {
+  if (!raw || !name) return '';
+  let map;
+  try { map = JSON.parse(String(raw)); } catch (e) { return ''; }
+  if (!map || typeof map !== 'object') return '';
+  const hit = map[name];
+  return hit == null ? '' : String(hit).trim();
+}
+
+function telegramText(p) {
+  const base = (p.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  const won = (n) => Number(n || 0).toLocaleString('ko-KR') + '원';
+  const lines = ['[운세마을 새 결제 · 접수]'];
+  if (p.kind === 'consult') {
+    lines.push('구분: 전문가 상담');
+    lines.push('접수번호: ' + p.orderNo);
+    lines.push('결제 금액: ' + won(p.amount));
+    lines.push('신청자: ' + (p.applicantName || '-') + ' · ' + (p.phone || '-'));
+    lines.push('분야·시간: ' + (p.field || '-') + ' · ' + (p.minutes || 10) + '분');
+    lines.push('방식·희망: ' + ((p.modes || []).join(' · ') || '-') + ' / ' + (p.preferredTime || '-'));
+    lines.push('희망 전문가: ' + (p.expertLabel || '자동 배정 (무관)'));
+    if (p.topic) lines.push('고민: ' + p.topic);
+    lines.push('관리자: ' + base + '/admin');
+  } else if (p.kind === 'tile') {
+    lines.push('구분: 기왓장 봉안');
+    lines.push('접수번호: ' + p.orderNo);
+    lines.push('결제 금액: ' + won(p.amount));
+    lines.push('봉안자: ' + (p.applicantName || '-') + ' · ' + (p.phone || '-'));
+    lines.push('기와: ' + (p.themeName || p.theme || '-'));
+    if (p.wish) lines.push('소원: ' + p.wish);
+    lines.push('관리자: ' + base + '/admin');
+  } else {
+    lines.push('구분: ' + (p.productName || '이용권·기프트'));
+    if (p.orderNo) lines.push('주문번호: ' + p.orderNo);
+    lines.push('결제 금액: ' + won(p.amount));
+    lines.push('관리자: ' + base + '/admin');
+  }
+  return lines.join('\n');
+}
+
+function notifyTelegram(env, ctx, p) {
+  const token = env.TELEGRAM_BOT_TOKEN;
+  if (!token) return;
+  const mapId = expertChatFromMap(env.EXPERT_TELEGRAM_MAP, p.expertName || '');
+  const targets = [];
+  const push = (v) => {
+    const id = String(v == null ? '' : v).trim();
+    if (id && targets.indexOf(id) < 0) targets.push(id);   // 중복 chat_id 제거
+  };
+  telegramChatIds(env.TELEGRAM_ADMIN_CHAT_ID).forEach(push);
+  push(mapId);
+  push(p.expertTelegramChatId);
+  if (!targets.length) return;
+  const text = telegramText(p);
+  for (const chatId of targets) {
+    try {
+      ctx.waitUntil(fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ chat_id: chatId, text: text, disable_web_page_preview: true }),
+      }).catch(() => {}));
+    } catch (e) { /* 알림 실패는 결제 결과에 영향을 주지 않는다 */ }
+  }
+}
+
+/* ================= 솔라피(Solapi) 문자 · 카카오 알림톡 =================
+ * SOLAPI_API_KEY / SOLAPI_API_SECRET(Secret) + SOLAPI_SENDER(발신번호, 숫자만)
+ * + ADMIN_SMS_PHONE(쉼표로 여러 개) + 전문가 번호는 EXPERT_PHONE_MAP(JSON: {"달빛선생":"010..."})
+ * SOLAPI_PFID + SOLAPI_TEMPLATE_ID 가 둘 다 있으면 카카오 알림톡(ATA), 아니면 SMS/LMS.
+ * 키·발신번호가 없으면 조용히 건너뛴다. */
+function phoneDigits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+
+function expertPhoneFromMap(raw, name) {
+  if (!raw || !name) return '';
+  let map;
+  try { map = JSON.parse(String(raw)); } catch (e) { return ''; }
+  if (!map || typeof map !== 'object') return '';
+  const hit = map[name];
+  return hit == null ? '' : phoneDigits(hit);
+}
+
+function byteLength(s) {
+  let n = 0;
+  for (const ch of String(s || '')) {
+    const c = ch.codePointAt(0);
+    n += c < 0x80 ? 1 : (c < 0x800 ? 2 : (c < 0x10000 ? 3 : 4));
+  }
+  return n;
+}
+
+function solapiText(p) {
+  const won = (n) => Number(n || 0).toLocaleString('ko-KR') + '원';
+  if (p.kind === 'consult') {
+    return ['[운세마을] 전문가 상담 접수',
+      '접수번호 ' + p.orderNo,
+      '결제 ' + won(p.amount),
+      '신청자 ' + (p.applicantName || '-') + ' ' + (p.phone || ''),
+      (p.field || '-') + ' ' + (p.minutes || 10) + '분 · ' + ((p.modes || []).join('·') || '-') + ' / ' + (p.preferredTime || '-'),
+      '희망 전문가: ' + (p.expertLabel || '자동 배정 (무관)'),
+      p.topic ? '고민: ' + String(p.topic).slice(0, 80) : '',
+    ].filter(Boolean).join('\n');
+  }
+  if (p.kind === 'tile') {
+    return ['[운세마을] 기왓장 봉안',
+      '접수번호 ' + p.orderNo,
+      '결제 ' + won(p.amount),
+      '봉안자 ' + (p.applicantName || '-') + ' ' + (p.phone || ''),
+      (p.themeName || p.theme || '-'),
+      p.wish ? '소원: ' + String(p.wish).slice(0, 80) : '',
+    ].filter(Boolean).join('\n');
+  }
+  return ['[운세마을] ' + (p.productName || '이용권·기프트') + ' 결제',
+    p.orderNo ? '주문번호 ' + p.orderNo : '',
+    '결제 ' + won(p.amount),
+  ].filter(Boolean).join('\n');
+}
+
+/* 카카오 알림톡(ATA) 또는 SMS/LMS 메시지 한 건 */
+function buildSolapiMessage(env, to, text, p) {
+  const from = phoneDigits(env.SOLAPI_SENDER);
+  const pfId = env.SOLAPI_PFID ? String(env.SOLAPI_PFID).trim() : '';
+  const templateId = env.SOLAPI_TEMPLATE_ID ? String(env.SOLAPI_TEMPLATE_ID).trim() : '';
+  if (pfId && templateId) {
+    return {
+      to: to, from: from, text: text, type: 'ATA',
+      kakaoOptions: {
+        pfId: pfId, templateId: templateId, disableSms: false,
+        variables: {
+          '#{구분}': p.kind === 'consult' ? '전문가 상담' : (p.kind === 'tile' ? '기왓장 봉안' : (p.productName || '이용권')),
+          '#{접수번호}': p.orderNo || '',
+          '#{금액}': Number(p.amount || 0).toLocaleString('ko-KR') + '원',
+          '#{신청자}': p.applicantName || '-',
+          '#{전문가}': p.expertLabel || p.expertName || '',
+        },
+      },
+    };
+  }
+  return { to: to, from: from, text: text, type: byteLength(text) > 90 ? 'LMS' : 'SMS' };
+}
+
+/* 솔라피 HMAC-SHA256 인증 헤더 (Web Crypto) */
+async function solapiAuthHeader(apiKey, apiSecret, now, salt) {
+  const date = (now instanceof Date ? now : new Date()).toISOString();
+  let s = salt;
+  if (!s) {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    s = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(String(apiSecret)),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(date + s));
+  const hex = Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, '0')).join('');
+  return 'HMAC-SHA256 apiKey=' + apiKey + ', date=' + date + ', salt=' + s + ', signature=' + hex;
+}
+
+function notifySms(env, ctx, p) {
+  const apiKey = env.SOLAPI_API_KEY, apiSecret = env.SOLAPI_API_SECRET;
+  const from = phoneDigits(env.SOLAPI_SENDER);
+  if (!apiKey || !apiSecret || !from) return;
+  const targets = [];
+  const push = (v) => {
+    const n = phoneDigits(v);
+    if (n && targets.indexOf(n) < 0) targets.push(n);   // 숫자 정규화 + 중복 제거
+  };
+  String(env.ADMIN_SMS_PHONE == null ? '' : env.ADMIN_SMS_PHONE).split(',').forEach(push);
+  push(expertPhoneFromMap(env.EXPERT_PHONE_MAP, p.expertName || ''));
+  push(p.expertPhone);
+  if (!targets.length) return;
+  const text = solapiText(p);
+  const messages = targets.map((to) => buildSolapiMessage(env, to, text, p));
+  ctx.waitUntil((async () => {
+    try {
+      const auth = await solapiAuthHeader(apiKey, apiSecret);
+      await fetch('https://api.solapi.com/messages/v4/send-many/detail', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json; charset=utf-8', authorization: auth },
+        body: JSON.stringify({ messages: messages, allowDuplicates: false }),
+      });
+    } catch (e) { /* 알림 실패는 결제 결과에 영향을 주지 않는다 */ }
+  })());
+}
 
 /* ================= VillageRoom: 골목(방) 1개 = DO 1개 ================= */
 export class VillageRoom {
@@ -196,6 +482,53 @@ export class Ledger {
         });
       }
 
+      /* --- 전문가 상담 (expert_consult): 분야·시간으로 금액을 서버가 계산 --- */
+      if (body.productId === 'expert_consult') {
+        const fieldKey = expertFieldKey(body.field);
+        if (!fieldKey) return json({ ok: false, error: '상담 분야를 다시 골라 주세요' }, 400);
+        const field = EXPERT_FIELDS[fieldKey];
+        const minutes = parseInt(body.minutes, 10);
+        if (EXPERT_MINUTES.indexOf(minutes) < 0) return json({ ok: false, error: '상담 시간은 10·20·30분 중에서 골라 주세요' }, 400);
+        const amount = field.prices[minutes]; // 서버 고정 가격표 (클라이언트 금액 무시)
+        const modesIn = Array.isArray(body.modes) ? body.modes : (body.modes ? [body.modes] : []);
+        const modes = EXPERT_MODES.filter((m) => modesIn.indexOf(m) >= 0);
+        if (!modes.length) return json({ ok: false, error: '상담 방식을 한 가지 이상 골라 주세요' }, 400);
+        const wanted = clean(body.preferredTime, 10).trim();
+        const preferredTime = EXPERT_TIMES.indexOf(wanted) >= 0 ? wanted : '저녁';
+        const applicantName = clean(body.applicantName, 20).trim();
+        if (!applicantName) return json({ ok: false, error: '신청자 이름을 넣어 주세요' }, 400);
+        const phone = clean(body.phone, 20).trim();
+        if (digits(phone).length < 9) return json({ ok: false, error: '연락처를 확인해 주세요 (상담 연결에 필요해요)' }, 400);
+        const topic = clean(body.topic, 200).trim();
+        if (topic.length < 2) return json({ ok: false, error: '상담받고 싶은 고민을 적어 주세요' }, 400);
+        /* 원본 화면의 베타 자동 배정 결과(활동명)가 있으면 같이 저장한다 */
+        const ae = body.assignedExpert;
+        const assignedExpert = clean(typeof ae === 'string' ? ae : (ae && typeof ae === 'object' ? ae.stage : ''), 40).trim();
+        /* 소비자가 직접 고른 전문가 (활동명 + 베타 승인 전문가 id), 고르지 않았으면 '자동 배정' */
+        const selectedExpert = clean(body.selectedExpert, 40).trim();
+        const selectedExpertId = Math.max(0, parseInt(body.selectedExpertId, 10) || 0);
+        const expertTelegramChatId = clean(body.expertTelegramChatId, 32).trim();
+        if (expertTelegramChatId && !/^-?\d{4,20}$/.test(expertTelegramChatId)) {
+          return json({ ok: false, error: '전문가 알림 chat_id 형식이 올바르지 않아요' }, 400);
+        }
+        const orderId = 'unse-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+        const order = {
+          orderId, productId: 'expert_consult', amount, kind: 'consult',
+          clientId, room: clampRoom(body.room), status: 'prepared', createdAt: Date.now(),
+          consult: {
+            field: field.name, fieldKey, minutes, modes, preferredTime,
+            applicantName, phone, topic, assignedExpert, selectedExpert, selectedExpertId,
+            expertTelegramChatId,
+          },
+        };
+        await this.ctx.storage.put('order:' + orderId, order);
+        return json({
+          ok: true, orderId, amount,
+          goodsName: '운세마을 ' + field.name + ' ' + minutes + '분 상담',
+          mock, clientKey: mock ? null : this.env.NICEPAY_CLIENT_KEY,
+        });
+      }
+
       const product = PRODUCTS[body.productId];
       if (!product) return json({ ok: false, error: '없는 상품이에요' }, 400);
       const orderId = 'unse-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -218,6 +551,10 @@ export class Ledger {
         if (order.kind === 'tile') {
           const tile = order.tileOrderNo ? await this.ctx.storage.get('tile:' + order.tileOrderNo) : null;
           return json({ ok: true, alreadyPaid: true, tile: publicTile(tile), room: order.room, productId: order.productId });
+        }
+        if (order.kind === 'consult') {
+          const c = order.consultOrderNo ? await this.ctx.storage.get('consult:' + order.consultOrderNo) : null;
+          return json({ ok: true, alreadyPaid: true, consultation: publicConsultation(c), room: order.room, productId: order.productId });
         }
         return json({ ok: true, alreadyPaid: true, balance: await this.balance(order.clientId), room: order.room });
       }
@@ -251,6 +588,13 @@ export class Ledger {
         return json({ ok: true, mock, tile: publicTile(tile), room: order.room, productId: order.productId });
       }
 
+      /* 전문가 상담: 결제 승인 완료 시 접수 내역을 서버에 저장하고 EX 접수번호를 발급 */
+      if (order.kind === 'consult') {
+        const consultation = await this.issueConsultation(order);
+        await this.ctx.storage.put('order:' + order.orderId, order);
+        return json({ ok: true, mock, consultation: publicConsultation(consultation), room: order.room, productId: order.productId });
+      }
+
       await this.ctx.storage.put('order:' + order.orderId, order);
       const bal = await this.balance(order.clientId);
       bal[order.kind] = (bal[order.kind] || 0) + 1;
@@ -272,6 +616,58 @@ export class Ledger {
       }
       const list = tiles.slice(0, TILE_LIST_LIMIT).map(publicTile);
       return json({ ok: true, count: list.length, total: tiles.length, tiles: list });
+    }
+    /* 공개 상담 단건 조회 (연락처 제외) — 결제 완료 확인서 화면이 사용 */
+    if (url.pathname === '/consultations' && request.method === 'GET') {
+      const want = clean(url.searchParams.get('orderNo'), 40).trim();
+      if (!want) return json({ ok: false, error: '접수번호가 필요해요' }, 400);
+      const one = await this.ctx.storage.get('consult:' + want);
+      return json({ ok: true, count: one ? 1 : 0, consultations: one ? [publicConsultation(one)] : [] });
+    }
+
+    /* 관리자: 기왓장 + 전문가 상담 접수 내역 (연락처·고민 포함) — 인증은 Worker 에서 확인 */
+    if (url.pathname === '/admin/orders') {
+      const tiles = (await this.ctx.storage.get('tiles')) || [];
+      const consultations = (await this.ctx.storage.get('consultations')) || [];
+      const received = consultations.filter((c) => (c.status || '접수완료') === '접수완료').length;
+      const tileNew = tiles.filter((t) => (t.status || '접수완료') === '접수완료').length;
+      return json({
+        ok: true,
+        counts: { consultations: consultations.length, received, tiles: tiles.length, tileNew },
+        consultations: consultations.map((c) => ({ ...c })),
+        tiles: tiles.map((t) => ({
+          ...t, themeName: t.themeName || TILE_THEMES[t.theme] || '', phone: t.phone || '',
+          status: t.status || '접수완료',
+        })),
+      });
+    }
+
+    /* 관리자: 상태 변경 (전문가 상담: 접수완료 / 배정완료 / 상담완료, 기왓장: 접수완료 / 봉안완료) */
+    if (url.pathname === '/admin/status' && request.method === 'POST') {
+      const kind = body.kind === 'tile' ? 'tile' : 'consult';
+      const orderNo = clean(body.orderNo, 40).trim();
+      const status = clean(body.status, 12).trim();
+      const allowed = kind === 'tile' ? TILE_STATUSES : CONSULT_STATUSES;
+      if (!orderNo) return json({ ok: false, error: '접수번호가 필요해요' }, 400);
+      if (allowed.indexOf(status) < 0) return json({ ok: false, error: '바꿀 수 없는 상태예요' }, 400);
+      if (kind === 'consult') {
+        const c = await this.ctx.storage.get('consult:' + orderNo);
+        if (!c) return json({ ok: false, error: '상담 접수를 찾을 수 없어요' }, 404);
+        c.status = status; c.updatedAt = Date.now();
+        await this.ctx.storage.put('consult:' + orderNo, c);
+        const list = (await this.ctx.storage.get('consultations')) || [];
+        const i = list.findIndex((x) => x.orderNo === orderNo);
+        if (i >= 0) { list[i] = c; await this.ctx.storage.put('consultations', list); }
+        return json({ ok: true, kind, orderNo, status });
+      }
+      const t = await this.ctx.storage.get('tile:' + orderNo);
+      if (!t) return json({ ok: false, error: '기왓장을 찾을 수 없어요' }, 404);
+      t.status = status; t.updatedAt = Date.now();
+      await this.ctx.storage.put('tile:' + orderNo, t);
+      const tiles = (await this.ctx.storage.get('tiles')) || [];
+      const j = tiles.findIndex((x) => x.orderNo === orderNo);
+      if (j >= 0) { tiles[j] = t; await this.ctx.storage.put('tiles', tiles); }
+      return json({ ok: true, kind, orderNo, status });
     }
     return json({ ok: false, error: 'not found' }, 404);
   }
@@ -298,20 +694,110 @@ export class Ledger {
     const tile = {
       orderNo, theme, themeName: TILE_THEMES[theme],
       name: clean(meta.applicantName, 20), wish: clean(meta.wish, 80),
-      amount: order.amount, createdAt, orderId: order.orderId,
+      phone: clean(meta.phone, 20),
+      amount: order.amount, createdAt, orderId: order.orderId, status: '접수완료',
     };
     await this.ctx.storage.put('tile:' + orderNo, tile);
     const tiles = (await this.ctx.storage.get('tiles')) || [];
     tiles.unshift(tile);
     await this.ctx.storage.put('tiles', tiles.slice(0, TILE_KEEP));
     order.tileOrderNo = orderNo;
+    /* 새 기왓장 결제: 관리자에게 텔레그램·문자 알림 (실패는 무시) */
+    const notify = {
+      kind: 'tile', orderNo, amount: order.amount,
+      applicantName: tile.name, phone: tile.phone,
+      theme: tile.theme, themeName: tile.themeName, wish: tile.wish,
+      baseUrl: this.env.PUBLIC_BASE_URL || '',
+    };
+    notifyTelegram(this.env, this.ctx, notify);
+    notifySms(this.env, this.ctx, notify);
     return tile;
+  }
+
+  /* 전문가 상담 접수 저장 + EX 접수번호 발급 (orderNo 중복 방지) */
+  async issueConsultation(order) {
+    const meta = order.consult || {};
+    const paidAt = order.paidAt || Date.now();
+    const createdAt = Date.now();
+    const kst = new Date(createdAt + 9 * 3600 * 1000); // 한국 시간 기준 날짜
+    const stamp = String(kst.getUTCFullYear()) +
+      String(kst.getUTCMonth() + 1).padStart(2, '0') +
+      String(kst.getUTCDate()).padStart(2, '0');
+    const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let orderNo = null;
+    for (let i = 0; i < 6 && !orderNo; i++) {
+      let code = '';
+      for (let j = 0; j < 4; j++) code += CODE[Math.floor(Math.random() * CODE.length)];
+      const cand = 'EX' + stamp + '-' + code;
+      if (!(await this.ctx.storage.get('consult:' + cand))) orderNo = cand;
+    }
+    if (!orderNo) orderNo = 'EX' + stamp + '-' + createdAt.toString(36).toUpperCase().slice(-4);
+
+    const consultation = {
+      orderNo,
+      field: clean(meta.field, 40),
+      fieldKey: clean(meta.fieldKey, 20),
+      minutes: parseInt(meta.minutes, 10) || 10,
+      amount: order.amount,
+      modes: Array.isArray(meta.modes) ? meta.modes.slice(0, 3) : [],
+      preferredTime: clean(meta.preferredTime, 10),
+      applicantName: clean(meta.applicantName, 20),
+      phone: clean(meta.phone, 20),
+      topic: clean(meta.topic, 200),
+      assignedExpert: clean(meta.assignedExpert, 40),
+      selectedExpert: clean(meta.selectedExpert, 40),
+      selectedExpertId: Math.max(0, parseInt(meta.selectedExpertId, 10) || 0),
+      status: '접수완료',
+      createdAt, paidAt, orderId: order.orderId,
+    };
+    await this.ctx.storage.put('consult:' + orderNo, consultation);
+    const list = (await this.ctx.storage.get('consultations')) || [];
+    list.unshift(consultation);
+    await this.ctx.storage.put('consultations', list.slice(0, CONSULT_KEEP));
+    order.consultOrderNo = orderNo;
+    /* 새 전문가 상담 결제: 관리자 + 선택/배정 전문가에게 텔레그램·문자 동시 알림 (실패는 무시) */
+    const notify = {
+      kind: 'consult', orderNo, amount: order.amount,
+      applicantName: consultation.applicantName, phone: consultation.phone,
+      field: consultation.field, minutes: consultation.minutes,
+      modes: consultation.modes, preferredTime: consultation.preferredTime,
+      topic: consultation.topic,
+      expertLabel: consultation.selectedExpert
+        ? '직접 선택 · ' + consultation.selectedExpert
+        : (consultation.assignedExpert ? '자동 배정 · ' + consultation.assignedExpert : '자동 배정 (무관)'),
+      expertName: consultation.selectedExpert || consultation.assignedExpert || '',
+      expertTelegramChatId: meta.expertTelegramChatId || '',
+      baseUrl: this.env.PUBLIC_BASE_URL || '',
+    };
+    notifyTelegram(this.env, this.ctx, notify);
+    notifySms(this.env, this.ctx, notify);
+    return consultation;
   }
 
   async balance(clientId) {
     if (!clientId) return { gift: 0, ticket: 0 };
     return (await this.ctx.storage.get('balance:' + clientId)) || { gift: 0, ticket: 0 };
   }
+}
+
+/* 결제 완료 알림 본문 (기왓장 / 전문가 상담 / 기프트·이용권) — 연락처는 넣지 않는다 */
+function paidPayload(data) {
+  if (data.tile && data.tile.orderNo) {
+    return {
+      event: 'tile.paid', orderNo: data.tile.orderNo, amount: data.tile.amount,
+      name: data.tile.name, theme: data.tile.theme,
+    };
+  }
+  if (data.consultation && data.consultation.orderNo) {
+    const c = data.consultation;
+    return {
+      event: 'consult.paid', orderNo: c.orderNo, amount: c.amount, field: c.field,
+      minutes: c.minutes, modes: c.modes, preferredTime: c.preferredTime,
+      applicantName: c.applicantName, topic: c.topic, assignedExpert: c.assignedExpert,
+      selectedExpert: c.selectedExpert || '', selectedExpertId: c.selectedExpertId || 0,
+    };
+  }
+  return { event: 'payment.paid', productId: data.productId, amount: data.amount };
 }
 
 /* ================= Worker 라우터 ================= */
@@ -325,6 +811,11 @@ export default {
       return json({
         ok: true, service: 'unse-maeul-original-fullstack',
         mockPayments: !(env.NICEPAY_CLIENT_KEY && env.NICEPAY_SECRET_KEY),
+        expertConsult: true,
+        admin: !!env.ADMIN_PASSWORD,
+        telegram: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_ADMIN_CHAT_ID),
+        sms: !!(env.SOLAPI_API_KEY && env.SOLAPI_API_SECRET && phoneDigits(env.SOLAPI_SENDER)),
+        webhook: !!env.NOTIFY_WEBHOOK_URL,
         time: new Date().toISOString(),
       });
     }
@@ -337,6 +828,31 @@ export default {
     if ((url.pathname === '/api/payments/prepare' || url.pathname === '/api/payments/create') && request.method === 'POST') {
       return ledger().fetch(new Request('https://ledger/prepare', request));
     }
+    /* 관리자 페이지 · 관리자 API (ADMIN_PASSWORD Secret 으로 인증) */
+    if (url.pathname === '/admin' || url.pathname === '/admin/') {
+      return new Response(ADMIN_HTML, {
+        status: 200,
+        headers: {
+          'content-type': 'text/html; charset=utf-8',
+          'cache-control': 'no-store',
+          'x-robots-tag': 'noindex, nofollow',
+        },
+      });
+    }
+    if (url.pathname === '/api/admin/orders' && (request.method === 'GET' || request.method === 'POST')) {
+      const denied = adminDenied(request, env);
+      if (denied) return denied;
+      return ledger().fetch(new Request('https://ledger/admin/orders', { method: 'GET' }));
+    }
+    if (url.pathname === '/api/admin/orders/status' && request.method === 'POST') {
+      const denied = adminDenied(request, env);
+      if (denied) return denied;
+      return ledger().fetch(new Request('https://ledger/admin/status', request));
+    }
+    /* 결제 완료 확인서 화면: 상담 접수 단건 (연락처 제외) */
+    if (url.pathname === '/api/consultations' && request.method === 'GET') {
+      return ledger().fetch(new Request('https://ledger/consultations' + url.search, { method: 'GET' }));
+    }
     if (url.pathname === '/api/payments/confirm' && request.method === 'POST') {
       const body = await request.clone().json().catch(() => ({}));
       const res = await ledger().fetch(new Request('https://ledger/confirm', request));
@@ -345,6 +861,18 @@ export default {
         ctx.waitUntil(roomStub(body.room || data.room)
           .fetch('https://room/notify', { method: 'POST', body: JSON.stringify({ productId: data.productId, tile: data.tile }) })
           .catch(() => {}));
+        notifyWebhook(env, ctx, paidPayload(data));
+        /* 기프트·이용권은 발급 기록이 따로 없으니 여기서 텔레그램·문자 알림 */
+        if (!data.tile && !data.consultation) {
+          const prod = PRODUCTS[data.productId];
+          const notify = {
+            kind: 'gift', orderNo: body.orderId || '', amount: prod ? prod.amount : 0,
+            productName: prod ? prod.name : (data.productId || '이용권'),
+            expertName: '', baseUrl: env.PUBLIC_BASE_URL || '',
+          };
+          notifyTelegram(env, ctx, notify);
+          notifySms(env, ctx, notify);
+        }
       }
       return res;
     }
@@ -372,10 +900,23 @@ export default {
         ctx.waitUntil(roomStub(data.room)
           .fetch('https://room/notify', { method: 'POST', body: JSON.stringify({ productId: data.productId, tile: data.tile }) })
           .catch(() => {}));
+        notifyWebhook(env, ctx, paidPayload(data));
+        if (!data.tile && !data.consultation) {
+          const prod = PRODUCTS[data.productId];
+          const notify = {
+            kind: 'gift', orderNo: orderId, amount: prod ? prod.amount : 0,
+            productName: prod ? prod.name : (data.productId || '이용권'),
+            expertName: '', baseUrl: env.PUBLIC_BASE_URL || '',
+          };
+          notifyTelegram(env, ctx, notify);
+          notifySms(env, ctx, notify);
+        }
       }
       const tileQ = data.ok && data.tile && data.tile.orderNo
         ? '&tileOrder=' + encodeURIComponent(data.tile.orderNo) : '';
-      return Response.redirect(url.origin + '/?paid=' + (data.ok ? encodeURIComponent(orderId) : 'fail') + tileQ, 302);
+      const consultQ = data.ok && data.consultation && data.consultation.orderNo
+        ? '&consultOrder=' + encodeURIComponent(data.consultation.orderNo) : '';
+      return Response.redirect(url.origin + '/?paid=' + (data.ok ? encodeURIComponent(orderId) : 'fail') + tileQ + consultQ, 302);
     }
 
     /* 정적 자산: 원본 HTML은 응답 시에만 연동 스크립트 주입 (파일 무수정) */

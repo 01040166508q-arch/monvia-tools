@@ -2,12 +2,14 @@
   "name": "unse-maeul-original-fullstack",
   "private": true,
   "version": "1.0.0",
+  "type": "module",
   "description": "운세마을 원본 무수정 + Cloudflare Workers/Durable Objects 실시간·나이스페이 결제 연동",
   "scripts": {
     "dev": "wrangler dev --config server/wrangler.toml --local",
     "deploy": "wrangler deploy --config server/wrangler.toml",
     "check": "node --check client/network-payment.js && node --check server/src/index.js && sha256sum client/index.html",
-    "build": "npm run check"
+    "build": "npm run check",
+    "test": "node server/test/index.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

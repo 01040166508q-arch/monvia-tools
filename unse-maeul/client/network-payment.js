@@ -124,6 +124,8 @@
       showTileConfirmation(lastTile, true);
       if (fb) fb.scrollTop = scrollTop;
     }
+    // 전문가 상담: 버튼·전문가 선택·확인서 문구도 언어를 따라가요
+    try { if (typeof refreshConsultI18n === 'function') refreshConsultI18n(); } catch (e) {}
   }
   try {
     new MutationObserver(applyOwnLang).observe(document.documentElement, {
@@ -395,9 +397,335 @@
   }
   window.UnseTiles = { pay: payTile, refresh: loadTiles, show: showTileByOrder };
 
+  /* ================= 전문가 상담: 나이스페이 실결제 + 서버 접수 (EX 접수번호) =================
+   * 원본 화면의 [전문가 상담] 탭(#expertBtn)을 그대로 쓰지 않고, 결제·서버 접수 흐름으로 바꿔 끼워요.
+   * 금액은 서버가 분야·시간으로 다시 계산하니 화면의 숫자는 표시용입니다. */
+  var EXPERT_PRICES = {
+    '사주 명리 전문가': { 10: 9900, 20: 16900, 30: 21900 },
+    '타로 전문가': { 10: 7900, 20: 13900, 30: 18900 },
+    '손금·관상 전문가': { 10: 7900, 20: 11900, 30: 15900 },
+    '궁합 전문가': { 10: 9900, 20: 16900, 30: 21900 },
+    '기도·축원 전문가': { 10: 7900, 20: 12900, 30: 17900 },
+    '종합 운세 전문가': { 10: 8900, 20: 14900, 30: 19900 }
+  };
+  var pickedExpert = null;   // {id, stage, field} 소비자가 직접 고른 전문가
+  var lastConsult = null;    // 마지막 접수 확인서
+
+  function digitsOnly(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  function expertVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function curFieldName() {
+    if (typeof window.expertField === 'string' && window.expertField) return window.expertField;
+    var on = document.querySelector('#expertGrid .templeBtn.on');
+    return on ? on.getAttribute('data-field') : '사주 명리 전문가';
+  }
+  function curMinuteValue() {
+    var m = parseInt(window.expertMinutes, 10);
+    if (m === 10 || m === 20 || m === 30) return m;
+    var on = document.querySelector('#expertDuration .chip.on');
+    var n = on ? parseInt(digitsOnly(on.textContent), 10) : 10;
+    return (n === 20 || n === 30) ? n : 10;
+  }
+  function curModeList() {
+    if (Object.prototype.toString.call(window.expertModes) === '[object Array]' && window.expertModes.length) {
+      return window.expertModes.slice(0, 3);
+    }
+    var out = [], chips = document.querySelectorAll('#expertMode .chip');
+    for (var i = 0; i < chips.length; i++) if (chips[i].classList.contains('on')) out.push(chips[i].getAttribute('data-mode'));
+    return out.length ? out : ['채팅 상담'];
+  }
+  function curTimeBand() {
+    if (typeof window.expertTime === 'string' && window.expertTime) return window.expertTime;
+    var on = document.querySelector('#expertTime .chip.on');
+    return on ? on.getAttribute('data-time') : '저녁';
+  }
+  function expertPool(field) {
+    var all = window.__betaExperts || [];
+    return all.filter(function (x) { return x && x.field === field; });
+  }
+
+  /* 희망 전문가 고르기 (승인 전문가가 없으면 분야 배정 대기 안내) */
+  function pickButtonHTML(key, text, on) {
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-pick="' + escH(key) +
+      '" aria-pressed="' + (on ? 'true' : 'false') + '">' + escH(text) + '</button>';
+  }
+  function renderExpertPicker() {
+    var box = document.getElementById('expertPick');
+    var hint = document.getElementById('expertPickHint');
+    if (!box) return;
+    var field = curFieldName();
+    var pool = expertPool(field);
+    if (pickedExpert && pickedExpert.field !== field) pickedExpert = null;
+    if (pickedExpert && !pool.some(function (x) { return String(x.id) === String(pickedExpert.id); })) pickedExpert = null;
+    var html = pickButtonHTML('auto', L('🤝 자동 배정 (무관)', '🤝 Auto match (any expert)'), !pickedExpert);
+    pool.forEach(function (x) {
+      html += pickButtonHTML('e' + x.id, '🧑‍🏫 ' + x.stage, !!pickedExpert && String(pickedExpert.id) === String(x.id));
+    });
+    box.innerHTML = html;
+    if (hint) {
+      hint.textContent = !pool.length
+        ? L('이 분야는 아직 승인 전문가가 없어 「분야 배정 대기」로 접수돼요. 전문가가 등록되면 이 분야 신청을 우선 연결해요.',
+            'No approved expert in this field yet, so your request is queued and connected first once one is approved.')
+        : pickedExpert
+          ? L('선택: ' + pickedExpert.stage + ' (' + field + ') · 이 전문가에게 우선 연결해요.',
+              'Selected: ' + pickedExpert.stage + ' — we connect you to this expert first.')
+          : L('전문가를 직접 고르면 그 분에게 먼저 연결하고, 「자동 배정」이면 조건에 맞는 승인 전문가에게 배정해요.',
+              'Pick an expert to be connected to them first, or use auto match to be matched with a suitable approved expert.');
+    }
+  }
+
+  var pickBox = document.getElementById('expertPick');
+  if (pickBox) pickBox.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-pick]');
+    if (!b) return;
+    var key = b.getAttribute('data-pick'), field = curFieldName();
+    if (key === 'auto') pickedExpert = null;
+    else {
+      var id = key.slice(1);
+      var hit = expertPool(field).filter(function (x) { return String(x.id) === String(id); })[0];
+      pickedExpert = hit ? { id: hit.id, stage: hit.stage, field: field } : null;
+    }
+    renderExpertPicker();
+    if (typeof window.tapBell === 'function') window.tapBell();
+  });
+
+  function scrollToForm() {
+    var a = document.getElementById('expertFormStart');
+    if (!a || !a.scrollIntoView) return;
+    try { a.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  /* 확인서 · 안내 문구 */
+  function consultWon(n) { return Number(n || 0).toLocaleString(isEn() ? 'en-US' : 'ko-KR') + L('원', ' KRW'); }
+  function expertChoiceText(c) {
+    if (c && c.selectedExpert) return L('직접 선택 · ' + c.selectedExpert, 'Chosen by you · ' + c.selectedExpert);
+    if (c && c.assignedExpert) return L('자동 배정 · ' + c.assignedExpert, 'Auto-matched · ' + c.assignedExpert);
+    return L('자동 배정 (무관) · 조건에 맞는 승인 전문가', 'Auto match (any expert)');
+  }
+  function consultReceiptText(c) {
+    var when = '';
+    try { when = new Date(c.paidAt || c.createdAt).toLocaleString(isEn() ? 'en-US' : 'ko-KR'); } catch (e) {}
+    return L('[운세마을 전문가 상담 접수 · 결제 완료 확인서]', '[Fortune Village expert consultation receipt]') + '\n' +
+      L('접수번호: ', 'Receipt no.: ') + (c.orderNo || '') + '\n' +
+      L('상담 분야: ', 'Field: ') + (c.field || '') + ' · ' + (c.minutes || 10) + L('분', ' min') + '\n' +
+      L('결제 금액: ', 'Paid: ') + consultWon(c.amount) + '\n' +
+      L('희망 전문가: ', 'Expert: ') + expertChoiceText(c) + '\n' +
+      L('상담 방식: ', 'Method: ') + ((c.modes || []).join(' · ') || '-') + ' / ' + L(c.preferredTime || '-', c.preferredTime || '-') + '\n' +
+      L('신청자: ', 'Name: ') + (c.applicantName || '') + '\n' +
+      L('고민: ', 'Concern: ') + (c.topic || '') + '\n' +
+      L('접수 상태: ', 'Status: ') + (c.status || '접수완료') + '\n' +
+      L('접수 일시: ', 'Received at: ') + when + '\n';
+  }
+  function rowHTML(k, v) { return '<div class="tileRow"><b>' + escH(k) + '</b><span>' + escH(v) + '</span></div>'; }
+
+  function showConsultReceipt(c, noScroll) {
+    if (!c || !c.orderNo) return;
+    lastConsult = c;
+    var box = document.getElementById('expertSummary');
+    if (!box) return;
+    box.setAttribute('data-no-i18n', '');
+    var when = '';
+    try {
+      when = new Date(c.paidAt || c.createdAt).toLocaleString(isEn() ? 'en-US' : 'ko-KR',
+        { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (e) {}
+    box.innerHTML = '<h4>' + L('💳 전문가 상담 접수 · 결제 완료 확인서', '💳 Expert consultation · payment complete') + '</h4>' +
+      rowHTML(L('접수번호', 'Receipt no.'), c.orderNo) +
+      rowHTML(L('상담 분야', 'Field'), (c.field || '') + ' · ' + (c.minutes || 10) + L('분', ' min')) +
+      rowHTML(L('결제 금액', 'Paid'), consultWon(c.amount)) +
+      rowHTML(L('희망 전문가', 'Expert'), expertChoiceText(c)) +
+      rowHTML(L('상담 방식', 'Method'), ((c.modes || []).join(' · ') || '-') + ' / ' + (c.preferredTime || '-') + L(' 희망', ' preferred')) +
+      rowHTML(L('신청자', 'Name'), c.applicantName || '') +
+      rowHTML(L('고민', 'Concern'), c.topic || '') +
+      rowHTML(L('접수 상태', 'Status'), c.status || L('접수완료', 'Received')) +
+      rowHTML(L('접수 일시', 'Received at'), when) +
+      '<div class="realBtns">' +
+      '<button type="button" data-consult="copy">' + L('📋 확인서 복사', '📋 Copy receipt') + '</button>' +
+      '<button type="button" class="ghost" data-consult="save">' + L('확인서 저장', 'Save receipt') + '</button>' +
+      '</div>' +
+      '<p class="note" style="margin-top:10px">' +
+      L('결제가 확인돼 상담 접수가 완료됐어요. 접수번호로 문의할 수 있고, 전문가 배정·일정은 운영자가 연락으로 안내해요.',
+        'Payment confirmed and your consultation is booked. Keep the receipt number, and the operator will contact you about the expert and schedule.') +
+      '</p>';
+    box.classList.add('show');
+    var copyBtn = box.querySelector('[data-consult="copy"]');
+    var saveBtn = box.querySelector('[data-consult="save"]');
+    if (copyBtn) copyBtn.addEventListener('click', function () { copyTileText(consultReceiptText(c), copyBtn); });
+    if (saveBtn) saveBtn.addEventListener('click', function () {
+      saveTileText('운세마을-전문가상담-접수확인서-' + c.orderNo + '.txt', consultReceiptText(c));
+    });
+    if (!noScroll) setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 140);
+  }
+
+  function showConsultByOrder(orderNo) {
+    if (!orderNo) return;
+    fetch('/api/consultations?orderNo=' + encodeURIComponent(orderNo))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var c = d && d.consultations && d.consultations[0];
+        if (!c) return;
+        try { if (window.openFortune) window.openFortune('expert'); } catch (e) {}
+        setTimeout(function () {
+          showConsultReceipt(c);
+          renderExpertPicker();
+        }, 380);
+      }).catch(function () {});
+  }
+
+  /* 신청 · 결제 */
+  function expertBtnLabel() { return L('💳 결제하고 전문가 연결 신청', '💳 Pay & request expert matching'); }
+  function expertPayHint(t) {
+    var el = document.getElementById('expertPayHint');
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'note'; el.id = 'expertPayHint'; el.setAttribute('data-no-i18n', '');
+      el.style.margin = '10px 0 0';
+      var b = document.getElementById('expertBtn');
+      if (b && b.parentNode) b.parentNode.insertBefore(el, b.nextSibling);
+    }
+    el.textContent = t || '';
+  }
+  function focusEl2(id) { var el = document.getElementById(id); if (el && el.focus) { try { el.focus(); } catch (e) {} } }
+
+  function submitConsult() {
+    var name = expertVal('expertName'), phone = expertVal('expertPhone'), topic = expertVal('expertTopic');
+    if (!name) { expertPayHint(L('이름(닉네임)을 먼저 넣어 주세요.', 'Please enter your name first.')); focusEl2('expertName'); return; }
+    if (digitsOnly(phone).length < 9) {
+      expertPayHint(L('연락처를 확인해 주세요. 상담 연결에 꼭 필요해요.', 'Please check your contact number — we need it to connect you.'));
+      focusEl2('expertPhone'); return;
+    }
+    if (topic.length < 2) {
+      expertPayHint(L('상담받고 싶은 고민을 한두 줄 적어 주세요.', 'Please write your concern in a line or two.'));
+      focusEl2('expertTopic'); return;
+    }
+    var field = curFieldName(), minutes = curMinuteValue(), modes = curModeList(), time = curTimeBand();
+    if (pickedExpert && pickedExpert.field !== field) pickedExpert = null;
+    var chosen = pickedExpert;
+    var assigned = null;
+    if (!chosen && typeof window.__betaAssign === 'function') {
+      try { assigned = window.__betaAssign(field, modes, time); } catch (e) { assigned = null; }
+    }
+    var price = (EXPERT_PRICES[field] || EXPERT_PRICES['종합 운세 전문가'])[minutes];
+    expertPayHint(L('상담료 ' + price.toLocaleString('ko-KR') + '원 결제창을 준비하고 있어요…',
+      'Preparing the ' + price.toLocaleString('en-US') + ' KRW payment window…'));
+    fetch('/api/payments/create', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        productId: 'expert_consult', field: field, minutes: minutes, modes: modes, preferredTime: time,
+        applicantName: name, phone: phone, topic: topic,
+        assignedExpert: assigned ? clean(assigned.stage, 40) : '',
+        selectedExpert: chosen ? chosen.stage : '',
+        selectedExpertId: chosen ? chosen.id : 0,
+        expertTelegramChatId: chosen && chosen.telegramChatId ? String(chosen.telegramChatId) : '',
+        clientId: clientId, room: room
+      })
+    }).then(function (r) { return r.json(); }).then(function (order) {
+      if (!order || !order.orderId) throw new Error((order && order.error) || L('주문을 만들지 못했어요.', 'Could not create the order.'));
+      if (order.mock) {
+        return fetch('/api/payments/confirm', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ orderId: order.orderId, clientId: clientId, room: room, mock: true })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (!res.ok) throw new Error(res.error || L('Mock 결제 실패', 'Mock payment failed'));
+          expertPayHint(L('✅ (Mock) 상담 접수가 완료됐어요. 실제 청구는 없었어요.',
+            '✅ (Mock) Consultation booked. Nothing was charged.'));
+          if (res.consultation) showConsultReceipt(res.consultation);
+        });
+      }
+      return loadNicePay().then(function () {
+        if (!window.AUTHNICE) throw new Error(L('결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not load the payment module. Please try again shortly.'));
+        window.AUTHNICE.requestPay({
+          clientId: order.clientKey,
+          method: 'cardAndEasyPay',
+          orderId: order.orderId,
+          amount: order.amount,
+          goodsName: order.goodsName,
+          returnUrl: location.origin + '/api/payments/return',
+          fnError: function (e) {
+            expertPayHint(L('결제 오류: ', 'Payment error: ') + ((e && e.errorMsg) || L('취소됐어요', 'cancelled')));
+          }
+        });
+      });
+    }).catch(function (e) { expertPayHint('⚠️ ' + (e && e.message ? e.message : e)); });
+  }
+  function clean(v, n) { return String(v == null ? '' : v).slice(0, n); }
+
+  /* 원본 신청 버튼을 결제 버튼으로 교체 (원본의 로컬 임시 접수번호 흐름을 끊는다) */
+  function setupExpertButton() {
+    var old = document.getElementById('expertBtn');
+    if (!old || old.getAttribute('data-unse-pay') === '1') return;
+    var btn = old.cloneNode(false);
+    btn.setAttribute('data-no-i18n', '');
+    btn.setAttribute('data-unse-pay', '1');
+    btn.textContent = expertBtnLabel();
+    old.parentNode.replaceChild(btn, old);
+    btn.addEventListener('click', submitConsult);
+  }
+
+  /* 원본 탭/카드에서 전문가를 고르면 그대로 이어지게 */
+  window.UnseConsult = {
+    pickExpert: function (opt) {
+      opt = opt || {};
+      var field = opt.field || curFieldName();
+      pickedExpert = opt.stage ? { id: opt.id || 0, stage: String(opt.stage).slice(0, 40), field: field } : null;
+      renderExpertPicker();
+      setTimeout(scrollToForm, 160);
+    },
+    focusForm: function () { setTimeout(scrollToForm, 160); },
+    refresh: renderExpertPicker,
+    show: showConsultByOrder,
+    submit: submitConsult
+  };
+
+  function refreshConsultI18n() {
+    var btn = document.getElementById('expertBtn');
+    if (btn && btn.getAttribute('data-unse-pay') === '1') btn.textContent = expertBtnLabel();
+    renderExpertPicker();
+    if (lastConsult) {
+      var box = document.getElementById('expertSummary');
+      if (box && box.classList.contains('show')) showConsultReceipt(lastConsult, true);
+    }
+  }
+
+  (function hookExpertOriginals() {
+    if (typeof window.setExpertField === 'function' && !window.setExpertField.__unseWrapped) {
+      var origSet = window.setExpertField;
+      window.setExpertField = function () {
+        var r = origSet.apply(this, arguments);
+        try { renderExpertPicker(); } catch (e) {}
+        return r;
+      };
+      window.setExpertField.__unseWrapped = true;
+    }
+    if (typeof window.openFortune === 'function' && !window.openFortune.__unseWrapped) {
+      var origOpen = window.openFortune;
+      window.openFortune = function (v) {
+        var r = origOpen.apply(this, arguments);
+        if (v === 'expert') { try { renderExpertPicker(); } catch (e) {} }
+        return r;
+      };
+      window.openFortune.__unseWrapped = true;
+    }
+    if (typeof window.__redrawExpertCards === 'function' && !window.__redrawExpertCards.__unseWrapped) {
+      var origRedraw = window.__redrawExpertCards;
+      window.__redrawExpertCards = function () {
+        var r = origRedraw.apply(this, arguments);
+        try { renderExpertPicker(); } catch (e) {}
+        return r;
+      };
+      window.__redrawExpertCards.__unseWrapped = true;
+    }
+    var summary = document.getElementById('expertSummary');
+    if (summary) summary.setAttribute('data-no-i18n', '');
+    setupExpertButton();
+    renderExpertPicker();
+  })();
+
   // 나이스페이 return 후 ?paid=... 처리 (기왓장 / 기프트·이용권)
   (function handlePaidReturn() {
     if (!/[?&]paid=/.test(location.search)) return;
+    /* 전문가 상담: EX 접수번호로 돌아오면 상담 화면을 열어 확인서를 보여줘요 */
+    var cs = location.search.match(/[?&]consultOrder=([^&]+)/);
+    if (cs) { showConsultByOrder(decodeURIComponent(cs[1])); return; }
     var m = location.search.match(/[?&]tileOrder=([^&]+)/);
     if (m) { showTileByOrder(decodeURIComponent(m[1])); return; }
     if (/[?&]paid=fail/.test(location.search)) {
