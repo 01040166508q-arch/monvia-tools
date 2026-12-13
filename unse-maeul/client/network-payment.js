@@ -1042,7 +1042,18 @@
   function appendMemo(memo, silent) {
     if (!memo || !memo.text) return;
     var list = document.getElementById('memoList');
-    if (list && !list.querySelector('[data-memo-id="' + memo.id + '"]')) {
+    /* 내가 방금 쓴 메모(또는 기기에 남은 메모)와 같은 문구는 한 줄로만 보여요 */
+    var listed = false;
+    if (list) {
+      if (list.querySelector('[data-memo-id="' + memo.id + '"]')) listed = true;
+      else {
+        var rows = list.querySelectorAll('div');
+        for (var ri = 0; ri < rows.length; ri++) {
+          if ((rows[ri].textContent || '').indexOf(memo.text) >= 0) { listed = true; break; }
+        }
+      }
+    }
+    if (list && !listed) {
       var div = document.createElement('div');
       div.setAttribute('data-memo-id', memo.id);
       div.textContent = '📌 ' + memo.text + (memo.name ? ' — ' + memo.name : '');
