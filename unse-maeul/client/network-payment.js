@@ -16,6 +16,29 @@
 
   var ws = null, room = 1, myId = null, reconnectTimer = null, lastState = null, entered = false;
   var peers = {}; // id -> {person, target:{x,y,z,ry}, name}
+  /* 모바일에서 다른 앱으로 갔다 돌아왔을 때를 위해 마지막 입장 상태를 이 기기에 남긴다.
+   * (골목·닉네임·마지막 좌표·시각) 12시간 안이면 새로고침(reload)돼도 바로 그 자리로 들어간다. */
+  var SESSION_KEY = 'unse-session-v1';
+  var SESSION_KEEP_MS = 12 * 3600 * 1000;
+  function readSession() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || !d.at) return null;
+    if (Date.now() - Number(d.at) > SESSION_KEEP_MS) return null;
+    return d;
+  }
+  function writeSession(patch) {
+    var cur = {};
+    try { cur = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null') || {}; } catch (e) { cur = {}; }
+    var next = Object.assign({}, cur, patch || {}, { at: Date.now() });
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(next)); } catch (e) {}
+    return next;
+  }
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+  var session = readSession();
+  var spotSavedAt = 0;
 
   /* ---------- 오버레이 UI ---------- */
   var style = document.createElement('style');
@@ -824,6 +847,29 @@
   }
   function send(obj) { if (ws && ws.readyState === 1) { try { ws.send(JSON.stringify(obj)); } catch (e) {} } }
 
+  /* 마지막 좌표를 가끔(4초) 기기에 남긴다 — 원본은 0.2초마다 상태를 보낸다 */
+  function rememberSpot(st) {
+    if (!st) return;
+    var now = Date.now();
+    if (now - spotSavedAt < 4000) return;
+    spotSavedAt = now;
+    session = writeSession({
+      room: room,
+      name: (window.custom && window.custom.name) || '',
+      pos: { x: +st.x || 0, y: +st.y || 0, z: +st.z || 0, ry: +st.ry || 0 }
+    });
+  }
+
+  /* 저장한 자리로 되돌린다 (원본 플레이어 객체를 그대로 쓴다) */
+  function restoreSpot() {
+    var p = session && session.pos;
+    if (!p || !window.player || !window.player.group) return;
+    try {
+      window.player.group.position.set(+p.x || 0, +p.y || 0, +p.z || 0);
+      if (typeof p.ry === 'number') window.player.group.rotation.y = p.ry;
+    } catch (e) {}
+  }
+
   function ensurePeer(id, name, look) {
     if (peers[id] || id === myId) return peers[id];
     var entry = { name: name || '이웃', target: null, person: null };
@@ -862,11 +908,16 @@
 
   function onMessage(m) {
     if (!m || !m.type) return;
+    if (m.type === 'pong') { lastPongAt = Date.now(); return; }
     if (m.type === 'welcome') {
-      myId = m.id; setBadge(m.count);
+      myId = m.id; setBadge(m.count); lastPongAt = Date.now();
+      badge.style.display = 'none';
       (m.peers || []).forEach(function (p) { ensurePeer(p.id, p.name, p.state && p.state.look); if (p.state && peers[p.id]) peers[p.id].target = p.state; });
       (m.memos || []).forEach(function (memo) { appendMemo(memo, true); });
       if (lastState) send({ type: 'state', state: lastState });
+      /* 다시 붙은 뒤 서버에 남아 있는 기록(잔액·기왓장)을 다시 불러온다 */
+      try { refreshBalance(); } catch (e) {}
+      try { loadTiles(); } catch (e) {}
     } else if (m.type === 'presence') {
       setBadge(m.count);
       if (m.joined) ensurePeer(m.joined.id, m.joined.name, null);
@@ -909,29 +960,121 @@
       window.addChatMsg('sys', '', '📌 새 메모: ' + memo.text);
   }
 
+  /* ---------- 연결 유지: 화면 복귀·새로고침 후에도 같은 자리로 ---------- */
+  var connectCount = 0;        // 이 페이지에서 연결한 횟수 (2번째부터는 재입장 rejoin)
+  var reconnectDelay = 1000;   // 1s → 2s → 4s → 8s (최대 10s)
+  var lastPongAt = 0;
+
+  function scheduleReconnect(immediate) {
+    clearTimeout(reconnectTimer);
+    var delay = immediate ? 0 : reconnectDelay;
+    reconnectDelay = Math.min(10000, reconnectDelay * 2);
+    reconnectTimer = setTimeout(function () { if (entered) connect(room); }, delay);
+  }
+
+  /* 살아있어 보이는 소켓도 백그라운드에서 죽었 수 있다 — 핑으로 확인하고 죽었으면 다시 붙는다 */
+  var ensureAt = 0;
+  function ensureConnected() {
+    if (!entered) return;
+    var now = Date.now();
+    if (now - ensureAt < 1500) return;
+    ensureAt = now;
+    if (!ws || ws.readyState === 2 || ws.readyState === 3) {
+      reconnectDelay = 1000;
+      scheduleReconnect(true);
+      return;
+    }
+    if (ws.readyState === 0) return; // 연결 중이면 기다린다
+    var at = now;
+    try { ws.send(JSON.stringify({ type: 'ping', at: at })); } catch (e) { scheduleReconnect(true); return; }
+    setTimeout(function () {
+      if (!entered) return;
+      if (!lastPongAt || lastPongAt < at) { // 2.5초 안에 답이 없으면 죽은 소켓으로 본다
+        try { ws.close(); } catch (e) {}
+        reconnectDelay = 1000;
+        scheduleReconnect(true);
+      }
+    }, 2500);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') ensureConnected();
+  });
+  window.addEventListener('pageshow', function () { ensureConnected(); });
+  window.addEventListener('online', function () { ensureConnected(); });
+  window.addEventListener('focus', function () { ensureConnected(); });
+
   function connect(channel) {
-    room = Math.max(1, Math.min(99, parseInt(channel, 10) || 1));
+    var want = parseInt(channel, 10);
+    var savedRoom = (connectCount === 0 && session && session.room)
+      ? Math.max(1, Math.min(99, Number(session.room) || 1)) : 0;
+    var pick = savedRoom || ((want >= 1 && want <= 99) ? want : 1);
+    room = Math.max(1, Math.min(99, pick));
     entered = true;
+    connectCount++;
     if (ws) { try { ws.close(); } catch (e) {} ws = null; }
     Object.keys(peers).forEach(removePeer);
     var name = (window.custom && window.custom.name) || '조용한 손님';
+    var returning = !!session;   // 이 기기에서 최근에 들어왔던 사람 (새로고침 뒤 자동 입장 포함)
+    session = writeSession({ room: room, name: name });
     var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
     ws = new WebSocket(proto + '//' + location.host + '/ws?room=' + room +
-      '&clientId=' + encodeURIComponent(clientId) + '&name=' + encodeURIComponent(name));
+      '&clientId=' + encodeURIComponent(clientId) + '&name=' + encodeURIComponent(name) +
+      '&rejoin=' + ((connectCount > 1 || returning) ? '1' : '0'));
+    ws.onopen = function () {
+      reconnectDelay = 1000;
+      lastPongAt = Date.now();
+      if (badge) badge.style.display = 'none';
+    };
     ws.onmessage = function (ev) { try { onMessage(JSON.parse(ev.data)); } catch (e) {} };
     ws.onclose = function () {
       badge.style.display = '';
-      badge.textContent = L('🌐 실시간 연결 끊김 · 다시 연결 중…', '🌐 Disconnected · reconnecting…');
-      clearTimeout(reconnectTimer);
-      reconnectTimer = setTimeout(function () { if (entered) connect(room); }, 2500);
+      badge.textContent = entered
+        ? L('🌐 다시 연결하는 중…', '🌐 Reconnecting…')
+        : L('🌐 실시간 연결 끊김 · 다시 연결 중…', '🌐 Disconnected · reconnecting…');
+      scheduleReconnect(false);
     };
     ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    /* 새로고침 뒤 첫 연결이면 저장해 둔 자리로 돌아간다 */
+    if (connectCount === 1 && session && session.pos) {
+      restoreSpot();
+      setTimeout(restoreSpot, 500);
+    }
   }
+
+  /* 새로고침(reload)돼도 12시간 안에 들어왔던 사람은 입장 버튼을 다시 누르지 않아도 된다 */
+  (function autoReenter() {
+    if (!session) return;
+    if (session.room) { try { window.channel = Math.max(1, Math.min(99, Number(session.room) || 1)); } catch (e) {} }
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (entered) { clearInterval(timer); return; }
+      var btn = document.getElementById('enterBtn');
+      var shown = btn && btn.style.display && btn.style.display !== 'none';
+      if (shown) {
+        clearInterval(timer);
+        try { btn.click(); } catch (e) {}
+        setTimeout(restoreSpot, 600);
+      } else if (++tries > 240) clearInterval(timer); // 2분까지만 기다린다
+    }, 500);
+  })();
+
+  /* '나가기'를 누를 때만 기억을 지운다 — 그러면 다음 방문엔 입장 화면부터 시작한다 */
+  (function hookExit() {
+    var exitBtn = document.getElementById('exitBtn');
+    if (exitBtn) exitBtn.addEventListener('click', function () {
+      clearSession(); session = null;
+    });
+    var backBtn = document.getElementById('backBtn');
+    if (backBtn) backBtn.addEventListener('click', function () {
+      session = writeSession({ room: room });
+    });
+  })();
 
   /* 원본이 기대하는 NetLayer 인터페이스 (원본 코드 무수정) */
   window.NetLayer = {
     connect: connect,
-    sendState: function (state) { lastState = state; send({ type: 'state', state: state }); },
+    sendState: function (state) { lastState = state; send({ type: 'state', state: state }); rememberSpot(state); },
     sendChat: function (text) { send({ type: 'chat', text: String(text || '').slice(0, 200) }); },
     sendMemo: function (text) { send({ type: 'memo', text: String(text || '').slice(0, 200) }); }
   };

@@ -651,6 +651,41 @@ await okAsync('VillageRoom.alertJoin: 첫 입장만 발송, 60초 안 재입장�
   } finally { rec.restore(); }
 });
 
+console.log('\n[9-2] 화면 복귀 재접속 — 재입장(rejoin) 10분 조용히 · 핑/퐁');
+await okAsync('rejoin=1 로 다시 붙으면 10분 안에는 알림 없음 · 10분이 지나면 다시 알림', async () => {
+  const rec = tgRecorder();
+  try {
+    const storage = new MemStorage();
+    const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_ADMIN_CHAT_ID: '901' };
+    const room = new VillageRoom({ storage, getWebSockets: () => [], waitUntil: (p) => p.catch(() => {}) }, env);
+    room.peers.set('ws-b', { id: 'ws-b', name: '민들레', state: null });
+    assert.equal(await room.alertJoin('c-r', '민들레', 1, false), true, '처음 입장은 알림');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(await room.alertJoin('c-r', '민들레', 1, true), false, '3분 뒤 재입장(rejoin)은 조용히');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(tgOnly(rec.calls).length, 1, '알림은 처음 한 번만');
+    /* 10분 넘게 지난 뒤 재입장은 새로 알림 */
+    const old = Date.now() - 11 * 60 * 1000;
+    await storage.put('joinlog', { 'c-r': old });
+    assert.equal(await room.alertJoin('c-r', '민들레', 1, true), true, '10분 지난 재입장은 알림');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(tgOnly(rec.calls).length, 2);
+  } finally { rec.restore(); }
+});
+await okAsync('핑을 보내면 퐁으로 답한다 (죽은 소켓 판별용)', async () => {
+  const sent = [];
+  const fakeWs = { send: (t) => sent.push(t), serializeAttachment: () => {}, deserializeAttachment: () => ({}) };
+  const room = new VillageRoom({ storage: new MemStorage(), getWebSockets: () => [], waitUntil: () => {} }, {});
+  room.peers.set(fakeWs, { id: 'p1', name: '민들레', state: null });
+  await room.webSocketMessage(fakeWs, JSON.stringify({ type: 'ping', at: 123 }));
+  assert.equal(sent.length, 1);
+  const msg = JSON.parse(sent[0]);
+  assert.equal(msg.type, 'pong');
+  assert.equal(typeof msg.at, 'number');
+  await room.webSocketMessage(fakeWs, JSON.stringify({ type: 'ping' }).slice(0, 0) + '{}');
+  assert.equal(sent.length, 1, 'type 이 없는 메시지는 무시');
+});
+
 console.log('\n[10] 불편해요 피드백 — 저장 · 관리자 조회 · 상태/삭제 · 알림');
 let fbId = '';
 await okAsync('내용도 종류도 없으면 400 (빈 신고 거절)', async () => {

@@ -13,7 +13,7 @@
 - 현재 SHA-256 (2026-12-13 통합 반영본):
 
   ```
-  906d493fb8a98d1c72b2640d41ef1795e6953ebd84131db0c2f6c3fb648d66e3  client/index.html
+  6ff8092685cbd8891f82a865e7698753f7e365f7e6135dccfd3f3d1c20a63774  client/index.html
   ```
 
 - 겨울 낮 눈 내리는 3D 골목 쉼터 씬(27번 마을버스 표지판, 버스정류장, 골목 건물·벤치·조명),
@@ -49,6 +49,38 @@ README.md
   아바타 머리 위 말풍선), 결제 알림.
 - 메모/방명록: 원본 메모 게시 시 서버로도 전송되어 DO storage에 영구 저장되고,
   재접속 시 welcome 메시지로 다시 내려옵니다.
+
+### 사람 접속 알림 (텔레그램 한 줄)
+
+- `/ws` 로 사람이 들어오면 `TELEGRAM_BOT_TOKEN` + `TELEGRAM_ADMIN_CHAT_ID` 가 있을 때
+  `👋 새 방문자 입장 · N번 골목 · 닉네임 (현재 N명)` 한 줄을 보냅니다 (`ctx.waitUntil`, 실패해도 입장은 그대로).
+- 도배 방지: 같은 `clientId` 는 60초 안에 다시 들어와도 보내지 않고, 클라이언트가 재입장으로
+  표시한(`&rejoin=1`, 새로고침·화면 복귀·백그라운드 복귀) 연결은 **10분** 안이면 조용히 넘어갑니다.
+  입장 기록은 방 DO storage(`joinlog`)에 남아 hibernation 후에도 유지되고, 24시간·500건까지만 보관합니다.
+
+### 모바일 화면 복귀 · 새로고침에도 같은 자리로
+
+- 클라이언트 레이어가 `localStorage` 의 `unse-session-v1` 에 **마지막 입장 시각·골목·닉네임·마지막 좌표**를
+  남깁니다(좌표는 4초에 한 번). `나가기` 를 누를 때만 지웁니다.
+- 12시간 안에 들어왔던 기기에서 페이지가 다시 로드되면 `운세마을로 들어가기` 를 누르지 않아도
+  저장한 골목·좌표로 자동 입장합니다.
+- 탭은 살아 있고 WebSocket 만 끊긴 경우: `visibilitychange`/`pageshow`/`focus`/`online` 또는 `onclose` 에서
+  1초→2초→4초→8초(최대 10초) 백오프로 조용히 다시 붙습니다. 화면 복귀 시에는 즉시 1회 시도하고,
+  살아 보이는 소켓도 `ping`/`pong` 으로 2.5초 안에 답이 없으면 죽은 소켓으로 보고 새로 연결합니다.
+  재연결 중에는 입장 모달을 다시 띄우지 않고 상단 상태 줄만 잠깐 보였다가 복구되면 사라집니다.
+- 기록 보존 위치: 닉네임·아바타 `unse-look-v1`, 내 정보(사주) `unse-profile-v1`, 친구 `unse-friends-v1`,
+  언어 `unse-lang-v1`, 입장 상태 `unse-session-v1`, 익명 clientId `unse-client-id`(이상 localStorage).
+  보유 기프트·이용권은 `GET /api/payments/balance`, 기왓장은 `GET /api/tiles`, 상담·주문 기록은
+  서버(Ledger DO)에 있으며, 재연결(`welcome`) 때 잔액과 기왓장을 다시 불러옵니다.
+
+### '불편해요' 피드백 취합
+
+- 원본 모달의 `📨 운영자에게 보내기`(구 '복사') 버튼이 원본 복사 동작을 그대로 두고
+  `POST /api/feedback` 으로도 보냅니다. 구분(불편 신고/함께 만들기 제안)·종류·내용·화면 이름·
+  골목·언어·닉네임·pageUrl·clientId 를 받아 `Ledger` DO 에 `FB…` 접수번호로 저장하고 텔레그램에 1건 알립니다.
+- 관리자: `GET /api/admin/feedback` (미확인 건수), `POST /api/admin/feedback/status` (접수완료/확인완료),
+  `POST /api/admin/feedback/delete` (스팸·검증용 지우기). `/admin` 의 `💬 불편해요 피드백` 탭에서 최신순으로 봅니다.
+- 같은 브라우저는 10분에 12건까지만 접수됩니다(429).
 
 ## 결제 (나이스페이먼츠)
 

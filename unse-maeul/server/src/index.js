@@ -92,8 +92,10 @@ const FEEDBACK_KEEP = 500;            // 피드백 보관 건수
 const FEEDBACK_WINDOW_MS = 10 * 60 * 1000; // 같은 clientId/IP 10분에 12건까지
 const FEEDBACK_WINDOW_MAX = 12;
 
-/* 접속 알림: 같은 브라우저(clientId)가 새로고침·재연결로 도배하지 않게 60초 창 */
+/* 접속 알림: 같은 브라우저(clientId)가 새로고침·재연결로 도배하지 않게 60초 창.
+ * 재입장(rejoin=1)으로 다시 붙은 경우엔 10분 안이면 같은 사람으로 보고 조용히 넘어간다. */
 const JOIN_ALERT_WINDOW_MS = 60 * 1000;
+const JOIN_REJOIN_WINDOW_MS = 10 * 60 * 1000;
 const JOIN_LOG_KEEP_MS = 24 * 3600 * 1000;
 const JOIN_LOG_MAX = 500;
 
@@ -482,13 +484,14 @@ export class VillageRoom {
     const id = clean(url.searchParams.get('clientId'), 64) || ('p-' + Math.random().toString(36).slice(2, 10));
     const name = clean(url.searchParams.get('name'), 40) || '조용한 손님';
     const roomNo = clampRoom(url.searchParams.get('room'));
+    const rejoin = url.searchParams.get('rejoin') === '1';
     this.ctx.acceptWebSocket(server);
     server.serializeAttachment({ id, name, state: null });
     this.peers.set(server, { id, name, state: null });
 
     /* 사람이 들어오면 관리자 텔레그램에 가볍게 한 줄 (같은 clientId 60초 중복 방지).
      * 알림 실패·지연은 입장을 막지 않고, 응답이 끝나도 waitUntil 로 마저 보낸다. */
-    const alertJob = this.alertJoin(id, name, roomNo).catch(() => {});
+    const alertJob = this.alertJoin(id, name, roomNo, rejoin).catch(() => {});
     try { if (this.ctx.waitUntil) this.ctx.waitUntil(alertJob); } catch (e) { /* 없으면 그냥 비동기로 둔다 */ }
 
     const memos = (await this.ctx.storage.get('memos')) || [];
@@ -500,11 +503,12 @@ export class VillageRoom {
     return new Response(null, { status: 101, webSocket: client });
   }
 
-  /* 접속 알림: 저장소에 남긴 최근 입장 기록으로 60초 안 중복을 걸러 보낸다 */
-  async alertJoin(id, name, roomNo) {
+  /* 접속 알림: 저장소에 남긴 최근 입장 기록으로 중복을 걸러 보낸다
+   * (rejoin 이면 10분, 새 입장이면 60초 창) */
+  async alertJoin(id, name, roomNo, rejoin) {
     let log = null;
     try { log = await this.ctx.storage.get('joinlog'); } catch (e) { log = null; }
-    const next = nextJoinLog(log, id, Date.now());
+    const next = nextJoinLog(log, id, Date.now(), rejoin ? JOIN_REJOIN_WINDOW_MS : JOIN_ALERT_WINDOW_MS);
     if (!next.alert) return false;
     try { await this.ctx.storage.put('joinlog', next.log); } catch (e) { /* 기록 실패해도 알림은 보낸다 */ }
     notifyJoin(this.env, this.ctx, { room: roomNo, name, count: this.peers.size });
@@ -525,6 +529,12 @@ export class VillageRoom {
     try { m = JSON.parse(raw); } catch (e) { return; }
     const me = this.peers.get(ws);
     if (!me || !m || !m.type) return;
+
+    /* 화면 복귀 확인 핑 — 백그라운드에서 죽은 소켓을 클라이언트가 빨리 알아채게 */
+    if (m.type === 'ping') {
+      try { ws.send(JSON.stringify({ type: 'pong', at: Date.now() })); } catch (e) {}
+      return;
+    }
 
     if (m.type === 'state' && m.state && typeof m.state === 'object') {
       const s = m.state;
