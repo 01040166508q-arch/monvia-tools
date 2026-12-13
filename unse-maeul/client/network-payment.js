@@ -23,10 +23,10 @@
     '#unseNetBadge{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:80;' +
     'background:rgba(24,28,48,.78);color:#fdf3e3;border:1px solid rgba(255,214,160,.35);border-radius:999px;' +
     'padding:5px 12px;font-size:12px;font-weight:700;pointer-events:none;white-space:nowrap}' +
-    '#unsePayBtn{position:fixed;right:10px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:80;' +
+    '#unsePayBtn{position:fixed;right:10px;top:calc(112px + env(safe-area-inset-top,0px));z-index:80;' +
     'background:linear-gradient(135deg,#ff9eb5,#ffb36b);color:#4a2c14;border:none;border-radius:999px;' +
-    'padding:10px 14px;font-size:13px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}' +
-    '#unsePayPanel{position:fixed;inset:auto 10px calc(200px + env(safe-area-inset-bottom,0px)) auto;z-index:81;width:min(330px,92vw);' +
+    'padding:8px 12px;font-size:12px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}' +
+    '#unsePayPanel{position:fixed;right:10px;top:calc(154px + env(safe-area-inset-top,0px));z-index:81;width:min(330px,92vw);max-height:70vh;overflow-y:auto;' +
     'background:rgba(24,28,48,.95);color:#fdf3e3;border:1px solid rgba(255,214,160,.35);border-radius:16px;padding:14px;display:none}' +
     '#unsePayPanel h3{margin:0 0 4px;font-size:15px}#unsePayPanel p{margin:0 0 10px;font-size:12px;opacity:.85;line-height:1.5}' +
     '.unseItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;margin:6px 0;' +
