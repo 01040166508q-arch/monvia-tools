@@ -1537,7 +1537,7 @@
       </div>
     </div>
     <div class="dSec">
-      <h3>얼굴 사진 <small>실사 사진을 아바타 얼굴에 붙여요</small></h3>
+      <h3>얼굴 사진 <small>사진을 아바타 얼굴에, 동물 모습에선 가슴 배지로 붙여요</small></h3>
       <div class="faceRow">
         <img id="facePreview" alt="아바타 얼굴 사진 미리보기" />
         <div id="facePlaceholder">🙂</div>
@@ -6209,7 +6209,7 @@ document.querySelectorAll('#accRow .chip').forEach(function(b){
                fox:'여우',panda:'판다',turtle:'거북이',frog:'개구리'};
     note.textContent=custom.form==='human'
       ?'사람 모습이에요. 동물로 바꾸면 몸 전체가 동물로 바뀌고, 털 색은 아래 모자·후드 색으로 바꿀 수 있어요.'
-      :names[custom.form]+' 모습이에요. 색은 아래 모자·후드 색과 상의 색으로 바꿔 보세요. 사람으로 돌아오면 얼굴 사진과 머리 스타일이 그대로 돌아와요.';
+      :names[custom.form]+' 모습이에요. 색은 아래 모자·후드 색과 상의 색으로 바꿔 보세요. 첨부한 사진은 이 모습에서도 가슴 배지로 보이고, 사람으로 돌아오면 얼굴 사진과 머리 스타일이 그대로 돌아와요.';
   }
   syncFaceUI();
 }
@@ -6302,7 +6302,7 @@ function ensureAnimalFaceBadge(p){
   if(body.faceBadge)return body.faceBadge;
   var c=body.conf;
   var g=new THREE.Group();
-  g.position.set(0,c.body*0.02,c.body*c.long*0.98+0.01);
+  g.position.set(0,-c.body*0.3,c.body*c.long*0.92+0.02);
   body.bodyG.add(g);
   var disc=new THREE.Mesh(new THREE.CircleGeometry(c.body*0.34,28),
     new THREE.MeshBasicMaterial({transparent:true}));
@@ -12341,7 +12341,7 @@ var DICT={
 '동물로도 변신할 수 있어요':'You can become an animal too','사람':'Human','고양이':'Cat','강아지':'Dog',
 '토끼':'Rabbit','곰':'Bear','갈매기':'Seagull','여우':'Fox','판다':'Panda','거북이':'Turtle','개구리':'Frog',
 '사람 모습이에요. 동물로 바꾸면 몸 전체가 동물로 바뀌고, 털 색은 아래 모자·후드 색으로 바꿀 수 있어요.':'Human form. Switch to an animal and the whole body changes; fur color follows the hat/hood color below.',
-'이름표':'Name tag','적용':'Apply','얼굴 사진':'Face photo','실사 사진을 아바타 얼굴에 붙여요':'Put a real photo on your avatar’s face',
+'이름표':'Name tag','적용':'Apply','얼굴 사진':'Face photo','사진을 아바타 얼굴에, 동물 모습에선 가슴 배지로 붙여요':'Put a photo on your avatar’s face (a chest badge in animal form)',
 '📷 얼굴 사진 첨부':'📷 Add a face photo','사진 빼고 원래 얼굴로':'Remove photo, back to the original face',
 '확대':'Zoom','좌우':'Left–right','위아래':'Up–down',
 '정면 얼굴이 크게 나온 사진이 잘 맞아요. 🔒 사진은 서버에 올라가지 않고, 위치정보 같은 원본 정보를 지운 얼굴 부분만 이 기기에 저장돼요.':'A front-facing photo with a large face works best. 🔒 The photo never goes to a server; only the cropped face, with metadata removed, is saved on this device.',
