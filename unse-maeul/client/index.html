@@ -3686,7 +3686,7 @@ function makePerson(opt){
         var f=pBox(0.11,0.025,0.3,mats.white,rz*0.16,0.01,-0.14,tail);
         f.rotation.y=rz;});
     }
-    return {group:root,bodyG:bodyG,head:head,legs:legs,wings:wings,tail:tail,baseY:conf.y,kind:kind};
+    return {group:root,bodyG:bodyG,head:head,legs:legs,wings:wings,tail:tail,baseY:conf.y,kind:kind,conf:conf};
   }
   /* 동물 몸은 필요한 것만 만들어요 (내 아바타는 전부, 이웃은 자기 모습만) — 첫 로딩 가볍게 */
   var animalBodies={};
@@ -3720,6 +3720,8 @@ function applyAvatarForm(p,form,gender){
   p.head.scale.setScalar(1);
   p.group.scale.set(1,fem&&!animal?0.97:1,1);
   p.avatarForm=form;p.avatarGender=gender;
+  /* 사람→동물을 바꿔도 첨부 사진이 사라지지 않게 지금 모습에 맞게 다시 붙인다 */
+  if(typeof refreshPersonFace==='function')refreshPersonFace(p);
   /* 이름표·말풍선 높이를 몸 크기에 맞춰요 */
   p.labelY=animal?({rabbit:1.35,turtle:0.92,frog:1.02,panda:1.28,bear:1.28}[form]||1.15):2.18;
   p.group.children.forEach(function(c){
@@ -6150,7 +6152,7 @@ function applyCustom(){
     player.headStyles[k].visible=(custom.form==='human'&&k===custom.hatStyle);});
   Object.keys(player.accs).forEach(function(k){
     player.accs[k].visible=!!custom.accs[k];});
-  applyFacePhoto(custom.form==='human'?(custom.face||''):'');
+  applyFacePhoto(custom.face||'');
   markLookDirty();
 }
 function setNickname(name){
@@ -6262,28 +6264,73 @@ function syncFaceUI(){
   document.getElementById('faceUploadBtn').textContent=has?'📷 다른 사진으로 바꾸기':'📷 얼굴 사진 첨부';
 }
 function applyFacePhoto(dataUrl){
-  if(dataUrl===appliedFaceUrl)return;
   appliedFaceUrl=dataUrl;
   if(!player.faceMesh)return;
-  if(!dataUrl){
-    player.faceMesh.visible=false;player.faceRing.visible=false;
-    if(player.faceMesh.material.map){player.faceMesh.material.map.dispose();
-      player.faceMesh.material.map=null;player.faceMesh.material.needsUpdate=true;}
+  player.faceUrl=dataUrl||'';
+  refreshPersonFace(player);
+}
+/* 사진을 붙일 메시(사람 얼굴 / 동물 가슴 배지)에 텍스처를 입힌다 */
+function setMeshFace(mesh,ring,dataUrl){
+  if(!mesh)return;
+  var want=dataUrl||'';
+  if(want===mesh.userData.faceUrl&&(!!want||!mesh.visible))return;
+  mesh.userData.faceUrl=want;
+  if(!want){
+    mesh.visible=false;if(ring)ring.visible=false;
+    if(mesh.material.map){mesh.material.map.dispose();
+      mesh.material.map=null;mesh.material.needsUpdate=true;}
     return;
   }
   var img=new Image();
   img.onload=function(){
-    if(appliedFaceUrl!==dataUrl)return;
+    if(mesh.userData.faceUrl!==want)return;
     var tex=new THREE.Texture(img);
     tex.colorSpace=THREE.SRGBColorSpace;
     tex.needsUpdate=true;
-    if(player.faceMesh.material.map)player.faceMesh.material.map.dispose();
-    player.faceMesh.material.map=tex;
-    player.faceMesh.material.needsUpdate=true;
-    player.faceMesh.visible=true;player.faceRing.visible=true;
+    if(mesh.material.map)mesh.material.map.dispose();
+    mesh.material.map=tex;
+    mesh.material.needsUpdate=true;
+    mesh.visible=true;if(ring)ring.visible=true;
   };
-  img.src=dataUrl;
+  img.src=want;
 }
+/* 동물 아바타: 가슴 앞면에 사진 배지를 만들어요 (사람 얼굴 메시는 동물일 때 숨겨져요) */
+function ensureAnimalFaceBadge(p){
+  var form=p.avatarForm||'human';
+  var body=p.animalBodies&&p.animalBodies[form];
+  if(!body||!body.bodyG||!body.conf)return null;
+  if(body.faceBadge)return body.faceBadge;
+  var c=body.conf;
+  var g=new THREE.Group();
+  g.position.set(0,c.body*0.02,c.body*c.long*0.98+0.01);
+  body.bodyG.add(g);
+  var disc=new THREE.Mesh(new THREE.CircleGeometry(c.body*0.34,28),
+    new THREE.MeshBasicMaterial({transparent:true}));
+  disc.position.set(0,0,0.012);disc.visible=false;g.add(disc);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(c.body*0.34,0.013,8,30),
+    new THREE.MeshStandardMaterial({color:0xe8c476,roughness:0.35,metalness:0.35,
+      emissive:0xc99b45,emissiveIntensity:0.35}));
+  ring.visible=false;g.add(ring);
+  body.faceBadge={group:g,disc:disc,ring:ring};
+  return body.faceBadge;
+}
+/* 지금 모습(사람/동물)에 맞는 곳에 사진을 보여줘요 */
+function refreshPersonFace(p){
+  if(!p||!p.faceMesh)return;
+  var url=p.faceUrl||'';
+  var human=(p.avatarForm||'human')==='human';
+  setMeshFace(p.faceMesh,p.faceRing,human?url:'');
+  var badge=human?null:ensureAnimalFaceBadge(p);
+  setMeshFace(badge?badge.disc:null,badge?badge.ring:null,human?'':url);
+  /* 다른 동물 모습에 붙어 있던 배지는 숨긴다 */
+  Object.keys(p.animalBodies||{}).forEach(function(k){
+    var b=p.animalBodies[k];
+    if(!b||!b.faceBadge||b.faceBadge===badge)return;
+    setMeshFace(b.faceBadge.disc,b.faceBadge.ring,'');
+  });
+}
+window.refreshPersonFace=refreshPersonFace;
+window.setAvatarFace=function(p,url){if(!p)return;p.faceUrl=url||'';refreshPersonFace(p);};
 function renderFaceFromSource(){
   if(!faceSourceImg)return;
   var zoom=Number(document.getElementById('faceZoom').value)/100;

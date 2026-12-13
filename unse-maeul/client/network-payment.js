@@ -872,7 +872,7 @@
 
   function ensurePeer(id, name, look) {
     if (peers[id] || id === myId) return peers[id];
-    var entry = { name: name || '이웃', target: null, person: null };
+    var entry = { name: name || '이웃', target: null, person: null, form: (look && look.form) || 'human' };
     // 원본 전역 훅이 있으면 원본 캐릭터 생성기로 실제 아바타를 세운다
     if (window.scene && typeof window.makePerson === 'function') {
       try {
@@ -880,6 +880,10 @@
         var person = window.makePerson({ top: top, bottom: (look && look.bottom) || 0x3a3f4c, cap: (look && look.hat) || 0x8c4a3a });
         person.group.position.set(0, 0, 14);
         if (typeof window.nameSprite === 'function') person.group.add(window.nameSprite(entry.name));
+        /* 다른 사람의 모습(사람/동물·성별)도 그대로 보여준다 */
+        if (typeof window.applyAvatarForm === 'function' && look) {
+          try { window.applyAvatarForm(person, look.form || 'human', look.gender || 'male'); } catch (e2) {}
+        }
         window.scene.add(person.group);
         entry.person = person;
       } catch (e) { entry.person = null; }
@@ -925,6 +929,12 @@
     } else if (m.type === 'state') {
       var e = ensurePeer(m.id, m.name, m.state && m.state.look);
       if (e) e.target = m.state;
+      /* 상대가 사람↔동물로 바꾸면 그 모습으로 바로 바꿔 보여준다 */
+      var look = m.state && m.state.look;
+      if (e && e.person && look && look.form && e.form !== look.form && typeof window.applyAvatarForm === 'function') {
+        e.form = look.form;
+        try { window.applyAvatarForm(e.person, look.form, look.gender || 'male'); } catch (err) {}
+      }
     } else if (m.type === 'chat') {
       if (typeof window.addChatMsg === 'function') window.addChatMsg('other', m.name || '이웃', m.text || '');
       var pe = peers[m.id];
