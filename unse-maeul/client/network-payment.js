@@ -174,7 +174,7 @@
       return loadNicePay().then(function () {
         window.AUTHNICE.requestPay({
           clientId: order.clientKey,
-          method: 'card',
+          method: 'cardAndEasyPay',
           orderId: order.orderId,
           amount: order.amount,
           goodsName: order.goodsName,
@@ -381,7 +381,7 @@
         if (!window.AUTHNICE) throw new Error(L('결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not load the payment module. Please try again shortly.'));
         window.AUTHNICE.requestPay({
           clientId: order.clientKey,
-          method: 'card',
+          method: 'cardAndEasyPay',
           orderId: order.orderId,
           amount: order.amount,
           goodsName: order.goodsName,
