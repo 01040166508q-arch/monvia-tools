@@ -15,10 +15,17 @@
  * - GET  /api/tiles             온라인 기왓장 공개 목록 (최근 100건, 연락처 제외) / ?orderNo= 단건
  * - POST /api/payments/create   productId: 'expert_consult' — 전문가 상담 (분야·시간으로 서버가 금액 계산)
  * - GET  /api/consultations     ?orderNo=EX… 단건 (연락처 제외) — 결제 완료 확인서 화면용
+ * - POST /api/feedback          '불편해요' 신고·제안 접수 (Ledger 저장 + 텔레그램 1건 알림)
+ * - GET  /api/admin/feedback    관리자: 피드백 목록 + 미확인 건수 (X-Admin-Password / Bearer)
+ * - POST /api/admin/feedback/status  관리자: 피드백 접수완료 / 확인완료 상태 변경
+ * - POST /api/admin/feedback/delete  관리자: 피드백 한 건 지우기 (스팸·검증용 정리)
  * - GET|POST /api/admin/orders  관리자: 기왓장 + 전문가 상담 접수 내역 (X-Admin-Password / Bearer)
  * - POST /api/admin/orders/status  관리자: 접수완료 / 배정완료 / 상담완료 상태 변경
  * - GET  /admin                 관리자 페이지 (비밀번호 입력 → 접수 확인·상태 변경)
  * - GET  /api/health
+ *
+ * WS /ws 로 사람이 입장하면 TELEGRAM_BOT_TOKEN·TELEGRAM_ADMIN_CHAT_ID 가 있을 때
+ * '👋 새 방문자 입장 · N번 골목 · 닉네임 (현재 N명)' 한 줄을 보낸다 (같은 clientId 60초 중복 방지).
  *
  * NOTIFY_WEBHOOK_URL 이 설정되어 있으면 새 결제(기왓장·상담) 완료 시 JSON 을 비동기 전송한다.
  * ADMIN_PASSWORD 가 없으면 /api/admin/* 는 503 으로 거절한다.
@@ -32,7 +39,10 @@
 import { ADMIN_HTML } from './admin.js';
 
 /* 테스트용 내부 함수 노출 (알림 포맷·서명 검증) */
-export { solapiAuthHeader, buildSolapiMessage, solapiText, telegramText, notifySms, notifyTelegram };
+export {
+  solapiAuthHeader, buildSolapiMessage, solapiText, telegramText, notifySms, notifyTelegram,
+  joinAlertText, nextJoinLog, notifyJoin, telegramFeedbackText, feedbackId,
+};
 
 const PRODUCTS = {
   'gift-heart':    { name: '마음전달 기프트 (하트 메시지)', amount: 1900, kind: 'gift' },
@@ -74,6 +84,18 @@ const EXPERT_TIMES = ['오전', '오후', '저녁', '밤'];
 const CONSULT_KEEP = 300;          // 상담 접수 보관 건수
 const CONSULT_STATUSES = ['접수완료', '배정완료', '상담완료'];
 const TILE_STATUSES = ['접수완료', '봉안완료'];
+
+/* '불편해요' 신고·제안: 모달의 두 탭(bug / idea)과 같은 구분을 쓴다 */
+const FEEDBACK_KINDS = { bug: '불편 신고', idea: '함께 만들기 제안' };
+const FEEDBACK_STATUSES = ['접수완료', '확인완료'];
+const FEEDBACK_KEEP = 500;            // 피드백 보관 건수
+const FEEDBACK_WINDOW_MS = 10 * 60 * 1000; // 같은 clientId/IP 10분에 12건까지
+const FEEDBACK_WINDOW_MAX = 12;
+
+/* 접속 알림: 같은 브라우저(clientId)가 새로고침·재연결로 도배하지 않게 60초 창 */
+const JOIN_ALERT_WINDOW_MS = 60 * 1000;
+const JOIN_LOG_KEEP_MS = 24 * 3600 * 1000;
+const JOIN_LOG_MAX = 500;
 
 /* '타로' / '타로 전문가' 둘 다 같은 분야로 맞춘다 */
 function expertFieldKey(raw) {
@@ -205,20 +227,16 @@ function telegramText(p) {
   return lines.join('\n');
 }
 
-function notifyTelegram(env, ctx, p) {
+/* 텔레그램 한 줄 보내기 (토큰·chat_id 없으면 조용히 건너뛴다). 보낸 대상 수를 돌려준다. */
+function sendTelegramTo(env, ctx, ids, text) {
   const token = env.TELEGRAM_BOT_TOKEN;
-  if (!token) return;
-  const mapId = expertChatFromMap(env.EXPERT_TELEGRAM_MAP, p.expertName || '');
+  if (!token || !text) return 0;
   const targets = [];
-  const push = (v) => {
+  (ids || []).forEach((v) => {
     const id = String(v == null ? '' : v).trim();
     if (id && targets.indexOf(id) < 0) targets.push(id);   // 중복 chat_id 제거
-  };
-  telegramChatIds(env.TELEGRAM_ADMIN_CHAT_ID).forEach(push);
-  push(mapId);
-  push(p.expertTelegramChatId);
-  if (!targets.length) return;
-  const text = telegramText(p);
+  });
+  if (!targets.length) return 0;
   for (const chatId of targets) {
     try {
       ctx.waitUntil(fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
@@ -226,8 +244,91 @@ function notifyTelegram(env, ctx, p) {
         headers: { 'content-type': 'application/json; charset=utf-8' },
         body: JSON.stringify({ chat_id: chatId, text: text, disable_web_page_preview: true }),
       }).catch(() => {}));
-    } catch (e) { /* 알림 실패는 결제 결과에 영향을 주지 않는다 */ }
+    } catch (e) { /* 알림 실패는 본래 흐름(입장·접수)에 영향을 주지 않는다 */ }
   }
+  return targets.length;
+}
+
+function notifyTelegram(env, ctx, p) {
+  const ids = telegramChatIds(env.TELEGRAM_ADMIN_CHAT_ID);
+  ids.push(expertChatFromMap(env.EXPERT_TELEGRAM_MAP, p.expertName || ''));
+  ids.push(p.expertTelegramChatId);
+  return sendTelegramTo(env, ctx, ids, telegramText(p));
+}
+
+/* ================= 사람 접속 알림 (가볍게 한 줄) =================
+ * 같은 clientId 가 60초 안에 다시 들어오면(새로고침·재연결) 보내지 않는다.
+ * 이 기록은 방(DO) 저장소에 두어 hibernation 후에도 유지한다. */
+function joinAlertText(p) {
+  const room = clampRoom(p && p.room);
+  const name = clean(p && p.name, 40).trim() || '조용한 손님';
+  const count = Math.max(1, parseInt(p && p.count, 10) || 1);
+  return '👋 새 방문자 입장 · ' + room + '번 골목 · ' + name + ' (현재 ' + count + '명)';
+}
+
+/* 순수 함수: 이전 기록 + id + 지금 → {alert, log}. 오래된 기록은 24시간 뒤 정리. */
+function nextJoinLog(log, id, now, windowMs) {
+  const win = windowMs == null ? JOIN_ALERT_WINDOW_MS : windowMs;
+  const at = now == null ? Date.now() : now;
+  const src = (log && typeof log === 'object') ? log : {};
+  const out = {};
+  Object.keys(src).forEach((k) => {
+    const t = Number(src[k]);
+    if (t && at - t < JOIN_LOG_KEEP_MS && at - t >= 0) out[k] = t;
+  });
+  const key = clean(id, 64) || 'peer';
+  const last = Number(out[key] || 0);
+  const alert = !(last && at - last < win);
+  if (alert) out[key] = at;
+  /* 기록이 너무 많아지면 오래된 것부터 버린다 */
+  const keys = Object.keys(out);
+  if (keys.length > JOIN_LOG_MAX) {
+    keys.sort((a, b) => out[a] - out[b]);
+    keys.slice(0, keys.length - JOIN_LOG_MAX).forEach((k) => { delete out[k]; });
+  }
+  return { alert, log: out };
+}
+
+function notifyJoin(env, ctx, p) {
+  const sent = sendTelegramTo(env, ctx, telegramChatIds(env.TELEGRAM_ADMIN_CHAT_ID), joinAlertText(p));
+  if (sent) { try { console.log('[join-alert] ' + joinAlertText(p)); } catch (e) {} }
+  return sent;
+}
+
+function telegramFeedbackText(p) {
+  const base = (p.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  const one = String(p.message || '').replace(/\s+/g, ' ').trim();
+  const lead = (one ? one.slice(0, 60) : '') || p.category || p.kindLabel || '내용 없음';
+  const lines = ['💬 새 피드백 · ' + lead];
+  lines.push('구분: ' + (p.kindLabel || FEEDBACK_KINDS[p.kind] || '불편 신고') + (p.category ? ' · ' + p.category : ''));
+  if (one && (one.length > 60 || one !== String(p.message || '').trim())) lines.push('내용: ' + one.slice(0, 300));
+  const where = [];
+  if (p.pageName) where.push(clean(p.pageName, 40));
+  if (p.room) where.push(clampRoom(p.room) + '번 골목');
+  if (p.lang) where.push(clean(p.lang, 8));
+  if (where.length) lines.push('화면: ' + where.join(' · '));
+  if (p.pageUrl) lines.push('주소: ' + clean(p.pageUrl, 200));
+  if (p.nickname) lines.push('닉네임: ' + clean(p.nickname, 40));
+  lines.push('접수번호: ' + p.id);
+  lines.push('관리자: ' + base + '/admin');
+  return lines.join('\n');
+}
+
+function notifyFeedbackTelegram(env, ctx, p) {
+  return sendTelegramTo(env, ctx, telegramChatIds(env.TELEGRAM_ADMIN_CHAT_ID), telegramFeedbackText(p));
+}
+
+/* 피드백 접수번호 FB + 날짜(KST) + 4자리 */
+function feedbackId(now) {
+  const at = now == null ? Date.now() : now;
+  const kst = new Date(at + 9 * 3600 * 1000);
+  const stamp = String(kst.getUTCFullYear()) +
+    String(kst.getUTCMonth() + 1).padStart(2, '0') +
+    String(kst.getUTCDate()).padStart(2, '0');
+  const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 4; i++) code += CODE[Math.floor(Math.random() * CODE.length)];
+  return 'FB' + stamp + '-' + code;
 }
 
 /* ================= 솔라피(Solapi) 문자 · 카카오 알림톡 =================
@@ -380,9 +481,15 @@ export class VillageRoom {
     const [client, server] = Object.values(pair);
     const id = clean(url.searchParams.get('clientId'), 64) || ('p-' + Math.random().toString(36).slice(2, 10));
     const name = clean(url.searchParams.get('name'), 40) || '조용한 손님';
+    const roomNo = clampRoom(url.searchParams.get('room'));
     this.ctx.acceptWebSocket(server);
     server.serializeAttachment({ id, name, state: null });
     this.peers.set(server, { id, name, state: null });
+
+    /* 사람이 들어오면 관리자 텔레그램에 가볍게 한 줄 (같은 clientId 60초 중복 방지).
+     * 알림 실패·지연은 입장을 막지 않고, 응답이 끝나도 waitUntil 로 마저 보낸다. */
+    const alertJob = this.alertJoin(id, name, roomNo).catch(() => {});
+    try { if (this.ctx.waitUntil) this.ctx.waitUntil(alertJob); } catch (e) { /* 없으면 그냥 비동기로 둔다 */ }
 
     const memos = (await this.ctx.storage.get('memos')) || [];
     const peerList = [...this.peers.values()]
@@ -391,6 +498,17 @@ export class VillageRoom {
     server.send(JSON.stringify({ type: 'welcome', id, count: this.peers.size, peers: peerList, memos: memos.slice(-50) }));
     this.broadcast({ type: 'presence', count: this.peers.size, joined: { id, name } }, server);
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  /* 접속 알림: 저장소에 남긴 최근 입장 기록으로 60초 안 중복을 걸러 보낸다 */
+  async alertJoin(id, name, roomNo) {
+    let log = null;
+    try { log = await this.ctx.storage.get('joinlog'); } catch (e) { log = null; }
+    const next = nextJoinLog(log, id, Date.now());
+    if (!next.alert) return false;
+    try { await this.ctx.storage.put('joinlog', next.log); } catch (e) { /* 기록 실패해도 알림은 보낸다 */ }
+    notifyJoin(this.env, this.ctx, { room: roomNo, name, count: this.peers.size });
+    return true;
   }
 
   broadcast(obj, except) {
@@ -625,6 +743,83 @@ export class Ledger {
       return json({ ok: true, count: one ? 1 : 0, consultations: one ? [publicConsultation(one)] : [] });
     }
 
+    /* '불편해요' 신고·제안 접수 — 서버에 저장하고 관리자 텔레그램으로 1건 알린다 */
+    if (url.pathname === '/feedback' && request.method === 'POST') {
+      const kind = body.kind === 'idea' ? 'idea' : 'bug';
+      const category = clean(body.category, 40).trim();
+      const message = clean(body.message, 1000).trim();
+      if (!category && !message) return json({ ok: false, error: '어디가 불편한지 한 줄만 적어 주세요' }, 400);
+      const clientId = clean(body.clientId, 64);
+      const ip = clean(request.headers.get('cf-connecting-ip'), 64);
+      const rateKey = clientId || ip;
+      if (rateKey && !(await this.feedbackAllowed(rateKey))) {
+        return json({ ok: false, error: '잠시 뒤에 다시 보내 주세요 (연속 접수 제한)' }, 429);
+      }
+      const createdAt = Date.now();
+      const fb = {
+        id: feedbackId(createdAt),
+        kind, kindLabel: FEEDBACK_KINDS[kind],
+        category, message,
+        nickname: clean(body.nickname, 40).trim(),
+        room: clampRoom(body.room),
+        lang: clean(body.lang, 8) || 'ko',
+        pageName: clean(body.pageName, 40).trim(),
+        pageUrl: /^https?:\/\//i.test(String(body.pageUrl || '')) ? clean(body.pageUrl, 200) : '',
+        clientId,
+        country: clean(request.headers.get('cf-ipcountry'), 4),
+        userAgent: clean(request.headers.get('user-agent'), 200),
+        status: '접수완료', createdAt,
+      };
+      await this.ctx.storage.put('feedback:' + fb.id, fb);
+      const list = (await this.ctx.storage.get('feedbacks')) || [];
+      list.unshift(fb);
+      await this.ctx.storage.put('feedbacks', list.slice(0, FEEDBACK_KEEP));
+      notifyFeedbackTelegram(this.env, this.ctx, {
+        ...fb, baseUrl: this.env.PUBLIC_BASE_URL || '',
+      });
+      return json({ ok: true, feedback: { id: fb.id, createdAt: fb.createdAt, status: fb.status } });
+    }
+
+    /* 관리자: 피드백 목록 + 미확인(접수완료) 건수 */
+    if (url.pathname === '/admin/feedback' && request.method === 'GET') {
+      const list = (await this.ctx.storage.get('feedbacks')) || [];
+      const fresh = list.filter((f) => (f.status || '접수완료') === '접수완료').length;
+      return json({
+        ok: true,
+        counts: { feedback: list.length, feedbackNew: fresh },
+        feedbacks: list.map((f) => ({ ...f })),
+      });
+    }
+
+    /* 관리자: 피드백 상태 변경 (접수완료 / 확인완료) */
+    if (url.pathname === '/admin/feedback/status' && request.method === 'POST') {
+      const id = clean(body.id, 40).trim();
+      const status = clean(body.status, 12).trim();
+      if (!/^FB[0-9]{8}-[A-Z2-9]{4}$/.test(id)) return json({ ok: false, error: '피드백 번호가 올바르지 않아요' }, 400);
+      if (FEEDBACK_STATUSES.indexOf(status) < 0) return json({ ok: false, error: '바꿀 수 없는 상태예요' }, 400);
+      const fb = await this.ctx.storage.get('feedback:' + id);
+      if (!fb) return json({ ok: false, error: '피드백을 찾을 수 없어요' }, 404);
+      fb.status = status;
+      fb.updatedAt = Date.now();
+      await this.ctx.storage.put('feedback:' + id, fb);
+      const list = (await this.ctx.storage.get('feedbacks')) || [];
+      const i = list.findIndex((x) => x.id === id);
+      if (i >= 0) { list[i] = fb; await this.ctx.storage.put('feedbacks', list); }
+      return json({ ok: true, id, status });
+    }
+
+    /* 관리자: 피드백 한 건 지우기 (스팸·검증용) */
+    if (url.pathname === '/admin/feedback/delete' && request.method === 'POST') {
+      const id = clean(body.id, 40).trim();
+      if (!/^FB[0-9]{8}-[A-Z2-9]{4}$/.test(id)) return json({ ok: false, error: '피드백 번호가 올바르지 않아요' }, 400);
+      const list = (await this.ctx.storage.get('feedbacks')) || [];
+      const next = list.filter((x) => x.id !== id);
+      if (next.length === list.length) return json({ ok: false, error: '피드백을 찾을 수 없어요' }, 404);
+      await this.ctx.storage.delete('feedback:' + id);
+      await this.ctx.storage.put('feedbacks', next);
+      return json({ ok: true, id, removed: 1 });
+    }
+
     /* 관리자: 기왓장 + 전문가 상담 접수 내역 (연락처·고민 포함) — 인증은 Worker 에서 확인 */
     if (url.pathname === '/admin/orders') {
       const tiles = (await this.ctx.storage.get('tiles')) || [];
@@ -778,6 +973,17 @@ export class Ledger {
     if (!clientId) return { gift: 0, ticket: 0 };
     return (await this.ctx.storage.get('balance:' + clientId)) || { gift: 0, ticket: 0 };
   }
+
+  /* 연속 접수 제한: 같은 clientId(없으면 IP) 10분에 12건까지 */
+  async feedbackAllowed(rateKey) {
+    const key = 'fbrate:' + rateKey;
+    const now = Date.now();
+    const arr = ((await this.ctx.storage.get(key)) || []).filter((t) => now - Number(t) < FEEDBACK_WINDOW_MS);
+    if (arr.length >= FEEDBACK_WINDOW_MAX) return false;
+    arr.push(now);
+    await this.ctx.storage.put(key, arr);
+    return true;
+  }
 }
 
 /* 결제 완료 알림 본문 (기왓장 / 전문가 상담 / 기프트·이용권) — 연락처는 넣지 않는다 */
@@ -814,6 +1020,8 @@ export default {
         expertConsult: true,
         admin: !!env.ADMIN_PASSWORD,
         telegram: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_ADMIN_CHAT_ID),
+        feedback: true,
+        joinAlerts: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_ADMIN_CHAT_ID),
         sms: !!(env.SOLAPI_API_KEY && env.SOLAPI_API_SECRET && phoneDigits(env.SOLAPI_SENDER)),
         webhook: !!env.NOTIFY_WEBHOOK_URL,
         time: new Date().toISOString(),
@@ -848,6 +1056,25 @@ export default {
       const denied = adminDenied(request, env);
       if (denied) return denied;
       return ledger().fetch(new Request('https://ledger/admin/status', request));
+    }
+    /* '불편해요' 피드백: 누구나 접수(POST), 읽기·상태 변경은 관리자만 */
+    if (url.pathname === '/api/feedback' && request.method === 'POST') {
+      return ledger().fetch(new Request('https://ledger/feedback', request));
+    }
+    if (url.pathname === '/api/admin/feedback' && request.method === 'GET') {
+      const denied = adminDenied(request, env);
+      if (denied) return denied;
+      return ledger().fetch(new Request('https://ledger/admin/feedback', { method: 'GET' }));
+    }
+    if (url.pathname === '/api/admin/feedback/status' && request.method === 'POST') {
+      const denied = adminDenied(request, env);
+      if (denied) return denied;
+      return ledger().fetch(new Request('https://ledger/admin/feedback/status', request));
+    }
+    if (url.pathname === '/api/admin/feedback/delete' && request.method === 'POST') {
+      const denied = adminDenied(request, env);
+      if (denied) return denied;
+      return ledger().fetch(new Request('https://ledger/admin/feedback/delete', request));
     }
     /* 결제 완료 확인서 화면: 상담 접수 단건 (연락처 제외) */
     if (url.pathname === '/api/consultations' && request.method === 'GET') {

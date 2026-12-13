@@ -11,7 +11,7 @@
  * - 기왓장(wish_tile)·기프트 회귀 확인
  */
 import assert from 'node:assert/strict';
-import worker, { Ledger, solapiAuthHeader, buildSolapiMessage, solapiText } from '../src/index.js';
+import worker, { Ledger, VillageRoom, joinAlertText, nextJoinLog, notifyJoin, telegramFeedbackText, solapiAuthHeader, buildSolapiMessage, solapiText } from '../src/index.js';
 
 const ORIGIN = 'https://unse-maeul.test';
 let passed = 0, failed = 0;
@@ -582,6 +582,222 @@ await okAsync('기왓장 결제 → 문자에는 봉안·접수번호·소원', 
     assert.ok(t.includes('봉안자 기와손님 010-1111-2222'));
     assert.ok(t.includes('소원: 사업 번창'));
   } finally { rec.restore(); }
+});
+
+console.log('\n[9] 사람 접속 알림 (1줄 · 중복 방지 · 실패해도 입장은 그대로)');
+await okAsync('알림 문구: 👋 새 방문자 입장 · N번 골목 · 닉네임 (현재 N명)', async () => {
+  assert.equal(joinAlertText({ room: '1', name: '민들레', count: 3 }), '👋 새 방문자 입장 · 1번 골목 · 민들레 (현재 3명)');
+  assert.equal(joinAlertText({ room: 120, name: '  ', count: 0 }), '👋 새 방문자 입장 · 99번 골목 · 조용한 손님 (현재 1명)');
+  assert.equal(joinAlertText({}).includes('\n'), false, '한 줄이어야 함');
+});
+await okAsync('같은 clientId 는 60초 안에 다시 알리지 않음 · 다른 사람은 바로 알림', async () => {
+  const t0 = 1_000_000;
+  const a = nextJoinLog(null, 'c-1', t0);
+  assert.equal(a.alert, true);
+  const b = nextJoinLog(a.log, 'c-1', t0 + 30_000);
+  assert.equal(b.alert, false, '30초 뒤 새로고침은 조용히');
+  const c = nextJoinLog(b.log, 'c-2', t0 + 31_000);
+  assert.equal(c.alert, true, '다른 사람은 바로 알림');
+  const d = nextJoinLog(c.log, 'c-1', t0 + 61_000);
+  assert.equal(d.alert, true, '60초가 지나면 다시 알림');
+});
+await okAsync('오래된 입장 기록은 24시간 뒤 정리 · 기록은 500개까지만', async () => {
+  const t0 = 5_000_000;
+  const old = { 'c-old': t0 - 25 * 3600 * 1000 };
+  const r = nextJoinLog(old, 'c-new', t0);
+  assert.equal(old['c-old'] in r.log, false, '24시간 지난 기록은 버린다');
+  assert.equal(r.log['c-new'], t0);
+  const many = {};
+  for (let i = 0; i < 520; i++) many['p' + i] = t0 - i;
+  const capped = nextJoinLog(many, 'p-new', t0 + 1);
+  assert.ok(Object.keys(capped.log).length <= 500, '보관은 500개 이하');
+});
+await okAsync('관리자 chat_id 로 발송 · 같은 ID 는 한 번만 · 토큰 없으면 조용히 건너뜀', async () => {
+  const rec = tgRecorder();
+  try {
+    const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_ADMIN_CHAT_ID: '111, 222,111' };
+    const cc = ctx();
+    assert.equal(notifyJoin(env, cc, { room: 2, name: '민들레', count: 1 }), 2);
+    await Promise.all(cc.pending);
+    const tg = tgOnly(rec.calls);
+    assert.equal(tg.length, 2);
+    assert.deepEqual(tg.map((x) => x.body.chat_id).sort(), ['111', '222']);
+    tg.forEach((x) => {
+      assert.equal(x.body.text, '👋 새 방문자 입장 · 2번 골목 · 민들레 (현재 1명)');
+      assert.equal(x.body.disable_web_page_preview, true);
+    });
+    assert.equal(notifyJoin({}, ctx(), { room: 1, name: 'x', count: 1 }), 0, '토큰 없으면 0');
+    assert.equal(notifyJoin({ TELEGRAM_BOT_TOKEN: 'T' }, ctx(), { room: 1, name: 'x', count: 1 }), 0, 'chat_id 없으면 0');
+  } finally { rec.restore(); }
+});
+await okAsync('VillageRoom.alertJoin: 첫 입장만 발송, 60초 안 재입장은 저장소 기록으로 무시', async () => {
+  const rec = tgRecorder();
+  try {
+    const storage = new MemStorage();
+    const env = { TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_ADMIN_CHAT_ID: '900' };
+    const room = new VillageRoom({
+      storage, getWebSockets: () => [], waitUntil: (p) => p.catch(() => {}),
+    }, env);
+    room.peers.set('ws-a', { id: 'ws-a', name: '민들레', state: null });
+    assert.equal(await room.alertJoin('c-a', '민들레', 3), true);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(await room.alertJoin('c-a', '민들레', 3), false, '같은 clientId 60초 중복 방지');
+    await new Promise((r) => setTimeout(r, 10));
+    const tg = tgOnly(rec.calls);
+    assert.equal(tg.length, 1);
+    assert.match(tg[0].body.text, /^👋 새 방문자 입장 · 3번 골목 · 민들레 \(현재 1명\)$/);
+    const log = await storage.get('joinlog');
+    assert.ok(log && log['c-a'], '입장 기록이 방 저장소에 남는다');
+  } finally { rec.restore(); }
+});
+
+console.log('\n[10] 불편해요 피드백 — 저장 · 관리자 조회 · 상태/삭제 · 알림');
+let fbId = '';
+await okAsync('내용도 종류도 없으면 400 (빈 신고 거절)', async () => {
+  const box = makeEnv({ ADMIN_PASSWORD: 'test-pw-1234' });
+  const r = await api(box.env, ctx(), '/api/feedback', { method: 'POST', body: { kind: 'bug', message: '   ', clientId: 'c-fb' } });
+  assert.equal(r.status, 400);
+  assert.equal((await jsonOf(r)).ok, false);
+});
+await okAsync('접수 → FB 접수번호 · 서버 저장 · 텔레그램 1건', async () => {
+  const rec = tgRecorder();
+  try {
+    const box = makeEnv({
+      ADMIN_PASSWORD: 'test-pw-1234', TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_ADMIN_CHAT_ID: '555',
+      PUBLIC_BASE_URL: 'https://unse-maeul.test',
+    });
+    const cc = ctx();
+    const r = await api(box.env, cc, '/api/feedback', {
+      method: 'POST',
+      headers: { 'user-agent': 'Mozilla/5.0 Test' },
+      body: {
+        kind: 'bug', category: '버튼이 안 눌려요', message: '손금 사진에서 안내선이 왼쪽으로 밀려요',
+        nickname: '민들레', room: 3, lang: 'ko', pageName: '손금 보기',
+        pageUrl: 'https://unse-maeul.test/?v=palm', clientId: 'c-fb',
+      },
+    });
+    const d = await jsonOf(r);
+    assert.equal(r.status, 200);
+    assert.equal(d.ok, true);
+    assert.match(d.feedback.id, /^FB\d{8}-[A-Z2-9]{4}$/);
+    assert.equal(d.feedback.status, '접수완료');
+    fbId = d.feedback.id;
+    const saved = await box.storage.get('feedback:' + fbId);
+    assert.equal(saved.message, '손금 사진에서 안내선이 왼쪽으로 밀려요');
+    assert.equal(saved.category, '버튼이 안 눌려요');
+    assert.equal(saved.kindLabel, '불편 신고');
+    assert.equal(saved.room, 3);
+    assert.equal(saved.lang, 'ko');
+    assert.equal(saved.pageName, '손금 보기');
+    assert.equal(saved.userAgent, 'Mozilla/5.0 Test');
+    const list = await box.storage.get('feedbacks');
+    assert.equal(list.length, 1);
+    assert.equal(list[0].id, fbId);
+    await Promise.all(cc.pending);
+    const tg = tgOnly(rec.calls);
+    assert.equal(tg.length, 1);
+    assert.equal(tg[0].body.chat_id, '555');
+    const t = tg[0].body.text;
+    assert.ok(t.startsWith('💬 새 피드백 · '), t);
+    assert.ok(t.includes('구분: 불편 신고 · 버튼이 안 눌려요'));
+    assert.ok(t.includes('손금 사진에서 안내선이 왼쪽으로 밀려요'));
+    assert.ok(t.includes('화면: 손금 보기 · 3번 골목 · ko'));
+    assert.ok(t.includes('접수번호: ' + fbId));
+    assert.ok(t.includes('관리자: https://unse-maeul.test/admin'));
+  } finally { rec.restore(); }
+});
+await okAsync('제안(idea)·종류만 골라도 접수 · javascript: 주소는 버린다', async () => {
+  const box = makeEnv({ ADMIN_PASSWORD: 'pw' });
+  const d = await jsonOf(await api(box.env, ctx(), '/api/feedback', {
+    method: 'POST', body: { kind: 'idea', category: '마을 꾸미기', message: '', pageUrl: 'javascript:alert(1)', clientId: 'c-fb-idea' },
+  }));
+  assert.equal(d.ok, true);
+  const saved = await box.storage.get('feedback:' + d.feedback.id);
+  assert.equal(saved.kind, 'idea');
+  assert.equal(saved.kindLabel, '함께 만들기 제안');
+  assert.equal(saved.pageUrl, '', 'http(s) 아닌 주소는 저장하지 않는다');
+});
+await okAsync('관리자 조회: 비밀번호 필요 · 미확인 건수 · 목록', async () => {
+  const box = makeEnv({ ADMIN_PASSWORD: 'test-pw-1234' });
+  await api(box.env, ctx(), '/api/feedback', { method: 'POST', body: { kind: 'bug', category: '느리거나 깜빡여요', message: '첫 화면이 느려요', clientId: 'c-fb-2' } });
+  const no = await api(box.env, ctx(), '/api/admin/feedback');
+  assert.equal(no.status, 401);
+  const r = await api(box.env, ctx(), '/api/admin/feedback', { headers: { 'x-admin-password': 'test-pw-1234' } });
+  const d = await jsonOf(r);
+  assert.equal(r.status, 200);
+  assert.equal(d.ok, true);
+  assert.equal(d.counts.feedback, 1);
+  assert.equal(d.counts.feedbackNew, 1);
+  assert.equal(d.feedbacks[0].message, '첫 화면이 느려요');
+});
+await okAsync('상태 변경 접수완료 → 확인완료 (미확인 0) · 잘못된 값은 400', async () => {
+  const box = makeEnv({ ADMIN_PASSWORD: 'test-pw-1234' });
+  const made = await jsonOf(await api(box.env, ctx(), '/api/feedback', { method: 'POST', body: { kind: 'bug', message: '버튼이 안 눌려요', clientId: 'c-fb-3' } }));
+  const id = made.feedback.id;
+  const r = await api(box.env, ctx(), '/api/admin/feedback/status', {
+    method: 'POST', headers: { 'x-admin-password': 'test-pw-1234' }, body: { id, status: '확인완료' },
+  });
+  assert.equal(r.status, 200);
+  const after = await jsonOf(await api(box.env, ctx(), '/api/admin/feedback', { headers: { 'x-admin-password': 'test-pw-1234' } }));
+  assert.equal(after.feedbacks[0].status, '확인완료');
+  assert.equal(after.counts.feedbackNew, 0);
+  const bad = await api(box.env, ctx(), '/api/admin/feedback/status', {
+    method: 'POST', headers: { 'x-admin-password': 'test-pw-1234' }, body: { id, status: '보류' },
+  });
+  assert.equal(bad.status, 400);
+  const missing = await api(box.env, ctx(), '/api/admin/feedback/status', {
+    method: 'POST', headers: { 'x-admin-password': 'test-pw-1234' }, body: { id: 'FB20261213-ZZZZ', status: '확인완료' },
+  });
+  assert.equal(missing.status, 404);
+  const unauthorized = await api(box.env, ctx(), '/api/admin/feedback/status', { method: 'POST', body: { id, status: '확인완료' } });
+  assert.equal(unauthorized.status, 401);
+});
+await okAsync('관리자가 한 건 지우기 (스팸·검증용 정리) · 없는 번호는 404', async () => {
+  const box = makeEnv({ ADMIN_PASSWORD: 'test-pw-1234' });
+  const made = await jsonOf(await api(box.env, ctx(), '/api/feedback', { method: 'POST', body: { kind: 'bug', message: '지울 테스트', clientId: 'c-fb-del' } }));
+  const id = made.feedback.id;
+  const r = await api(box.env, ctx(), '/api/admin/feedback/delete', {
+    method: 'POST', headers: { 'x-admin-password': 'test-pw-1234' }, body: { id },
+  });
+  assert.equal(r.status, 200);
+  assert.equal(await box.storage.get('feedback:' + id), undefined);
+  const after = await jsonOf(await api(box.env, ctx(), '/api/admin/feedback', { headers: { 'x-admin-password': 'test-pw-1234' } }));
+  assert.equal(after.feedbacks.length, 0);
+  const again = await api(box.env, ctx(), '/api/admin/feedback/delete', {
+    method: 'POST', headers: { 'x-admin-password': 'test-pw-1234' }, body: { id },
+  });
+  assert.equal(again.status, 404);
+});
+await okAsync('같은 브라우저 10분에 12건까지만 (13번째는 429)', async () => {
+  const box = makeEnv({ ADMIN_PASSWORD: 'pw' });
+  const cc = ctx();
+  for (let i = 0; i < 12; i++) {
+    const d = await jsonOf(await api(box.env, cc, '/api/feedback', { method: 'POST', body: { kind: 'bug', message: '연속 ' + i, clientId: 'c-flood' } }));
+    assert.equal(d.ok, true, 'i=' + i);
+  }
+  const r = await api(box.env, cc, '/api/feedback', { method: 'POST', body: { kind: 'bug', message: '13번째', clientId: 'c-flood' } });
+  assert.equal(r.status, 429);
+  const other = await jsonOf(await api(box.env, cc, '/api/feedback', { method: 'POST', body: { kind: 'bug', message: '다른 사람', clientId: 'c-other' } }));
+  assert.equal(other.ok, true, '다른 브라우저는 영향 없음');
+});
+await okAsync('/admin 페이지에 피드백 탭·목록·지우기가 있고 접수 API 경로를 쓴다', async () => {
+  const box = makeEnv({ ADMIN_PASSWORD: 'test-pw-1234' });
+  const html = await (await api(box.env, ctx(), '/admin')).text();
+  assert.ok(html.includes('불편해요 피드백'));
+  assert.ok(html.includes('id="tabFeedback"'));
+  assert.ok(html.includes('/api/admin/feedback'));
+  assert.ok(html.includes('/api/admin/feedback/status'));
+  assert.ok(html.includes('/api/admin/feedback/delete'));
+  assert.ok(html.includes('data-fb-del'));
+  assert.ok(html.includes('새 피드백 (미확인)'));
+});
+await okAsync('health: feedback / joinAlerts 표시', async () => {
+  const box = makeEnv({ TELEGRAM_BOT_TOKEN: 'T', TELEGRAM_ADMIN_CHAT_ID: '1' });
+  const d = await jsonOf(await api(box.env, ctx(), '/api/health'));
+  assert.equal(d.feedback, true);
+  assert.equal(d.joinAlerts, true);
+  const none = await jsonOf(await api(makeEnv().env, ctx(), '/api/health'));
+  assert.equal(none.joinAlerts, false);
 });
 
 console.log('\n' + (failed === 0 ? '✅ ALL PASSED' : '❌ FAILED') + ' — ' + passed + ' passed, ' + failed + ' failed');

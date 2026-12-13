@@ -95,7 +95,7 @@ export const ADMIN_HTML = `<!doctype html>
 <div class="wrap">
   <header>
     <h1>🏯 운세마을 관리자</h1>
-    <span class="sub">전문가 상담 · 기왓장 결제 접수 확인</span>
+    <span class="sub">전문가 상담 · 기왓장 결제 접수 · 불편해요 피드백</span>
     <span class="spacer"></span>
     <button type="button" class="ghost sm" id="notifyBtn" hidden>🔔 브라우저 알림 켜기</button>
     <button type="button" class="ghost sm" id="logoutBtn" hidden>로그아웃</button>
@@ -121,12 +121,14 @@ export const ADMIN_HTML = `<!doctype html>
       <div class="stat" id="statConsults"><b id="statC">0</b><span>전문가 상담 접수</span></div>
       <div class="stat" id="statNew"><b id="statN">0</b><span>미처리 (접수완료)</span></div>
       <div class="stat" id="statTiles"><b id="statT">0</b><span>기왓장 봉안</span></div>
+      <div class="stat" id="statFeedback"><b id="statF">0</b><span>새 피드백 (미확인)</span></div>
       <div class="stat"><b id="statSum">0원</b><span>결제 완료 합계</span></div>
     </div>
 
     <div class="tabs">
       <button type="button" id="tabConsult" aria-pressed="true">🧑‍🏫 전문가 상담<span class="cnt zero" id="cntConsult">0</span></button>
       <button type="button" class="ghost" id="tabTile" aria-pressed="false">🏯 기왓장<span class="cnt zero" id="cntTile">0</span></button>
+      <button type="button" class="ghost" id="tabFeedback" aria-pressed="false">💬 불편해요 피드백<span class="cnt zero" id="cntFeedback">0</span></button>
       <span class="spacer" style="flex:1"></span>
       <button type="button" class="ghost sm" id="refreshBtn">↻ 새로고침</button>
     </div>
@@ -147,7 +149,7 @@ export const ADMIN_HTML = `<!doctype html>
 (function () {
   var pw = '';
   var tab = 'consult';
-  var data = { consultations: [], tiles: [], counts: {} };
+  var data = { consultations: [], tiles: [], feedbacks: [], counts: {} };
   var prevUnprocessed = 0;
   var firstLoad = true;
   var timer = 0, tick = 0;
@@ -184,66 +186,76 @@ export const ADMIN_HTML = `<!doctype html>
     pw = $('pw').value.trim();
     if (!pw) { msg('비밀번호를 입력해 주세요.', true); return; }
     msg('확인 중…');
-    call('/api/admin/orders').then(function (d) {
+    Promise.all([call('/api/admin/orders'), call('/api/admin/feedback')]).then(function (res) {
+      var d = res[0], f = res[1];
       if (!d.ok) { msg(d.error || '들어가지 못했어요.', true); pw = ''; return; }
       $('loginCard').hidden = true;
       $('board').hidden = false;
       $('logoutBtn').hidden = false;
       $('notifyBtn').hidden = !('Notification' in window) || Notification.permission === 'granted';
       msg('');
-      apply(d, true);
+      apply(d, f && f.ok ? f : {}, true);
       startAuto();
     }).catch(function () { msg('서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.', true); });
   }
 
   /* ---------- 데이터 반영 · 새 건 알림 ---------- */
-  function apply(d, initial) {
+  function apply(d, fb, initial) {
     data.consultations = d.consultations || [];
     data.tiles = d.tiles || [];
     data.counts = d.counts || {};
+    data.feedbacks = (fb && fb.feedbacks) || [];
+    var fc = (fb && fb.counts) || {};
+    var newF = fc.feedbackNew == null ? 0 : Number(fc.feedbackNew);
+    data.counts.feedback = fc.feedback == null ? data.feedbacks.length : Number(fc.feedback);
+    data.counts.feedbackNew = newF;
 
     var newC = data.counts.received == null ? 0 : Number(data.counts.received);
     var newT = data.counts.tileNew == null ? 0 : Number(data.counts.tileNew);
-    var total = newC + newT;
+    var total = newC + newT + newF;
 
     $('statC').textContent = data.counts.consultations == null ? data.consultations.length : data.counts.consultations;
     $('statN').textContent = total;
     $('statT').textContent = data.counts.tiles == null ? data.tiles.length : data.counts.tiles;
+    $('statF').textContent = newF;
     $('statNew').className = 'stat' + (total > 0 ? ' hot' : '');
     $('statConsults').className = 'stat' + (newC > 0 ? ' hot' : '');
     $('statTiles').className = 'stat' + (newT > 0 ? ' hot' : '');
+    $('statFeedback').className = 'stat' + (newF > 0 ? ' hot' : '');
 
     var sum = 0;
     data.consultations.forEach(function (c) { sum += Number(c.amount) || 0; });
     data.tiles.forEach(function (t) { sum += Number(t.amount) || 0; });
     $('statSum').textContent = won(sum);
 
-    var cc = $('cntConsult'), ct = $('cntTile');
+    var cc = $('cntConsult'), ct = $('cntTile'), cf = $('cntFeedback');
     cc.textContent = newC; cc.className = 'cnt' + (newC > 0 ? '' : ' zero');
     ct.textContent = newT; ct.className = 'cnt' + (newT > 0 ? '' : ' zero');
+    cf.textContent = newF; cf.className = 'cnt' + (newF > 0 ? '' : ' zero');
 
     if (!initial && total > prevUnprocessed) {
-      var addC = Math.max(0, newC - prevC), addT = Math.max(0, newT - prevT);
-      notifyNew(addC, addT, total);
+      var addC = Math.max(0, newC - prevC), addT = Math.max(0, newT - prevT), addF = Math.max(0, newF - prevF);
+      notifyNew(addC, addT, addF, total);
     }
     prevUnprocessed = total;
-    prevC = newC; prevT = newT;
+    prevC = newC; prevT = newT; prevF = newF;
     $('lastLoaded').textContent = '마지막 확인 ' + when(Date.now());
     render();
   }
-  var prevC = 0, prevT = 0;
+  var prevC = 0, prevT = 0, prevF = 0;
 
-  function notifyNew(addC, addT, total) {
+  function notifyNew(addC, addT, addF, total) {
     var parts = [];
     if (addC > 0) parts.push('전문가 상담 ' + addC + '건');
     if (addT > 0) parts.push('기왓장 ' + addT + '건');
-    var text = '🔔 새 결제 접수' + (parts.length ? ' · ' + parts.join(', ') : '') + ' (미처리 ' + total + '건)';
+    if (addF > 0) parts.push('피드백 ' + addF + '건');
+    var text = '🔔 새 접수' + (parts.length ? ' · ' + parts.join(', ') : '') + ' (미처리 ' + total + '건)';
     var b = $('banner');
     b.textContent = text + ' — 확인 후 상태를 바꿔 주세요.';
     b.className = 'banner show';
     try {
       if ('Notification' in window && Notification.permission === 'granted') {
-        var n = new Notification('운세마을 · 새 결제 접수', { body: (parts.join(', ') || total + '건') + ' · 관리자 화면에서 확인하세요', tag: 'unse-admin' });
+        var n = new Notification('운세마을 · 새 접수', { body: (parts.join(', ') || total + '건') + ' · 관리자 화면에서 확인하세요', tag: 'unse-admin' });
         n.onclick = function () { try { window.focus(); } catch (e) {} n.close(); };
       }
     } catch (e) {}
@@ -299,39 +311,76 @@ export const ADMIN_HTML = `<!doctype html>
       '</div>';
   }
 
+  function feedbackRow(f) {
+    var where = [];
+    if (f.pageName) where.push(f.pageName);
+    if (f.room) where.push(f.room + '번 골목');
+    if (f.lang) where.push(f.lang);
+    return '<div class="item' + ((f.status || '접수완료') === '접수완료' ? ' fresh' : '') + '">' +
+      '<div class="top"><span class="no">' + esc(f.id) + '</span>' + pill(f.status) +
+        '<span class="amt">' + esc(f.kindLabel || (f.kind === 'idea' ? '함께 만들기 제안' : '불편 신고')) + '</span></div>' +
+      '<div class="when">접수 ' + esc(when(f.createdAt)) + '</div>' +
+      '<dl>' +
+        '<dt>구분</dt><dd>' + esc(f.kindLabel || '-') + (f.category ? ' · ' + esc(f.category) : '') + '</dd>' +
+        '<dt>화면</dt><dd>' + (where.length ? esc(where.join(' / ')) : '<span class="muted">모름</span>') + '</dd>' +
+        (f.nickname ? '<dt>닉네임</dt><dd>' + esc(f.nickname) + '</dd>' : '') +
+      '</dl>' +
+      '<div class="topic">' + (f.message ? esc(f.message) : '<span class="muted">(내용 없이 종류만 골랐어요)</span>') + '</div>' +
+      statusBar('feedback', f) +
+      '<div class="status"><button type="button" class="sm ghost" data-fb-del="' + esc(f.id) + '">🗑 지우기</button></div>' +
+      '</div>';
+  }
+
   function render() {
     var box = $('list');
     if (tab === 'consult') {
       box.innerHTML = data.consultations.length
         ? data.consultations.map(consultRow).join('')
         : '<div class="empty">아직 전문가 상담 접수가 없어요.</div>';
-    } else {
+    } else if (tab === 'tile') {
       box.innerHTML = data.tiles.length
         ? data.tiles.map(tileRow).join('')
         : '<div class="empty">아직 봉안된 기왓장이 없어요.</div>';
+    } else {
+      box.innerHTML = data.feedbacks.length
+        ? data.feedbacks.map(feedbackRow).join('')
+        : '<div class="empty">아직 도착한 피드백이 없어요.</div>';
     }
-    $('tabConsult').setAttribute('aria-pressed', tab === 'consult' ? 'true' : 'false');
-    $('tabTile').setAttribute('aria-pressed', tab === 'tile' ? 'true' : 'false');
-    $('tabConsult').className = tab === 'consult' ? '' : 'ghost';
-    $('tabTile').className = tab === 'tile' ? '' : 'ghost';
+    [['tabConsult', 'consult'], ['tabTile', 'tile'], ['tabFeedback', 'feedback']].forEach(function (p) {
+      var el = $(p[0]);
+      el.setAttribute('aria-pressed', tab === p[1] ? 'true' : 'false');
+      el.className = tab === p[1] ? '' : 'ghost';
+    });
   }
 
   function reload(quiet) {
     if (!pw) return Promise.resolve();
     if (!quiet) msg('불러오는 중…', false, 'msg2');
-    return call('/api/admin/orders').then(function (d) {
+    return Promise.all([call('/api/admin/orders'), call('/api/admin/feedback')]).then(function (res) {
+      var d = res[0], f = res[1];
       if (!d.ok) { msg(d.error || '접수 내역을 불러오지 못했어요.', true, 'msg2'); return; }
-      apply(d, false);
+      apply(d, f && f.ok ? f : {}, false);
       if (!quiet) msg('', false, 'msg2');
     }).catch(function () { msg('서버에 연결하지 못했어요.', true, 'msg2'); });
   }
 
-  function changeStatus(kind, orderNo, status) {
+  function changeStatus(kind, no, status) {
     msg('상태를 바꾸는 중…', false, 'msg2');
-    call('/api/admin/orders/status', { kind: kind, orderNo: orderNo, status: status }).then(function (d) {
+    var path = kind === 'feedback' ? '/api/admin/feedback/status' : '/api/admin/orders/status';
+    var payload = kind === 'feedback' ? { id: no, status: status } : { kind: kind, orderNo: no, status: status };
+    call(path, payload).then(function (d) {
       if (!d.ok) { msg(d.error || '상태를 바꾸지 못했어요.', true, 'msg2'); return; }
       reload(true);
     }).catch(function () { msg('상태를 바꾸지 못했어요.', true, 'msg2'); });
+  }
+
+  function deleteFeedback(id) {
+    if (!confirm('이 피드백을 지울까요? 되돌릴 수 없어요.\n' + id)) return;
+    msg('지우는 중…', false, 'msg2');
+    call('/api/admin/feedback/delete', { id: id }).then(function (d) {
+      if (!d.ok) { msg(d.error || '지우지 못했어요.', true, 'msg2'); return; }
+      reload(true);
+    }).catch(function () { msg('지우지 못했어요.', true, 'msg2'); });
   }
 
   /* ---------- 30초 자동 갱신 ---------- */
@@ -353,8 +402,8 @@ export const ADMIN_HTML = `<!doctype html>
   $('logoutBtn').addEventListener('click', function () {
     stopAuto();
     pw = '';
-    data = { consultations: [], tiles: [], counts: {} };
-    prevUnprocessed = 0; prevC = 0; prevT = 0; firstLoad = true;
+    data = { consultations: [], tiles: [], feedbacks: [], counts: {} };
+    prevUnprocessed = 0; prevC = 0; prevT = 0; prevF = 0; firstLoad = true;
     $('list').innerHTML = '';
     $('banner').className = 'banner';
     $('board').hidden = true;
@@ -375,7 +424,10 @@ export const ADMIN_HTML = `<!doctype html>
   });
   $('tabConsult').addEventListener('click', function () { tab = 'consult'; render(); });
   $('tabTile').addEventListener('click', function () { tab = 'tile'; render(); });
+  $('tabFeedback').addEventListener('click', function () { tab = 'feedback'; render(); });
   $('list').addEventListener('click', function (e) {
+    var del = e.target.closest ? e.target.closest('button[data-fb-del]') : null;
+    if (del) { deleteFeedback(del.getAttribute('data-fb-del')); return; }
     var b = e.target.closest ? e.target.closest('button[data-status]') : null;
     if (!b) return;
     changeStatus(b.getAttribute('data-kind'), b.getAttribute('data-no'), b.getAttribute('data-status'));

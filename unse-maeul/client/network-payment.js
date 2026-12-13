@@ -126,6 +126,8 @@
     }
     // 전문가 상담: 버튼·전문가 선택·확인서 문구도 언어를 따라가요
     try { if (typeof refreshConsultI18n === 'function') refreshConsultI18n(); } catch (e) {}
+    // '불편해요' 모달 버튼·안내 문구도 언어를 따라가요
+    try { if (typeof window.__unseFbI18n === 'function') window.__unseFbI18n(); } catch (e) {}
   }
   try {
     new MutationObserver(applyOwnLang).observe(document.documentElement, {
@@ -737,6 +739,78 @@
     refreshBalance(); payMsg('✅ 결제가 확인됐어요.'); panel.style.display = 'block';
   })();
   loadTiles();
+
+  /* ================= '불편해요' 피드백: 서버 취합 + 관리자 알림 =================
+   * 원본 모달은 클립보드 복사만 한다. 원본 동작(복사·토스트)은 그대로 두고,
+   * 같은 버튼에서 /api/feedback 으로도 보내 모달 내용이 서버(/admin)에 모이게 한다.
+   * 실패해도 복사는 이미 됐으니 그대로 안내만 바꾼다. */
+  (function hookFeedback() {
+    var btn = document.getElementById('fbCopyBtn');
+    if (!btn || btn.getAttribute('data-unse-fb') === '1') return;
+    btn.setAttribute('data-unse-fb', '1');
+    btn.setAttribute('data-no-i18n', '');
+    var noteEl = document.querySelector('#feedbackCard .note');
+    if (noteEl) noteEl.setAttribute('data-no-i18n', '');
+
+    function fbLabel() { return L('📨 운영자에게 보내기', '📨 Send to the operator'); }
+    function fbNote() {
+      return L('보내면 관리자 화면에 바로 모여요. 지금 보고 있는 화면 이름도 함께 전해지고, 복사도 같이 돼서 직접 보낼 수도 있어요.',
+        'Your note is collected on the operator screen along with the page you are viewing. It is copied too, so you can also send it yourself.');
+    }
+    btn.textContent = fbLabel();
+    if (noteEl) noteEl.textContent = fbNote();
+
+    function setDone(text) {
+      var d = document.getElementById('fbDone');
+      if (!d) return;
+      d.textContent = text;
+      d.classList.add('show');
+    }
+    function pageName() {
+      try {
+        if (typeof window.fbViewName === 'function') return String(window.fbViewName()).slice(0, 40);
+        var on = document.querySelector('#fNav button.on');
+        return on ? on.textContent.trim().slice(0, 40) : '';
+      } catch (e) { return ''; }
+    }
+
+    btn.addEventListener('click', function () {
+      var textEl = document.getElementById('fbText');
+      var text = textEl ? String(textEl.value || '').trim() : '';
+      var category = String(window.fbCat || '').trim();
+      if (!category && !text) return; // 원본이 “종류를 고르거나 내용을 적어주세요” 토스트를 띄운다
+      var kind = window.fbMode === 'idea' ? 'idea' : 'bug';
+      fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          kind: kind, category: category, message: text,
+          nickname: (window.custom && window.custom.name) || '',
+          room: room, lang: isEn() ? 'en' : 'ko',
+          pageName: pageName(), pageUrl: location.origin + location.pathname, clientId: clientId
+        })
+      }).then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (d) {
+          if (!d || !d.ok) throw new Error((d && d.error) || 'send failed');
+          var msg = L('보냈어요 ✓ 운영자가 확인하고 고칠게요. (' + d.feedback.id + ')',
+            'Sent ✓ The operator will check it. (' + d.feedback.id + ')');
+          setDone(msg);
+          setTimeout(function () { setDone(msg); }, 500); // 원본 복사 완료 문구가 나중에 덮어써도 다시 보여준다
+        })
+        .catch(function () {
+          setTimeout(function () {
+            setDone(L('지금은 바로 전송이 안 돼요. 복사된 내용을 운영자에게 붙여넣어 보내주세요.',
+              'Sending failed right now — please paste the copied text to the operator.'));
+          }, 600);
+        });
+    });
+
+    // 언어를 바꾸면 버튼·안내 문구도 따라간다 (applyOwnLang 에서 호출)
+    window.__unseFbI18n = function () {
+      btn.textContent = fbLabel();
+      if (noteEl) noteEl.textContent = fbNote();
+    };
+  })();
 
   /* ---------- 실시간 WebSocket ---------- */
   var lastCount = null;
