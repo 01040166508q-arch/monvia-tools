@@ -229,29 +229,9 @@
   #farewell p{margin:0;color:#ffe9cf;font-size:15px;line-height:1.8}
   #farewell button{padding:13px 36px;border-radius:999px;background:#fdf3e3;color:#43304a;font-weight:800;font-size:16px}
   #errBox{position:fixed;left:12px;right:12px;top:90px;z-index:99;display:none;background:#5a1f2a;color:#ffe3e3;padding:12px 52px 12px 16px;border-radius:12px;font-size:13px;line-height:1.6}
-  /* 좁은/낮은 화면(768×378, 480×236 등) 겹침 방지 */
-  @media (max-height:460px){
-    #zoomBox{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px));right:8px;gap:3px}
-    #zoomBox button{width:34px;min-height:28px;font-size:13px}
-    #chatBtn{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 9px}
-    #soundBtn{bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 9px}
-    #toast{top:calc(64px + env(safe-area-inset-top,0px));max-width:calc(100vw - 120px)}
-    #visitorBtn{top:calc(58px + env(safe-area-inset-top,0px))}
-    #actionBar{bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:5px 8px 4px}
-    #actionBar .cap{display:none}
-    .actBtn{min-width:52px;padding:5px 6px 4px;font-size:10.5px}
-    .actBtn .ic{font-size:15px}
-    #joyBase{width:92px;height:92px;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #spotBtn{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .panel{max-height:calc(100vh - 16px);overflow-y:auto}
-  }
-  @media (max-width:560px){
-    #topbar{padding-left:8px;padding-right:8px;gap:6px}
-    .topBtn{padding:5px 8px;font-size:10px}
-    .topBtn .ic{font-size:14px}
-    #toast{max-width:calc(100vw - 24px)}
-  }
+  /* 좁은/낮은 화면 대응 규칙은 스타일 맨 끝(다른 규칙에 덮이지 않는 자리)에 있어요 */
   #errBox button{position:absolute;top:6px;right:8px;width:36px;height:36px;min-height:36px;padding:0;border-radius:10px;background:rgba(255,255,255,.14);color:#ffe3e3;font-size:16px;font-weight:900}
+  /* 좁은/낯은 화면 대응 규칙은 스타일 맨 끝(다른 규칙에 덮이지 않는 자리)에 있어요 */
 
 
   /* ---------- 운세마을 ---------- */
@@ -1349,6 +1329,28 @@
   #fortunePanel details.proItem .proBody{padding:0 0 15px}
   #fortunePanel details.proItem p{margin:7px 0;font-size:13.5px;line-height:1.78;color:#e9e4f7}
   #fortunePanel details.proItem ul{margin:7px 0;padding-left:19px;font-size:13.5px;line-height:1.82;color:#e9e4f7}
+  /* 좁은/낮은 화면(768×378·480×360 등) 겹침 방지 — 뒤에 오는 규칙에 덮이지 않게 스타일 맨 끝에 둬요 */
+  @media (max-height:470px){
+    #zoomBox{top:calc(72px + env(safe-area-inset-top,0px));right:8px;bottom:auto;flex-direction:row;gap:3px}
+    #zoomBox button{width:32px;min-height:28px;font-size:12px}
+    #visitorBtn{top:calc(66px + env(safe-area-inset-top,0px));font-size:11px;padding:4px 10px}
+    #toast{top:calc(120px + env(safe-area-inset-top,0px));max-width:calc(100vw - 150px)}
+    #actionBar{bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 132px);padding:4px 6px 3px}
+    #actionBar .cap{display:none}
+    .actBtn{min-width:40px;padding:4px 5px 3px;font-size:10px}
+    .actBtn .ic{font-size:14px}
+    #chatBtn{right:8px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 8px}
+    #soundBtn{right:8px;bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 8px}
+    #joyBase{left:8px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:66px;height:66px}
+    #spotBtn{bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;padding:8px 14px}
+    .panel{max-height:calc(100vh - 16px);overflow-y:auto}
+  }
+  @media (max-width:560px){
+    #topbar{padding-left:8px;padding-right:8px;gap:6px}
+    .topBtn{padding:5px 8px;font-size:10px}
+    .topBtn .ic{font-size:14px}
+    #toast{max-width:calc(100vw - 24px)}
+  }
 </style>
 <script>
 /* 첫 화면부터 지금 계절·시간대 하늘로: 본 분위기 시스템이 이어받아 정확히 맞춥니다 */
@@ -6505,8 +6507,8 @@ document.getElementById('resetLookBtn').addEventListener('click',function(){
   var keepName=custom.name;
   custom=JSON.parse(JSON.stringify(LOOK_DEFAULT));custom.name=keepName;custom.face='';
   faceSourceImg=null;
-  try{if(typeof clearPalmPhoto==='function')clearPalmPhoto();}catch(e){}
   applyCustom();syncDressUI();
+  try{if(typeof syncFaceUI==='function')syncFaceUI();}catch(e){}
   initAudio();blip(587,0.3,0.04);
   toast('처음 모습으로 돌아왔어요 👕');
 });
