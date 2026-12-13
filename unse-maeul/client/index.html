@@ -9,8 +9,9 @@
 <title>운세마을</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.3/lunar.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<script async src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.3/lunar.js"></script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#232a44;font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:#fdf3e3;user-select:none;-webkit-user-select:none}
@@ -38,13 +39,36 @@
   #bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ffb36b,#ffe3a3);transition:width .35s ease}
   #barPct{font-size:12px;color:#ffdfba;font-variant-numeric:tabular-nums}
   #enterBtn{display:none;margin-top:8px;padding:14px 42px;border-radius:999px;background:#fdf3e3;color:#43304a;font-size:17px;font-weight:800;box-shadow:0 10px 34px rgba(80,40,60,.45)}
+  /* ---------- 언어 선택 (한국어 / English) ---------- */
+  .langToggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(24,28,48,.62);
+    border:1px solid rgba(255,214,160,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .langToggle button{padding:7px 16px;border-radius:999px;font-size:13.5px;font-weight:800;color:#ffe9cf;min-height:34px}
+  .langToggle button.on{background:#ffd98f;color:#4a2c14;box-shadow:0 4px 16px rgba(255,205,120,.55)}
+  .langToggle button:active{transform:scale(.96)}
+  #loading .langToggle{margin-top:4px}
+  #fortunePanel .langToggle{padding:3px;flex:none}
+  #fortunePanel .langToggle button{padding:5px 10px;font-size:12px;min-height:30px}
+  #setPanel .langToggle{margin-bottom:16px}
+  #fortunePanel .fTitleRow{flex-wrap:wrap}
+  html[lang="en"] #actionBar .cap{letter-spacing:.14em}
+  html[lang="en"] .actBtn{font-size:11px}
+  @media (max-width:640px){
+    html[lang="en"] .topBtn{padding:6px 7px;font-size:9.5px}
+    html[lang="en"] .topGroup{gap:5px}
+    html[lang="en"] .actBtn{font-size:9.5px}
+    html[lang="en"] #visitorBtn{font-size:10.5px}
+  }
   #enterBtn:active{transform:scale(.97)}
   #loading .hint{font-size:12px;color:rgba(255,233,207,.75);margin-top:6px;line-height:1.7}
 
   /* ---------- 상단 바 ---------- */
-  #topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;pointer-events:none}
-  .topGroup{display:flex;gap:8px;pointer-events:auto}
-  .topBtn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 12px;border-radius:13px;font-size:11px;font-weight:600;color:#fdf3e3}
+  /* 상단 탭: 좁은 화면·영문에서도 서로 겹치지 않게 한 줄로 두고, 넘치면 옆으로 밀어서 봐요 */
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 12px 6px;overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain}
+  #topbar::-webkit-scrollbar{display:none}
+  .topGroup{display:flex;gap:8px;flex:none}
+  .topBtn{flex:none;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 12px;border-radius:13px;font-size:11px;font-weight:600;color:#fdf3e3}
   .topBtn .ic{font-size:17px;line-height:1.15}
   .topBtn.on{background:rgba(255,190,110,.32);border-color:rgba(255,220,170,.65)}
   .topBtn:active{transform:scale(.96)}
@@ -59,6 +83,8 @@
   #promoCaption small{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#cdbf9d}
   #zoneLabel{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:29;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
   #zoneLabel small{display:block;text-align:center;font-weight:500;font-size:11px;color:#ffd9a8;margin-top:1px}
+  /* 가운데 구역 이름표가 1번 골목 탭 위로 겹치지 않게, 넉넉한 화면에서만 보여요 */
+  @media (max-width:1100px){#zoneLabel{display:none!important}}
 
   /* ---------- 하단 액션 바 ---------- */
   #actionBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;padding:9px 10px 7px;text-align:center}
@@ -71,12 +97,12 @@
   .actBtn .badge{position:absolute;top:-7px;right:-5px;background:#f2994a;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;line-height:20px;border-radius:99px;padding:0 5px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 
   #visitorBtn{position:fixed;left:50%;transform:translateX(-50%);
-    top:calc(58px + env(safe-area-inset-top,0px));z-index:30;
+    top:calc(72px + env(safe-area-inset-top,0px));z-index:30;
     padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fdf3e3;white-space:nowrap}
   #visitorBtn b{color:#ffd98f}
   #visitorBtn:active{transform:translateX(-50%) scale(.96)}
   #visitorPanel{position:fixed;left:50%;transform:translateX(-50%);
-    top:calc(102px + env(safe-area-inset-top,0px));z-index:46;
+    top:calc(116px + env(safe-area-inset-top,0px));z-index:46;
     width:min(330px,calc(100vw - 28px));padding:17px 18px 15px;display:none}
   #visitorPanel.open{display:block;animation:panelPop .3s cubic-bezier(.2,.9,.3,1)}
   #visitorPanel .vHead2{display:flex;align-items:center;gap:8px}
@@ -87,7 +113,7 @@
     padding:10px 13px;border-radius:12px;background:rgba(255,243,227,.08);border:1px solid rgba(255,214,160,.18)}
   #visitorPanel .vRow b{color:#ffd98f;white-space:nowrap}
   #visitorPanel .vNote{margin:12px 0 0;font-size:12px;line-height:1.65;color:#cbb9d8}
-  @media (max-width:640px){#visitorBtn{top:calc(54px + env(safe-area-inset-top,0px));font-size:11.5px;padding:6px 12px}}
+  @media (max-width:640px){#visitorBtn{top:calc(66px + env(safe-area-inset-top,0px));font-size:11.5px;padding:6px 12px}}
   #zoomBox{position:fixed;right:10px;bottom:calc(276px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     z-index:44;display:flex;flex-direction:column;gap:4px;align-items:stretch}
   #zoomBox button{width:40px;min-height:36px;border-radius:11px;font-size:16px;font-weight:900;color:#fdf3e3;
@@ -162,7 +188,7 @@
   #memoList{margin-top:14px;display:flex;flex-direction:column;gap:6px;max-height:150px;overflow:auto}
   #memoList div{background:rgba(255,243,227,.1);border-radius:9px;padding:8px 11px;font-size:13px}
 
-  #toast{position:fixed;left:50%;top:calc(104px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-8px);z-index:47;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .35s ease;max-width:calc(100vw - 32px);text-align:center;line-height:1.45}
+  #toast{position:fixed;left:50%;top:calc(118px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-8px);z-index:47;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .35s ease;max-width:calc(100vw - 32px);text-align:center;line-height:1.45}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   #farewell{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:linear-gradient(180deg,rgba(35,42,72,.96),rgba(90,62,84,.96))}
@@ -1281,6 +1307,10 @@
   <div class="moon" id="loadSeason">☾ &nbsp;달 빛 골 목&nbsp; ☽</div>
   <h1>운세마을</h1>
   <p id="loadDesc">운세마을을 준비하고 있어요.</p>
+  <div class="langToggle" data-no-i18n role="group" aria-label="Language / 언어">
+    <button type="button" data-lang="ko">한국어</button>
+    <button type="button" data-lang="en">English</button>
+  </div>
   <button id="lampBtn">💡 가로등 켜보기</button>
   <div id="barWrap"><div id="bar"></div></div>
   <div id="barPct">0%</div>
@@ -1358,6 +1388,11 @@
 <div class="panel plate" id="setPanel">
   <button class="closeX" data-close>✕</button>
   <h2>설정</h2><p>계절·시간대·날씨와 화질을 바꿀 수 있어요. 자동으로 두면 지금 날짜와 시간에 맞춰 마을 분위기가 바뀌어요.</p>
+  <p style="margin-bottom:8px;font-weight:700;color:#fdf3e3">🌐 언어 · Language</p>
+  <div class="langToggle" data-no-i18n role="group" aria-label="Language / 언어">
+    <button type="button" data-lang="ko">한국어</button>
+    <button type="button" data-lang="en">English</button>
+  </div>
   <p id="atmoNow">지금 마을은 <b>계절과 시간을 맞추는 중</b>이에요.</p>
   <p style="margin-bottom:8px;font-weight:700;color:#fdf3e3">계절</p>
   <div class="row" id="seasonRow" style="margin-bottom:16px">
@@ -1440,6 +1475,10 @@
         <button class="chip" type="button" data-form="rabbit" aria-pressed="false"><span class="fic">🐰</span>토끼</button>
         <button class="chip" type="button" data-form="bear" aria-pressed="false"><span class="fic">🐻</span>곰</button>
         <button class="chip" type="button" data-form="gull" aria-pressed="false"><span class="fic">🕊️</span>갈매기</button>
+        <button class="chip" type="button" data-form="fox" aria-pressed="false"><span class="fic">🦊</span>여우</button>
+        <button class="chip" type="button" data-form="panda" aria-pressed="false"><span class="fic">🐼</span>판다</button>
+        <button class="chip" type="button" data-form="turtle" aria-pressed="false"><span class="fic">🐢</span>거북이</button>
+        <button class="chip" type="button" data-form="frog" aria-pressed="false"><span class="fic">🐸</span>개구리</button>
       </div>
       <p id="formNote">사람 모습이에요. 동물로 바꾸면 몸 전체가 동물로 바뀌고, 털 색은 아래 모자·후드 색으로 바꿀 수 있어요.</p>
     </div>
@@ -1586,7 +1625,11 @@
         <h2 class="fTitle">운세마을</h2>
         <div class="fDate" id="fDateLine"></div>
       </div>
-      <button id="feedbackBtn" type="button">💬 불편해요</button>
+      <div class="langToggle" data-no-i18n role="group" aria-label="Language / 언어" style="margin-left:auto">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button id="feedbackBtn" type="button" style="margin-left:0">💬 불편해요</button>
       <button class="fClose" id="fClose" type="button" aria-label="운세마을 닫기">✕</button>
     </div>
     <div class="fNavWrap">
@@ -3425,9 +3468,14 @@ function makePerson(opt){
       dog:{y:0.46,body:0.29,wide:0.88,long:1.45,head:0.23,headY:0.19,headZ:0.47,leg:0.38,legR:0.058},
       rabbit:{y:0.4,body:0.27,wide:0.9,long:1.35,head:0.2,headY:0.18,headZ:0.4,leg:0.3,legR:0.055},
       bear:{y:0.54,body:0.36,wide:1.02,long:1.35,head:0.27,headY:0.2,headZ:0.52,leg:0.42,legR:0.085},
-      gull:{y:0.44,body:0.26,wide:0.85,long:1.5,head:0.185,headY:0.24,headZ:0.42,leg:0.34,legR:0.024}
+      gull:{y:0.44,body:0.26,wide:0.85,long:1.5,head:0.185,headY:0.24,headZ:0.42,leg:0.34,legR:0.024},
+      fox:{y:0.44,body:0.27,wide:0.8,long:1.55,head:0.2,headY:0.18,headZ:0.46,leg:0.36,legR:0.048},
+      panda:{y:0.52,body:0.35,wide:1.0,long:1.3,head:0.27,headY:0.2,headZ:0.5,leg:0.4,legR:0.082},
+      turtle:{y:0.34,body:0.3,wide:1.05,long:1.35,head:0.16,headY:0.08,headZ:0.48,leg:0.2,legR:0.06},
+      frog:{y:0.36,body:0.3,wide:1.05,long:1.25,head:0.23,headY:0.14,headZ:0.42,leg:0.24,legR:0.06}
     }[kind];
-    var fur=kind==='gull'?mats.white:mats.hat;
+    var fur=(kind==='gull'||kind==='panda')?mats.white
+      :(kind==='turtle'||kind==='frog')?mats.top:mats.hat;
     var root=new THREE.Group();root.visible=false;g.add(root);
     var bodyG=new THREE.Group();bodyG.position.y=conf.y;root.add(bodyG);
     pSph(conf.body,fur,0,0,0,bodyG,conf.wide,0.82,conf.long);
@@ -3436,20 +3484,43 @@ function makePerson(opt){
       var st=mesh(new THREE.TorusGeometry(conf.body*0.86,0.026,6,20),mats.dark,0,0.03,z,bodyG);
       st.scale.set(conf.wide,0.82,1);});
     if(kind==='dog')pSph(conf.body*0.72,mats.dark,0,conf.body*0.42,-conf.body*0.35,bodyG,0.85,0.5,1.05);
+    if(kind==='panda'){ /* 어깨 검은 띠 */
+      var band=mesh(new THREE.TorusGeometry(conf.body*0.88,0.09,8,22),mats.dark,0,0.02,conf.body*0.42,bodyG);
+      band.scale.set(conf.wide,0.82,1);}
+    if(kind==='turtle'){ /* 등껍질 돔 + 무늬 */
+      pSph(conf.body*0.94,mats.hat,0,conf.body*0.3,-conf.body*0.12,bodyG,conf.wide*0.96,0.78,conf.long*0.96);
+      [[0,0.95,-0.35],[0,1.02,0.12],[-0.55,0.82,-0.12],[0.55,0.82,-0.12],[0,0.88,-0.78]].forEach(function(s){
+        pSph(conf.body*0.3,cream,s[0]*conf.body,s[1]*conf.body,s[2]*conf.body,bodyG,1,0.32,1);});}
+    if(kind==='frog')[-0.3,0.05,0.38].forEach(function(z){ /* 등 점무늬 */
+      pSph(conf.body*0.22,mats.dark,0,conf.body*0.72,z,bodyG,1.5,0.3,0.8);});
     /* 머리 */
     var head=new THREE.Group();head.position.set(0,conf.headY,conf.headZ);bodyG.add(head);
-    pSph(conf.head,fur,0,0,0,head,0.96,0.92,0.98);
-    [-1,1].forEach(function(sd){
+    pSph(conf.head,fur,0,0,0,head,kind==='frog'?1.15:0.96,kind==='frog'?0.78:0.92,0.98);
+    if(kind==='panda')[-1,1].forEach(function(sd){ /* 눈가 검은 반점 */
+      var patch=pSph(0.062,mats.dark,conf.head*0.42*sd,conf.head*0.24,conf.head*0.7,head,0.82,1.3,0.5);
+      patch.rotation.z=-0.35*sd;});
+    if(kind!=='frog')[-1,1].forEach(function(sd){
       pSph(0.03,mats.dark,conf.head*0.42*sd,conf.head*0.24,conf.head*0.82,head,1,1.2,0.55);
       pSph(0.01,mats.white,conf.head*0.38*sd,conf.head*0.34,conf.head*0.94,head,1,1,0.5);});
     if(kind==='gull'){
       var beak=mesh(new THREE.ConeGeometry(0.055,0.3,10),orange,0,-0.02,conf.head+0.13,head);
       beak.rotation.x=Math.PI/2;beak.scale.set(0.75,1,0.55);
       pSph(0.028,mats.dark,0,-0.045,conf.head+0.26,head,0.8,0.6,1);
+    }else if(kind==='frog'){ /* 튀어나온 눈 + 넓은 입 + 볼터치 */
+      [-1,1].forEach(function(sd){
+        pSph(0.075,fur,conf.head*0.52*sd,conf.head*0.78,conf.head*0.42,head);
+        pSph(0.052,mats.white,conf.head*0.52*sd,conf.head*0.84,conf.head*0.55,head,1,1,0.6);
+        pSph(0.03,mats.dark,conf.head*0.52*sd,conf.head*0.86,conf.head*0.72,head,1,1.15,0.55);
+        pSph(0.045,mats.pink,conf.head*0.78*sd,-conf.head*0.3,conf.head*0.68,head,1,0.65,0.4);});
+      var smile=pBox(conf.head*0.95,0.016,0.02,mats.dark,0,-conf.head*0.38,conf.head*0.9,head);
+      smile.rotation.x=0.25;
     }else{
       pSph(conf.head*0.58,cream,0,-conf.head*0.34,conf.head*0.68,head,1.08,0.72,0.85);
-      pSph(kind==='bear'?0.045:0.032,kind==='cat'||kind==='rabbit'?mats.pink:mats.dark,
-           0,-conf.head*0.14,conf.head*1.12,head,1.25,0.8,0.7);
+      if(kind==='fox'){ /* 뾰족한 주둥이 */
+        var snout=mesh(new THREE.ConeGeometry(0.075,0.24,10),cream,0,-conf.head*0.3,conf.head*1.02,head);
+        snout.rotation.x=Math.PI/2;snout.scale.set(0.85,1,0.7);}
+      pSph(kind==='bear'||kind==='panda'?0.045:0.032,kind==='cat'||kind==='rabbit'?mats.pink:mats.dark,
+           0,-conf.head*0.14,conf.head*(kind==='fox'?1.42:1.12),head,1.25,0.8,0.7);
     }
     if(kind==='cat')[-1,1].forEach(function(sd){
       var ear=mesh(new THREE.ConeGeometry(0.085,0.19,10),fur,0.125*sd,conf.head*0.92,-0.02,head);
@@ -3475,8 +3546,17 @@ function makePerson(opt){
     if(kind==='bear')[-1,1].forEach(function(sd){
       pSph(0.1,fur,0.17*sd,conf.head*0.85,-0.02,head);
       pSph(0.055,cream,0.17*sd,conf.head*0.85,0.055,head,1,1,0.5);});
+    if(kind==='fox')[-1,1].forEach(function(sd){ /* 크고 뾰족한 귀, 끝은 검게 */
+      var ear=mesh(new THREE.ConeGeometry(0.095,0.27,10),fur,0.13*sd,conf.head*1.05,-0.02,head);
+      ear.rotation.z=-0.18*sd;
+      var tip=mesh(new THREE.ConeGeometry(0.045,0.12,8),mats.dark,0.155*sd,conf.head*1.32,-0.02,head);
+      tip.rotation.z=-0.18*sd;
+      var inner=mesh(new THREE.ConeGeometry(0.05,0.16,8),mats.pink,0.125*sd,conf.head*0.98,0.045,head);
+      inner.rotation.z=-0.18*sd;});
+    if(kind==='panda')[-1,1].forEach(function(sd){ /* 검은 둥근 귀 */
+      pSph(0.095,mats.dark,0.18*sd,conf.head*0.85,-0.02,head);});
     /* 목걸이 (액세서리 색) */
-    if(kind!=='gull'){
+    if(kind!=='gull'&&kind!=='turtle'&&kind!=='frog'){
       var collar=mesh(new THREE.TorusGeometry(conf.head*0.82,0.032,8,22),mats.acc,
                       0,conf.headY*0.45,conf.headZ-conf.head*0.55,bodyG);
       collar.rotation.x=Math.PI/2-0.4;
@@ -3496,12 +3576,14 @@ function makePerson(opt){
           return [s[0]*conf.body*conf.wide*0.62,s[1]*conf.body*conf.long*0.58];});
     legPos.forEach(function(pos,idx){
       var leg=new THREE.Group();leg.position.set(pos[0],-conf.body*0.55,pos[1]);bodyG.add(leg);
-      pCyl(conf.legR,conf.legR*0.85,conf.leg,kind==='gull'?orange:fur,0,-conf.leg/2,0,leg,10);
+      pCyl(conf.legR,conf.legR*0.85,conf.leg,
+           kind==='gull'?orange:kind==='panda'?mats.dark:fur,0,-conf.leg/2,0,leg,10);
       if(kind==='gull'){
         var foot=pBox(0.13,0.025,0.2,orange,0,-conf.leg,0.05,leg);foot.rotation.y=pos[0]<0?0.25:-0.25;
       }else{
-        var big=kind==='rabbit'&&idx>=2;
-        pSph(conf.legR*1.25,cream,0,-conf.leg,0.045,leg,0.95,0.55,big?2.1:1.45);
+        var big=(kind==='rabbit'||kind==='frog')&&idx>=2;
+        pSph(conf.legR*1.25,kind==='panda'?mats.dark:kind==='frog'?fur:cream,
+             0,-conf.leg,0.045,leg,kind==='frog'?1.35:0.95,0.55,big?2.1:1.45);
       }
       legs.push(leg);});
     /* 꼬리 */
@@ -3514,6 +3596,16 @@ function makePerson(opt){
       pSph(0.12,cream,0,0.02,-0.05,tail);
     }else if(kind==='bear'){
       pSph(0.1,fur,0,0,-0.04,tail);
+    }else if(kind==='fox'){ /* 풍성한 꼬리 + 흰 끝 */
+      var ft=pSph(0.13,fur,0,0.1,-0.2,tail,0.95,1.05,2.1);ft.rotation.x=0.55;
+      pSph(0.1,cream,0,0.26,-0.42,tail,0.9,0.95,1.3);
+    }else if(kind==='panda'){
+      pSph(0.1,mats.white,0,0,-0.04,tail);
+    }else if(kind==='turtle'){
+      var tt=mesh(new THREE.ConeGeometry(0.05,0.18,8),fur,0,-0.02,-0.08,tail);
+      tt.rotation.x=-Math.PI/2-0.3;
+    }else if(kind==='frog'){
+      /* 개구리는 꼬리 없음 */
     }else{ /* 갈매기 꼬리깃 */
       [-0.35,0,0.35].forEach(function(rz){
         var f=pBox(0.11,0.025,0.3,mats.white,rz*0.16,0.01,-0.14,tail);
@@ -3521,8 +3613,10 @@ function makePerson(opt){
     }
     return {group:root,bodyG:bodyG,head:head,legs:legs,wings:wings,tail:tail,baseY:conf.y,kind:kind};
   }
-  var animalBodies={cat:quadBody('cat'),dog:quadBody('dog'),rabbit:quadBody('rabbit'),
-                    bear:quadBody('bear'),gull:quadBody('gull')};
+  /* 동물 몸은 필요한 것만 만들어요 (내 아바타는 전부, 이웃은 자기 모습만) — 첫 로딩 가볍게 */
+  var animalBodies={};
+  (opt.forms||['cat','dog','rabbit','bear','gull','fox','panda','turtle','frog'])
+    .forEach(function(k){animalBodies[k]=quadBody(k);});
 
   var can=new THREE.Group();can.position.set(0,-0.62,0.05);can.visible=false;armR.add(can);
   cyl(0.045,0.045,0.13,0xc98a3a,0,0,0,can,14);
@@ -3536,7 +3630,7 @@ function makePerson(opt){
 /* 성별·동물 모습 적용: 여성은 긴 머리·리본·치마, 동물은 사람 몸을 숨기고 동물 몸 전체로 교체 */
 function applyAvatarForm(p,form,gender){
   if(!p||!p.animalBodies)return;
-  form=['cat','dog','rabbit','bear','gull'].indexOf(form)>=0?form:'human';
+  form=['cat','dog','rabbit','bear','gull','fox','panda','turtle','frog'].indexOf(form)>=0?form:'human';
   gender=gender==='female'?'female':'male';
   var animal=form!=='human',fem=gender==='female';
   Object.keys(p.animalBodies).forEach(function(k){
@@ -3552,7 +3646,7 @@ function applyAvatarForm(p,form,gender){
   p.group.scale.set(1,fem&&!animal?0.97:1,1);
   p.avatarForm=form;p.avatarGender=gender;
   /* 이름표·말풍선 높이를 몸 크기에 맞춰요 */
-  p.labelY=animal?(form==='rabbit'?1.35:1.15):2.18;
+  p.labelY=animal?({rabbit:1.35,turtle:0.92,frog:1.02,panda:1.28,bear:1.28}[form]||1.15):2.18;
   p.group.children.forEach(function(c){
     if(c.isSprite)c.position.y=p.labelY;});
 }
@@ -3641,10 +3735,11 @@ function posePerson(p,dt,speed){
     var ab=p.animalBodies[p.avatarForm],now=performance.now()*0.001;
     var hop=(p.reactT>=0&&!p.sitting)?target.hipLift:0;
     var sitDrop=p.sitting?-ab.baseY*0.42:0;
-    var bob=moving&&!p.sitting?Math.abs(Math.sin(p.walkPhase))*(p.avatarForm==='rabbit'?0.09:0.035)
+    var hopper=(p.avatarForm==='rabbit'||p.avatarForm==='frog');
+    var bob=moving&&!p.sitting?Math.abs(Math.sin(p.walkPhase))*(hopper?0.09:0.035)
       :Math.sin(now*1.8+p.walkPhase)*0.01;
     ab.bodyG.position.y=ab.baseY+bob+hop+sitDrop;
-    ab.bodyG.rotation.x=p.sitting?-0.32:(moving?Math.sin(p.walkPhase)*(p.avatarForm==='rabbit'?0.09:0.035):0)
+    ab.bodyG.rotation.x=p.sitting?-0.32:(moving?Math.sin(p.walkPhase)*(hopper?0.09:0.035):0)
       +(p.bowT>=0?Math.sin(Math.min(p.bowT,1)*Math.PI)*0.3:0);
     ab.bodyG.rotation.z=p.reactKind==='dance'&&p.reactT>=0?Math.sin(p.reactT*Math.PI*8)*0.14:0;
     var lsw=moving&&!p.sitting?Math.sin(p.walkPhase)*0.6:0;
@@ -3822,14 +3917,14 @@ var CHANNEL_NAMES=[
   ['퇴근 후 한 바퀴','유자차 리필','공원 벤치 단골','밤하늘 수집가','천천히 걷는 중','집 가기 아쉬워','등대 보러 옴','조개 줍는 중']
 ];
 var NPC_STYLES=[
-  {top:0xc65d5d,bottom:0x4a4238,hair:0x2e2420},
-  {top:0x6b9a7a,bottom:0x3a4450,cap:0x37415c},
-  {top:0xd9a44a,bottom:0x5a4a3a,hair:0x4a3428},
-  {top:0x7a6ba8,bottom:0x333a48,hair:0x241e2a},
-  {top:0xe0d6c2,bottom:0x6b7a8a,cap:0xc65d5d},
-  {top:0x4a7a8c,bottom:0x2e3440,hair:0x3a2e28},
-  {top:0xe87fa8,bottom:0xf0ead8,cap:0xfdf6e3},
-  {top:0x2e9e6b,bottom:0x8a6a48,hair:0x2e2420}
+  {top:0xc65d5d,bottom:0x4a4238,cap:0xd97a3a,form:'fox'},
+  {top:0x6b9a7a,bottom:0x3a4450,hair:0x4a3428,gender:'female',hatStyle:'hair',acc:'scarf'},
+  {top:0xd9a44a,bottom:0x5a4a3a,cap:0x37415c,hatStyle:'beanie',acc:'backpack'},
+  {top:0x7a6ba8,bottom:0x333a48,cap:0x8a8f9a,form:'cat'},
+  {top:0xe0d6c2,bottom:0x6b7a8a,cap:0xc65d5d,gender:'female',hatStyle:'cap',acc:'catears'},
+  {top:0x4a7a8c,bottom:0x2e3440,cap:0x5a3d99,gender:'female',hatStyle:'hood',acc:'sunglasses'},
+  {top:0xe87fa8,bottom:0xf0ead8,cap:0xc98a5a,form:'dog'},
+  {top:0x2e9e6b,bottom:0x8a6a48,cap:0x2e2420,form:'panda'}
 ];
 var npcs=[];
 function spawnNPCs(channel){
@@ -3847,8 +3942,13 @@ function spawnNPCs(channel){
     {mode:'stand',pos:[-43.5,-12],ry:-Math.PI/2,bowEvery:11}
   ];
   defs.forEach(function(d,i){
-    var p=makePerson(NPC_STYLES[i]);
+    var st=NPC_STYLES[i];
+    var p=makePerson(Object.assign({},st,{forms:st.form?[st.form]:[]}));
+    if(st.hatStyle)Object.keys(p.headStyles).forEach(function(k){
+      p.headStyles[k].visible=(k===st.hatStyle);});
+    if(st.acc&&p.accs[st.acc])p.accs[st.acc].visible=true;
     p.group.add(nameSprite(names[i]));
+    applyAvatarForm(p,st.form||'human',st.gender||'male');
     scene.add(p.group);
     var npc={p:p,mode:d.mode,path:d.path,wp:0,speed:d.speed||0.8,t:Math.random()*6,bowEvery:d.bowEvery||0,
              name:names[i],id:channel+'-'+names[i],channel:channel,topColor:NPC_STYLES[i].top,lastReply:-1};
@@ -4548,7 +4648,7 @@ fortuneStall(5.55,-9.6,-Math.PI/2,'타로 점집','세 장의 카드가 답해�
   collide(6.6,-15.1,1.7);
   FORTUNE_SPOTS.push({view:'teller',icon:'☯',name:'달빛 역술가 상담',x:5.4,z:-15.1,y:0,r:3.8});
   /* 역술가 본인 */
-  teller=makePerson({top:0x5a3d99,bottom:0x2c2440,cap:0x2c1e63,shoe:0xe8c476});
+  teller=makePerson({top:0x5a3d99,bottom:0x2c2440,cap:0x2c1e63,shoe:0xe8c476,forms:[]});
   teller.group.position.set(6.35,0.28,-15.1);
   teller.group.rotation.y=-Math.PI/2;
   teller.group.add(nameSprite('☾ 달빛 역술가'));
@@ -6001,7 +6101,9 @@ document.querySelectorAll('#formRow .chip').forEach(function(b){
     custom.form=b.dataset.form;applyCustom();syncDressUI();
     var info={human:['🧍','사람 모습으로 돌아왔어요 🧍'],cat:['🐱','고양이로 변신했어요 🐱'],
               dog:['🐶','강아지로 변신했어요 🐶'],rabbit:['🐰','토끼로 변신했어요 🐰'],
-              bear:['🐻','곰으로 변신했어요 🐻'],gull:['🕊️','갈매기로 변신했어요 🕊️']}[custom.form];
+              bear:['🐻','곰으로 변신했어요 🐻'],gull:['🕊️','갈매기로 변신했어요 🕊️'],
+              fox:['🦊','여우로 변신했어요 🦊'],panda:['🐼','판다로 변신했어요 🐼'],
+              turtle:['🐢','거북이로 변신했어요 🐢'],frog:['🐸','개구리로 변신했어요 🐸']}[custom.form];
     initAudio();[784,1046,1318].forEach(function(f,i){
       setTimeout(function(){blip(f,0.3,0.04);},i*90);});
     var pp=player.group.position;spawnBurst(pp.x,pp.y+1.4,pp.z);
@@ -6019,10 +6121,11 @@ document.querySelectorAll('#accRow .chip').forEach(function(b){
     b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on?'true':'false');});
   var note=document.getElementById('formNote');
   if(note){
-    var names={cat:'고양이',dog:'강아지',rabbit:'토끼',bear:'곰',gull:'갈매기'};
+    var names={cat:'고양이',dog:'강아지',rabbit:'토끼',bear:'곰',gull:'갈매기',
+               fox:'여우',panda:'판다',turtle:'거북이',frog:'개구리'};
     note.textContent=custom.form==='human'
       ?'사람 모습이에요. 동물로 바꾸면 몸 전체가 동물로 바뀌고, 털 색은 아래 모자·후드 색으로 바꿀 수 있어요.'
-      :names[custom.form]+' 모습이에요. 털 색은 아래 모자·후드 색으로 바꾸고, 사람으로 돌아오면 얼굴 사진과 머리 스타일이 그대로 돌아와요.';
+      :names[custom.form]+' 모습이에요. 색은 아래 모자·후드 색과 상의 색으로 바꿔 보세요. 사람으로 돌아오면 얼굴 사진과 머리 스타일이 그대로 돌아와요.';
   }
   syncFaceUI();
 }
@@ -6177,7 +6280,7 @@ document.getElementById('randomLookBtn').addEventListener('click',function(){
   custom.hat=pick(PALETTES.hat);custom.shoe=pick(PALETTES.shoe);custom.acc=pick(PALETTES.acc);
   custom.hatStyle=['cap','beanie','hood','hair'][Math.floor(Math.random()*4)];
   custom.gender=Math.random()<0.5?'male':'female';
-  custom.form=['human','human','cat','dog','rabbit','bear','gull'][Math.floor(Math.random()*7)];
+  custom.form=['human','human','cat','dog','rabbit','bear','gull','fox','panda','turtle','frog'][Math.floor(Math.random()*11)];
   custom.accs={};
   ['backpack','scarf','crossbag','sunglasses','catears'].forEach(function(k){
     if(Math.random()<0.34)custom.accs[k]=true;});
@@ -6241,7 +6344,7 @@ function parseLookCode(text){
   });
   if(['cap','beanie','hood','hair'].indexOf(data.hatStyle)>=0)out.hatStyle=data.hatStyle;
   if(data.gender==='male'||data.gender==='female')out.gender=data.gender;
-  if(['human','cat','dog','rabbit','bear','gull'].indexOf(data.form)>=0)out.form=data.form;
+  if(['human','cat','dog','rabbit','bear','gull','fox','panda','turtle','frog'].indexOf(data.form)>=0)out.form=data.form;
   out.accs={};
   if(data.accs&&typeof data.accs==='object'){
     ['backpack','scarf','crossbag','sunglasses','catears'].forEach(function(k){
@@ -12097,6 +12200,683 @@ proInjectGuides();
   var setBtn=document.getElementById('setBtn');
   if(setBtn)setBtn.addEventListener('click',refresh);
   refresh();
+})();
+</script>
+<script>
+/* ================= 🌐 언어 선택 · Language (한국어 / English) =================
+   화면 문구를 사전으로 바꿔요. 동적으로 생기는 문구도 지켜보다가 번역해요.
+   사용자 입력(메모·대화 기록)은 건드리지 않아요. */
+(function(){
+'use strict';
+var DICT={
+'☾ 달 빛 골 목 ☽':'☾ Moonlit Alley ☽',
+'운세마을':'Fortune Village',
+'운세마을을 준비하고 있어요.':'Preparing Fortune Village…',
+'💡 가로등 켜보기':'💡 Light the streetlamp',
+'운세마을로 들어가기':'Enter Fortune Village',
+'PC · WASD 이동, 마우스 드래그로 둘러보기':'PC · Move with WASD, drag to look around',
+'모바일 · 왼쪽 화면 눌러 조이스틱 이동, 오른쪽 화면 드래그로 둘러보기':'Mobile · Press the left side for the joystick, drag the right side to look around',
+'공원 서쪽 길 끝에는 바닷가 해변도 있어요 🌊':'There is a beach at the end of the west park path 🌊',
+'👕 꾸미기 · ✨ 리액션 · 💬 이웃과 대화하고 친구도 맺어 보세요':'👕 Dress up · ✨ Reactions · 💬 Chat with neighbors and make friends',
+'🎈 가입·결제 없이 즐기는 무료 놀이터도 열려 있어요':'🎈 A free playground is open — no sign-up, no payment',
+'🐱 달이·🐶 복실이·🕊️ 해변 갈매기에게 간식도 줄 수 있어요':'🐱 Feed Dali the cat, 🐶 Boksil the dog, and 🕊️ the beach gulls',
+'🔍 ＋－ 버튼·핀치로 아바타 줌인아웃, 🥽 메타 모드로 몰입해서 걸어보세요':'🔍 Zoom with ＋－ or pinch, and walk in 🥽 Meta mode',
+'나가기':'Exit','홍보 투어':'Tour','1번 골목':'Alley 1','커피 보태기':'Buy a coffee',
+'소리':'Sound','설정':'Settings','👥 접속':'👥 Online','명 · 이웃':' · Neighbors','명':'',
+'👥 마을 현황':'👥 Village status','지금 접속 중':'Online now','1명':'1 person',
+'내가 있는 골목':'My alley','마을 이웃 아바타':'Neighbor avatars','8명':'8 people',
+'내 친구':'My friends','0명':'0 people','동물 친구':'Animal friends',
+'🐱 달이 · 🐶 복실이 · 🕊️ 갈매기':'🐱 Dali · 🐶 Boksil · 🕊️ Seagulls',
+'접속자 수는 지금 이 기기에서 운세마을을 열어둔 탭을 세어요. 서버 실시간 연동이 열리면 다른 기기 접속자까지 함께 보여줄 예정이에요. 이웃 아바타는 마을에 사는 주민들이에요.':'The online count shows tabs open on this device. When the live server opens, visitors on other devices will appear too. Neighbor avatars are residents of the village.',
+'버스정류장':'Bus stop','횡단보도를 건너 골목으로 들어가 보세요':'Cross the street and enter the alley',
+'WASD / 방향키 이동 · 마우스 드래그 시점':'WASD / Arrow keys to move · Drag to look',
+'휠·＋－ 줌 · V 시점 · M 메타 모드 · 숫자 1~8 리액션 · C 꾸미기 · T 대화 · F 운세마을 · ESC 닫기':'Wheel·＋－ zoom · V view · M Meta mode · 1–8 reactions · C dress up · T chat · F Fortune Village · ESC close',
+'이 곳 에 서 할 일':'Things to do here','가볍게 인사':'Say hello','인사':'Greet','앉기':'Sit',
+'캔커피 마시기':'Drink canned coffee','캔커피':'Coffee','메모 남기기':'Leave a note','메모':'Memo',
+'아바타 꾸미기':'Dress up avatar','꾸미기':'Dress','리액션':'React','동네 소리 듣기':'Village sounds',
+'대화':'Chat','기본':'Normal','메타':'Meta',
+'🥽 메타 모드 · 드래그로 둘러보기 · ＋－ 줌 · 두 손가락 핀치 · M 키로 종료':'🥽 Meta mode · Drag to look · ＋－ zoom · Pinch · Press M to exit',
+'골목 채널':'Alley channels','채널마다 이웃들의 이름표가 달라져요. 조용한 골목을 골라 보세요.':'Each channel has different neighbor name tags. Pick a quiet alley.',
+'커피 한 잔 보태기 ☕':'Chip in for a coffee ☕',
+'운세마을은 누구나 링크 하나로 들어와 조용히 머무는 곳이에요. 후원 기능은 아직 준비 중이라, 오늘은 따뜻한 응원만 받아 둘게요.':'Fortune Village is a quiet place anyone can enter with one link. Donations are not ready yet, so today we will just accept your warm support.',
+'응원 보내기':'Send support',
+'계절·시간대·날씨와 화질을 바꿀 수 있어요. 자동으로 두면 지금 날짜와 시간에 맞춰 마을 분위기가 바뀌어요.':'Change the season, time of day, weather, and quality. On Auto, the village follows the current date and time.',
+'지금 마을은':'Right now the village is','계절과 시간을 맞추는 중':'matching the season and time','이에요.':'.',
+'계절':'Season','자동 · 지금 계절':'Auto · Current season','🌸 봄':'🌸 Spring','🌿 여름':'🌿 Summer',
+'🍂 가을':'🍂 Autumn','❄️ 겨울':'❄️ Winter','시간대':'Time of day','자동 · 지금 시간':'Auto · Current time',
+'🌅 아침':'🌅 Morning','☀️ 낮':'☀️ Daytime','🌇 해 질 녘':'🌇 Sunset','🌆 초저녁':'🌆 Dusk','🌙 깊은 밤':'🌙 Late night',
+'날씨':'Weather','자동 · 계절 날씨':'Auto · Seasonal weather','☀️ 맑음':'☀️ Clear','🌧️ 비':'🌧️ Rain',
+'❄️ 눈':'❄️ Snow','🍃 바람에 날림':'🍃 Windy','☁️ 흐림':'☁️ Cloudy','화질':'Quality',
+'가볍게':'Light','선명하게':'Sharp','🧭 아바타 방향 전환':'🧭 Avatar turning',
+'자동으로 돌리기':'Turn automatically','직접 돌리기':'Turn manually',
+'왼쪽 화면을 누르면 그 자리에서 조이스틱이 잡혀요. 민 방향으로 곧장 걷고, 자동으로 두면 화면이 아바타 뒤쪽으로 따라 돌아요. 방향을 바꾸려면 조이스틱을 그쪽으로 돌리면 돼요. 오른쪽 화면을 끌면 직접 돌릴 수 있어요.':'Press the left side of the screen and the joystick appears there. You walk in the direction you push, and on Auto the camera follows behind your avatar. To change direction, swing the joystick that way. Drag the right side to turn manually.',
+'🔒 개인정보 보호':'🔒 Privacy','이름·생년월일·연락처·사진은':'Your name, birth date, contact details, and photos are',
+'서버로 보내지 않아요.':'never sent to a server.','풀이도 이 기기 안에서만 계산해요.':'Readings are calculated only on this device.',
+'저장되는 건 이 기기 브라우저 안뿐이에요. 다른 사람·다른 기기에서는 볼 수 없어요.':'Anything saved stays in this browser only. Nobody else, on any other device, can see it.',
+'얼굴 사진은 위치정보 같은 원본 정보를 지우고 얼굴 부분만 잘라 보관해요.':'Face photos are cropped to the face only, with original metadata such as location removed.',
+'위치·연락처 목록·카메라는 허락 없이 쓰지 않아요. 사진은 직접 고를 때만 열려요.':'Location, contacts, and camera are never used without permission. Photos open only when you pick them.',
+'저장 코드·신청서 파일에는 내 정보가 들어가니, 비밀번호처럼 본인만 보관하세요.':'Save codes and application files contain your information — keep them to yourself, like a password.',
+'이 기기에 저장된 정보를 확인하고 있어요…':'Checking what is saved on this device…',
+'저장 안 하고 쓰기 (이번 접속만 유지)':'Use without saving (this visit only)',
+'이 기기 저장 정보 모두 지우기':'Erase everything saved on this device',
+'메모 남기기 📝':'Leave a note 📝',
+'전봇대 게시판에 짧은 한 줄을 걸어 둘게요. 소원도, 오늘의 기분도 좋아요.':'Pin a short line on the utility-pole board. A wish or today’s mood both work.',
+'게시판에 걸기':'Pin it on the board','👕 아바타 꾸미기':'👕 Dress up your avatar',
+'고르는 대로 바로 입어 봐요. 이쪽을 보고 서 있을게요.':'Changes apply right away. Your avatar will face you.',
+'아바타 성별':'Avatar gender','♂ 남성':'♂ Male','♀ 여성':'♀ Female','아바타 모습':'Avatar form',
+'동물로도 변신할 수 있어요':'You can become an animal too','사람':'Human','고양이':'Cat','강아지':'Dog',
+'토끼':'Rabbit','곰':'Bear','갈매기':'Seagull','여우':'Fox','판다':'Panda','거북이':'Turtle','개구리':'Frog',
+'사람 모습이에요. 동물로 바꾸면 몸 전체가 동물로 바뀌고, 털 색은 아래 모자·후드 색으로 바꿀 수 있어요.':'Human form. Switch to an animal and the whole body changes; fur color follows the hat/hood color below.',
+'이름표':'Name tag','적용':'Apply','얼굴 사진':'Face photo','실사 사진을 아바타 얼굴에 붙여요':'Put a real photo on your avatar’s face',
+'📷 얼굴 사진 첨부':'📷 Add a face photo','사진 빼고 원래 얼굴로':'Remove photo, back to the original face',
+'확대':'Zoom','좌우':'Left–right','위아래':'Up–down',
+'정면 얼굴이 크게 나온 사진이 잘 맞아요. 🔒 사진은 서버에 올라가지 않고, 위치정보 같은 원본 정보를 지운 얼굴 부분만 이 기기에 저장돼요.':'A front-facing photo with a large face works best. 🔒 The photo never goes to a server; only the cropped face, with metadata removed, is saved on this device.',
+'상의 색':'Top color','하의 색':'Bottom color','머리 스타일':'Hair style','🧢 캡모자':'🧢 Cap',
+'🎿 비니':'🎿 Beanie','🧥 후드':'🧥 Hood','💇 머리카락':'💇 Hair','모자·후드 색':'Hat / hood color',
+'머리카락일 땐 머리 색':'Hair color when wearing hair','신발 색':'Shoe color','액세서리':'Accessories',
+'여러 개 같이 착용 가능':'Wear several at once','🎒 배낭':'🎒 Backpack','🧣 목도리':'🧣 Scarf',
+'👜 크로스백':'👜 Crossbody bag','🕶️ 선글라스':'🕶️ Sunglasses','🐱 고양이귀':'🐱 Cat ears',
+'액세서리 색':'Accessory color','🎲 랜덤 꾸미기':'🎲 Random look','처음대로':'Reset',
+'💾 내 모습 저장':'💾 Save my look',
+'꾸미는 대로 이 기기에 자동 저장돼요. 다시 접속해도 이 모습 그대로예요.':'Your look auto-saves on this device as you style it, so it is here when you return.',
+'🔒 저장 파일·코드에는 이름표와 얼굴 사진이 들어가요. 본인만 보관하고 누구에게도 보내지 마세요.':'🔒 Save files and codes contain your name tag and face photo. Keep them to yourself and do not send them to anyone.',
+'저장 파일 받기':'Download save file','저장 코드 복사':'Copy save code','파일에서 불러오기':'Load from file',
+'불러오기':'Load','✨ 리액션':'✨ Reactions','가까운 이웃도 따라 해줘요':'Nearby neighbors will join in',
+'손 흔들기':'Wave','하트':'Heart','박수':'Clap','만세':'Cheer','춤추기':'Dance','따봉':'Thumbs up',
+'사진 포즈':'Photo pose','졸기':'Doze off','밀어서 올리고 내리기':'Slide up and down',
+'💬 골목 대화':'💬 Alley chat','💬 대화':'💬 Chat','👥 이웃 · 친구':'👥 Neighbors · Friends',
+'말을 걸면':'Say something and','가까운 이웃 아바타':'a nearby neighbor avatar','가 답해줘요':'will reply',
+'🔒 대화는 마을 아바타와만 이뤄지고 실제 사람에게 전송되지 않아요. 그래도 전화번호·주소 같은 개인정보는 적지 마세요.':'🔒 Chat stays with village avatars and is never sent to a real person. Still, please do not type personal details like phone numbers or addresses.',
+'안녕하세요 👋':'Hello 👋','오늘 운세 봤어요? 🔮':'Did you check today’s fortune? 🔮',
+'커피 한잔 어때요? ☕':'How about a coffee? ☕','옷 멋져요! 👕':'Nice outfit! 👕',
+'같이 춤춰요 💃':'Let’s dance 💃','기도 올렸어요 🙏':'I made a prayer 🙏','보내기':'Send',
+'볼거리':'Sight','📸 사진 포즈':'📸 Photo pose','🗺️ 볼거리 목록':'🗺️ Sight list','💬 불편해요':'💬 Report',
+'마을 안내':'Village guide','⭐ 내 정보':'⭐ My info','🎈 무료 놀이터':'🎈 Free playground',
+'오늘의 운세':'Today’s fortune','기도 올리기':'Make a prayer','🧘 명상':'🧘 Meditation','사주':'Saju',
+'타로':'Tarot','상세 풀이':'Detailed reading','💝 마음 전하기':'💝 Send a gift','궁합':'Compatibility',
+'💘 운명 다리':'💘 Destiny bridge','손금·관상':'Palm & face','역술 달력':'Fortune calendar',
+'역술가 상담':'Fortune teller','전문가 연결':'Expert matching','실제 전문가 정보':'Real experts',
+'⭐ 이용 후기':'⭐ Reviews',
+'불편한 점 알려주세요':'Tell us what went wrong','💬 불편 신고':'💬 Report a problem',
+'🌱 함께 만들기 제안':'🌱 Suggest an idea','📋 복사해서 운영자에게 보내기':'📋 Copy and send to the operator',
+'지우기':'Clear','복사한 내용을 운영자에게 보내주시면 확인하고 고칠게요. 지금 보고 있는 화면 이름이 자동으로 함께 복사돼요.':'Send the copied text to the operator and we will check and fix it. The name of the current screen is copied automatically.',
+'달이 뜨면 골목 곳곳에 운세마을 가게들이 열려요. 직접 걸어가서 다가가도 되고, 여기서 바로 골라도 돼요.':'When the moon rises, Fortune Village shops open all over the alley. Walk up to them in person, or pick one right here.',
+'가입·결제 없이':'Without sign-up or payment','대부분 무료로 즐길 수 있고,':'most things are free, and if you enter',
+'를 한 번 넣어두면 오늘의 운세·사주·궁합·신청서까지 클릭만으로 바로 열려요. 입력한 정보는 서버가 아니라 이 기기에만 저장되고, 사진은 어디에도 올라가지 않아요.':'once, today’s fortune, saju, compatibility, and applications open with one click. Your information is saved only on this device, never on a server, and photos are never uploaded.',
+'🎈 무료 놀이터 바로 열기':'🎈 Open the free playground','가입 없이':'No sign-up','결제 강요 없이':'No payment pressure',
+'사진은 선택':'Photos optional','🔒 정보는 이 기기에만':'🔒 Info stays on this device',
+'상세 풀이·상세 매칭 1,900원 · 하루 패스 4,900원':'Detailed reading/matching ₩1,900 · Day pass ₩4,900',
+'🐱🐶🕊️ 동물 간식 주기':'🐱🐶🕊️ Feed the animals','🌙 동쪽 달빛 시장 골목 · 볼거리 19곳':'🌙 East moonlight market alley · 19 sights',
+'🥽 메타 모드·줌인아웃':'🥽 Meta mode · Zoom','무료 놀이터':'Free playground',
+'포춘쿠키·행운 뽑기·꿈 해몽·마음 날씨까지 부담 없이 바로 즐겨요':'Fortune cookies, lucky draws, dream meanings, and heart weather — enjoy right away',
+'📍 가입·결제 없이 바로':'📍 No sign-up or payment','내 정보 한 번 입력':'Enter my info once',
+'이름·생년월일·태어난 시간을 넣으면 모든 기능이 클릭만으로 열려요':'Add your name, birth date, and birth time, and everything opens with one click',
+'📍 먼저 여기부터':'📍 Start here','총운·재물·애정·건강과 행운의 것들':'Overall, wealth, love, health, and lucky things',
+'📍 공원 소원등 나무':'📍 Park wish-lantern tree','달빛 기도터':'Moonlight prayer spot',
+'소원을 적어 등불과 함께 기도를 올려요':'Write a wish and send it up with a lantern',
+'📍 공원 달빛 기도터 · 첫 기도 무료':'📍 Park prayer spot · First prayer free','달빛 명상':'Moonlight meditation',
+'호흡·바디스캔·감사 명상으로 마음을 쉬어요':'Rest your mind with breathing, body-scan, and gratitude meditation',
+'📍 공원 달빛 기도터 옆 · 무료':'📍 Beside the park prayer spot · Free','사주 명리관':'Saju hall',
+'생년월일시로 사주팔자와 오행 풀이':'Four Pillars and Five Elements from your birth date and time',
+'📍 골목길 왼쪽 가게':'📍 Shop on the left of the alley','타로 점집':'Tarot shop',
+'메이저 아르카나 22장, 세 장을 직접 골라요':'Pick three of the 22 Major Arcana yourself',
+'📍 공원 입구 오른쪽':'📍 Right of the park entrance',
+'기본 풀이보다 깊게, 흐름과 시기와 실천 조언까지':'Deeper than the basic reading — flow, timing, and practical advice',
+'💳 상세 1,900원 · 하루 패스 4,900원':'💳 Detailed ₩1,900 · Day pass ₩4,900','마음 전하기':'Send a gift',
+'커피 쿠폰부터 선물세트까지, 기프티콘 전문몰에서 마음을 전해요':'From coffee coupons to gift sets, send your heart from the gifticon store',
+'📍 운세마을 안내소 옆 · 기프티콘 전문몰':'📍 Beside the village info desk · Gifticon store','궁합 다리':'Compatibility bridge',
+'두 사람의 오행과 띠로 인연을 재어봐요':'Measure a bond through two people’s elements and zodiac signs',
+'📍 공원 안쪽 다리':'📍 Bridge inside the park','운명 다리':'Destiny bridge',
+'궁합·성격·취향·거리·나이대로 인연을 이어줘요':'Connects people by compatibility, personality, taste, distance, and age',
+'📍 궁합 다리 옆 붉은 실':'📍 Red thread beside the compatibility bridge','손금·관상방':'Palm & face room',
+'사진을 띄우고 특징을 골라 풀이를 받아요':'Show a photo, pick the features, and get a reading',
+'성격 별자리':'Personality stars','8개 질문으로 MBTI와 운세 조언까지':'8 questions for your MBTI and fortune advice',
+'📍 옥상 쉼터 망원경':'📍 Rooftop telescope','날마다의 간지와 손없는날을 확인해요':'Check each day’s stem-branch and lucky days',
+'📍 골목 입구 게시판':'📍 Board at the alley entrance','전문가 연결 풀이':'Expert matching reading',
+'분야별 전문가에게 연결 신청을 넣어요':'Apply to be matched with an expert by field',
+'📍 공원 달빛 정자 옆 상담 안내판':'📍 Consultation board by the moonlight pavilion',
+'분야별 전문가 정보와 검증 기준을 봐요':'See expert profiles by field and the verification standards',
+'달빛 역술가':'Moonlight fortune teller','궁금한 걸 물으면 대화로 답해줘요':'Ask anything and get an answer in conversation',
+'📍 공원 달빛 정자':'📍 Park moonlight pavilion',
+'재미와 위로를 위한 풀이예요. 중요한 결정은 현실의 정보와 함께 판단하세요.':'These readings are for fun and comfort. Make important decisions with real-world information too.',
+'내 정보':'My info','한 번 넣으면 클릭만으로 전부 열려요':'Enter once, open everything with one click',
+'📍 운세마을 안내소':'📍 Village info desk','이름 (닉네임 가능)':'Name (nickname OK)',
+'연락처 (신청서용 · 선택)':'Contact (for applications · optional)','생일 달력 종류':'Birth calendar type',
+'양력':'Solar','음력':'Lunar','음력 윤달':'Lunar leap month','생년월일':'Date of birth',
+'태어난 시간':'Time of birth','성별':'Gender','여성':'Female','남성':'Male',
+'시간을 모르면 정오로 두세요. 오늘의 운세·사주·궁합 첫 번째 사람·역술가 상담·기도/전문가 신청서에 자동으로 들어가요.':'If you do not know the time, leave it at noon. It fills in automatically for today’s fortune, saju, compatibility (first person), fortune teller, and prayer/expert applications.',
+'개인정보는 이 기기 밖으로 나가지 않아요.':'Your personal information never leaves this device.',
+'서버 전송·회원가입 없이 이 기기 브라우저에만 저장되고, 사주 풀이에 이름은 쓰이지 않아요. 연락처는 신청서를 만들 때만 쓰이는 선택 입력이에요. 지우고 싶으면 아래':'It is saved only in this browser, with no server upload or sign-up, and your name is not used in saju readings. Contact details are optional and used only for applications. To erase, use',
+'내 정보 지우기':'Erase my info','나 설정(⚙️)의':'below or','모두 지우기':'Erase everything','를 누르세요.':'in Settings (⚙️).',
+'⭐ 이 정보로 전부 열기':'⭐ Open everything with this info',
+'아직 내 정보가 없어요. 넣고 위 버튼을 누르면 오늘의 운세와 사주가 바로 준비돼요.':'No info yet. Enter it and press the button above, and today’s fortune and saju will be ready right away.',
+'클릭하면 바로 결과':'One click to your result','클릭하면 바로 사주팔자':'One click to your Four Pillars',
+'내 정보는 채워져 있어요':'Your info is filled in','카드가 바로 펼쳐져요':'Cards spread right away',
+'내 사주를 알고 답해요':'Answers knowing your saju','기도·기왓장':'Prayer · Roof tile',
+'이름·연락처 자동 입력':'Name and contact auto-filled','포춘쿠키·행운 뽑기·꿈 해몽':'Fortune cookies · Lucky draws · Dreams',
+'다음에 또 쓰려면':'To use it again later',
+'내 정보는 이 기기에 자동 저장돼서 다시 접속해도 그대로예요. 다른 기기로 옮길 땐 저장 코드를 복사해 붙여넣으면 복원돼요. 🔒 코드 안에는 이름·연락처·생년월일이 그대로 들어가니, 비밀번호처럼 본인만 보관하고 누구에게도 보내지 마세요.':'Your info auto-saves on this device, so it is here when you return. To move to another device, copy the save code and paste it there. 🔒 The code contains your name, contact, and birth date as-is — keep it to yourself like a password and do not send it to anyone.',
+'내 정보 코드 복사':'Copy my info code','가입·결제 없이, 가볍게 놀다 가세요':'No sign-up, no payment — just play lightly',
+'📍 운세마을 광장 · 전부 무료':'📍 Village plaza · All free','전부 무료':'All free','로그인 없음':'No login',
+'개인정보 입력 없음':'No personal info needed','몇 번을 눌러도 돼요':'Press as many times as you like',
+'운세가 부담스러울 땐 여기서 가볍게 놀면 돼요. 아래 놀이는 모두 무료이고, 내 정보를 넣지 않아도 바로 열려요. 더 깊이 보고 싶을 때만 사주·타로·전문가 상담으로 넘어가면 됩니다.':'When fortune-telling feels heavy, play lightly here. Everything below is free and opens without your info. Move on to saju, tarot, or expert consultation only when you want to go deeper.',
+'🥠 오늘의 포춘쿠키':'🥠 Today’s fortune cookie','쿠키를 눌러 깨면 오늘의 한마디와 행운 숫자가 나와요.':'Tap the cookie to crack it for today’s message and lucky number.',
+'쿠키를 눌러보세요. 오늘은 어떤 말이 숨어 있을까요?':'Tap the cookie. What words are hiding today?',
+'쿠키 하나 더 깨기':'Crack another cookie','문구 복사':'Copy message','🎡 행운 뽑기':'🎡 Lucky draw',
+'오늘의 행운 색·음식·장소·숫자를 한 번에 뽑아요.':'Draw today’s lucky color, food, place, and number at once.',
+'행운 색':'Lucky color','행운 음식':'Lucky food','행운 장소':'Lucky place','행운 숫자':'Lucky number',
+'뽑기 버튼을 누르면 오늘의 행운 세트가 정해져요.':'Press draw and today’s lucky set is decided.',
+'🌤️ 마음 날씨':'🌤️ Heart weather','지금 마음에 가까운 날씨를 고르면 위로와 추천 행동을 드려요.':'Pick the weather closest to your heart for comfort and a suggested action.',
+'⛅ 흐림':'⛅ Cloudy','💨 바람':'💨 Windy','오늘 마음 날씨는 어떤가요?':'How is your heart weather today?',
+'🫧 1분 숨 고르기':'🫧 One-minute breathing','원을 따라 천천히 쉬면 마음이 가라앉아요. 소리 없이도 돼요.':'Breathe slowly with the circle and your mind settles. Sound is optional.',
+'준비':'Ready','시작을 누르면 4초 들이쉬고 4초 내쉬어요.':'Press start: breathe in for 4 seconds, out for 4.',
+'숨 고르기 시작':'Start breathing','🌙 오늘의 작은 미션':'🌙 Today’s small missions',
+'부담 없는 미션 세 가지예요. 했으면 눌러서 도장을 찍어보세요.':'Three easy missions. Tap to stamp each one you finish.',
+'미션 새로 뽑기':'Draw new missions','💤 꿈 해몽 찾기':'💤 Dream meanings',
+'꿈에 나온 단어를 적으면 전통 해몽을 찾아드려요.':'Type a word from your dream to find its traditional meaning.',
+'찾기':'Search','자주 꾸는 꿈 단어를 눌러도 돼요.':'You can also tap a common dream word.',
+'🐾 띠별 오늘 한줄':'🐾 Zodiac one-liner','내 띠를 누르면 오늘의 한줄 운세가 나와요. 생년월일 없이 바로 봐요.':'Tap your zodiac sign for today’s one-line fortune. No birth date needed.',
+'띠를 골라보세요.':'Pick a zodiac sign.','🗺️ 볼거리 도장 모으기':'🗺️ Collect sight stamps',
+'마을과 해변을 걸어다니며 볼거리 19곳의 도장을 모아보세요.':'Walk the village and beach and collect stamps from 19 sights.',
+'마을로 나가서 구경하기':'Go out and explore','🕊️ 둘러보기로 편하게 보기':'🕊️ Take the easy tour',
+'🧭 시간 없을 땐 추천 코스':'🧭 Short on time? Try a course','얼마나 머물 수 있는지에 따라 골라보세요. 전부 무료로 시작해요.':'Pick by how long you can stay. Everything starts free.',
+'⚡ 1분 코스':'⚡ 1-minute course','오늘의 운세만 빠르게 보고 가기':'Just today’s fortune, quickly',
+'☾ 3분 코스':'☾ 3-minute course','타로 세 장으로 오늘 고민 가볍게 보기':'Three tarot cards for today’s worry',
+'🙏 5분 코스':'🙏 5-minute course','소원 적고 첫 기도 무료로 올리기':'Write a wish; first prayer is free',
+'🎲 아무거나 골라줘':'🎲 Pick anything for me','무료·유료 안내 보기':'See free & paid guide',
+'무료로 즐기는 것':'Free to enjoy',
+'— 마을 구경·볼거리 도장, 오늘의 운세, 사주, 타로, 궁합, 손금·관상, MBTI, 역술 달력, 달빛 역술가, 무료 놀이터 전부, 첫 기도 1회, 전문가 연결 신청서 작성.':'— Village exploring and sight stamps, today’s fortune, saju, tarot, compatibility, palm & face, MBTI, fortune calendar, moonlight fortune teller, the whole free playground, your first prayer, and expert matching applications.',
+'선택해서 비용이 드는 것':'Optional paid items','— 상세 풀이·상세 매칭':'— Detailed reading/matching',
+'1,900원':'₩1,900','(기본은 무료, 더 깊이 볼 때만), 하루 패스':'(basic is free; only when you go deeper), day pass',
+'4,900원':'₩4,900','(하루 동안 상세 풀이·상세 매칭 이용, 전문가 상담 10% 할인), 마음 전하기 기프티콘(커피·케이크 등 상품별 가격), 실제 전문가 상담(':'(detailed reading/matching for a day, 10% off expert consultation), gifticons (priced per item, e.g. coffee and cake), real expert consultation (',
+'10분 7,900원부터':'from ₩7,900 per 10 minutes',', 분야·시간별 권장 상담료 사전 공개, 플랫폼 수수료는 상담료 안에 포함), 각 절 기왓장 시주금(절 공식 창구에서 직접 납부).':', recommended fees by field and time shown in advance, platform fee included), roof-tile offerings at each temple (paid directly through the temple).',
+'결제하지 않아도 마을의 대부분을 그대로 즐길 수 있어요.':'You can enjoy most of the village without paying anything.',
+'놀이터의 풀이는 재미와 위로를 위한 거예요. 중요한 결정은 현실의 정보와 함께 판단하세요.':'Playground readings are for fun and comfort. Make important decisions with real-world information too.',
+'📍 솔바람 공원 · 소원등 나무 아래':'📍 Solbaram Park · Under the wish-lantern tree',
+'생년월일 (넣으면 내 운세로, 비우면 마을 공통 운세)':'Date of birth (yours if entered; the village fortune if blank)',
+'오늘 운세 열기':'Open today’s fortune','숨을 고르고 마음을 쉬어요':'Breathe and rest your mind',
+'📍 공원 달빛 기도터 옆 · 전부 무료':'📍 Beside the park prayer spot · All free',
+'편하게 앉아 원을 따라 쉬어 보세요. 4초 들이쉬고 6초 내쉬는 동안 안내 문구가 천천히 바뀌고, 평온한 음악이 잔잔히 흘러요. 명상하는 동안 마을 배경 소리는 꺼져서 겹치지 않아요.':'Sit comfortably and breathe with the circle. In for 4 seconds, out for 6, while guidance text changes slowly and calm music plays. Village background sounds turn off during meditation so nothing overlaps.',
+'명상 종류':'Meditation type','🫧 호흡 명상':'🫧 Breathing','🌿 바디스캔':'🌿 Body scan','💛 감사 명상':'💛 Gratitude',
+'시간':'Duration','1분':'1 min','3분':'3 min','5분':'5 min','10분':'10 min','평온한 음악':'Calm music',
+'🎹 달빛 피아노':'🎹 Moonlight piano','🌊 잔잔한 파도':'🌊 Gentle waves','🔔 싱잉볼':'🔔 Singing bowl',
+'🔇 음악 끄기':'🔇 No music','음악 소리':'Music volume','♪ 명상을 시작하면 달빛 피아노가 잔잔히 흘러요.':'♪ Moonlight piano plays softly when meditation starts.',
+'종류와 시간을 고르고 시작을 눌러 보세요.':'Pick a type and duration, then press start.',
+'명상 시작':'Start meditation','잠깐 멈춤':'Pause',
+'소원을 적고 촛불과 함께 기도를 올려요':'Write a wish and send a prayer with a candle',
+'📍 솔바람 공원 · 달빛 기도터 제단':'📍 Solbaram Park · Prayer altar','첫 기도 1회 무료':'First prayer free',
+'🏯 실제 절 기왓장 신청으로 바로 가기 ↓':'🏯 Go to real temple roof-tile applications ↓',
+'소원 한 줄':'Your wish in one line','어떤 기도인가요?':'What kind of prayer?','건강':'Health','재물':'Wealth',
+'인연':'Relationships','일·학업':'Work · Study','가족':'Family','마음 평안':'Peace of mind',
+'소원등 색':'Lantern color','금빛':'Gold','연분홍':'Soft pink','보라':'Purple','청록':'Teal','주홍':'Vermilion',
+'🙏 기도 올리기 · 1회 무료':'🙏 Send prayer · First one free','기왓장 기도 신청':'Roof-tile prayer application',
+'원하는 절에 기왓장에 소원을 적어 올리는 기도예요':'A prayer written on a roof tile at the temple you choose',
+'실제 기왓장(기와불사) 접수는':'Real roof-tile offerings are handled through','각 절의 공식 창구':'each temple’s official channel',
+'에서 이뤄져요. 여기서 신청서를 만들어 복사한 뒤, 절 공식 홈페이지의 기도·불사 접수나 종무소 전화로 소원과 시주금을 전달하면 실제 신청이 됩니다. 운세마을이 대신 결제하거나 전달하지는 않아요.':'. Make and copy an application here, then send your wish and offering through the temple’s official website or office phone to complete the real application. Fortune Village does not pay or deliver it for you.',
+'1. 원하는 절 고르기':'1. Choose a temple','신청자 이름':'Applicant name','연락처 (선택)':'Contact (optional)',
+'기왓장에 적을 소원':'Wish for the roof tile','2. 시주금 고르기':'2. Choose an offering amount',
+'10,000원':'₩10,000','30,000원':'₩30,000',
+'50,000원':'₩50,000','100,000원':'₩100,000','3. 결제 수단':'3. Payment method','💳 카드':'💳 Card',
+'💛 카카오페이':'💛 KakaoPay','💚 네이버페이':'💚 Naver Pay','💙 토스페이':'💙 Toss Pay','🏦 계좌이체':'🏦 Bank transfer',
+'🏯 기왓장 기도 신청서 만들기':'🏯 Create roof-tile application','양력·음력 모두 가능해요':'Solar and lunar both work',
+'📍 골목길 왼쪽 · 사주 명리관 가게':'📍 Left of the alley · Saju hall',
+'시간을 모르면 정오로 두세요. 시주는 대략으로만 봐주세요.':'If you do not know the time, leave it at noon and treat the hour pillar as approximate.',
+'사주팔자 펼치기':'Reveal my Four Pillars','마음속으로 질문을 떠올리고 세 장을 고르세요':'Hold a question in mind and pick three cards',
+'📍 공원 입구 오른쪽 · 타로 점집':'📍 Right of the park entrance · Tarot shop','질문 (선택)':'Question (optional)',
+'카드 섞고 펼치기':'Shuffle and spread the cards',
+'버튼을 누르면 카드를 모으고 섞은 뒤 펼쳐요. 그다음 마음이 가는 카드 세 장을 차례로 눌러주세요. (과거 → 현재 → 미래)':'Press the button to gather, shuffle, and spread the cards. Then tap three cards that call to you, in order. (Past → Present → Future)',
+'기본 풀이는 무료, 더 깊이 볼 때만 가볍게':'Basic readings are free; go deeper only if you like',
+'📍 운세마을 안내소 · 상세 풀이':'📍 Village info desk · Detailed reading','1,900원 · 선택 결제':'₩1,900 · Optional payment',
+'원':'KRW','핵심 요약과 지금 흐름':'Core summary and current flow','일·재물·애정·건강 분야별 풀이':'Readings by work, wealth, love, and health',
+'조심할 시기와 잡을 기회':'Times to be careful and chances to seize','적어준 질문에 대한 답과 실천 조언':'An answer to your question, with practical advice',
+'오늘의 운세·사주·타로·궁합 기본 풀이는 지금처럼 무료예요. 상세 풀이는 커피 한 잔보다 가볍게':'Basic today’s fortune, saju, tarot, and compatibility stay free. The detailed reading is priced lighter than a cup of coffee, at',
+'으로 정했어요.':'.','어떤 풀이를 자세히 볼까요?':'Which reading shall we deepen?','🔮 종합':'🔮 Overall',
+'☰ 사주':'☰ Saju','☾ 타로':'☾ Tarot','♥ 궁합':'♥ Compatibility','✦ 오늘의 운세':'✦ Today’s fortune',
+'가장 궁금한 것 한 가지':'The one thing you most want to know','1,900원으로 상세 풀이 신청하기':'Apply for a detailed reading — ₩1,900',
+'결제창 연동 준비 중이라 지금은 신청서만 만들어요. 신청서를 만들었다고 결제되지는 않고, 결제창이 열리면 그때 1,900원이에요.':'Payment is still being connected, so for now this only creates an application. Creating it does not charge you; it will be ₩1,900 when the payment window opens.',
+'🎟️ 하루 패스':'🎟️ Day pass','— 하루 동안 상세 풀이와 상세 매칭을 이용해요':'— Detailed readings and matching for one day',
+'전문가 상담':'Expert consultation','10% 할인':'10% off',
+'기본 운세·사주·타로·궁합·인연 찾기는 원래대로 무료예요':'Basic fortune, saju, tarot, compatibility, and match-finding stay free',
+'🎟️ 하루 패스 4,900원으로 신청하기':'🎟️ Apply for the day pass — ₩4,900',
+'하루 패스도 결제창 연동 준비 중이라 지금은 신청서만 만들어요. 신청했다고 결제되지는 않아요.':'The day pass payment is also still being connected, so this only creates an application. Applying does not charge you.',
+'운세마을 기프티콘 전문몰':'Fortune Village gifticon store','📍 운세마을 안내소 옆 · 마음 전하기':'📍 Beside the info desk · Send a gift',
+'기프티콘 전문몰':'Gifticon store',
+'생일·기념일·감사·응원하는 날, 커피 한 잔부터 선물세트까지 마음과 함께 전해요. 결제는':'For birthdays, anniversaries, thanks, and encouragement — from a coffee to a gift set, sent with your heart. Payment will be accepted by',
+'카드 · 카카오페이 · 네이버페이 · 토스페이 · 계좌이체':'Card · KakaoPay · Naver Pay · Toss Pay · Bank transfer',
+'로 받을 예정이에요.':'.','카테고리':'Categories','마음에 맞는 항목부터 골라보세요':'Start with what fits your heart',
+'전체':'All','커피·음료':'Coffee · Drinks','디저트':'Desserts','치킨·외식':'Chicken · Dining','상품권':'Gift cards',
+'꽃·뷰티':'Flowers · Beauty','문화':'Culture','선물세트':'Gift sets','찜한 선물':'Saved gifts',
+'🏆 마을 추천 랭킹':'🏆 Village ranking','지금 시즌에 전하기 좋은 순서예요':'Ranked for giving this season',
+'선물 고르기':'Choose a gift','특별한 날별':'By special day','🎂 생일':'🎂 Birthday','💐 기념일':'💐 Anniversary',
+'🙏 감사':'🙏 Thanks','💪 응원':'💪 Encouragement','🎄 연말·명절':'🎄 Year-end · Holidays','전부':'All prices',
+'5천원 이하':'Under ₩5,000','5천~1만원':'₩5,000–10,000','1만~3만원':'₩10,000–30,000','3만원 이상':'₩30,000+',
+'추천순':'Recommended','낮은 가격순':'Price: low to high','높은 가격순':'Price: high to low','이름순':'By name',
+'💌 받는 사람에게 전하기':'💌 Send to the recipient','카드와 메시지를 함께 보내요':'A card and message go together',
+'받는 사람 (닉네임 가능)':'Recipient (nickname OK)','받는 사람 연락처 (문자 발송용 · 선택)':'Recipient contact (for texting · optional)',
+'전하는 방법':'Delivery method','💬 카카오톡':'💬 KakaoTalk','📱 문자':'📱 Text message','🔗 링크로 직접':'🔗 Direct link',
+'카드 고르기':'Choose a card','🌙 달빛 카드':'🌙 Moonlight card','🌹 장미 카드':'🌹 Rose card','✨ 황금 카드':'✨ Gold card',
+'받는 사람에게':'To the recipient','마음을 담아 전합니다 💝':'Sent with all my heart 💝','운세마을 · 마음 전하기':'Fortune Village · Send a gift',
+'💝 마음 문구 고르기':'💝 Choose a message','응원':'Encouragement','감사':'Thanks','생일':'Birthday','기념일':'Anniversary',
+'선물 메시지':'Gift message','마음 문구':'Message wording','예약 발송일 (선택)':'Scheduled send date (optional)',
+'비워두면 결제 후 바로 전하는 것으로 신청돼요.':'Leave blank to send right after payment.','결제수단':'Payment method',
+'💝 마음 전하기 신청':'💝 Apply to send a gift',
+'결제와 기프티콘 발송 연동 준비 중이라 지금은 신청서만 만들어요. 신청했다고 결제되거나 발송되지는 않아요. 실제 브랜드·유효기간·가격은 제휴 확정 후 오픈 전에 확정해요.':'Payment and gifticon delivery are still being connected, so this only creates an application. Nothing is charged or sent yet. Real brands, validity periods, and prices will be confirmed with partners before opening.',
+'마음 전하기 이용 안내':'How sending a gift works',
+'선물을 고르고 카드·메시지를 적으면, 받는 사람에게 기프티콘과 함께 전해지는 방식이에요.':'Pick a gift, write a card and message, and they are delivered to the recipient with the gifticon.',
+'유효기간과 사용처는 상품마다 달라요. 상세 화면의 기간은 예정 안내이고, 발송 시점에 확정해 알려드려요.':'Validity and where it can be used vary by product. Periods on detail screens are provisional and will be confirmed at sending.',
+'사용하지 않은 기프티콘의 취소·환불 조건은 결제 연동 오픈 전에 상품별로 공개해요.':'Cancellation and refund terms for unused gifticons will be published per product before payments open.',
+'예약 발송일을 고르면 그날 전하는 것으로 신청서에 적혀요. 지금은 신청서만 만들어지고 실제 발송은 되지 않아요.':'If you pick a scheduled date, the application notes that day. For now only the application is created; nothing is actually sent.',
+'받는 사람 연락처는 발송용으로만 쓰고, 신청서 파일에만 적혀요.':'The recipient’s contact is used only for delivery and appears only in the application file.',
+'🧾 내 마음 전하기 내역':'🧾 My gift history','이번 접속에서 신청한 내역이에요':'Applications from this visit',
+'아직 신청한 마음이 없어요. 위에서 선물을 골라 전해보세요 💝':'No gifts yet. Pick one above and send your heart 💝',
+'궁합 맞는 연인을 붉은 실로 이어줘요':'A red thread connects compatible partners',
+'📍 솔바람 공원 · 궁합 다리 옆 붉은 실':'📍 Solbaram Park · Red thread by the bridge','베타 · 무료로 놀아보기':'Beta · Free to try',
+'내 성격과 취향을 고르면, 사주 궁합까지 맞춰 인연 후보를 이어줘요.':'Pick your personality and tastes, and we will match candidates including saju compatibility.',
+'나는 이런 사람이에요 (최대 3개)':'I am like this (up to 3)','이런 취향이 좋아요 (최대 3개)':'I like these tastes (up to 3)',
+'원하는 나이대':'Preferred age','상관없어요':'No preference','20대':'20s','30대':'30s','40대':'40s','50대 이상':'50+',
+'원하는 거리':'Preferred distance','같은 동네면 좋아요':'Same neighborhood','버스 30분 안':'Within 30 min by bus',
+'같은 지역':'Same region','거리 상관없어요':'Any distance','내 생년월일 (사주 궁합용 · 선택)':'My date of birth (for saju matching · optional)',
+'💘 붉은 실로 인연 찾기':'💘 Find my red-thread match',
+'지금은 마을 이웃 캐릭터와 궁합을 맞춰보는 베타예요. 실제 회원 연결은 서버 연동 후 열고, 연락처와 정확한 위치는 공개하지 않아요. 서로 마음이 맞아야 대화가 열리는 방식으로 만들 거예요.':'This beta matches you with village neighbor characters. Real member matching opens after server integration; contact details and exact locations are never shown. Chat will open only when both sides like each other.',
+'상세 매칭':'Detailed matching','— 기본 인연 찾기는 무료, 더 깊이 볼 때만':'— Basic matching is free; only for going deeper',
+'후보를 더 넓게 보고 궁합을 항목별로 자세히 분석해요':'See a wider pool with compatibility analyzed item by item',
+'하루 패스가 있으면 상세 매칭도 하루 동안 이용해요':'A day pass includes detailed matching for the day',
+'상세 매칭 1,900원으로 신청하기':'Apply for detailed matching — ₩1,900',
+'두 사람의 생년월일로 인연의 결을 봐요':'See the grain of a bond from two birth dates',
+'📍 솔바람 공원 안쪽 · 붉은 실 다리':'📍 Inside Solbaram Park · Red-thread bridge',
+'첫 번째 사람 이름 (선택)':'First person’s name (optional)','두 번째 사람 이름 (선택)':'Second person’s name (optional)',
+'궁합 재어보기':'Measure compatibility','사진은 이 기기 화면에만 띄워요, 어디에도 안 올라갑니다':'Photos appear only on this device’s screen and are never uploaded',
+'📍 골목길 왼쪽 · 손금·관상방 가게':'📍 Left of the alley · Palm & face room','✋ 손금 보기':'✋ Palm reading',
+'☺ 관상 보기':'☺ Face reading','점선 손 모양에 맞춰':'Align with the dotted hand outline',
+'손바닥 사진을 올려주세요':'Upload a photo of your palm','손가락으로 끌어 안내선을 내 손에 겹쳐요':'Drag with a finger to lay the guide lines over your hand',
+'📷 사진 올리기 / 찍기':'📷 Upload / take a photo','🔒 사진 지우기':'🔒 Remove photo',
+'사진은 저장되지 않고 이 화면에만 잠깐 띄워요. 사진 없이 특징만 골라도 풀이를 받을 수 있어요.':'The photo is not saved; it shows briefly on this screen only. You can also get a reading by picking features without a photo.',
+'① 사진 올리기':'① Upload a photo','② 안내선 맞추기':'② Align the guides','③ 아래 질문 고르기':'③ Answer below',
+'✋ 안내선 맞추기':'✋ Align guides','안내선 숨기기':'Hide guides','왼손으로 뒤집기':'Flip for left hand',
+'사진 위에서':'On the photo, drag so','점선 손 모양을 내 손에 겹치게':'the dotted hand outline overlaps your hand',
+'끌어 옮기세요. 크기와 기울기도 맞추면 색깔 선이 내 손금 자리에 가까워져요.':'. Adjust size and tilt too, and the colored lines will sit close to your palm lines.',
+'크기':'Size','기울기':'Tilt','처음 위치로':'Reset position','맞췄어요 ✓':'Aligned ✓',
+'생명선':'Life line','체력 · 회복력':'Stamina · Recovery','엄지 뿌리를 감싸는':'The green curve around',
+'초록 곡선':'the base of the thumb','두뇌선':'Head line','생각 · 판단':'Thinking · Judgment',
+'손바닥 가운데':'The blue line across','파란 가로선':'the middle of the palm','감정선':'Heart line',
+'마음 · 연애':'Heart · Love','손가락 아래':'The pink line below','분홍 가로선':'the fingers',
+'운명선':'Fate line','일 · 진로':'Work · Career','가운데':'The purple vertical line',
+'보라 세로선':'in the center','(없는 사람도 많아요)':'(many people do not have one)',
+'손마다 선 위치가 조금씩 달라 안내선은 대략적인 자리예요. 선을 누르면 그 선 질문으로 바로 가요.':'Line positions differ by hand, so guides are approximate. Tap a line to jump to its question.',
+'🗺️ 그림으로 손금 지도 보기':'🗺️ See the palm map drawing','그림은 오른손 손바닥이에요.':'The drawing shows a right palm.',
+'왼손을 볼 거면 위의 뒤집기 버튼을 누르세요.':'For a left hand, press the flip button above.',
+'풀이 받기':'Get my reading','성격 별자리 · MBTI':'Personality stars · MBTI',
+'8개 질문, 솔직하게 고르세요':'8 questions — answer honestly','📍 옥상 쉼터 · 별자리 망원경':'📍 Rooftop rest area · Star telescope',
+'내 유형 확인하기':'See my type','날마다의 간지(干支)와 손없는날':'Daily stem-branch and lucky days',
+'📍 골목 입구 · 역술 달력 게시판':'📍 Alley entrance · Fortune calendar board','← 이전 달':'← Previous month',
+'다음 달 →':'Next month →','손없는날 (음력 9·10·19·20·29·30일) — 이사·개업에 길하다고 전해요':'Lucky days (lunar 9·10·19·20·29·30) — said to be good for moving and opening a business',
+'금테 = 오늘':'Gold ring = today','달빛 역술가 상담':'Moonlight fortune teller',
+'사주를 먼저 보면 더 개인적으로 답해요':'See your saju first for more personal answers',
+'📍 솔바람 공원 · 달빛 정자':'📍 Solbaram Park · Moonlight pavilion','묻기':'Ask',
+'분야별 전문가에게 연결을 신청해요':'Apply to be matched with an expert by field',
+'📍 솔바람 공원 · 달빛 정자 옆 상담 안내판':'📍 Solbaram Park · Consultation board by the pavilion',
+'연결 신청 무료':'Matching application is free','상담 분야와 방식을 고르고 고민을 적으면,':'Pick a field and method and write your concern, and you will be auto-matched with an',
+'승인된 베타 전문가':'approved beta expert','중 분야·방식·희망 시간대가 맞는 분에게 자동 배정돼요. 맞는 전문가가 아직 없으면 배정 대기로 접수돼요. 플랫폼 수수료는 상담료 안에 포함돼 신청자에게 따로 붙지 않아요.':'whose field, method, and preferred time fit. If no expert fits yet, you join the waiting list. The platform fee is included in the consultation fee, with nothing extra for applicants.',
+'하루 패스(4,900원)가 있으면 전문가 상담이 10% 할인돼요.':'With a day pass (₩4,900), expert consultation is 10% off.',
+'상담료는 부담 없이 시작할 수 있게':'Fees are set so you can start lightly, in','10분 단위':'10-minute units',
+'로 낮췄어요. 손금·관상·타로·기도·축원은 10분 7,900원부터, 종합 운세는 8,900원, 사주·궁합은 10분 9,900원부터예요.':'. Palm, face, tarot, prayer, and blessings start at ₩7,900 per 10 minutes; overall fortune ₩8,900; saju and compatibility from ₩9,900 per 10 minutes.',
+'1. 상담 분야 고르기':'1. Choose a field','2. 상담 시간 · 권장 상담료':'2. Duration · Recommended fee',
+'처음이면 10분으로 가볍게 시작하고, 필요할 때만 연장하면 돼요. 실제 상담료는 배정된 전문가 프로필에서 신청 전에 다시 확인할 수 있어요.':'Start lightly with 10 minutes and extend only if needed. The actual fee can be checked again on the assigned expert’s profile before applying.',
+'3. 상담 방식':'3. Consultation method','(여러 개 선택 가능)':'(multiple choices allowed)',
+'💬 채팅 상담':'💬 Chat consultation','📞 음성 상담':'📞 Voice consultation',
+'🎥 영상 상담':'🎥 Video consultation',
+'가능한 방식을 모두 눌러두면, 그중 맞는 전문가에게 더 빨리 배정돼요. 지금 선택:':'Select every method that works for you to be matched faster. Selected:',
+'채팅 상담':'Chat consultation','4. 희망 시간대':'4. Preferred time','오전':'Morning','오후':'Afternoon',
+'저녁':'Evening','밤':'Night','연락처':'Contact','상담받고 싶은 고민':'What would you like to discuss?',
+'🧑‍🏫 전문가 연결 신청하기':'🧑‍🏫 Apply for expert matching',
+'💳 상담 중 추가 결제 · 연장 · 추가 질문 · 심층 리포트':'💳 In-session extras · Extensions · Extra questions · Deep reports',
+'상담이 길어지거나 더 깊이 보고 싶을 때':'When a session runs long or you want to go deeper, pay extra',
+'앱 안에서만':'only inside the app',
+'추가 결제해요. 자동 연장·자동 결제는 없고, 상담 종료 5분 전에 알림을 받은 뒤 본인이 동의해야만 연장돼요. 전문가가 계좌이체·외부 결제를 유도하면 결제하지 말고 운영자에게 신고해주세요.':'. There is no auto-extension or auto-payment; you get a notice 5 minutes before the end and extension needs your consent. If an expert asks for bank transfer or outside payment, do not pay — report it to the operator.',
+'기준 상담료 (10분 · 원)':'Base fee (10 min · KRW)','하루 패스 할인':'Day pass discount','패스 없음':'No pass',
+'하루 패스 10% 할인':'Day pass 10% off','시간 연장 (하나만 선택)':'Extension (choose one)','연장 없음':'No extension',
+'+10분':'+10 min','+20분':'+20 min','+30분':'+30 min','추가 항목 (여러 개 선택 가능)':'Extras (multiple choices allowed)',
+'추가 질문 1개 · 2,900원':'One extra question · ₩2,900','심층 리포트 · 5,900원':'Deep report · ₩5,900',
+'상대방 추가 분석 · 4,900원':'Partner extra analysis · ₩4,900','추가 결제 신청서 만들기':'Create extra-payment application',
+'환불 기준: 시작하지 않은 연장은 전액 환불, 시작된 연장은 전문가 귀책(연결 실패·무단 종료)이 아니면 환불되지 않아요. 추가 질문 답변은 24시간, 심층 리포트는 48시간 안에 제공하며 기한을 넘기면 해당 항목을 환불해요. 플랫폼 수수료(완료 시 10%, 건당 최대 5,000원)는 결제 금액에 포함돼 따로 붙지 않아요.':'Refunds: unstarted extensions are refunded in full; started extensions are not refunded unless the expert is at fault (connection failure or ending without notice). Extra-question answers arrive within 24 hours and deep reports within 48 hours, or that item is refunded. The platform fee (10% on completion, max ₩5,000 per case) is included in the payment.',
+'상담 전에 전문가 정보를 확인하세요':'Check expert information before consulting',
+'전문가가 등록·검증되면 이 탭에':'Once experts register and are verified, this tab shows their',
+'실명(활동명) · 분야 · 경력 · 상담 방식 · 상담료 · 가능 시간 · 상담 후기':'name (stage name) · field · experience · methods · fees · availability · reviews',
+'가 공개돼요. 지금은 전문가 모집과 검증 준비 단계라, 분야별 카드에 공개 예정 정보와 신청 버튼을 먼저 열어 뒀어요. 확인되지 않은 인물 정보는 올리지 않습니다.':'. We are still recruiting and verifying experts, so field cards show what will be published, with application buttons open first. Unverified personal information is never posted.',
+'🔎 전문가 섭외 · 검증 기준':'🔎 Expert recruitment · Verification standards','아무나 등록하지 않아요.':'Not just anyone can register.',
+'아래 기준을 통과한 분만 프로필을 공개하고 상담을 연결해요.':'Only those who pass the standards below get a public profile and consultations.',
+'경력':'Experience','— 해당 분야 상담 경력 3년 이상, 또는 그에 준하는 활동 이력이 확인되는 분. 자격증이 필수는 아니지만, 경력·자격은 증빙으로 확인된 내용만 공개해요.':'— At least 3 years of consultation experience in the field, or equivalent verified activity. Certificates are not required, but only documented experience and qualifications are published.',
+'신원 확인':'Identity check','— 실명과 연락처를 운영자가 확인한 뒤 활동명으로 공개해요. 전문가 개인 연락처는 공개하지 않아요.':'— The operator verifies real name and contact, then publishes a stage name. Personal contact details stay private.',
+'샘플 풀이·면담':'Sample reading · Interview','— 등록 전에 샘플 풀이와 짧은 면담으로 실력과 상담 태도를 확인해요.':'— Skill and consultation attitude are checked through a sample reading and short interview before registration.',
+'상담료 사전 공개':'Fees shown in advance','— 분야별 권장 상담료(10분 7,900~9,900원부터) 안에서 정하고, 상담료와 가능 시간은 신청 전에 미리 공개해요. 상담 중 추가 결제나 외부 결제를 유도하면 안 돼요.':'— Fees stay within the recommended range by field (from ₩7,900–9,900 per 10 minutes) and are published with availability before applying. Inducing extra or outside payment during a session is forbidden.',
+'🔒 개인정보 비밀유지':'🔒 Confidentiality','— 상담에서 알게 된 이름·생년월일·고민은 상담 목적 외로 쓰거나 밖으로 말하면 안 돼요. 녹음·캡처는 상대 동의 없이는 금지예요.':'— Names, birth dates, and concerns learned in consultation must not be used beyond it or shared. Recording or screenshots without consent are forbidden.',
+'상담 윤리':'Consultation ethics','— 공포를 조장하거나 액운·부적을 강매하는 풀이, 건강·법률·투자를 단정하는 조언은 금지예요.':'— Readings that stir fear, push bad-luck charms, or make definite claims about health, law, or investment are forbidden.',
+'후기·신고 관리':'Reviews · Reports','— 후기는 실제 상담을 마친 분의 평가만 반영해요. 신고가 쌓이면 경고 → 노출 중단 → 등록 해지 순서로 조치해요.':'— Reviews reflect only completed consultations. Repeated reports lead to warning → hiding → deregistration.',
+'전문가로 등록하고 싶다면 등록 양식을 내려받아 작성해 두세요. 등록 접수 연동이 열리면 이 탭에서 바로 제출할 수 있게 준비 중이에요.':'To register as an expert, download and fill in the form. Direct submission from this tab is being prepared.',
+'전문가 등록 양식 받기':'Download expert registration form','🌙 플랫폼 수수료는 가볍게':'🌙 A light platform fee',
+'결제 연동 후, 상담이 실제로 완료됐을 때만 상담료의':'After payments connect, only when a consultation actually completes do we take',
+'를 받아요. 건당 최대':'of the fee, up to','5,000원':'₩5,000',
+'까지만이고, 등록비·월 이용료는 없어요. 결제 수수료까지 포함된 금액이라 고객에게 별도로 추가되지 않아요.':'per case, with no registration or monthly fee. Payment processing is included, so nothing extra is added for clients.',
+'소비자 결제는':'Client payments are accepted by','로 받아요. 상담료는 상담 완료 후 수수료를 빼고 전문가':'. After completion, the fee minus commission is',
+'정산 계좌로 자동 정산':'settled automatically to the expert’s account',
+'되며, 카드 결제는 정산일이 지나야 입금돼요.':', and card payments arrive after the settlement date.',
+'정산일은 사전에 고지':'Settlement dates are announced in advance','해요.':'.',
+'예상 상담료 (10분 · 원)':'Expected fee (10 min · KRW)',
+'🌙 베타 운영 콘솔 · 섭외부터 공식 운영 준비':'🌙 Beta operations console · From recruitment to launch',
+'전문가 섭외 신청 → 서류 자동 확인 → 운영자 최종 승인 → 분야별 라이브 일정 자동 편성 → 상담 신청 자동 배정까지 한곳에서 돌려요. 🔒 신청 정보는 서버로 보내지 않고':'Expert applications → automatic document checks → operator approval → live schedules by field → automatic matching, all in one place. 🔒 Application information is never sent to a server and is handled',
+'이 기기·이번 접속에서만':'only on this device, this visit',
+'다뤄요. 공식 오픈 전에는 아래 운영 데이터 파일로 백업해 두고, 실제 접수·결제·라이브 송출은 서버 연동 후 열어요.':'. Before the official opening, back it up with the operations data file below; real intake, payment, and live streaming open after server integration.',
+'섭외 신청':'Applications','자동 확인 통과':'Auto-check passed','승인 전문가':'Approved experts','라이브 배정 슬롯':'Live slots',
+'전문가 섭외 키트 · 분야별 모집 현황':'Expert recruitment kit · Status by field',
+'공고문과 초대 메시지를 복사해 전문가 커뮤니티·SNS·지인에게 바로 보낼 수 있어요. 분야마다 승인 전문가가 최소 1명, 라이브를 돌리려면 2명 이상이 목표예요.':'Copy the posting and invitation message to send to expert communities, social media, or acquaintances. The goal is at least 1 approved expert per field, and 2+ to run live sessions.',
+'📣 섭외 공고문 복사':'📣 Copy recruitment posting','💌 초대 메시지 복사':'💌 Copy invitation message',
+'📄 전문가 계약 체크리스트 받기':'📄 Download expert contract checklist','1) 전문가 섭외 신청':'1) Expert application',
+'활동명 (공개)':'Stage name (public)','실명 (운영자만 확인 · 비공개)':'Real name (operator only · private)',
+'상담 분야':'Field','상담 경력 (년)':'Experience (years)','경력·자격 증빙 설명':'Experience / qualification evidence',
+'상담 방식 (여러 개 선택 가능)':'Methods (multiple choices allowed)','💬 채팅':'💬 Chat','📞 음성':'📞 Voice','🎥 영상':'🎥 Video',
+'상담료 (10분 · 원)':'Fee (10 min · KRW)','상담 가능 요일':'Available days','가능 시간 시작':'Available from',
+'가능 시간 종료':'Available until','소개 한 줄 (공개)':'One-line intro (public)',
+'샘플 풀이 (가상 질문 1개, 80자 이상)':'Sample reading (one sample question, 80+ characters)',
+'연락처 (운영자만 확인 · 비공개)':'Contact (operator only · private)','정산 은행':'Settlement bank',
+'국민은행':'KB Kookmin Bank','신한은행':'Shinhan Bank','우리은행':'Woori Bank','하나은행':'Hana Bank',
+'농협은행':'NH Bank','기업은행':'IBK Bank','카카오뱅크':'KakaoBank','토스뱅크':'Toss Bank','케이뱅크':'Kbank',
+'기타 은행':'Other bank','정산 계좌번호 (운영자만 확인 · 비공개)':'Settlement account number (operator only · private)',
+'예금주 (실명과 같아야 해요)':'Account holder (must match real name)',
+'상담료는 상담 완료 후 수수료(10%, 최대 5,000원)를 빼고 정산 계좌로':'After completion, the fee minus commission (10%, max ₩5,000) is',
+'자동 정산':'settled automatically',
+'돼요. 카드 결제는 정산일이 지나야 입금되며,':'to the settlement account. Card payments arrive after the settlement date, and',
+'해요. 계좌번호는 화면에 뒤 4자리만 보여요.':'. Only the last 4 digits of the account number are shown.',
+'필수 동의 (눌러서 선택)':'Required agreements (tap to select)','🔒 고객 개인정보 비밀유지':'🔒 Keep client information confidential',
+'공포 조장·강매·외부 결제 금지':'No fear-mongering, hard selling, or outside payment',
+'수수료 10%(최대 5,000원)·해지 기준':'Commission 10% (max ₩5,000) · Termination standards',
+'자동 정산·정산일 고지 동의':'Agree to automatic settlement and date notices',
+'섭외 신청하고 자동 확인 받기':'Apply and run auto-check','2) 운영자 승인함 · 서류 자동 확인 결과':'2) Operator approvals · Auto-check results',
+'자동 확인을 통과한 신청만 승인할 수 있어요. 승인하면 전문가 카드 공개, 라이브 일정 편성, 상담 자동 배정 대상이 돼요. 연락처는 가려서 보여요.':'Only applications that pass the auto-check can be approved. Approval publishes the expert card and includes them in live scheduling and automatic matching. Contact details are masked.',
+'3) 분야별 라이브 일정표 · 자동 편성':'3) Live schedule by field · Auto-arranged',
+'오늘부터 7일, 매일 19·20·21시 분야별 라이브를 승인 전문가의 가능 요일·시간에 맞춰 자동 배정해요.':'For 7 days from today, live sessions by field at 19:00, 20:00, and 21:00 are auto-assigned to approved experts’ available days and times.',
+'4) 운영 데이터 백업':'4) Operations data backup',
+'신청·승인 기록은 이번 접속에서만 유지돼요. 공식 운영 준비 기록으로 파일 백업을 받아 두세요. 🔒 파일에는 신청자 개인정보와 정산 계좌가 들어가니 본인만 보관하세요.':'Application and approval records last only this visit. Download a file backup as your launch-preparation record. 🔒 The file contains applicant personal information and settlement accounts — keep it to yourself.',
+'운영 데이터 파일 받기':'Download operations data file','이용 후기':'Reviews',
+'이용해 보고 솔직하게 남겨주세요':'Try it and leave an honest review','📍 운세마을 안내소 · 후기 게시판':'📍 Village info desk · Review board',
+'사주·타로·궁합부터 기프티콘·전문가 상담·마을 구경까지, 이용해 본 서비스의 후기를 남겨주세요. 좋은 점도 아쉬운 점도 마을을 더 좋게 만드는 재료예요.':'Review any service you tried — saju, tarot, compatibility, gifticons, expert consultation, or just exploring. Both praise and criticism help the village improve.',
+'별점':'Rating','이용한 서비스':'Service used','닉네임':'Nickname','후기 내용':'Your review','⭐ 후기 남기기':'⭐ Leave a review',
+'후기는 이번 접속 화면에 바로 올라가요. 복사하거나 파일로 저장해 운영자에게 보낼 수 있어요. 전화번호·주소 같은 개인정보는 적지 마세요.':'Reviews appear on this screen right away. You can copy or save them to a file for the operator. Please do not include personal details like phone numbers or addresses.',
+'작성한 후기':'Your reviews','후기 0개':'0 reviews','후기 모음 파일로 저장':'Save reviews to a file',
+'오늘도 수고했어요':'You did well today','골목 가로등은 켜 둘게요.':'We will keep the alley lamps lit.',
+'언제든 링크 하나로 다시 와서 쉬다 가세요.':'Come back anytime with one link and rest a while.',
+'다시 들어가기':'Enter again',
+/* 속성(placeholder·aria-label) */
+'접속자 현황':'Visitor status','현황 닫기':'Close status','이동 조이스틱':'Movement joystick',
+'아바타 줌과 메타 모드':'Avatar zoom and Meta mode','아바타 확대':'Zoom in avatar','시점 바꾸기':'Change view',
+'아바타 축소':'Zoom out avatar','메타 모드 켜기 끄기':'Toggle Meta mode','예) 내일은 조금만 덜 바쁘게':'e.g. A little less busy tomorrow',
+'꾸미기 닫기':'Close dress-up','아바타 성별 선택':'Choose avatar gender','아바타 모습 선택':'Choose avatar form',
+'조용한 손님':'Quiet guest','예: 밤산책 중':'e.g. Night walker','아바타 얼굴 사진 미리보기':'Avatar face photo preview',
+'얼굴 사진 확대':'Face photo zoom','얼굴 사진 좌우 위치':'Face photo left-right position','얼굴 사진 위아래 위치':'Face photo up-down position',
+'저장 코드 붙여넣기':'Paste save code','리액션 닫기':'Close reactions','대화와 친구':'Chat and friends',
+'채팅창 위아래로 밀어서 옮기기':'Slide chat window up and down','대화 닫기':'Close chat','이웃에게 한마디…':'Say something to a neighbor…',
+'볼거리 안내':'Sight guide','볼거리 닫기':'Close sight guide','운세마을 닫기':'Close Fortune Village',
+'이전 항목 보기':'Previous items','다음 항목 보기':'Next items','불편 신고와 제안':'Report and suggestions',
+'신고 창 닫기':'Close report window','신고와 제안 선택':'Choose report or suggestion',
+'어디서, 무엇이 불편했는지 적어주세요. 예) 손금 사진에서 안내선이 왼쪽으로 밀려요':'Tell us where and what went wrong. e.g. The palm guide lines shift left in my photo',
+'예: 골목손님':'e.g. Alley guest','생일 달력 종류':'Birth calendar type','내 정보 코드 붙여넣기':'Paste my info code',
+'포춘쿠키 깨기':'Crack the fortune cookie','예: 돼지, 물, 뱀, 이빨':'e.g. pig, water, snake, teeth',
+'명상 음악 소리 크기':'Meditation music volume',
+'예: 가족 모두 건강하고, 올해 시작한 일이 잘 풀리게 해주세요':'e.g. May my family stay healthy and this year’s work go well',
+'예: 홍길동':'e.g. Jane Kim','예: 가족 건강과 사업 번창을 기원합니다':'e.g. Wishing health for my family and success in business',
+'달력 종류':'Calendar type','예: 올해 이직해도 괜찮을까?':'e.g. Should I change jobs this year?',
+'타로 카드 덱':'Tarot card deck','상세 풀이 종류':'Detailed reading type',
+'예: 올해 이직해도 괜찮을지, 시기와 조심할 점까지 자세히 알고 싶어요':'e.g. I want details on changing jobs this year, timing, and what to watch for',
+'선물 검색 — 커피, 케이크, 치킨, 상품권…':'Search gifts — coffee, cake, chicken, gift cards…','선물 검색':'Search gifts',
+'선물 카테고리':'Gift categories','특별한 날':'Special day','가격대':'Price range','정렬':'Sort',
+'예: 생일 축하해요. 따뜻한 커피 한 잔으로 오늘 하루 달콤하게 보내세요 🎂':'e.g. Happy birthday! Sweeten your day with a warm coffee 🎂',
+'내 성격':'My personality','내 취향':'My tastes','내 생년월일':'My date of birth','예: 나':'e.g. Me',
+'첫 번째 사람 생년월일':'First person’s date of birth','예: 그 사람':'e.g. That person',
+'두 번째 사람 생년월일':'Second person’s date of birth','손금 관상 선택':'Choose palm or face',
+'안내선 크기':'Guide size','안내선 기울기':'Guide tilt',
+'손바닥 그림. 1번 초록 생명선은 엄지를 감싸는 곡선, 2번 파랑 두뇌선은 가운데 가로선, 3번 분홍 감정선은 손가락 아래 가로선, 4번 보라 운명선은 가운데 세로선이에요.':'Palm drawing. Line 1, the green life line, curves around the thumb; line 2, the blue head line, crosses the middle; line 3, the pink heart line, runs below the fingers; line 4, the purple fate line, runs vertically in the center.',
+'이전 달':'Previous month','다음 달':'Next month','예: 올해 돈이 모일까요?':'e.g. Will I save money this year?',
+'상담 시간과 권장 상담료':'Duration and recommended fee','상담 방식, 여러 개 선택 가능':'Consultation methods, multiple choices allowed',
+'예: 올해 이직을 고민 중인데, 사주로 시기 운을 자세히 보고 싶어요':'e.g. I am considering a job change this year and want my timing fortune in detail',
+'예: 달빛선생':'e.g. Moonlight Teacher','예: ○○상담소 5년, 타로 수료증 보유, 증빙 제출 가능':'e.g. 5 years at OO Center, tarot certificate, documents available',
+'예: 7900 (분야별 권장가 참고)':'e.g. 7900 (see recommended fees)','예: 연애·진로 갈림길에서 차분히 방향을 잡아드려요':'e.g. I calmly help you find direction at love and career crossroads',
+'예: 올해 이직을 고민하는 분께는 먼저 현재 자리의 흐름과 옮길 시기의 운을 나눠 보고…':'e.g. For someone considering a job change, I first separate the flow of the current role from the timing of moving…',
+'숫자만 입력':'Numbers only','별점 고르기':'Choose a rating','이용한 서비스 고르기':'Choose the service you used',
+'예: 사주 전문 분석에서 대운까지 보여줘서 좋았어요. 조이스틱도 부드러워졌어요.':'e.g. The saju analysis even showed my major luck cycle. The joystick feels smoother too.',
+/* 동적 문구 · 구역 · 버튼 · 토스트 */
+'☾ 운세마을에 들어왔어요':'☾ You entered Fortune Village','운세마을 문을 나왔어요':'You left through the village gate',
+'앉았어요 🪑':'You sat down 🪑','일어났어요':'You stood up','캔커피가 비었어요. 자판기에서 뽑아 보세요 🥫':'No canned coffee left. Try the vending machine 🥫',
+'새 모습 완성! 마음에 들어요? 🎲':'New look complete! Like it? 🎲','처음 모습으로 돌아왔어요 👕':'Back to your first look 👕',
+'사람 모습으로 돌아왔어요 🧍':'Back to human form 🧍','고양이로 변신했어요 🐱':'You became a cat 🐱',
+'강아지로 변신했어요 🐶':'You became a dog 🐶','토끼로 변신했어요 🐰':'You became a rabbit 🐰',
+'곰으로 변신했어요 🐻':'You became a bear 🐻','갈매기로 변신했어요 🕊️':'You became a seagull 🕊️',
+'여우로 변신했어요 🦊':'You became a fox 🦊','판다로 변신했어요 🐼':'You became a panda 🐼',
+'거북이로 변신했어요 🐢':'You became a turtle 🐢','개구리로 변신했어요 🐸':'You became a frog 🐸',
+'여성 아바타로 바꿨어요 ♀':'Switched to a female avatar ♀','남성 아바타로 바꿨어요 ♂':'Switched to a male avatar ♂',
+'🦐 갈매기 새우깡 주기':'🦐 Feed the gulls shrimp snacks','🐟 달이 츄르 주기':'🐟 Give Dali a treat',
+'🍗 복실이 간식 주기':'🍗 Give Boksil a snack','달이':'Dali','복실이':'Boksil',
+'골목길':'Alleyway','솔바람 공원':'Solbaram Park','해변':'Beach','옥상 쉼터':'Rooftop rest area',
+'달빛 시장 골목':'Moonlight market alley','공원 입구':'Park entrance','자판기 앞':'In front of the vending machine',
+'소원등 나무':'Wish-lantern tree','달빛 기도터':'Moonlight prayer spot','달빛 정자':'Moonlight pavilion',
+'궁합 다리':'Compatibility bridge','운세마을 안내소':'Village info desk','전봇대 게시판':'Utility-pole board',
+'버스정류장 앞':'In front of the bus stop','횡단보도':'Crosswalk','큰길':'Main street','보도':'Sidewalk',
+'오늘':'Today','내일':'Tomorrow','과거':'Past','현재':'Present','미래':'Future',
+'총운':'Overall','재물운':'Wealth','애정운':'Love','건강운':'Health','행운의 색':'Lucky color',
+'행운의 숫자':'Lucky number','행운의 음식':'Lucky food','행운의 장소':'Lucky place','행운의 방향':'Lucky direction',
+'년주':'Year pillar','월주':'Month pillar','일주':'Day pillar','시주':'Hour pillar','일간':'Day master',
+'목(木)':'Wood','화(火)':'Fire','토(土)':'Earth','금(金)':'Metal','수(水)':'Water',
+'정방향':'Upright','역방향':'Reversed','카드':'Card','점수':'Score','결과':'Result','다시 하기':'Try again',
+'닫기':'Close','확인':'OK','취소':'Cancel','저장':'Save','복사':'Copy','복사됐어요 ✓':'Copied ✓',
+'신청서 만들기':'Create application','신청서 복사':'Copy application','파일로 저장':'Save to file',
+'무료':'Free','유료':'Paid','선택':'Optional','필수':'Required','추천':'Recommended','인기':'Popular',
+'새로고침':'Refresh','처음부터':'Start over','다음':'Next','이전':'Previous','완료':'Done','시작':'Start',
+'준비 중이에요':'Coming soon','아직 없어요':'None yet','없음':'None','있음':'Yes',
+'가까운 벤치·평상·방석에 앉기':'Sit on a nearby bench, platform, or cushion'
+};
+Object.assign(DICT,{
+'바닷가 해변 🌊':'Seaside beach 🌊','노을 포토존 · 방파제 등대 · 비치 체어가 있어요':'Sunset photo zone · Breakwater lighthouse · Beach chairs',
+'해변 가는 길':'Path to the beach','데크 산책로를 따라가면 모래사장이 나와요':'Follow the deck path to the sand',
+'골목길 · 운세마을':'Alleyway · Fortune Village','사주 명리관과 손금·관상방이 열려 있어요':'The saju hall and palm & face room are open',
+'동네편의점 앞':'In front of the corner store','파라솔 의자와 평상에 앉아 쉬어 보세요':'Rest on a parasol chair or the wooden platform',
+'솔바람 공원 · 운세마을':'Solbaram Park · Fortune Village','소원등 나무, 달빛 기도터, 궁합 다리가 있어요':'Wish-lantern tree, prayer spot, and compatibility bridge',
+'별자리 망원경으로 성격 별자리를 봐요':'See personality stars through the telescope',
+'달빛 시장 골목 🌙':'Moonlight market alley 🌙','야시장 · 분수광장 · 꽃터널 · 버스킹 무대 · 전망탑':'Night market · Fountain plaza · Flower tunnel · Busking stage · Observatory',
+'운세마을 문':'Fortune Village gate','동네편의점 파라솔':'Corner store parasol','동네 게시판':'Neighborhood board',
+'옥상 쉼터 야경':'Rooftop night view','노을 해변':'Sunset beach','노을 포토존':'Sunset photo zone',
+'방파제 등대':'Breakwater lighthouse','정박한 배와 갈매기':'Moored boat and gulls','해변 배구장':'Beach volleyball court',
+'달빛 시장 골목 입구':'Moonlight market entrance','야시장 포장마차':'Night market food stalls',
+'달빛 분수광장':'Moonlight fountain plaza','소원 우체통':'Wish postbox','꽃터널':'Flower tunnel',
+'달빛 버스킹 무대':'Moonlight busking stage','별빛 전망탑':'Starlight observatory',
+'✓ 다녀옴':'✓ Visited','아직 안 가봄':'Not visited yet','🎉 새 볼거리 도장!':'🎉 New sight stamp!',
+'🏆 볼거리 도장을 전부 모았어요! 골목·해변 완주예요':'🏆 You collected every sight stamp! Alley and beach complete',
+'달이 뜨면 열리는 골목의 입구예요. 문을 지날 때마다 반짝이는 빛과 풍경 소리가 나요.':'The alley entrance that opens when the moon rises. Sparkling light and wind-chime sounds greet you each time you pass.',
+'문 아래에서 사진 포즈를 해 보세요.':'Try a photo pose under the gate.',
+'캔커피 한 잔 들고 앉기 좋은 자리예요. 자판기와 평상, 자전거까지 동네 풍경이 다 모여 있어요.':'A good seat with a canned coffee. Vending machine, wooden platform, and bicycles — the whole neighborhood scene in one place.',
+'평상에 앉아 캔커피를 마셔 보세요.':'Sit on the platform and drink a canned coffee.',
+'이웃들의 한 줄 메모가 걸린 전봇대 게시판이에요. 메모 남기기로 내 소원도 걸 수 있어요.':'A utility-pole board hung with neighbors’ one-line notes. Pin your own wish with Leave a note.',
+'메모를 남기면 게시판에 바로 붙어요.':'Your note sticks to the board right away.',
+'공원 한가운데 소원등이 주렁주렁 달린 나무예요. 오늘의 운세를 여기서 열 수 있어요.':'A tree in the middle of the park hung with wish lanterns. Open today’s fortune here.',
+'돌의자에 앉아 운세를 봐 보세요.':'Sit on the stone chair and read your fortune.',
+'촛불과 기왓장이 쌓인 조용한 제단이에요. 첫 기도는 무료로 올릴 수 있어요.':'A quiet altar of candles and stacked roof tiles. Your first prayer is free.',
+'방석에 양반다리로 앉을 수 있어요.':'You can sit cross-legged on a cushion.',
+'공원 안쪽 작은 다리예요. 두 사람의 인연을 재어 보는 궁합을 여기서 볼 수 있어요.':'A small bridge inside the park. Check two people’s compatibility here.',
+'다리 위에 앉아 사진 찍기 좋아요.':'A nice spot to sit and take photos.',
+'경사로를 올라오면 아파트 단지 야경과 별자리가 한눈에 보여요. 스트링 라이트 아래 방석 자리도 있어요.':'Up the ramp, apartment night views and constellations spread out at once. There are cushion seats under the string lights too.',
+'망원경 쪽에서 성격 별자리를 봐 보세요.':'See personality stars by the telescope.',
+'공원 서쪽 길 끝, 넓은 모래사장과 바다가 펼쳐져요. 파라솔과 비치 체어, 야자수까지 있어요.':'At the end of the west park path, wide sand and sea unfold, with parasols, beach chairs, and palm trees.',
+'비치 체어에 누워 바다를 봐 보세요.':'Lie on a beach chair and watch the sea.',
+'금빛 링 너머로 노을 바다가 들어오는 사진 명소예요. 해 질 녘 시간대에서 가장 예뻐요.':'A photo spot where the sunset sea fills a golden ring. Prettiest at sunset.',
+'링 앞에 서서 사진 포즈 리액션을 해 보세요.':'Stand before the ring and strike a photo pose.',
+'방파제 끝 빨간 등대예요. 밤이 깊어지면 빛줄기가 바다를 천천히 돌아요.':'A red lighthouse at the end of the breakwater. As night deepens, its beam slowly sweeps the sea.',
+'방파제를 따라 등대까지 걸어갈 수 있어요.':'You can walk along the breakwater to the lighthouse.',
+'물결에 흔들리는 작은 배와 그 위를 도는 갈매기들이 보여요. 파도 거품이 발끝까지 밀려와요.':'A small boat rocking on the waves, gulls circling above, and foam washing to your feet.',
+'물가에 서면 파도 소리가 더 잘 들려요.':'Stand at the water’s edge to hear the waves better.',
+'모래사장 한쪽 배구 네트예요. 공이 굴러다니니 친구와 리액션으로 응원해 보세요.':'A volleyball net on the sand. The ball rolls around — cheer with reactions.',
+'만세 리액션으로 응원해 보세요.':'Cheer with the arms-up reaction.',
+'골목길 동쪽으로 새로 열린 시장 골목의 입구예요. 등불 아치를 지나면 야시장과 분수광장이 펼쳐져요.':'The entrance to the new market alley east of the alleyway. Past the lantern arch, a night market and fountain plaza unfold.',
+'아치 아래에서 사진 포즈를 해 보세요.':'Try a photo pose under the arch.',
+'떡볶이·붕어빵·달고나·유자차 포장마차가 줄지어 선 야시장이에요. 등불 아래에서 간식 냄새가 나는 것 같아요.':'A night market lined with tteokbokki, bungeoppang, dalgona, and citron tea stalls. You can almost smell the snacks under the lanterns.',
+'포장마차 앞에서 캔커피를 마셔 보세요.':'Drink a canned coffee in front of a stall.',
+'시장 골목 한가운데 분수광장이에요. 물줄기와 등불이 어우러져 밤 산책의 중심이 됩니다.':'A fountain plaza in the middle of the market alley, where water and lanterns make the heart of a night walk.',
+'광장 벤치에 앉아 분수를 바라보세요.':'Sit on a plaza bench and watch the fountain.',
+'마음을 부치는 빨간 소원 우체통이에요. 기도터에서 소원을 올리기 전에 여기서 한 번 적어보세요.':'A red wish postbox for sending your heart. Write your wish here before praying at the prayer spot.',
+'메모 남기기로 소원을 걸어보세요.':'Pin your wish with Leave a note.',
+'꽃이 주렁주렁 달린 아치 터널이에요. 계절이 바뀌면 꽃 색도 함께 달라져요.':'An arch tunnel hung with flowers. Their colors change with the seasons.',
+'터널 한가운데서 사진 포즈가 예뻐요.':'A photo pose in the middle of the tunnel looks lovely.',
+'기타와 마이크가 놓인 작은 무대예요. 관람 벤치에 앉아 리액션으로 응원해 보세요.':'A small stage with a guitar and microphone. Sit on the audience bench and cheer with reactions.',
+'춤추기 리액션으로 무대를 채워보세요.':'Fill the stage with the dance reaction.',
+'마을 동쪽 끝 전망탑이에요. 망원경 너머로 시장 골목과 바다가 한눈에 들어와요.':'An observatory at the village’s east end. The market alley and sea fit in one view beyond the telescope.',
+'탑 아래 등불 자리에서 야경을 봐 보세요.':'Watch the night view from the lantern seat below the tower.'
+});
+/* 조각 번역: 동적으로 조합되는 문장용 */
+var FRAG=[
+['눈이 조용히 내리는','Snow falling quietly on a'],['소나기가 지나가는','A passing shower on a'],
+['비가 촉촉이 내리는','Soft rain on a'],['벚꽃잎이 흩날리는','Cherry blossoms drifting on a'],
+['초록 잎이 바람에 흔들리는','Green leaves swaying on a'],['낙엽이 바람에 구르는','Fallen leaves rolling on a'],
+['구름이 낮게 깔린','Low clouds over a'],['반딧불이 떠다니는','Fireflies drifting on a'],
+['하늘이 맑게 열린','A clear open sky on a'],['운세마을을 준비하고 있어요','preparing Fortune Village'],
+['깊은 밤','late night'],['해 질 녘','sunset'],['초저녁','dusk'],['아침','morning'],
+['여름','summer'],['가을','autumn'],['겨울','winter'],
+['벚꽃잎 바람','cherry-blossom breeze'],['초록 잎 바람','green-leaf breeze'],['낙엽 바람','fallen-leaf breeze'],
+['봄비','spring rain'],['소나기','shower'],['가을비','autumn rain'],['겨울비','winter rain'],
+['· 눈','· snow'],['· 비','· rain'],['벚꽃','cherry blossoms'],['바람','wind'],['흐림','cloudy'],['맑음','clear'],
+['봄 ','spring '],[' 봄',' spring'],['낮,','daytime,'],[' 낮 ',' daytime '],
+['지금 마을은','Right now the village has a'],['분위기예요','mood'],
+['자동으로 둔 항목은 날짜와 시간에 따라 알아서 바뀌어요','Auto items change with the date and time'],
+['운세마을','Fortune Village'],['오늘의 운세','today’s fortune'],['상세 풀이','detailed reading'],
+['상세 매칭','detailed matching'],['하루 패스','day pass'],['전문가 상담','expert consultation'],
+['전문가','expert'],['상담료','consultation fee'],['상담','consultation'],['신청서','application'],
+['신청','application'],['결제','payment'],['사주팔자','Four Pillars'],['사주','saju'],['타로','tarot'],
+['궁합','compatibility'],['손금','palmistry'],['관상','face reading'],['역술가','fortune teller'],
+['기도','prayer'],['소원','wish'],['운세','fortune'],['풀이','reading'],['이웃','neighbor'],
+['아바타','avatar'],['마을','village'],['골목','alley'],['공원','park'],['해변','beach'],
+['생년월일','date of birth'],['태어난 시간','birth time'],['이름','name'],['연락처','contact'],
+['무료','free'],['할인','discount'],['가격','price'],['상품','product'],['선물','gift'],
+['기프티콘','gifticon'],['마음 전하기','send a gift'],['후기','review'],['별점','rating'],
+['오늘','today'],['내일','tomorrow'],['지금','now'],['여기','here'],['버튼','button'],
+['준비됐어요','Ready'],['준비 중','coming soon'],['자세히 보기','View details'],['자세히','in detail'],
+['담기','Add to cart'],['친구추가','Add friend'],['찾아가기','Go there'],['쿠폰','coupon'],
+['전문','expert'],['라이브','live'],['안내','guide'],['정보','info'],['방식','method'],
+['종합','overall'],['기준','standard'],['등록','registration'],['연동','integration'],
+['달빛','moonlight'],['올해','this year'],['여러','several'],['함께','together'],['친구','friend'],
+['전통','traditional'],['연결','connection'],['가능','available'],['모집','recruiting'],
+['세트','set'],['실제','real'],['담당','in charge'],['좋은','good']
+];
+var PATTERNS=[
+[/^(\d+)번 골목$/,'Alley $1'],
+[/^(\d+)명$/,'$1 people'],
+[/^후기 (\d+)개$/,'$1 reviews'],
+[/^볼거리 도장 (\d+) \/ (\d+)$/,'Sight stamps $1 / $2'],
+[/^🎉 새 볼거리 도장! 볼거리 도장 (\d+) \/ (\d+)$/,'🎉 New sight stamp! Sight stamps $1 / $2'],
+[/^볼거리 · (.+)$/,'Sight · $1'],
+[/^(.+) 쓰다듬기$/,'Pet $1'],
+[/^(\d{4})\.(\d{1,2})\.(\d{1,2}) \(.\) · (.+)일 · (.+)년$/,'$1.$2.$3 · Day of $4 · Year of $5']
+];
+function translateText(raw){
+  if(!raw||!/[가-힣]/.test(raw))return raw;
+  var lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0];
+  var core=raw.trim().replace(/\s+/g,' ');
+  if(Object.prototype.hasOwnProperty.call(DICT,core))return lead+DICT[core]+trail;
+  for(var i=0;i<PATTERNS.length;i++){
+    if(PATTERNS[i][0].test(core)){
+      var out=core.replace(PATTERNS[i][0],PATTERNS[i][1]);
+      return lead+translateText(out)+trail;
+    }
+  }
+  var s=core;
+  s=s.replace(/([\d,]+)원/g,'₩$1');
+  s=s.replace(/(\d+)번 골목/g,'Alley $1')
+     .replace(/(\d+)명/g,'$1 people').replace(/(\d+)개/g,'$1 items')
+     .replace(/(\d+)분/g,'$1 min').replace(/(\d+)초/g,'$1 sec')
+     .replace(/(\d+)점/g,'$1 points').replace(/(\d+)곳/g,'$1 places');
+  FRAG.forEach(function(pair){s=s.split(pair[0]).join(pair[1]);});
+  return lead+s+trail;
+}
+var lang='ko';
+var origText=new WeakMap(),origAttr=new WeakMap();
+var SKIP_SEL='script,style,[data-no-i18n],#memoList,#socialChatLog,#neighborView,textarea';
+function skipped(node){
+  var el=node.nodeType===1?node:node.parentElement;
+  return !el||!!el.closest(SKIP_SEL);
+}
+function applyTextNode(node){
+  if(skipped(node))return;
+  if(!origText.has(node))origText.set(node,node.nodeValue);
+  var orig=origText.get(node);
+  /* 앱이 새 한국어 문구로 바꿨으면 원본을 갱신해요 */
+  if(node.nodeValue!==orig&&node.nodeValue!==translateText(orig)){
+    orig=node.nodeValue;origText.set(node,orig);}
+  var want=lang==='en'?translateText(orig):orig;
+  if(node.nodeValue!==want)node.nodeValue=want;
+}
+var ATTRS=['placeholder','aria-label','title','alt'];
+function applyAttrs(el){
+  if(skipped(el))return;
+  var store=origAttr.get(el);
+  if(!store){store={};origAttr.set(el,store);}
+  ATTRS.forEach(function(a){
+    if(!el.hasAttribute||!el.hasAttribute(a))return;
+    if(!(a in store))store[a]=el.getAttribute(a);
+    var orig=store[a];
+    if(el.getAttribute(a)!==orig&&el.getAttribute(a)!==translateText(orig)){
+      orig=el.getAttribute(a);store[a]=orig;}
+    var want=lang==='en'?translateText(orig):orig;
+    if(el.getAttribute(a)!==want)el.setAttribute(a,want);
+  });
+}
+function applyTree(root){
+  if(!root)return;
+  if(root.nodeType===3){applyTextNode(root);return;}
+  if(root.nodeType!==1)return;
+  applyAttrs(root);
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  var n;
+  while((n=walker.nextNode())){
+    if(n.nodeType===3)applyTextNode(n);else applyAttrs(n);
+  }
+}
+var observer=new MutationObserver(function(muts){
+  if(lang!=='en')return;
+  muts.forEach(function(m){
+    if(m.type==='characterData')applyTextNode(m.target);
+    else if(m.type==='attributes')applyAttrs(m.target);
+    else m.addedNodes.forEach(function(n){applyTree(n);});
+  });
+});
+function setLang(next,save){
+  lang=next==='en'?'en':'ko';
+  window.__unseLang=lang;
+  document.documentElement.lang=lang;
+  document.title=lang==='en'?'Fortune Village':'운세마을';
+  document.querySelectorAll('.langToggle button').forEach(function(b){
+    var on=b.dataset.lang===lang;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  applyTree(document.body);
+  if(save!==false){
+    try{
+      if(window.UnsePrivacy&&window.UnsePrivacy.noSave)localStorage.removeItem('unse-lang-v1');
+      else localStorage.setItem('unse-lang-v1',lang);
+    }catch(e){}
+  }
+}
+document.querySelectorAll('.langToggle button').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.dataset.lang);});
+});
+if(window.UnsePrivacy&&window.UnsePrivacy.keys.indexOf('unse-lang-v1')<0)
+  window.UnsePrivacy.keys.push('unse-lang-v1');
+var initial=null;
+try{
+  var q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'||q==='ko')initial=q;
+  if(!initial)initial=localStorage.getItem('unse-lang-v1');
+}catch(e){}
+if(initial!=='en'&&initial!=='ko')
+  initial=/^ko/i.test(navigator.language||'ko')?'ko':'en';
+observer.observe(document.body,{childList:true,subtree:true,characterData:true,
+  attributes:true,attributeFilter:ATTRS});
+setLang(initial,false);
+window.__setUnseLang=setLang;
 })();
 </script>
 </body>

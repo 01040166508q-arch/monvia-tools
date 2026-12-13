@@ -2,6 +2,10 @@ name = "unse-maeul"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
+# 대시보드에서 넣은 NICEPAY_CLIENT_KEY 같은 일반 변수가 배포 때 지워지지 않게 유지.
+# (Secret 은 배포로 지워지지 않지만, 일반 변수는 기본값이면 매 배포마다 삭제됨)
+keep_vars = true
+
 # 원본 client/ 를 정적 자산으로 서빙. Worker가 먼저 실행되어
 # HTML 응답에만 network-payment.js 를 주입한다 (원본 파일 무수정).
 [assets]
