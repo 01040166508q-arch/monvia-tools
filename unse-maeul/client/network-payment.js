@@ -1165,6 +1165,19 @@
     sendMemo: function (text) { send({ type: 'memo', text: String(text || '').slice(0, 200) }); }
   };
 
+  /* 상태 확인용 (읽기 전용) — 재연결·상대 모습·사진 수신 여부를 볼 수 있다 */
+  window.UnseNet = {
+    info: function () {
+      return {
+        room: room, myId: myId, entered: entered,
+        online: !!ws && ws.readyState === 1, connectCount: connectCount,
+        peers: Object.keys(peers).map(function (id) {
+          return { id: id, name: peers[id].name, form: peers[id].form, hasFace: !!peers[id].face, hasPerson: !!peers[id].person };
+        })
+      };
+    }
+  };
+
   /* 원본 채팅 전송을 감싸 실시간으로도 보낸다 (원본 동작은 그대로 실행) */
   if (typeof window.sendChat === 'function' && !window.sendChat.__unseWrapped) {
     var origSendChat = window.sendChat;
