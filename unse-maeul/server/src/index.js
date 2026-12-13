@@ -497,7 +497,7 @@ export class VillageRoom {
     const memos = (await this.ctx.storage.get('memos')) || [];
     const peerList = [...this.peers.values()]
       .filter((p) => p.id !== id)
-      .map((p) => ({ id: p.id, name: p.name, state: p.state }));
+      .map((p) => ({ id: p.id, name: p.name, state: p.state, face: p.face || '' }));
     server.send(JSON.stringify({ type: 'welcome', id, count: this.peers.size, peers: peerList, memos: memos.slice(-50) }));
     this.broadcast({ type: 'presence', count: this.peers.size, joined: { id, name } }, server);
     return new Response(null, { status: 101, webSocket: client });
@@ -533,6 +533,15 @@ export class VillageRoom {
     /* 화면 복귀 확인 핑 — 백그라운드에서 죽은 소켓을 클라이언트가 빨리 알아채게 */
     if (m.type === 'ping') {
       try { ws.send(JSON.stringify({ type: 'pong', at: Date.now() })); } catch (e) {}
+      return;
+    }
+
+    /* 같은 골목 사람들에게만 보이는 얼굴 사진 썸네일 (64px JPEG, 8KB 메시지 제한 내) */
+    if (m.type === 'face') {
+      const face = String(m.face || '');
+      if (face.length > 6500 || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(face)) return;
+      me.face = face;
+      this.broadcast({ type: 'face', id: me.id, face }, ws);
       return;
     }
 

@@ -686,6 +686,28 @@ await okAsync('핑을 보내면 퐁으로 답한다 (죽은 소켓 판별용)', 
   assert.equal(sent.length, 1, 'type 이 없는 메시지는 무시');
 });
 
+await okAsync('얼굴 사진 썸네일: 같은 방 사람에게만 전달 · 형식·크기 검사', async () => {
+  const room = new VillageRoom({ storage: new MemStorage(), getWebSockets: () => [], waitUntil: () => {} }, {});
+  const sentA = [], sentB = [];
+  const a = { send: (t) => sentA.push(t), serializeAttachment: () => {}, deserializeAttachment: () => ({}) };
+  const b = { send: (t) => sentB.push(t), serializeAttachment: () => {}, deserializeAttachment: () => ({}) };
+  room.peers.set(a, { id: 'A', name: '가', state: null });
+  room.peers.set(b, { id: 'B', name: '나', state: null });
+  const face = 'data:image/jpeg;base64,' + 'A'.repeat(2000);
+  await room.webSocketMessage(a, JSON.stringify({ type: 'face', face }));
+  assert.equal(sentA.length, 0, '보낸 사람에게는 돌려주지 않는다');
+  assert.equal(sentB.length, 1);
+  const msg = JSON.parse(sentB[0]);
+  assert.equal(msg.type, 'face');
+  assert.equal(msg.id, 'A');
+  assert.equal(msg.face, face);
+  assert.equal(room.peers.get(a).face, face);
+  await room.webSocketMessage(a, JSON.stringify({ type: 'face', face: 'data:text/html;base64,AAAA' }));
+  await room.webSocketMessage(a, JSON.stringify({ type: 'face', face: 'data:image/jpeg;base64,' + 'A'.repeat(7000) }));
+  await room.webSocketMessage(a, JSON.stringify({ type: 'face', face: '' }));
+  assert.equal(sentB.length, 1, 'html·너무 큰 사진·빈 값은 무시');
+});
+
 console.log('\n[10] 불편해요 피드백 — 저장 · 관리자 조회 · 상태/삭제 · 알림');
 let fbId = '';
 await okAsync('내용도 종류도 없으면 400 (빈 신고 거절)', async () => {

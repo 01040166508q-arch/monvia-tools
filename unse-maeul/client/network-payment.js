@@ -40,6 +40,58 @@
   var session = readSession();
   var spotSavedAt = 0;
 
+  /* ---------- 얼굴 사진 썸네일 (같은 골목 사람들에게만, 64px JPEG) ----------
+   * WS 한 메시지는 8KB 까지라 원본 사진을 그대로 보내지 않는다. */
+  var FACE_THUMB = 64;
+  var myFaceThumb = '', myFaceSrc = null, lastSentFace = '';
+  function currentFaceUrl() { return (window.custom && window.custom.face) || ''; }
+  function faceThumbOf(src, size, quality, cb) {
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var side = Math.min(img.naturalWidth, img.naturalHeight) || 1;
+        var cv = document.createElement('canvas');
+        cv.width = cv.height = size;
+        var g = cv.getContext('2d');
+        g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+        cb(cv.toDataURL('image/jpeg', quality));
+      } catch (e) { cb(''); }
+    };
+    img.onerror = function () { cb(''); };
+    img.src = src;
+  }
+  function ensureFaceThumb(cb) {
+    var src = currentFaceUrl();
+    if (!src) { myFaceSrc = ''; myFaceThumb = ''; cb(''); return; }
+    if (src === myFaceSrc && myFaceThumb) { cb(myFaceThumb); return; }
+    faceThumbOf(src, FACE_THUMB, 0.6, function (thumb) {
+      if (thumb && thumb.length > 6000) {   // 더 조여서 한 번 더
+        faceThumbOf(src, 48, 0.5, function (small) { myFaceSrc = src; myFaceThumb = small; cb(small); });
+        return;
+      }
+      myFaceSrc = src; myFaceThumb = thumb; cb(thumb);
+    });
+  }
+  function sendFace(force) {
+    ensureFaceThumb(function (thumb) {
+      if (!thumb || thumb.length > 7000) return;
+      if (!force && thumb === lastSentFace) return;
+      lastSentFace = thumb;
+      send({ type: 'face', face: thumb });
+    });
+  }
+  /* 꾸미기에서 사진을 바꾸면 원래 적용 함수가 끝난 뒤 새 썸네일을 알린다 */
+  (function hookFacePhoto() {
+    if (typeof window.applyFacePhoto !== 'function' || window.applyFacePhoto.__unseWrapped) return;
+    var orig = window.applyFacePhoto;
+    window.applyFacePhoto = function () {
+      var r = orig.apply(this, arguments);
+      try { sendFace(false); } catch (e) {}
+      return r;
+    };
+    window.applyFacePhoto.__unseWrapped = true;
+  })();
+
   /* ---------- 오버레이 UI ---------- */
   var style = document.createElement('style');
   style.textContent =
@@ -870,6 +922,16 @@
     } catch (e) {}
   }
 
+  function applyPeerFace(id, face) {
+    var e = peers[id];
+    if (!e) return;
+    if (!/^data:image\/(jpeg|png|webp);base64,/.test(String(face)) || String(face).length > 7000) return;
+    e.face = face;
+    if (e.person && typeof window.setAvatarFace === 'function') {
+      try { window.setAvatarFace(e.person, face); } catch (err) {}
+    }
+  }
+
   function ensurePeer(id, name, look) {
     if (peers[id] || id === myId) return peers[id];
     var entry = { name: name || '이웃', target: null, person: null, form: (look && look.form) || 'human' };
@@ -883,6 +945,10 @@
         /* 다른 사람의 모습(사람/동물·성별)도 그대로 보여준다 */
         if (typeof window.applyAvatarForm === 'function' && look) {
           try { window.applyAvatarForm(person, look.form || 'human', look.gender || 'male'); } catch (e2) {}
+        }
+        /* 이미 받아 둔 상대 사진이 있으면 사람 얼굴/동물 가슴 배지에 붙인다 */
+        if (entry.face && typeof window.setAvatarFace === 'function') {
+          try { window.setAvatarFace(person, entry.face); } catch (e3) {}
         }
         window.scene.add(person.group);
         entry.person = person;
@@ -916,16 +982,26 @@
     if (m.type === 'welcome') {
       myId = m.id; setBadge(m.count); lastPongAt = Date.now();
       badge.style.display = 'none';
-      (m.peers || []).forEach(function (p) { ensurePeer(p.id, p.name, p.state && p.state.look); if (p.state && peers[p.id]) peers[p.id].target = p.state; });
+      (m.peers || []).forEach(function (p) {
+        ensurePeer(p.id, p.name, p.state && p.state.look);
+        if (p.state && peers[p.id]) peers[p.id].target = p.state;
+        if (p.face && peers[p.id]) applyPeerFace(p.id, p.face);
+      });
       (m.memos || []).forEach(function (memo) { appendMemo(memo, true); });
       if (lastState) send({ type: 'state', state: lastState });
+      sendFace(true);   // 내 사진도 같은 골목 사람들에게 알린다
       /* 다시 붙은 뒤 서버에 남아 있는 기록(잔액·기왓장)을 다시 불러온다 */
       try { refreshBalance(); } catch (e) {}
       try { loadTiles(); } catch (e) {}
     } else if (m.type === 'presence') {
       setBadge(m.count);
-      if (m.joined) ensurePeer(m.joined.id, m.joined.name, null);
+      if (m.joined) {
+        ensurePeer(m.joined.id, m.joined.name, null);
+        sendFace(true);   // 새로 들어온 사람에게 내 사진을 다시 알린다
+      }
       if (m.left) removePeer(m.left);
+    } else if (m.type === 'face') {
+      if (m.id && m.face) applyPeerFace(m.id, m.face);
     } else if (m.type === 'state') {
       var e = ensurePeer(m.id, m.name, m.state && m.state.look);
       if (e) e.target = m.state;
