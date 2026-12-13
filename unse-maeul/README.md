@@ -15,7 +15,7 @@
 - 현재 SHA-256 (2026-12-13 통합 반영본):
 
   ```
-  c97f00d0f4c65b98c02dfaa44be15e4cab67e9db0b372289b71cfce75da6b4ac  client/index.html
+  3a550ee94c9f29f4081812901b43588417037e50bce6cce14c4106c1f1cebb1f  client/index.html
   ```
 
 - 겨울 낮 눈 내리는 3D 골목 쉼터 씬(27번 마을버스 표지판, 버스정류장, 골목 건물·벤치·조명),

@@ -6393,7 +6393,7 @@ document.getElementById('faceFileInput').addEventListener('change',function(){
       document.getElementById('faceY').value=0;
       renderFaceFromSource();
       document.getElementById('faceStatus').textContent=
-        '얼굴 사진이 붙었어요 ✓ 아래 슬라이더로 크기와 위치를 맞추세요. 사진은 이 기기에만 저장돼요.';
+        '얼굴 사진이 붙었어요 ✓ 아래 슬라이더로 크기와 위치를 맞추세요. 원본은 이 기기에만 저장되고, 같은 골목 사람에게는 작은 썸네일로 보여요.';
       initAudio();[880,1174].forEach(function(f,i){
         setTimeout(function(){blip(f,0.3,0.04);},i*110);});
       spawnReactFx(player,'📸',3);
@@ -6412,7 +6412,7 @@ document.getElementById('faceRemoveBtn').addEventListener('click',function(){
   custom.face='';faceSourceImg=null;
   applyCustom();syncFaceUI();
   document.getElementById('faceStatus').textContent=
-    '사진을 뺐어요. 정면 얼굴이 크게 나온 사진이 잘 맞아요. 사진은 이 기기에만 저장돼요.';
+    '사진을 뺐어요. 정면 얼굴이 크게 나온 사진이 잘 맞아요. 원본은 이 기기에만 저장되고, 다른 사람 화면에서도 함께 지워졌어요.';
   initAudio();blip(587,0.3,0.04);
   toast('원래 얼굴로 돌아왔어요 🙂');
 });
