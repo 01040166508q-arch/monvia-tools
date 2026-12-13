@@ -32,7 +32,11 @@
     '.unseItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;margin:6px 0;' +
     'background:rgba(255,243,227,.08);border-radius:11px;font-size:13px}' +
     '.unseItem button{background:#ffb36b;color:#4a2c14;border:none;border-radius:9px;padding:7px 11px;font-weight:900;cursor:pointer}' +
-    '#unsePayMsg{font-size:12px;margin-top:8px;min-height:16px;color:#ffd9a0}';
+    '#unsePayMsg{font-size:12px;margin-top:8px;min-height:16px;color:#ffd9a0}' +
+    /* 다른 창(꾸미기·설정·운세마을·접속자 등)이 열려 있으면 결제 버튼·창은 숨김 — 창과 겹치지 않게 */
+    'body.unsePanelOpen #unsePayBtn,body.unsePanelOpen #unsePayPanel{display:none!important}' +
+    /* 좁은 화면에서는 알림(toast)이 버튼 아래로 내려오게 */
+    '@media (max-width:700px){#toast{top:calc(164px + env(safe-area-inset-top,0px))}}';
   document.head.appendChild(style);
 
   var badge = document.createElement('div');
@@ -68,7 +72,27 @@
     refreshBalance();
   });
 
+  /* 원본 창이 열려 있는 동안은 결제 버튼을 숨겨요 (오른쪽 위 자리라 꾸미기 창 등과 겹침) */
+  var PANEL_SEL = '#dressPanel.open,#fortunePanel.open,#visitorPanel.open,#socialPanel.open,' +
+    '#reactTray.open,#sightCard.open,#sightList.open,#feedbackSheet.open,#farewell.open,.panel.open';
+  var lastPanelOpen = null;
+  function syncPayVisibility() {
+    var open = false;
+    try { open = !!document.querySelector(PANEL_SEL); } catch (e) { open = false; }
+    if (open === lastPanelOpen) return;
+    lastPanelOpen = open;
+    document.body.classList.toggle('unsePanelOpen', open);
+    if (open) panel.style.display = 'none';
+  }
+  try {
+    new MutationObserver(syncPayVisibility).observe(document.body, {
+      attributes: true, subtree: true, attributeFilter: ['class']
+    });
+  } catch (e) {}
+  syncPayVisibility();
+
   function payMsg(t) { var el = document.getElementById('unsePayMsg'); if (el) el.textContent = t; }
+  window.addEventListener('resize', syncPayVisibility);
   function refreshBalance() {
     fetch('/api/payments/balance?clientId=' + encodeURIComponent(clientId))
       .then(function (r) { return r.json(); })
