@@ -1,1 +1,15 @@
-{"description":"운세마을 3D 가상공간 풀스택 (Vite+Three.js / Cloudflare Workers+Durable Objects)","engines":{"node":">=18"},"name":"unse-maeul-fullstack","private":true,"scripts":{"build":"npm run build -w client","check":"node scripts/check.mjs","deploy":"npm run build && npm run deploy -w server","dev:client":"npm run dev -w client","dev:server":"npm run dev -w server"},"type":"module","version":"1.0.0","workspaces":["client","server"]}
+{
+  "name": "unse-maeul-original-fullstack",
+  "private": true,
+  "version": "1.0.0",
+  "description": "운세마을 원본 무수정 + Cloudflare Workers/Durable Objects 실시간·나이스페이 결제 연동",
+  "scripts": {
+    "dev": "wrangler dev --config server/wrangler.toml --local",
+    "deploy": "wrangler deploy --config server/wrangler.toml",
+    "check": "node --check client/network-payment.js && node --check server/src/index.js && sha256sum client/index.html",
+    "build": "npm run check"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

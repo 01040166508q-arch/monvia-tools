@@ -1,1 +1,0 @@
-{"devDependencies":{"wrangler":"^3.90.0"},"name":"unse-maeul-server","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev --port 8787","tail":"wrangler tail"},"type":"module","version":"1.0.0"}
