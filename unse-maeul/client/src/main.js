@@ -545,8 +545,8 @@ function tick() {
     const nz = iz / Math.max(1, len);
     const sin = Math.sin(state.yaw);
     const cos = Math.cos(state.yaw);
-    const wx = nx * cos - nz * sin;
-    const wz = -nx * sin - nz * cos;
+    const wx = nx * cos + nz * sin;
+    const wz = -nx * sin + nz * cos;
     const speed = 5.2;
     me.position.x = THREE.MathUtils.clamp(me.position.x + wx * speed * dt, -44, 30);
     me.position.z = THREE.MathUtils.clamp(me.position.z + wz * speed * dt, -36, 36);
