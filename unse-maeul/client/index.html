@@ -21,6 +21,8 @@
   #scene canvas{display:block}
   button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:none;min-height:36px}
   .plate{background:rgba(24,28,48,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,214,160,.22);border-radius:14px;box-shadow:0 6px 24px rgba(10,12,28,.35)}
+  /* 폰에서는 블러를 줄여 3D 화면 위 합성이 버벅이지 않게 해요 */
+  @media (pointer:coarse){.plate{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}#fortunePanel{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}}
 
   /* ---------- 로딩 ---------- */
   #loading{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;
@@ -208,7 +210,7 @@
     box-shadow:0 10px 34px rgba(201,155,69,.55),0 0 26px rgba(232,196,118,.5);display:none;animation:spotPulse 1.8s ease-in-out infinite}
   #spotBtn.show{display:block}
   #spotBtn:active{transform:translateX(-50%) scale(.96)}
-  @keyframes spotPulse{0%,100%{box-shadow:0 10px 34px rgba(201,155,69,.5),0 0 16px rgba(232,196,118,.35)}50%{box-shadow:0 10px 38px rgba(201,155,69,.65),0 0 40px rgba(232,196,118,.8)}}
+  @keyframes spotPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.045)}}
 
   #fortunePanel{position:fixed;left:50%;transform:translateX(-50%) translateY(14px);top:calc(8px + env(safe-area-inset-top,0px));
     bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:48;
@@ -2654,11 +2656,13 @@ addEventListener('pointerdown',function(e){
 
 /* ================= 기본 셋업 ================= */
 var container=document.getElementById('scene');
-var renderer=new THREE.WebGLRenderer({antialias:true});
+var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',stencil:false});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.3));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFShadowMap;
+/* 그림자는 한 프레임 걸러 갱신해요 (태양은 고정이라 티가 안 나고, 훨씬 원활해요) */
+renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.12;
@@ -2674,14 +2678,17 @@ try{
 
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x8a6a7d,34,105);
-var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,320);
+/* near를 키우고 far를 줄이면 깊이 정밀도가 좋아져 겹친 바닥이 깜빡이지 않아요 */
+var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.25,235);
 
 var hemi=new THREE.HemisphereLight(0xbcc8ff,0x6a5240,0.98); scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffb37a,1.7);
 sun.position.set(-26,20,14); sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
 sun.shadow.camera.left=-34;sun.shadow.camera.right=34;sun.shadow.camera.top=40;sun.shadow.camera.bottom=-46;
-sun.shadow.camera.far=90; sun.shadow.bias=-0.0006;
+sun.shadow.camera.far=90; sun.shadow.bias=-0.0002;
+/* 바닥에 그림자 얼룩이 깜빡이는 현상(아크네)을 막아요 */
+sun.shadow.normalBias=0.06;
 scene.add(sun); scene.add(sun.target);
 var moonLight=new THREE.DirectionalLight(0x9db4ff,0.0); moonLight.position.set(18,30,-20); scene.add(moonLight);
 
@@ -2772,9 +2779,18 @@ function streetLamp(x,z,h,ry,withLight){
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(260,260),M(0x4d5a52,1));
 ground.rotation.x=-Math.PI/2;ground.position.y=-0.02;ground.receiveShadow=true;scene.add(ground);
 /* 골목 바닥 (아스팔트 + 보도블록 느낌) */
+/* 바닥 장식은 높이가 비슷하게 겹쳐 있어서, 깊이 버퍼로 겨루면 깜빡여요.
+   그래서 깊이를 쓰지 않고 높이·만든 순서대로 겹쳐 그려요 (위층이 항상 위에 보여요). */
+var flatLayer=0,flatMatCache={};
 function flat(w,d,color,x,z,y){
-  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(color,0.96));
-  m.rotation.x=-Math.PI/2;m.position.set(x,y==null?0.01:y,z);m.receiveShadow=true;scene.add(m);return m;
+  var yy=y==null?0.01:y;
+  if(!flatMatCache[color])flatMatCache[color]=new THREE.MeshStandardMaterial(
+    {color:color,roughness:0.96,metalness:0.02,depthWrite:false,
+     polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),flatMatCache[color]);
+  m.rotation.x=-Math.PI/2;m.position.set(x,yy,z);m.receiveShadow=true;
+  m.renderOrder=1+Math.min(yy,0.25)*40+(flatLayer++)*0.0001;
+  scene.add(m);return m;
 }
 flat(46,7,0x3c4048,0,19);                 /* 큰길 */
 flat(46,0.28,0xf5d76e,0,19,0.03);         /* 중앙선 */
@@ -3655,16 +3671,16 @@ function posePerson(p,dt,speed){
   if(moving&&!p.sitting)p.walkPhase+=dt*(4.2+speed*1.5);
   var sw=moving&&!p.sitting?Math.sin(p.walkPhase)*0.55:0;
   var floorSit=p.sitting&&p.sitStyle==='floor';
-  var target={
-    legLx:floorSit?-1.15:(p.sitting?-1.5:sw), legRx:floorSit?-1.15:(p.sitting?-1.5:-sw),
-    legLz:floorSit?0.85:0, legRz:floorSit?-0.85:0,
-    shinL:floorSit?1.95:(p.sitting?1.45:Math.max(0,-Math.cos(p.walkPhase))*0.7*(moving?1:0)),
-    shinR:floorSit?1.95:(p.sitting?1.45:Math.max(0,Math.cos(p.walkPhase))*0.7*(moving?1:0)),
-    armLx:p.sitting?-0.35:-sw*0.75, armRx:p.sitting?-0.35:sw*0.75,
-    armLz:-0.1, armRz:0.1, torsoZ:0, torsoY:0, headZ:0, hipLift:0,
-    torsoX:p.sitting?0.08:(moving?0.06:Math.sin(performance.now()*0.0016+p.walkPhase)*0.015),
-    headX:0
-  };
+  var target=p._pt||(p._pt={});
+  target.legLx=floorSit?-1.15:(p.sitting?-1.5:sw);
+  target.legRx=floorSit?-1.15:(p.sitting?-1.5:-sw);
+  target.legLz=floorSit?0.85:0;target.legRz=floorSit?-0.85:0;
+  target.shinL=floorSit?1.95:(p.sitting?1.45:Math.max(0,-Math.cos(p.walkPhase))*0.7*(moving?1:0));
+  target.shinR=floorSit?1.95:(p.sitting?1.45:Math.max(0,Math.cos(p.walkPhase))*0.7*(moving?1:0));
+  target.armLx=p.sitting?-0.35:-sw*0.75;target.armRx=p.sitting?-0.35:sw*0.75;
+  target.armLz=-0.1;target.armRz=0.1;target.torsoZ=0;target.torsoY=0;
+  target.headZ=0;target.hipLift=0;target.headX=0;
+  target.torsoX=p.sitting?0.08:(moving?0.06:Math.sin(performance.now()*0.0016+p.walkPhase)*0.015);
   if(p.reactT>=0){
     var rt=Math.min(p.reactT,1), re=Math.sin(rt*Math.PI), rp=rt*Math.PI;
     if(p.reactKind==='wave'){
@@ -3961,7 +3977,10 @@ function spawnNPCs(channel){
   });
 }
 spawnNPCs(1);
+var npcFrame=0;
 function updateNPCs(dt,t){
+  npcFrame++;
+  var ppx=player.group.position.x,ppz=player.group.position.z;
   npcs.forEach(function(n){
     var p=n.p,sp=0;
     if(n.mode==='wander'){
@@ -3981,7 +4000,9 @@ function updateNPCs(dt,t){
     }
     if(p.bowT>=0){p.bowT+=dt/1.5;if(p.bowT>1)p.bowT=-1;}
     advanceReaction(p,dt);
-    posePerson(p,dt,sp);
+    /* 멀리 있는 이웃은 자세를 한 프레임 걸러 계산해요 (보이는 차이는 없어요) */
+    var ndx=p.group.position.x-ppx,ndz=p.group.position.z-ppz;
+    if(ndx*ndx+ndz*ndz<676||(npcFrame&1))posePerson(p,dt,sp);
   });
 }
 
@@ -4077,7 +4098,7 @@ function makePet(kind){
 var pets=[makePet('cat'),makePet('dog')];
 pets[0].group.position.set(-3,0,9);
 pets[1].group.position.set(4,0,7);
-var nearPet=null;
+var nearPet=null,petBtnEl=null,snackBtnEl=null,headSnackEl=null,headPetEl=null;
 function petBubble(pet,text){
   /* 머리 위로 작게 뜨는 글귀 풍선 */
   for(var i=chatBubbles.length-1;i>=0;i--){
@@ -4199,7 +4220,7 @@ function updatePets(dt,t){
     }
   });
   nearPet=best;
-  var btn=document.getElementById('petBtn');
+  var btn=petBtnEl||(petBtnEl=document.getElementById('petBtn'));
   if(btn){
     if(best&&entered&&!tour&&!window.__fortuneOpen){
       var petLabel=best.emoji+' '+best.name+' 쓰다듬기';
@@ -4389,7 +4410,7 @@ function updateSnacks(dt,t){
     gl.headG.rotation.y=moving?0:Math.sin(t*0.8+gl.phase)*0.35;
   });
   /* 간식 버튼: 가까운 동물에 맞춰 바뀌어요 */
-  var btn=document.getElementById('snackBtn');
+  var btn=snackBtnEl||(snackBtnEl=document.getElementById('snackBtn'));
   snackContext=null;
   if(entered&&!tour&&!window.__fortuneOpen){
     var cat=pets[0],dog=pets[1];
@@ -4421,7 +4442,8 @@ document.getElementById('snackBtn').addEventListener('click',function(){
 /* 간식·쓰다듬기 문구를 아바타 머리 위(이름표 위)에 붙여요 */
 var headBtnVec=new THREE.Vector3();
 function placeHeadButtons(){
-  var snack=document.getElementById('snackBtn'),pet=document.getElementById('petBtn');
+  var snack=headSnackEl||(headSnackEl=document.getElementById('snackBtn'));
+  var pet=headPetEl||(headPetEl=document.getElementById('petBtn'));
   var snackOn=snack&&snack.classList.contains('show');
   var petOn=pet&&pet.classList.contains('show');
   if(!snackOn&&!petOn)return;
@@ -4888,7 +4910,7 @@ var beachFx={foam:[],gulls:[],boat:null,beam:null,seaMat:null};
 
   /* 바다 + 노을 반사 + 파도 거품 */
   var seaMat=new THREE.MeshStandardMaterial({color:0x2e6b8a,roughness:0.22,metalness:0.12,
-    emissive:0x1c4a66,emissiveIntensity:0.55});
+    emissive:0x1c4a66,emissiveIntensity:0.55,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   beachFx.seaMat=seaMat;
   var sea=new THREE.Mesh(new THREE.PlaneGeometry(110,170),seaMat);
   sea.rotation.x=-Math.PI/2;sea.position.set(-102,0.005,-15);sea.receiveShadow=true;scene.add(sea);
@@ -5942,9 +5964,10 @@ document.querySelectorAll('#qualRow .chip').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('#qualRow .chip').forEach(function(c){c.classList.remove('sel');});
     b.classList.add('sel');
-    if(b.dataset.q==='low'){renderer.setPixelRatio(1);renderer.shadowMap.enabled=false;}
-    else{renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;}
-    scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});
+    window.__qualManual=true;
+    if(b.dataset.q==='low'){renderer.setPixelRatio(1);sun.castShadow=false;}
+    else{renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+      sun.castShadow=true;renderer.shadowMap.needsUpdate=true;}
     toast(b.dataset.q==='low'?'가볍게 보여 드릴게요':'선명하게 보여 드릴게요');
   });
 });
@@ -7222,34 +7245,39 @@ function zoneOf(p){
   if(p.z<12.5)return p.x>2.4?ZONES[4]:ZONES[3];
   return ZONES[2];
 }
-var frameMsEma=16.7,qualityTimer=0,qualityLevel=0;
+var frameMsEma=16.7,qualityTimer=0,qualityLevel=0,qualityGood=0,frameCount=0;
+var spotBtnEl=null,sightBtnEl2=null,zoneLabelEl=null;
 function animate(){
   requestAnimationFrame(animate);
   var nowMs=performance.now();
   var rawMs=nowMs-lastNow;
   if(rawMs<=0)return;
-  /* 화면 주사율 그대로 렌더링해요. 15ms 같은 캡을 걸면 프레임 간격이
-     들쭉날쭉해져서 걷는 속도가 울컥울컥 느껴집니다(버벅임).
+  /* 화면 주사율 그대로 렌더링해요. 프레임 캡을 걸면 간격이 들쭉날쭉해져
+     걷는 속도가 울컥울컥 느껴집니다(버벅임).
      다만 운세 패널이 열려 있을 땐 뒤 3D를 30fps로 줄여 입력이 안 밀리게 해요. */
-  if(rawMs<8)return;
   if(window.__fortuneOpen&&rawMs<30)return;
   lastNow=nowMs;
   var dt=Math.min(rawMs/1000,0.05);elapsed+=dt;
   /* 기기가 버거우면 해상도를 단계적으로 낮춰 프레임부터 지켜요 */
-  if(entered&&rawMs<200){
-    frameMsEma=frameMsEma*0.95+rawMs*0.05;
+  if(entered&&rawMs<200&&!window.__qualManual){
+    frameMsEma=frameMsEma*0.96+rawMs*0.04;
     qualityTimer+=dt;
-    if(qualityTimer>2.5){
+    if(qualityTimer>3){
       qualityTimer=0;
-      if(frameMsEma>24&&qualityLevel<2){
-        qualityLevel++;
+      if(frameMsEma>25&&qualityLevel<2){
+        /* 버거울 때만 한 단계씩 낮춰요. 오르내림이 잦으면 그 자체가 깜빡임이 돼요 */
+        qualityLevel++;qualityGood=0;
         renderer.setPixelRatio(qualityLevel===1?Math.min(window.devicePixelRatio||1,1.05):0.85);
-        if(qualityLevel===2)renderer.shadowMap.enabled=false;
-      }else if(frameMsEma<12.5&&qualityLevel>0){
-        qualityLevel--;
-        renderer.setPixelRatio(qualityLevel===0?Math.min(window.devicePixelRatio||1,1.3):Math.min(window.devicePixelRatio||1,1.05));
-        if(qualityLevel<2)renderer.shadowMap.enabled=true;
-      }
+        if(qualityLevel===2)sun.castShadow=false;
+      }else if(frameMsEma<11&&qualityLevel>0){
+        /* 충분히 여유로울 때가 두 번 이어져야 한 단계 올려요 */
+        if(++qualityGood>=2){
+          qualityGood=0;qualityLevel--;
+          renderer.setPixelRatio(qualityLevel===0?Math.min(window.devicePixelRatio||1,1.3):Math.min(window.devicePixelRatio||1,1.05));
+          if(qualityLevel<2&&renderer.shadowMap.enabled){
+            sun.castShadow=true;renderer.shadowMap.needsUpdate=true;}
+        }
+      }else qualityGood=0;
     }
   }
   var pp=player.group.position,speed=0;
@@ -7412,7 +7440,7 @@ function animate(){
       sitLabel.textContent=nearSeat?'앉기 ✦':'앉기';
       sitBtn.title=nearSeat?nearSeat.label+'에 앉기':'가까운 벤치·평상·방석에 앉기';
     }
-    var sb=document.getElementById('spotBtn');
+    var sb=spotBtnEl||(spotBtnEl=document.getElementById('spotBtn'));
     if(bestSpot){
       sb.textContent=bestSpot.icon+' '+bestSpot.name+' 들어가기';
       sb.classList.add('show');
@@ -7427,7 +7455,7 @@ function animate(){
       });
     }
     currentSight=bestSight;
-    var sightBtnEl=document.getElementById('sightBtn');
+    var sightBtnEl=sightBtnEl2||(sightBtnEl2=document.getElementById('sightBtn'));
     if(bestSight){
       sightBtnEl.textContent=bestSight.emoji+' 볼거리 · '+bestSight.name;
       sightBtnEl.classList.add('show');
@@ -7501,7 +7529,7 @@ function animate(){
   if(entered){
     var z=zoneOf(pp);
     if(z.id!==curZone){curZone=z.id;
-      document.getElementById('zoneLabel').innerHTML=z.name+'<small>'+z.sub+'</small>';}
+      (zoneLabelEl||(zoneLabelEl=document.getElementById('zoneLabel'))).innerHTML=z.name+'<small>'+z.sub+'</small>';}
   }
   /* 네트워크 상태 전송 (1단계: 로컬 스텁) */
   netTimer+=dt;
@@ -7531,7 +7559,7 @@ function animate(){
     }
   }else if(tour){
     var a=elapsed*0.07;
-    camPos.lerp(new THREE.Vector3(-14+Math.sin(a)*36,20,-13+Math.cos(a)*36),Math.min(1,dt*1.6));
+    camPos.lerp(camTargetVec.set(-14+Math.sin(a)*36,20,-13+Math.cos(a)*36),Math.min(1,dt*1.6));
     camera.position.copy(camPos);
     camera.lookAt(-14,1.2,-13);
   }else{
@@ -7555,8 +7583,35 @@ function animate(){
     camera.updateProjectionMatrix();
   }
   if(typeof placeHeadButtons==='function')placeHeadButtons();
+  /* 그림자는 한 프레임 걸러 갱신 (움직이는 그림자도 30fps면 충분해요) */
+  if(sun.castShadow&&((frameCount++&1)===0))renderer.shadowMap.needsUpdate=true;
   renderer.render(scene,camera);
 }
+/* 움직이지 않는 건물·소품은 행렬 계산을 멈춰요. 매 프레임 수백 개를 다시
+   계산하지 않으니 이동이 한결 원활해져요. 움직이는 것만 제외합니다. */
+(function freezeStatic(){
+  var roots=[player.group,sun,sun.target,moonLight,hemi,atmoFxGroup];
+  npcs.forEach(function(n){roots.push(n.p.group);});
+  pets.forEach(function(p){roots.push(p.group);});
+  beachGulls.forEach(function(g){roots.push(g.group);});
+  if(teller)roots.push(teller.group);
+  trees.forEach(function(t){roots.push(t.crown);});
+  fortuneLanterns.forEach(function(L){roots.push(L.g);});
+  flames.forEach(function(f){roots.push(f.m);});
+  smokePuffs.forEach(function(sm){roots.push(sm.s);});
+  pathStars.forEach(function(ps){roots.push(ps.m);});
+  if(beachFx.boat)roots.push(beachFx.boat);
+  if(beachFx.beam)roots.push(beachFx.beam);
+  beachFx.foam.forEach(function(f){roots.push(f.m);});
+  beachFx.gulls.forEach(function(g){roots.push(g.g);});
+  if(ohRing)roots.push(ohRing);
+  if(mysticPts)roots.push(mysticPts);
+  roots.forEach(function(r){if(r)r.traverse(function(o){o.userData.__anim=1;});});
+  scene.traverse(function(o){
+    if(o===scene||o.userData.__anim)return;
+    o.updateMatrix();o.matrixAutoUpdate=false;
+  });
+})();
 requestAnimationFrame(animate);
 addEventListener('resize',function(){
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
