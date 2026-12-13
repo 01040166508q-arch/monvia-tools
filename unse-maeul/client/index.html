@@ -7,6 +7,11 @@
 <meta name="referrer" content="no-referrer" />
 <link rel="icon" href="data:," />
 <title>운세마을</title>
+<meta name="application-name" content="운세마을" />
+<meta name="apple-mobile-web-app-title" content="운세마을" />
+<meta property="og:title" content="운세마을" />
+<meta property="og:site_name" content="운세마을" />
+<meta name="description" content="달이 뜨면 열리는 운세마을 — 오늘의 운세·사주·타로·손금·궁합을 골목에서 즐겨요" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -44,14 +49,31 @@
   /* ---------- 언어 선택 (한국어 / English) ---------- */
   .langToggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(24,28,48,.62);
     border:1px solid rgba(255,214,160,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .langToggle button{padding:7px 16px;border-radius:999px;font-size:13.5px;font-weight:800;color:#ffe9cf;min-height:34px}
+  .langToggle button{padding:7px 0;min-width:88px;text-align:center;border-radius:999px;font-size:13.5px;font-weight:800;color:#ffe9cf;min-height:34px}
   .langToggle button.on{background:#ffd98f;color:#4a2c14;box-shadow:0 4px 16px rgba(255,205,120,.55)}
   .langToggle button:active{transform:scale(.96)}
   #loading .langToggle{margin-top:4px}
   #fortunePanel .langToggle{padding:3px;flex:none}
-  #fortunePanel .langToggle button{padding:5px 10px;font-size:12px;min-height:30px}
+  #fortunePanel .langToggle button{padding:4px 0;min-width:64px;font-size:11.5px;min-height:28px}
   #setPanel .langToggle{margin-bottom:16px}
-  #fortunePanel .fTitleRow{flex-wrap:wrap}
+  /* 언어 탭·불편해요는 제목 줄 오른쪽 위로 올려 한 줄로 합쳐요 (아래 항목이 더 보이게) */
+  #fortunePanel .fTitleRow{flex-wrap:nowrap;align-items:flex-start;gap:8px}
+  #fortunePanel .fTitleText{flex:1;min-width:0}
+  #fortunePanel .fHeadTools{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:none}
+  #fortunePanel .fHeadTools .langToggle button{min-height:26px}
+  #fortunePanel .fHeadTools #feedbackBtn{margin-left:0;width:100%;min-height:28px;padding:4px 10px;font-size:11.5px}
+  @media (min-width:641px){
+    #fortunePanel .fHeadTools{flex-direction:row;align-items:center;gap:8px}
+    #fortunePanel .fHeadTools #feedbackBtn{width:auto;min-height:34px;padding:6px 12px;font-size:12px}
+  }
+  @media (max-width:640px){
+    #fortunePanel .fMoon{display:none}
+    #fortunePanel .langToggle button{min-width:50px;font-size:11px}
+    #fortunePanel h2.fTitle{font-size:19px}
+    #fortunePanel .fDate{font-size:10.3px;white-space:nowrap;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
+    #fortunePanel .fClose{width:38px;height:38px;min-height:38px;font-size:17px}
+    #fortunePanel .fHead{padding:10px 12px 7px}
+  }
   html[lang="en"] #actionBar .cap{letter-spacing:.14em}
   html[lang="en"] .actBtn{font-size:11px}
   @media (max-width:640px){
@@ -109,7 +131,8 @@
   #visitorPanel.open{display:block;animation:panelPop .3s cubic-bezier(.2,.9,.3,1)}
   #visitorPanel .vHead2{display:flex;align-items:center;gap:8px}
   #visitorPanel h2{margin:0;font-size:17px}
-  #visitorPanel .vClose{margin-left:auto;font-size:15px;padding:4px 9px;color:#ffd9a8}
+  #visitorPanel .vClose{margin-left:auto;flex:none;width:40px;height:40px;min-height:40px;padding:0;font-size:17px;color:#ffd9a8;
+    border-radius:11px;background:rgba(10,8,32,.5);border:1px solid rgba(255,214,160,.3);display:flex;align-items:center;justify-content:center}
   #visitorPanel .vRows{margin-top:12px;display:flex;flex-direction:column;gap:8px}
   #visitorPanel .vRow{display:flex;justify-content:space-between;gap:14px;font-size:14px;
     padding:10px 13px;border-radius:12px;background:rgba(255,243,227,.08);border:1px solid rgba(255,214,160,.18)}
@@ -183,7 +206,11 @@
   .panel .row{display:flex;gap:8px;flex-wrap:wrap}
   .chip{padding:9px 15px;border-radius:999px;background:rgba(255,243,227,.1);border:1px solid rgba(255,214,160,.3);font-size:13px;font-weight:700}
   .chip.sel{background:#ffb36b;color:#4a2c14;border-color:#ffd9a8}
-  .panel .closeX{position:absolute;top:8px;right:10px;font-size:18px;padding:6px 10px;color:#ffd9a8}
+  .panel .closeX{position:absolute;top:8px;right:10px;width:42px;height:42px;min-height:42px;padding:0;font-size:19px;color:#ffd9a8;
+    border-radius:12px;background:rgba(10,8,32,.55);border:1px solid rgba(255,214,160,.35);
+    display:flex;align-items:center;justify-content:center}
+  .panel .closeX:active{transform:scale(.93)}
+  .panel h2{padding-right:46px}
   .panel input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,214,160,.4);background:rgba(12,14,32,.6);color:#fdf3e3;font-size:15px;font-family:inherit;outline:none;margin-bottom:12px}
   .primaryBtn{width:100%;padding:13px;border-radius:12px;background:#ffb36b;color:#4a2c14;font-size:15px;font-weight:800}
   .primaryBtn:active{transform:scale(.98)}
@@ -220,41 +247,42 @@
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .35s ease,transform .35s ease;
     --gold:#e8c476;--gold2:#f6dfa8;--fline:rgba(212,175,105,.34);--fmuted:#c6c0e4;--serif:"Noto Serif KR","Malgun Gothic",serif}
   #fortunePanel.open{display:flex;opacity:1;transform:translateX(-50%) translateY(0)}
-  #fortunePanel .fHead{flex:none;padding:16px 18px 10px;border-bottom:1px solid var(--fline);
+  #fortunePanel .fHead{flex:none;padding:12px 14px 8px;border-bottom:1px solid var(--fline);
     background:radial-gradient(480px 150px at 85% -30%,rgba(139,111,240,.4),transparent 65%)}
-  #fortunePanel .fTitleRow{display:flex;align-items:center;gap:10px}
-  #fortunePanel .fMoon{font-size:26px;color:var(--gold2);text-shadow:0 0 20px rgba(246,223,168,.95);animation:moonPulse 2.6s ease-in-out infinite}
+  #fortunePanel .fTitleRow{display:flex;align-items:flex-start;gap:10px}
+  #fortunePanel .fMoon{font-size:22px;color:var(--gold2);text-shadow:0 0 20px rgba(246,223,168,.95);animation:moonPulse 2.6s ease-in-out infinite}
   @keyframes moonPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.15);opacity:1}}
-  #fortunePanel h2.fTitle{margin:0;font-family:var(--serif);font-size:23px;font-weight:900;letter-spacing:.01em}
-  #fortunePanel .fDate{font-size:12.5px;color:var(--gold2);font-weight:700;margin-top:1px}
-  #fortunePanel .fClose{margin-left:auto;font-size:19px;padding:8px 13px;border-radius:12px;color:var(--gold2);
-    background:rgba(10,8,32,.55);border:1px solid var(--fline)}
-  .fNavWrap{display:flex;align-items:center;gap:6px;margin-top:12px}
-  .fNavArrow{flex:none;width:32px;height:38px;min-height:38px;border-radius:999px;font-size:19px;font-weight:900;
+  #fortunePanel h2.fTitle{margin:0;font-family:var(--serif);font-size:20px;font-weight:900;letter-spacing:.01em;line-height:1.2}
+  #fortunePanel .fDate{font-size:11.5px;color:var(--gold2);font-weight:700;margin-top:1px}
+  #fortunePanel .fClose{margin-left:auto;flex:none;width:44px;height:44px;min-height:44px;padding:0;font-size:20px;border-radius:12px;color:var(--gold2);
+    background:rgba(10,8,32,.55);border:1px solid var(--fline);display:flex;align-items:center;justify-content:center}
+  #fortunePanel .fClose:active{transform:scale(.93);background:rgba(232,196,118,.35)}
+  .fNavWrap{display:flex;align-items:center;gap:5px;margin-top:7px}
+  .fNavArrow{flex:none;width:26px;height:30px;min-height:30px;border-radius:999px;font-size:16px;font-weight:900;
     color:var(--gold2);background:rgba(10,8,32,.65);border:1px solid var(--fline);
     display:flex;align-items:center;justify-content:center;padding:0 0 2px}
   .fNavArrow:active{transform:scale(.92);background:rgba(232,196,118,.35)}
-  #fNav{flex:1;min-width:0;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;
+  #fNav{flex:1;min-width:0;display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:none;cursor:grab;
     overscroll-behavior-x:contain}
   #fNav.dragging{cursor:grabbing}
   #fNav button{touch-action:none}
   #fNav::-webkit-scrollbar{display:none}
-  #fNav button{flex:none;white-space:nowrap;min-height:38px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--fmuted);
+  #fNav button{flex:none;white-space:nowrap;min-height:30px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--fmuted);
     background:rgba(10,8,32,.55);border:1px solid var(--fline)}
   #fNav button.on{color:#241703;background:linear-gradient(135deg,#f0d18c,#c99b45);border-color:transparent;font-weight:900}
-  #fortunePanel .fBody{flex:1;min-height:0;overflow-y:auto;padding:18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  #fortunePanel .fBody{flex:1;min-height:0;overflow-y:auto;padding:12px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
   .fview{display:none}
   .fview.active{display:block;animation:rise .55s cubic-bezier(.2,.9,.25,1)}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   #fortunePanel .vHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
   #fortunePanel .vHead .sigil{font-size:23px;color:var(--gold);text-shadow:0 0 16px rgba(232,196,118,.85)}
-  #fortunePanel .vHead h3{margin:0;font-family:var(--serif);font-size:24px;font-weight:900}
-  #fortunePanel .vHead .sub{color:var(--fmuted);font-size:13px}
+  #fortunePanel .vHead h3{margin:0;font-family:var(--serif);font-size:22.5px;font-weight:900}
+  #fortunePanel .vHead .sub{color:var(--fmuted);font-size:12.5px}
   #fortunePanel .place{display:inline-block;margin:6px 0 14px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;
     color:var(--gold2);background:rgba(232,196,118,.12);border:1px solid var(--fline)}
   #fortunePanel p{line-height:1.7}
-  #fortunePanel .note{color:var(--fmuted);font-size:13px;line-height:1.65}
+  #fortunePanel .note{color:var(--fmuted);font-size:12.6px;line-height:1.6}
   #fortunePanel label.f{display:block;font-size:13px;font-weight:800;color:var(--gold2);margin:0 0 6px}
   #fortunePanel input[type="date"],#fortunePanel input[type="time"],#fortunePanel input[type="text"],#fortunePanel select{
     width:100%;background:rgba(10,8,32,.72);border:1px solid var(--fline);border-radius:13px;color:#fdf3e3;
@@ -273,23 +301,28 @@
   #fortunePanel .fbtn.primary{background:linear-gradient(135deg,#f0d18c,#c99b45);color:#241703;border-color:transparent;box-shadow:0 10px 30px rgba(201,155,69,.4)}
   #fortunePanel .fbtn.violet{background:linear-gradient(135deg,#9a7bff,#6a44d6);border-color:transparent;box-shadow:0 10px 30px rgba(106,68,214,.45)}
   /* 마을 안내(허브) */
-  #fortunePanel .hubIntro{margin:2px 0 16px;color:#e9e4f7;font-size:14.5px}
-  #fortunePanel .spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+  #fortunePanel .fBody{word-break:keep-all;overflow-wrap:break-word}
+  #fortunePanel .hubIntro{margin:0 0 8px;color:#e9e4f7;font-size:12.8px;line-height:1.55}
+  #fortunePanel .spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+  #fortunePanel .spotGroup{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:8px 0 -1px;
+    font-size:12px;font-weight:900;color:var(--gold2)}
+  #fortunePanel .spotGroup:first-child{margin-top:0}
+  #fortunePanel .spotGroup::after{content:"";flex:1;height:1px;background:var(--fline)}
   #fortunePanel .spot{text-align:left;color:#fdf3e3;background:linear-gradient(165deg,rgba(56,44,116,.75),rgba(28,22,64,.8));
-    border:1px solid var(--fline);border-radius:18px;padding:16px 15px;position:relative;overflow:hidden}
+    border:1px solid var(--fline);border-radius:15px;padding:11px;position:relative;overflow:hidden}
   #fortunePanel .spot:active{transform:scale(.97)}
-  #fortunePanel .spot .ic{font-size:28px;display:block;text-shadow:0 0 18px rgba(246,223,168,.8);animation:floaty 3.6s ease-in-out infinite}
+  #fortunePanel .spot .ic{font-size:20px;display:block;line-height:1.2;text-shadow:0 0 18px rgba(246,223,168,.8);animation:floaty 3.6s ease-in-out infinite}
   #fortunePanel .spot:nth-child(2n) .ic{animation-delay:-1.2s}
   #fortunePanel .spot:nth-child(3n) .ic{animation-delay:-2.2s}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  #fortunePanel .spot h4{margin:8px 0 3px;font-family:var(--serif);font-size:16.5px}
-  #fortunePanel .spot p{margin:0;color:var(--fmuted);font-size:12.5px;line-height:1.55}
-  #fortunePanel .spot .where{display:block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--gold)}
+  #fortunePanel .spot h4{margin:4px 0 2px;font-family:var(--serif);font-size:14.5px}
+  #fortunePanel .spot p{margin:0;color:var(--fmuted);font-size:11.6px;line-height:1.48}
+  #fortunePanel .spot .where{display:block;margin-top:5px;font-size:10.8px;font-weight:800;color:var(--gold)}
   /* 결과 공통 */
   #fortunePanel .result{margin-top:20px;border-top:1px dashed var(--fline);padding-top:18px;display:none}
   #fortunePanel .result.show{display:block;animation:rise .65s cubic-bezier(.2,.9,.25,1)}
   #fortunePanel .result h3{font-family:var(--serif);font-size:20px;margin:0 0 8px}
-  #fortunePanel .result p{margin:8px 0;color:#e9e4f7;font-size:14.5px}
+  #fortunePanel .result p{margin:8px 0;color:#e9e4f7;font-size:14px}
   #fortunePanel .bar-row{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:11px;margin:11px 0;font-size:13.5px;font-weight:700}
   #fortunePanel .bar{height:12px;border-radius:999px;background:rgba(10,8,32,.8);border:1px solid rgba(212,175,105,.25);overflow:hidden}
   #fortunePanel .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8b6ff0,#e87fa8,#e8c476);box-shadow:0 0 16px rgba(232,127,168,.65);transition:width 1.15s cubic-bezier(.2,.9,.25,1)}
@@ -682,7 +715,6 @@
   #feedbackBtn{margin-left:auto;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:900;color:#241703;
     background:linear-gradient(135deg,#ffe9bd,#e8c476);border:1px solid #fff3d6;white-space:nowrap}
   #feedbackBtn:active{transform:scale(.96)}
-  #fortunePanel .fClose{margin-left:0}
   #feedbackSheet{position:absolute;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;
     background:rgba(8,6,26,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
   #feedbackSheet.open{display:flex}
@@ -888,8 +920,8 @@
   #fortunePanel .realBtns a:active{transform:scale(.96)}
   #fortunePanel .realBtns button:active{transform:scale(.96)}
   /* ---------- 무료 놀이터 · 부담 없이 즐기기 ---------- */
-  #fortunePanel .freeStrip{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
-  #fortunePanel .freeStrip span,#fortunePanel .freeStrip button{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:900;min-height:32px;
+  #fortunePanel .freeStrip{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+  #fortunePanel .freeStrip span,#fortunePanel .freeStrip button{padding:4px 8px;border-radius:999px;font-size:11.2px;font-weight:900;min-height:25px;display:inline-flex;align-items:center;
     color:#06303a;background:linear-gradient(135deg,#a8ecdf,#5fd4c4);box-shadow:0 5px 16px rgba(46,158,140,.35)}
   #fortunePanel .freeStrip span.soft{color:#bfe8df;background:rgba(10,40,38,.55);border:1px solid rgba(95,212,196,.5);box-shadow:none}
   #fortunePanel .playGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -1075,7 +1107,8 @@
   #reactTray .rHead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
   #reactTray .rHead h2{margin:0;font-size:15.5px}
   #reactTray .rHead span{font-size:11.5px;color:#ffd9a8}
-  #reactTray .rClose{margin-left:auto;font-size:15px;padding:4px 9px;color:#ffd9a8}
+  #reactTray .rClose{margin-left:auto;flex:none;width:40px;height:40px;min-height:40px;padding:0;font-size:17px;color:#ffd9a8;
+    border-radius:11px;background:rgba(10,8,32,.5);border:1px solid rgba(255,214,160,.3);display:flex;align-items:center;justify-content:center}
   #reactGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
   .reactBtn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 2px 9px;border-radius:14px;
     background:rgba(255,243,227,.08);border:1px solid rgba(255,214,160,.2);font-size:12px;font-weight:700}
@@ -1114,7 +1147,7 @@
   #sightCard .scEmoji{font-size:34px;line-height:1}
   #sightCard h2{margin:0;font-size:19px}
   #sightCard .scStamp{font-size:11.5px;font-weight:800;color:#8fe8d8;margin-top:2px}
-  #sightCard .scClose{margin-left:auto;font-size:16px;padding:5px 10px;border-radius:10px;color:#ffd9a8;background:rgba(255,243,227,.08)}
+  #sightCard .scClose{margin-left:auto;flex:none;width:40px;height:40px;min-height:40px;padding:0;font-size:17px;border-radius:11px;color:#ffd9a8;background:rgba(255,243,227,.08);border:1px solid rgba(255,214,160,.3);display:flex;align-items:center;justify-content:center}
   #sightCard p{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:#ffe9cf}
   #sightCard .scTip{margin-top:10px;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.6;
     background:rgba(95,212,196,.14);border:1px solid rgba(95,212,196,.4);color:#d8fff4}
@@ -1156,7 +1189,7 @@
   #socialPanel .sHead{flex:none;padding:13px 15px 10px;border-bottom:1px solid rgba(255,214,160,.2)}
   #socialPanel .sTitleRow{display:flex;align-items:center;gap:8px}
   #socialPanel h2{margin:0;font-size:17px}
-  #socialPanel .sClose{margin-left:auto;font-size:16px;padding:5px 10px;border-radius:10px;color:#ffd9a8;background:rgba(255,243,227,.08)}
+  #socialPanel .sClose{margin-left:auto;flex:none;width:40px;height:40px;min-height:40px;padding:0;font-size:17px;border-radius:11px;color:#ffd9a8;background:rgba(255,243,227,.08);border:1px solid rgba(255,214,160,.3);display:flex;align-items:center;justify-content:center}
   #socialTabs{display:flex;gap:7px;margin-top:10px}
   #socialTabs button{flex:1;padding:9px 4px;border-radius:11px;font-size:13px;font-weight:800;color:#ffe9cf;
     background:rgba(255,243,227,.08);border:1px solid rgba(255,214,160,.22)}
@@ -1623,15 +1656,17 @@
   <div class="fHead">
     <div class="fTitleRow">
       <span class="fMoon">☾</span>
-      <div>
+      <div class="fTitleText">
         <h2 class="fTitle">운세마을</h2>
         <div class="fDate" id="fDateLine"></div>
       </div>
-      <div class="langToggle" data-no-i18n role="group" aria-label="Language / 언어" style="margin-left:auto">
-        <button type="button" data-lang="ko">한국어</button>
-        <button type="button" data-lang="en">EN</button>
+      <div class="fHeadTools">
+        <div class="langToggle" data-no-i18n role="group" aria-label="Language / 언어">
+          <button type="button" data-lang="ko">한국어</button>
+          <button type="button" data-lang="en">English</button>
+        </div>
+        <button id="feedbackBtn" type="button">💬 불편해요</button>
       </div>
-      <button id="feedbackBtn" type="button" style="margin-left:0">💬 불편해요</button>
       <button class="fClose" id="fClose" type="button" aria-label="운세마을 닫기">✕</button>
     </div>
     <div class="fNavWrap">
@@ -1686,28 +1721,33 @@
   <div class="fBody" id="fBody">
 
     <div class="fview active" data-view="hub">
-      <p class="hubIntro">달이 뜨면 골목 곳곳에 운세마을 가게들이 열려요. 직접 걸어가서 다가가도 되고, 여기서 바로 골라도 돼요. <strong>가입·결제 없이</strong> 대부분 무료로 즐길 수 있고, <strong>⭐ 내 정보</strong>를 한 번 넣어두면 오늘의 운세·사주·궁합·신청서까지 클릭만으로 바로 열려요. 입력한 정보는 서버가 아니라 이 기기에만 저장되고, 사진은 어디에도 올라가지 않아요.</p>
-      <div class="freeStrip"><button type="button" id="hubPlayBtn">🎈 무료 놀이터 바로 열기</button><span class="soft">가입 없이</span><span class="soft">결제 강요 없이</span><span class="soft">사진은 선택</span><span class="soft">🔒 정보는 이 기기에만</span><span class="soft">상세 풀이·상세 매칭 1,900원 · 하루 패스 4,900원</span><span class="soft">🐱🐶🕊️ 동물 간식 주기</span><span class="soft">🌙 동쪽 달빛 시장 골목 · 볼거리 19곳</span><span class="soft">🥽 메타 모드·줌인아웃</span></div>
+      <p class="hubIntro">골목 가게에 직접 걸어가도 되고, 여기서 바로 골라도 돼요. <strong>가입·결제 없이</strong> 대부분 무료예요. <strong>⭐ 내 정보</strong>를 한 번 넣으면 오늘의 운세·사주·궁합까지 바로 열리고, 정보는 이 기기에만 저장돼요.</p>
+      <div class="freeStrip"><button type="button" id="hubPlayBtn">🎈 무료 놀이터 바로 열기</button><span class="soft">가입 없이</span><span class="soft">결제 강요 없이</span><span class="soft">사진은 선택</span><span class="soft">🔒 정보는 이 기기에만</span><span class="soft">상세 풀이 1,900원 · 하루 패스 4,900원</span></div>
       <div class="spots">
+        <div class="spotGroup">먼저 시작해요</div>
         <button type="button" class="spot" data-go="play"><span class="ic">🎈</span><h4>무료 놀이터</h4><p>포춘쿠키·행운 뽑기·꿈 해몽·마음 날씨까지 부담 없이 바로 즐겨요</p><span class="where">📍 가입·결제 없이 바로</span></button>
         <button type="button" class="spot" data-go="profile"><span class="ic">⭐</span><h4>내 정보 한 번 입력</h4><p>이름·생년월일·태어난 시간을 넣으면 모든 기능이 클릭만으로 열려요</p><span class="where">📍 먼저 여기부터</span></button>
+        <div class="spotGroup">오늘과 마음</div>
         <button type="button" class="spot" data-go="today"><span class="ic">✦</span><h4>오늘의 운세</h4><p>총운·재물·애정·건강과 행운의 것들</p><span class="where">📍 공원 소원등 나무</span></button>
         <button type="button" class="spot" data-go="prayer"><span class="ic">🙏</span><h4>달빛 기도터</h4><p>소원을 적어 등불과 함께 기도를 올려요</p><span class="where">📍 공원 달빛 기도터 · 첫 기도 무료</span></button>
         <button type="button" class="spot" data-go="meditation"><span class="ic">🧘</span><h4>달빛 명상</h4><p>호흡·바디스캔·감사 명상으로 마음을 쉬어요</p><span class="where">📍 공원 달빛 기도터 옆 · 무료</span></button>
+        <div class="spotGroup">깊이 보는 운세</div>
         <button type="button" class="spot" data-go="saju"><span class="ic">☰</span><h4>사주 명리관</h4><p>생년월일시로 사주팔자와 오행 풀이</p><span class="where">📍 골목길 왼쪽 가게</span></button>
         <button type="button" class="spot" data-go="tarot"><span class="ic">☾</span><h4>타로 점집</h4><p>메이저 아르카나 22장, 세 장을 직접 골라요</p><span class="where">📍 공원 입구 오른쪽</span></button>
-        <button type="button" class="spot" data-go="detail"><span class="ic">🔮</span><h4>상세 풀이</h4><p>기본 풀이보다 깊게, 흐름과 시기와 실천 조언까지</p><span class="where">💳 상세 1,900원 · 하루 패스 4,900원</span></button>
-        <button type="button" class="spot" data-go="gift"><span class="ic">💝</span><h4>마음 전하기</h4><p>커피 쿠폰부터 선물세트까지, 기프티콘 전문몰에서 마음을 전해요</p><span class="where">📍 운세마을 안내소 옆 · 기프티콘 전문몰</span></button>
-        <button type="button" class="spot" data-go="compat"><span class="ic">♥</span><h4>궁합 다리</h4><p>두 사람의 오행과 띠로 인연을 재어봐요</p><span class="where">📍 공원 안쪽 다리</span></button>
-        <button type="button" class="spot" data-go="match"><span class="ic">💘</span><h4>운명 다리</h4><p>궁합·성격·취향·거리·나이대로 인연을 이어줘요</p><span class="where">📍 궁합 다리 옆 붉은 실</span></button>
         <button type="button" class="spot" data-go="palm"><span class="ic">✋</span><h4>손금·관상방</h4><p>사진을 띄우고 특징을 골라 풀이를 받아요</p><span class="where">📍 골목길 왼쪽 가게</span></button>
         <button type="button" class="spot" data-go="mbti"><span class="ic">✧</span><h4>성격 별자리</h4><p>8개 질문으로 MBTI와 운세 조언까지</p><span class="where">📍 옥상 쉼터 망원경</span></button>
         <button type="button" class="spot" data-go="calendar"><span class="ic">▦</span><h4>역술 달력</h4><p>날마다의 간지와 손없는날을 확인해요</p><span class="where">📍 골목 입구 게시판</span></button>
+        <button type="button" class="spot" data-go="detail"><span class="ic">🔮</span><h4>상세 풀이</h4><p>기본 풀이보다 깊게, 흐름과 시기와 실천 조언까지</p><span class="where">💳 상세 1,900원 · 하루 패스 4,900원</span></button>
+        <div class="spotGroup">인연과 선물</div>
+        <button type="button" class="spot" data-go="compat"><span class="ic">♥</span><h4>궁합 다리</h4><p>두 사람의 오행과 띠로 인연을 재어봐요</p><span class="where">📍 공원 안쪽 다리</span></button>
+        <button type="button" class="spot" data-go="match"><span class="ic">💘</span><h4>운명 다리</h4><p>궁합·성격·취향·거리·나이대로 인연을 이어줘요</p><span class="where">📍 궁합 다리 옆 붉은 실</span></button>
+        <button type="button" class="spot" data-go="gift"><span class="ic">💝</span><h4>마음 전하기</h4><p>커피 쿠폰부터 선물세트까지, 기프티콘 전문몰에서 마음을 전해요</p><span class="where">📍 운세마을 안내소 옆 · 기프티콘 전문몰</span></button>
+        <div class="spotGroup">전문가 상담</div>
+        <button type="button" class="spot" data-go="teller"><span class="ic">☯</span><h4>달빛 역술가</h4><p>궁금한 걸 물으면 대화로 답해줘요</p><span class="where">📍 공원 달빛 정자</span></button>
         <button type="button" class="spot" data-go="expert"><span class="ic">🧑‍🏫</span><h4>전문가 연결 풀이</h4><p>분야별 전문가에게 연결 신청을 넣어요</p><span class="where">📍 공원 달빛 정자 옆 상담 안내판</span></button>
         <button type="button" class="spot" data-go="experts"><span class="ic">🧑‍🏫</span><h4>실제 전문가 정보</h4><p>분야별 전문가 정보와 검증 기준을 봐요</p><span class="where">📍 공원 달빛 정자 옆 상담 안내판</span></button>
-        <button type="button" class="spot" data-go="teller"><span class="ic">☯</span><h4>달빛 역술가</h4><p>궁금한 걸 물으면 대화로 답해줘요</p><span class="where">📍 공원 달빛 정자</span></button>
       </div>
-      <p class="note" style="margin-top:16px">재미와 위로를 위한 풀이예요. 중요한 결정은 현실의 정보와 함께 판단하세요.</p>
+      <p class="note" style="margin-top:12px">재미와 위로를 위한 풀이예요. 중요한 결정은 현실의 정보와 함께 판단하세요.</p>
     </div>
 
     <div class="fview" data-view="profile">
@@ -12356,6 +12396,12 @@ var DICT={
 '🌱 함께 만들기 제안':'🌱 Suggest an idea','📋 복사해서 운영자에게 보내기':'📋 Copy and send to the operator',
 '지우기':'Clear','복사한 내용을 운영자에게 보내주시면 확인하고 고칠게요. 지금 보고 있는 화면 이름이 자동으로 함께 복사돼요.':'Send the copied text to the operator and we will check and fix it. The name of the current screen is copied automatically.',
 '달이 뜨면 골목 곳곳에 운세마을 가게들이 열려요. 직접 걸어가서 다가가도 되고, 여기서 바로 골라도 돼요.':'When the moon rises, Fortune Village shops open all over the alley. Walk up to them in person, or pick one right here.',
+'골목 가게에 직접 걸어가도 되고, 여기서 바로 골라도 돼요.':'Walk up to the alley shops in person, or pick one right here.',
+'대부분 무료예요.':'most things are free.',
+'를 한 번 넣으면 오늘의 운세·사주·궁합까지 바로 열리고, 정보는 이 기기에만 저장돼요.':' once, and today’s fortune, saju, and compatibility open right away. Your info is saved only on this device.',
+'상세 풀이 1,900원 · 하루 패스 4,900원':'Detailed reading ₩1,900 · Day pass ₩4,900',
+'먼저 시작해요':'Start here','오늘과 마음':'Today & heart','깊이 보는 운세':'Deeper readings',
+'인연과 선물':'Love & gifts','전문가 상담':'Expert consultation',
 '가입·결제 없이':'Without sign-up or payment','대부분 무료로 즐길 수 있고,':'most things are free, and if you enter',
 '를 한 번 넣어두면 오늘의 운세·사주·궁합·신청서까지 클릭만으로 바로 열려요. 입력한 정보는 서버가 아니라 이 기기에만 저장되고, 사진은 어디에도 올라가지 않아요.':'once, today’s fortune, saju, compatibility, and applications open with one click. Your information is saved only on this device, never on a server, and photos are never uploaded.',
 '🎈 무료 놀이터 바로 열기':'🎈 Open the free playground','가입 없이':'No sign-up','결제 강요 없이':'No payment pressure',
