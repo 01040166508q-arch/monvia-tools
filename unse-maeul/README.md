@@ -12,10 +12,10 @@
     (전문가 카드 위 → 신청·결제 폼 아래, 희망 전문가 선택 단계 추가, `data-view="experts"` 제거).
   - 2026-12-13: `동물 아바타`를 고른 상태에서도 첨부한 사진이 보이도록 수정
     (사람 얼굴 메시는 숨겨져 있어 사진이 사라지던 버그 — 동물은 머리 옆 원형 사진 배지로 표시).
-- 현재 SHA-256 (2026-12-13 통합 반영본):
+- 현재 SHA-256 (2026-12-14 반영본):
 
   ```
-  3a550ee94c9f29f4081812901b43588417037e50bce6cce14c4106c1f1cebb1f  client/index.html
+  5a2db7e7f80d38afdadee89092c53b656c0992ac0ed8c359c947953ed316114f  client/index.html
   ```
 
 - 겨울 낮 눈 내리는 3D 골목 쉼터 씬(27번 마을버스 표지판, 버스정류장, 골목 건물·벤치·조명),
@@ -27,6 +27,17 @@
   `window.NetLayer.connect(channel)` / `NetLayer.sendState({x,y,z,ry,sitting,look,reaction})`
   (원본 메인 루프가 0.2초마다 호출), 전역 `scene` / `makePerson` / `nameSprite` /
   `showBubble` / `addChatMsg` / `sendChat`. 훅이 없으면 오버레이 UI만으로 동작합니다.
+
+## 사업자 정보 푸터 (2026-12-14 · 카카오 비즈니스 채널 심사 대응)
+
+- 카카오 비즈니스 채널 심사는 홈페이지에서 **① 서비스명(`운세마을`) ② 하단 사업자 정보**를 확인합니다.
+  원본 `client/index.html` 은 그대로 두고 주입 레이어(`client/network-payment.js`)에서 푸터를 붙입니다.
+- 보이는 곳 두 군데: **입장 전(로딩) 화면 맨 아래** · **운세 창(`#fortunePanel`) 맨 아래**.
+  문구는 서비스명·상호·대표자·사업자등록번호·통신판매업신고·사업장 소재지·고객센터·이메일.
+- 배치: 기본은 흐름 안(안내 문구·버튼과 겹칠 수 없음) → 화면에 다 들어가면 맨 아래에 붙이고,
+  좁은 화면(예: 360×640)에서 넘치면 위에서부터 스크롤되게 `#loading.unseBizTall` 로 바꿉니다.
+  한/영 전환을 따라가고(`applyOwnLang`), 확인은 `node server/test/biz-footer.test.mjs`.
+- 로컬 렌더 확인: `python3 scripts/footer-shot.py shots` (390×844·412×915·360×640·1440×900, 한/영).
 
 ## 구조
 

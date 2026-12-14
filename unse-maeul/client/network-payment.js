@@ -123,12 +123,116 @@
     '.unseTileTop b{font-size:13px}.unseTileTop span{font-size:12px;color:#ffd9a0;font-weight:900;white-space:nowrap}' +
     '.unseTileWish{font-size:13px;margin-top:3px;line-height:1.45;color:#fdf3e3}' +
     '.unseTileMeta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;opacity:.7}' +
-    '.unseTileEmpty{font-size:12px;opacity:.75;margin:4px 0;color:#fdf3e3}';
+    '.unseTileEmpty{font-size:12px;opacity:.75;margin:4px 0;color:#fdf3e3}' +
+    /* 사업자 정보 푸터 (입장 전 화면 맨 아래 · 운세 창 맨 아래) */
+    '.unseBizFooter{font-size:11.5px;line-height:1.55;color:rgba(255,233,207,.66);text-align:center;word-break:keep-all;overflow-wrap:anywhere}' +
+    '.unseBizFooter p{margin:0}' +
+    '.unseBizFooter b{color:rgba(255,240,215,.88);font-weight:800}' +
+    '.unseBizFooter .bHead{font-size:12px;color:rgba(255,240,215,.82);font-weight:700}' +
+    '.unseBizFooter .bMeta{margin-top:2px}' +
+    '#unseBizFooterTop{width:min(100%,600px);max-width:600px;flex:none}' +
+    '#loading.unseBizTall{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:18px}' +
+    '#unseBizFooterPanel{flex:none;padding:9px 14px 10px;border-top:1px solid rgba(212,175,105,.28);background:rgba(10,8,32,.42)}' +
+    '#unseBizFooterPanel .bHead{font-size:11.5px}' +
+    '@media (max-width:430px){.unseBizFooter{font-size:10.5px;line-height:1.5}' +
+    '#unseBizFooterPanel{padding:8px 10px 9px}}';
   document.head.appendChild(style);
 
   /* 원본의 한/영 언어 선택을 따라가요 (원본 문구는 원본 번역기가, 이 레이어 문구는 여기서) */
   function isEn() { return document.documentElement.lang === 'en' || window.__unseLang === 'en'; }
   function L(ko, en) { return isEn() ? en : ko; }
+
+  /* ---------- 사업자 정보 푸터 ----------
+   * 카카오 비즈니스 채널 심사는 홈페이지에서 ① 서비스명(운세마을) ② 하단 사업자 정보를 확인한다.
+   * 그래서 ① 입장 전(로딩) 화면 맨 아래 ② 운세 창(#fortunePanel) 맨 아래 두 곳에 같은 문구를 둔다.
+   * 작은 회색 글씨로 두고, 기존 버튼·안내 문구와 겹치지 않게 흐름 안에 넣는다. */
+  var BIZ_INFO = {
+    service: '운세마을', company: '몬비아', ceo: '유영범', bizNo: '313-19-02420',
+    mail: '2026-전남여수-0338', addr: '전라남도 여수시 무선6길 33, 303호(선원동)',
+    tel: '010-8278-3217', email: 'yewooda@naver.com'
+  };
+  function bizFooterHTML() {
+    return '<p class="bHead">' + BIZ_INFO.service +
+      L(' 사업자 정보', ' business information') + '</p>' +
+      '<p class="bMeta">' +
+      L('상호 ', 'Business name ') + BIZ_INFO.company + ' · ' +
+      L('대표 ', 'CEO ') + BIZ_INFO.ceo + ' · ' +
+      L('사업자등록번호 ', 'Business registration no. ') + BIZ_INFO.bizNo + '</p>' +
+      '<p class="bMeta">' +
+      L('통신판매업신고 ', 'Mail-order sales registration no. ') + BIZ_INFO.mail + ' · ' +
+      L('사업장 소재지 ', 'Address ') + BIZ_INFO.addr + '</p>' +
+      '<p class="bMeta">' +
+      L('고객센터 ', 'Customer center ') + BIZ_INFO.tel + ' · ' +
+      L('이메일 ', 'Email ') + BIZ_INFO.email + '</p>';
+  }
+  /* 서비스명을 페이지 어디서든 확인할 수 있게 문서 제목·설명도 한 번 더 맞춘다 (이미 맞으면 그대로) */
+  try {
+    if (!document.title || document.title.indexOf(BIZ_INFO.service) < 0) document.title = BIZ_INFO.service;
+  } catch (e) {}
+
+  var bizFooterTop = document.createElement('div');
+  bizFooterTop.id = 'unseBizFooterTop';
+  bizFooterTop.className = 'unseBizFooter';
+  bizFooterTop.setAttribute('data-no-i18n', '');
+  bizFooterTop.setAttribute('role', 'contentinfo');
+  bizFooterTop.setAttribute('aria-label', L('사업자 정보', 'Business information'));
+  bizFooterTop.innerHTML = bizFooterHTML();
+
+  var bizFooterPanel = document.createElement('div');
+  bizFooterPanel.id = 'unseBizFooterPanel';
+  bizFooterPanel.className = 'unseBizFooter';
+  bizFooterPanel.setAttribute('data-no-i18n', '');
+  bizFooterPanel.setAttribute('role', 'contentinfo');
+  bizFooterPanel.setAttribute('aria-label', L('사업자 정보', 'Business information'));
+  bizFooterPanel.innerHTML = bizFooterHTML();
+
+  function mountBizFooters() {
+    var loading = document.getElementById('loading');
+    if (loading && !bizFooterTop.parentNode) loading.appendChild(bizFooterTop);
+    var fp = document.getElementById('fortunePanel');
+    if (fp && !bizFooterPanel.parentNode) fp.appendChild(bizFooterPanel);
+    layBizTopFooter();
+  }
+  /* 입장 전 화면 푸터 자리 잡기
+   * 기본은 흐름 안(그래서 어떤 화면에서도 안내 문구·버튼과 겹칠 수 없다).
+   * 화면에 다 들어가면 맨 아래에 붙여 푸터처럼 보이게 하고,
+   * 좁은 화면처럼 넘치면 위에서부터 스크롤되게 만든다. */
+  function layBizTopFooter() {
+    var loading = document.getElementById('loading');
+    if (!loading || !bizFooterTop.parentNode) return;
+    bizFooterTop.style.position = 'static';
+    bizFooterTop.style.left = bizFooterTop.style.transform = '';
+    bizFooterTop.style.bottom = '';
+    bizFooterTop.style.marginTop = '14px';
+    loading.style.paddingBottom = '';
+    loading.classList.remove('unseBizTall');
+    var fits = loading.scrollHeight <= loading.clientHeight + 1;
+    if (fits) {
+      bizFooterTop.style.position = 'absolute';
+      bizFooterTop.style.left = '50%';
+      bizFooterTop.style.bottom = '0';
+      bizFooterTop.style.transform = 'translateX(-50%)';
+      bizFooterTop.style.marginTop = '0';
+      var h = bizFooterTop.offsetHeight || 0;
+      loading.style.paddingBottom = (h + 12) + 'px';
+      if (loading.scrollHeight > loading.clientHeight + 1) {   // 붙였더니 넘치면 흐름으로 되돌린다
+        bizFooterTop.style.position = 'static';
+        bizFooterTop.style.left = bizFooterTop.style.transform = '';
+        bizFooterTop.style.bottom = '';
+        bizFooterTop.style.marginTop = '14px';
+        loading.style.paddingBottom = '';
+        fits = false;
+      }
+    }
+    if (!fits) loading.classList.add('unseBizTall');
+  }
+  window.__unseBizFooterLayout = layBizTopFooter;
+  mountBizFooters();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBizFooters);
+  window.addEventListener('load', mountBizFooters);
+  window.addEventListener('resize', layBizTopFooter);
+  window.addEventListener('orientationchange', layBizTopFooter);
+  setTimeout(layBizTopFooter, 1200);   // 웹폰트가 늦게 와 높이가 바뀌는 경우
 
   var badge = document.createElement('div');
   badge.id = 'unseNetBadge';
@@ -193,6 +297,13 @@
   function applyOwnLang() {
     payBtn.textContent = L('💝 마음전달 · 이용권', '💝 Gifts · Pass');
     panel.innerHTML = panelHTML();
+    var bizLabel = L('사업자 정보', 'Business information');
+    [bizFooterTop, bizFooterPanel].forEach(function (f) {
+      if (!f) return;
+      f.innerHTML = bizFooterHTML();
+      f.setAttribute('aria-label', bizLabel);
+    });
+    layBizTopFooter();
     if (lastCount === null) badge.textContent = L('🌐 실시간 연결 준비 중…', '🌐 Connecting…');
     else setBadge(lastCount);
     refreshBalance();
