@@ -1115,6 +1115,8 @@
     room = Math.max(1, Math.min(99, pick));
     entered = true;
     connectCount++;
+    /* 마을에 들어왔으니 뒤로가기 가드를 켠다 (창이 없을 때 1번은 안내만) */
+    try { if (histGuard) histGuard.enter(); } catch (e) {}
     if (ws) { try { ws.close(); } catch (e) {} ws = null; }
     Object.keys(peers).forEach(removePeer);
     var name = (window.custom && window.custom.name) || '조용한 손님';
@@ -1192,7 +1194,9 @@
           return { id: id, name: peers[id].name, form: peers[id].form, hasFace: !!peers[id].face, hasPerson: !!peers[id].person };
         })
       };
-    }
+    },
+    /* 뒤로가기 가드 상태 (읽기 전용) — 열린 창·쌓인 히스토리 칸·이탈 확인 창구 */
+    backGuard: function () { try { return histGuard.info(); } catch (e) { return null; } }
   };
 
   /* 원본 채팅 전송을 감싸 실시간으로도 보낸다 (원본 동작은 그대로 실행) */
@@ -1211,6 +1215,154 @@
     var input = document.getElementById('memoInput');
     if (input && input.value.trim()) window.NetLayer.sendMemo(input.value.trim());
   });
+
+  /* ================= 뒤로가기 · 창 닫기 가드 =================
+   * 휴대폰 뒤로가기(버튼·스와이프)를 누르면 창이 닫히지 않고 사이트를 나가 버려
+   * 실시간 연결(WebSocket)이 끊기고 처음부터 다시 들어와야 했다. 이 가드는
+   *   ① 창(운세·꾸미기·대화·메모·신고·접속자·리액션·볼거리·작별)이 열려 있으면
+   *      뒤로가기 1번 = 그 창만 닫고 사이트에는 그대로 머문다.
+   *   ② 창이 하나도 없으면 뒤로가기 1번은 안내 토스트로 막고, 2.5초 안에
+   *      한 번 더 누르면 그때 실제로 나간다.
+   *   ③ X 버튼·바깥 클릭으로 창을 닫았을 때는 남은 히스토리 칸을 조용히 되돌려
+   *      칸이 쌓여 '뒤로가기가 안 먹는' 일이 없게 한다.
+   * index.html 은 건드리지 않는다. 이 파일은 서버 응답에만 주입되므로
+   * 원본이 나중에 교체돼도 가드는 그대로 따라간다. */
+  /* @back-guard-start */
+  function makeBackGuard(env) {
+    var doc = env.doc, win = env.win, hist = env.history;
+    var isEntered = env.isEntered || function () { return true; };
+    var say = env.toast || function () {};
+    var EXIT_MS = 2500;
+    var LAYER_MARK = 'unseLayer', GUARD_MARK = 'unseGuard';
+    /* 아래에서 위로 쌓이는 순서. 뒤로가기는 이 중 맨 위(배열 뒤쪽) 창부터 닫는다. */
+    var LAYERS = [
+      { id: 'chanPanel' }, { id: 'donatePanel' }, { id: 'setPanel' }, { id: 'memoPanel' },
+      { id: 'reactTray', close: 'closeReactTray', btn: 'reactBtn' },
+      { id: 'sightCard', close: 'closeSightCard' },
+      { id: 'dressPanel', close: 'closeDress', btn: 'dressBtn' },
+      { id: 'socialPanel', close: 'closeSocial', btn: 'chatBtn' },
+      { id: 'visitorPanel' },
+      { id: 'fortunePanel', close: 'closeFortune' },
+      { id: 'feedbackSheet' },
+      { id: 'farewell' }
+    ];
+    var layerEntries = 0;   // 지금 히스토리에 쌓여 있다고 보는 창 칸 수
+    var pendingSilent = 0;  // 우리가 부른 history.back() 의 popstate 는 세지 않는다
+    var exitUntil = 0;      // 이 시각 전에 한 번 더 누르면 나간다
+    var leaving = false;    // 나가는 중 — 남은 popstate 는 무시
+    var armed = false;      // 마을에 들어왔을 때만 켠다
+    var queueId = 0, observer = null;
+
+    function mark() {
+      var s = null;
+      try { s = hist.state; } catch (e) { s = null; }
+      return (s && s.__unse) || '';
+    }
+    function pushEntry(m) {
+      try { hist.pushState({ __unse: m }, ''); return true; } catch (e) { return false; }
+    }
+    function silentBack() {
+      if (mark() !== LAYER_MARK) return;   // 우리가 쌓은 칸이 아니면 건드리지 않는다
+      pendingSilent++;
+      try { hist.back(); } catch (e) { pendingSilent = Math.max(0, pendingSilent - 1); }
+      /* popstate 가 끝내 오지 않아도 카운터가 남지 않게 한다 */
+      setTimeout(function () { if (pendingSilent > 0) pendingSilent--; }, 1200);
+    }
+    function openStack() {
+      var out = [];
+      for (var i = 0; i < LAYERS.length; i++) {
+        var el = doc.getElementById(LAYERS[i].id);
+        if (el && el.classList && el.classList.contains('open')) out.push(LAYERS[i]);
+      }
+      return out;
+    }
+    function closeLayer(l) {
+      var el = doc.getElementById(l.id);
+      /* 원본이 쓰는 닫기 함수가 있으면 그걸 쓴다 (명상 타이머·카메라·읽음 표시 등 부수 효과 유지) */
+      var fn = l.close ? win[l.close] : null;
+      if (typeof fn === 'function') { try { fn(); } catch (e) {} }
+      if (el && el.classList) el.classList.remove('open');
+      if (l.btn) { var b = doc.getElementById(l.btn); if (b && b.classList) b.classList.remove('on'); }
+      /* 원본이 전역 변수로 들고 있는 열림 표시도 확실히 내린다 (함수를 못 찾았을 때 대비) */
+      if (l.id === 'fortunePanel') win.__fortuneOpen = false;
+      if (l.id === 'dressPanel') win.dressingOpen = false;
+      if (l.id === 'socialPanel') win.socialOpen = false;
+      if (l.id === 'sightCard') win.sightCardOpen = false;
+    }
+    function ensureGuard() {
+      if (!armed || leaving) return false;
+      if (mark()) return false;           // 이미 우리 칸 위에 있다
+      return pushEntry(GUARD_MARK);
+    }
+    function sync() {
+      if (!doc.body) return 0;
+      var want = openStack().length;
+      while (layerEntries > want) { layerEntries--; silentBack(); }
+      while (layerEntries < want) { if (!pushEntry(LAYER_MARK)) break; layerEntries++; }
+      if (!want) ensureGuard();
+      return want;
+    }
+    function schedule() {
+      if (queueId) return;
+      queueId = setTimeout(function () { queueId = 0; try { sync(); } catch (e) {} }, 0);
+    }
+    function onPop() {
+      if (pendingSilent > 0) { pendingSilent--; return; }
+      if (leaving) return;
+      var stack = openStack();
+      if (stack.length) {
+        /* 브라우저가 이미 한 칸 나왔으니 그 칸을 '창 하나 닫기'로 쓴다 */
+        if (layerEntries > 0) layerEntries--;
+        closeLayer(stack[stack.length - 1]);
+        sync();
+        return;
+      }
+      if (!armed || !isEntered()) return;  // 입장 전에는 그냥 나가게 둔다
+      var now = Date.now();
+      if (now < exitUntil) {               // 두 번째 뒤로가기 — 이번엔 정말 나간다
+        exitUntil = 0; leaving = true;
+        try { hist.back(); } catch (e) {}
+        setTimeout(function () { leaving = false; }, 1500);
+        return;
+      }
+      exitUntil = now + EXIT_MS;
+      say(env.leaveMessage || '한 번 더 뒤로가기 누르면 마을을 나가요');
+      ensureGuard();
+    }
+
+    return {
+      attach: function () {
+        try { win.addEventListener('popstate', onPop); } catch (e) {}
+        try {
+          if (env.Observer && doc.body) {
+            observer = new env.Observer(schedule);
+            observer.observe(doc.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+          }
+        } catch (e) { observer = null; }
+        schedule();
+        return this;
+      },
+      enter: function () { armed = true; try { sync(); } catch (e) {} return this; },
+      leave: function () { armed = false; return this; },
+      sync: sync,
+      reset: function () { layerEntries = 0; pendingSilent = 0; exitUntil = 0; leaving = false; },
+      info: function () {
+        return {
+          armed: armed, layers: openStack().map(function (l) { return l.id; }),
+          layerEntries: layerEntries, guardState: mark(),
+          canLeaveInner: exitUntil > Date.now(), leaving: leaving
+        };
+      }
+    };
+  }
+  /* @back-guard-end */
+  var histGuard = makeBackGuard({
+    doc: document, win: window, history: window.history,
+    Observer: window.MutationObserver,
+    isEntered: function () { return entered; },
+    toast: function (m) { try { if (typeof window.toast === 'function') window.toast(m); } catch (e) {} },
+    leaveMessage: L('한 번 더 뒤로가기 누르면 마을을 나가요', 'Press back once more to leave the village')
+  }).attach();
 
   refreshBalance();
 })();

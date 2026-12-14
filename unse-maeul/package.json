@@ -9,7 +9,7 @@
     "deploy": "wrangler deploy --config server/wrangler.toml",
     "check": "node --check client/network-payment.js && node --check server/src/index.js && sha256sum client/index.html",
     "build": "npm run check",
-    "test": "node server/test/index.test.mjs"
+    "test": "node server/test/index.test.mjs && node server/test/back-guard.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
