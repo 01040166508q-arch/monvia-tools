@@ -125,12 +125,14 @@
     '.unseTileMeta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;opacity:.7}' +
     '.unseTileEmpty{font-size:12px;opacity:.75;margin:4px 0;color:#fdf3e3}' +
     /* 사업자 정보 푸터 (입장 전 화면 맨 아래 · 운세 창 맨 아래) */
-    '.unseBizFooter{font-size:11.5px;line-height:1.55;color:rgba(255,233,207,.66);text-align:center;word-break:keep-all;overflow-wrap:anywhere}' +
+    '.unseBizFooter{font-size:11.5px;line-height:1.55;color:rgba(255,247,235,.88);text-align:center;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.5)}' +
     '.unseBizFooter p{margin:0}' +
-    '.unseBizFooter b{color:rgba(255,240,215,.88);font-weight:800}' +
-    '.unseBizFooter .bHead{font-size:12px;color:rgba(255,240,215,.82);font-weight:700}' +
+    '.unseBizFooter b{color:#fff8ec;font-weight:800}' +
+    '.unseBizFooter .bHead{font-size:12px;color:#ffe9c2;font-weight:800;letter-spacing:.02em}' +
     '.unseBizFooter .bMeta{margin-top:2px}' +
-    '#unseBizFooterTop{width:min(100%,600px);max-width:600px;flex:none}' +
+    '.unseBizFooter .bNo{white-space:nowrap}' +
+    '#unseBizFooterTop{width:100%;flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));' +
+    'background:linear-gradient(180deg,rgba(12,10,34,0) 0%,rgba(12,10,34,.5) 30%,rgba(12,10,34,.8) 100%)}' +
     '#loading.unseBizTall{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:18px}' +
     '#unseBizFooterPanel{flex:none;padding:9px 14px 10px;border-top:1px solid rgba(212,175,105,.28);background:rgba(10,8,32,.42)}' +
     '#unseBizFooterPanel .bHead{font-size:11.5px}' +
@@ -157,13 +159,13 @@
       '<p class="bMeta">' +
       L('상호 ', 'Business name ') + BIZ_INFO.company + ' · ' +
       L('대표 ', 'CEO ') + BIZ_INFO.ceo + ' · ' +
-      L('사업자등록번호 ', 'Business registration no. ') + BIZ_INFO.bizNo + '</p>' +
+      L('사업자등록번호 ', 'Business registration no. ') + '<span class="bNo">' + BIZ_INFO.bizNo + '</span></p>' +
       '<p class="bMeta">' +
-      L('통신판매업신고 ', 'Mail-order sales registration no. ') + BIZ_INFO.mail + ' · ' +
+      L('통신판매업신고 ', 'Mail-order sales registration no. ') + '<span class="bNo">' + BIZ_INFO.mail + '</span> · ' +
       L('사업장 소재지 ', 'Address ') + BIZ_INFO.addr + '</p>' +
       '<p class="bMeta">' +
-      L('고객센터 ', 'Customer center ') + BIZ_INFO.tel + ' · ' +
-      L('이메일 ', 'Email ') + BIZ_INFO.email + '</p>';
+      L('고객센터 ', 'Customer center ') + '<span class="bNo">' + BIZ_INFO.tel + '</span> · ' +
+      L('이메일 ', 'Email ') + '<span class="bNo">' + BIZ_INFO.email + '</span></p>';
   }
   /* 서비스명을 페이지 어디서든 확인할 수 있게 문서 제목·설명도 한 번 더 맞춘다 (이미 맞으면 그대로) */
   try {
