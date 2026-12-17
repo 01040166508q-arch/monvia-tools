@@ -94,6 +94,8 @@
   .cat-sns{background:#2b1030;color:#f0a6e8}
   .cat-sch{background:#2b2410;color:#ffd166}
   .cat-contest{background:#2d1a0e;color:#ffb27a}
+  .cat-svc{background:#0f2a36;color:#7fe3f0}
+  .cat-music{background:#26123a;color:#c9b0ff}
   /* 주문 카드 */
   .orders{display:grid;gap:9px;margin-top:10px}
   .ord{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:11px 12px}
@@ -419,6 +421,8 @@
       <button data-c="sns">📸 인스타·SNS</button>
       <button data-c="sch">⏰ 스케줄</button>
       <button data-c="contest">🏆 공모전</button>
+      <button data-c="music">🎵 음악</button>
+      <button data-c="svc">🌐 서비스</button>
     </div>
     <ul class="feed" id="feedList"></ul>
   </div>
@@ -1110,7 +1114,9 @@
     blog:{cls:'cat-blog', name:'📝 블로그·수익'},
     sns:{cls:'cat-sns', name:'📸 인스타·SNS'},
     sch:{cls:'cat-sch', name:'⏰ 스케줄'},
-    contest:{cls:'cat-contest', name:'🏆 공모전'}
+    contest:{cls:'cat-contest', name:'🏆 공모전'},
+    music:{cls:'cat-music', name:'🎵 음악'},
+    svc:{cls:'cat-svc', name:'🌐 서비스'}
   };
   var feedFilter = 'all';
 
