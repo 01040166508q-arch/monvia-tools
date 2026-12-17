@@ -461,16 +461,23 @@ function render(){
   $('foot').innerHTML='수치는 <b>'+esc(SNAP.generated)+'</b> 실측 · '+esc(SNAP.source||'')
     +'<br>예상과 확정은 섞지 않고, 측정하지 않은 값은 0이 아니라 <b>—</b>로 표시합니다.';
 }
+function newer(a,b){
+  if(!a) return b;
+  if(!b) return a;
+  return String(a.data_asof||'') >= String(b.data_asof||'') ? a : b;
+}
 function boot(){
+  var saved=null;
   try{
     var raw=localStorage.getItem('board.snapshot');
-    if(raw){var v=JSON.parse(raw);if(v&&v.data_asof)SNAP=v;}
+    if(raw){var v=JSON.parse(raw);if(v&&v.data_asof) saved=v;}
   }catch(e){}
+  SNAP=newer(saved,EMB);
   if(!SNAP) return;
   render();
   fetch('snapshot.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
     .then(function(d){
-      if(d&&d.data_asof&&(!SNAP.data_asof||d.data_asof>=SNAP.data_asof)){SNAP=d;render();}
+      if(d&&d.data_asof){SNAP=newer(d,SNAP);render();}
     }).catch(function(){});
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
