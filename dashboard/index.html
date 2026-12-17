@@ -170,7 +170,7 @@ details.arc[open]>summary .cv{transform:rotate(180deg)}
 <header class="bar"><div class="bar-in" id="bar"></div></header>
 
 <main class="wrap">
-  <section id="l1"></section>
+  <section id="l1"><div class="sechead"><h2>오늘의 액션</h2><span class="cnt">남은시간 × 손실</span></div><div class="acts"><article class="act over"><div class="stub"><b>D+2</b><span>지남</span></div><div class="bd"><span class="tag">돈</span><h3>김치 3호 25,045원 입금 확인하기</h3><p class="due">12-15 정산 예정 · 지남 2일</p><p class="loss">안 하면 · 확인 전까지 미수 25,045원은 매출로 잡히지 않고 장부에서 빠진 채로 남습니다</p><a class="go" href="prompt:김치 3호 25,045원 실제 입금됐는지 당근 정산 내역 확인해서 알려줘.">입금 확인 맡기기</a></div></article><article class="act "><div class="stub"><b>D-6</b><span>남음</span></div><div class="bd"><span class="tag">공모전</span><h3>부산 「한 칸」 영상 제출하기</h3><p class="due">12-23 마감 · 제출 12-22</p><p class="loss">안 하면 · 마감을 넘기면 응모권 소멸 — 지금까지 만든 컷이 전부 무효가 됩니다</p><a class="go" href="prompt:부산 「한 칸」 남은 컷·합본 상태 확인하고 오늘 할 일 알려줘.">제출 준비 점검 맡기기</a></div></article><article class="act soon"><div class="stub"><b>D-1</b><span>남음</span></div><div class="bd"><span class="tag">심사</span><h3>카카오 운세마을 비즈니스 심사 확인하기</h3><p class="due">내일 12-18 10:00</p><p class="loss">안 하면 · 채널 공개 여부가 갈리는 날 — 놓치면 결제 오픈이 다음 주기로 밀립니다</p><a class="go" href="prompt:카카오 운세마을 비즈니스 심사 결과 확인해서 통과 여부 알려줘.">심사 결과 확인 맡기기</a></div></article><article class="act "><div class="stub"><b>—</b><span>미정</span></div><div class="bd"><span class="tag">결제</span><h3>운세마을 SignOK 전자계약 서명하기</h3><p class="due">기한 미확인 · 카드사 심사 대기 중</p><p class="loss">안 하면 · 서명 전에는 나이스페이 카드 심사가 진행되지 않아 결제가 열리지 않습니다</p><a class="go" href="prompt:운세마을 SignOK 전자계약 서명 링크 다시 보내줘 — 카톡에서 바로 서명하게.">서명 링크 다시 받기</a></div></article><article class="act "><div class="stub"><b>—</b><span>미정</span></div><div class="bd"><span class="tag">블로그</span><h3>블로그 23화 중복 발행 정리하기</h3><p class="due">오늘 정리 · 기한 없음</p><p class="loss">안 하면 · 같은 글이 두 개로 검색에 뜨면 블로그 신뢰도·검색 노출이 함께 깎입니다</p><a class="go" href="prompt:블로그 23화 중복 발행된 것 비공개로 정리하고 결과 알려줘.">중복 글 정리 맡기기</a></div></article></div></section>
   <section id="l2"></section>
   <section id="l3"></section>
   <section id="l4"></section>
@@ -250,6 +250,7 @@ function lrank(a){
   return a.loss_rank||2;
 }
 function renderActions(){
+  if(SNAP===EMB && $('l1').querySelector('.acts')) return;
   var list=(SNAP.actions||[]).slice().sort(function(a,b){
     return (urg(b)*lrank(b))-(urg(a)*lrank(a));
   });
