@@ -1,1452 +1,480 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="ko" data-wide>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<meta name="robots" content="noindex,nofollow">
-<title>몬비아 전산</title>
-<!-- PWA: 홈화면 앱 설치 -->
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="몬비아">
-<meta name="application-name" content="몬비아 전산">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몬비아 전산 보드</title>
+<meta name="theme-color" content="#0e100f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f0e9" media="(prefers-color-scheme: light)">
 <style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f3f0e9; --card:#fffdf7; --ink:#191814; --dim:#6d675c; --line:#e2dbcb;
+  --money:#0b6b4c; --warn:#95600a; --red:#ab2b1f; --chip:#ece7da; --chipink:#514b40;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --cond:'Barlow Condensed','Pretendard',system-ui,sans-serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;
+  --sh:0 1px 0 rgba(0,0,0,.03),0 8px 20px -16px rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme:dark){
   :root{
-    --bg:#0a1018; --bg2:#0f1724; --card:#141d2b; --card2:#182233;
-    --line:#243043; --txt:#eaf0f7; --dim:#94a3b8; --dim2:#6b7c93;
-    --mint:#3ddc97; --mint2:#12b981; --amber:#ffb020; --sky:#5aa9ff; --rose:#ff6b8a; --violet:#a78bfa;
-    --naver:#03c75a; --dangn:#ff6f0f; --kmong:#3ea6ff; --connect:#a78bfa; --brand:#ff7ac0;
-    --radius:16px;
+    --bg:#0e100f; --card:#171a18; --ink:#e8ebe4; --dim:#95a099; --line:#252a27;
+    --money:#45d3a1; --warn:#e6a943; --red:#ff7264; --chip:#1e2321; --chipink:#b9c2bb;
+    --sh:0 1px 0 rgba(255,255,255,.03),0 10px 24px -18px rgba(0,0,0,.9);
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    background:radial-gradient(1200px 600px at 50% -200px,#16233a 0%,var(--bg) 60%) no-repeat,var(--bg);
-    color:var(--txt);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
-    font-size:15px;line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-    padding:env(safe-area-inset-top) 0 56px;
-    padding-bottom:calc(56px + env(safe-area-inset-bottom));
-  }
-  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
-  /* header */
-  header{padding:22px 0 14px}
-  .brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:.02em;flex-wrap:wrap}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
-  h1{font-size:23px;line-height:1.28;margin:8px 0 4px;letter-spacing:-.02em}
-  h1 b{color:var(--mint)}
-  .sub{font-size:12.5px;color:var(--dim)}
-  /* LIVE 뱃지 */
-  .live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.1em;
-    color:#fff;background:#e11d48;padding:3px 7px;border-radius:6px;box-shadow:0 0 14px rgba(225,29,72,.5)}
-  .live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:dotpulse 1.2s infinite}
-  @keyframes dotpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}70%{box-shadow:0 0 0 6px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-  /* 신규 주문 배너 */
-  .alertbar{display:none;margin-top:14px;background:linear-gradient(100deg,#7f1d1d,#b91c1c 60%,#7f1d1d);
-    border:1px solid #ef4444;border-radius:14px;padding:12px 14px;animation:blink 1.5s infinite}
-  .alertbar.on{display:block}
-  @keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{box-shadow:0 0 24px 3px rgba(239,68,68,.65)}}
-  .alertbar .hd{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:#fff}
-  .alertbar .hd span.cnt{background:#fff;color:#b91c1c;border-radius:99px;padding:0 8px;font-size:12px}
-  .alertbar .body{font-size:12px;color:#ffe4e6;margin-top:5px;line-height:1.55}
-  /* 알림 센터 */
-  .ncenter{margin-top:14px;border:1px solid #35202c;border-radius:var(--radius);
-    background:linear-gradient(170deg,#1d1119 0%,#101a27 55%,#101a27 100%);padding:14px}
-  .ncenter .head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .ncenter .title{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:900}
-  .ncenter .stamp{font-size:10.5px;color:var(--dim2)}
-  .ncenter .mon{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;color:var(--dim2);margin-top:7px}
-  .ncenter .mon b{color:#9fd9c0;font-weight:700}
-  .nfilter{display:flex;gap:6px;overflow-x:auto;margin:11px -2px 2px;padding:0 2px 3px;scrollbar-width:none}
-  .nfilter::-webkit-scrollbar{display:none}
-  .nfilter button{white-space:nowrap;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;
-    padding:6px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
-  .nfilter button.on{background:#2a1220;border-color:#7f2d47;color:#ffb3c6}
-  ul.feed{list-style:none;margin:9px 0 0;padding:0}
-  ul.feed li{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #1d2839}
-  ul.feed li:last-child{border-bottom:0}
-  ul.feed .ic{font-size:14px;line-height:1.3;flex-shrink:0;width:18px;text-align:center}
-  ul.feed .tx{flex:1;min-width:0}
-  ul.feed .ln1{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px}
-  ul.feed .msg{font-size:12.6px;line-height:1.45;color:#dbe5f1}
-  ul.feed .msg b{color:#fff}
-  ul.feed .tm{font-size:10.5px;color:var(--dim2);white-space:nowrap}
-  .emptyfeed{font-size:12px;color:var(--dim2);padding:10px 0}
-  /* 채널 뱃지 */
-  .ch{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap;
-    border:1px solid transparent;letter-spacing:-.01em}
-  .ch-naver{background:#072a18;color:#4ade80;border-color:#1c6b3c}
-  .ch-dangn{background:#331a09;color:#ffa156;border-color:#7a3d15}
-  .ch-kmong{background:#082236;color:#7cc9ff;border-color:#1b4d6e}
-  .ch-connect{background:#211738;color:#c9b0ff;border-color:#4c3a7a}
-  .ch-brand{background:#36112c;color:#ff9ad5;border-color:#7a2a62}
-  .ch-etc{background:#1c2a3d;color:var(--dim);border-color:#2b3d55}
-  /* 카테고리 뱃지 */
-  .cat{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:#1c2a3d;color:var(--dim)}
-  .cat-order{background:#0d2b22;color:#5fe0a8}
-  .cat-blog{background:#101f36;color:#8fc4ff}
-  .cat-sns{background:#2b1030;color:#f0a6e8}
-  .cat-sch{background:#2b2410;color:#ffd166}
-  .cat-contest{background:#2d1a0e;color:#ffb27a}
-  .cat-svc{background:#0f2a36;color:#7fe3f0}
-  .cat-music{background:#26123a;color:#c9b0ff}
-  /* 주문 카드 */
-  .orders{display:grid;gap:9px;margin-top:10px}
-  .ord{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:11px 12px}
-  .ord.naver{border-left-color:var(--naver)}
-  .ord.dangn{border-left-color:var(--dangn)}
-  .ord.connect{border-left-color:var(--connect)}
-  .ord.brand{border-left-color:var(--brand)}
-  .ord.kmong{border-left-color:var(--kmong)}
-  .ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  .ord .it{font-size:14px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
-  .ord .it small{font-size:11.5px;font-weight:700;color:var(--dim2);margin-left:4px}
-  .ord .meta{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--dim2);margin-top:5px}
-  .ord .meta b{color:var(--txt);font-weight:700}
-  /* 매출 요약(채널별) */
-  .chsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:10px}
-  .chsum .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  .chsum .box .k{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px}
-  .chsum .box .v{font-size:17px;font-weight:800;margin-top:4px}
-  .chsum .box .n{font-size:10.5px;color:var(--dim2);margin-top:2px}
-  /* goal */
-  .goal{
-    margin-top:16px;background:linear-gradient(160deg,#132a25 0%,#101a29 70%);
-    border:1px solid #1e3b34;border-radius:var(--radius);padding:16px 16px 14px;
-  }
-  .goal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .goal .lbl{font-size:12.5px;color:#9fd9c0;font-weight:600}
-  .goal .val{font-size:13px;color:var(--dim)}
-  .goal .big{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
-  .goal .big small{font-size:14px;font-weight:600;color:var(--dim);margin-left:4px}
-  .bar{height:10px;background:#0a1620;border-radius:99px;overflow:hidden;margin:12px 0 8px;border:1px solid #1b2a3a}
-  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--mint2),var(--mint));border-radius:99px;min-width:5px}
-  .goal .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
-  .goal .tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-  .goal .tiers span{font-size:10.8px;color:var(--dim);background:#0d1a24;border:1px solid #1b2a3a;border-radius:7px;padding:4px 8px;line-height:1.35}
-  .goal .tiers b{color:#bfe6d8;font-weight:800;margin-right:3px}
-  /* summary cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-top:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
-  .card .k{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:5px}
-  .card .v{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:5px}
-  .card .v small{font-size:12px;font-weight:600;color:var(--dim2);margin-left:2px}
-  .card .n{font-size:11.5px;color:var(--dim2);margin-top:3px}
-  .up{color:var(--mint)}.down{color:var(--rose)}.warn{color:var(--amber)}.sky{color:var(--sky)}
-  /* V5.1: 측정하지 않은 값은 0이 아니라 '데이터 미확인' */
-  .unk{color:#8b9bb0;font-weight:700;font-size:11px;white-space:nowrap}
-  td .unk,li .unk{font-size:10.8px}
-  .card .v.unk{font-size:15px;letter-spacing:-.01em}
-  /* tabs */
-  .tabs{position:sticky;top:0;z-index:20;background:rgba(10,16,24,.92);backdrop-filter:blur(10px);
-    margin:20px -14px 0;padding:10px 14px;border-bottom:1px solid var(--line);overflow-x:auto;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs .row{display:flex;gap:7px;width:max-content}
-  .tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--dim);
-    font-size:13px;font-weight:700;padding:8px 13px;border-radius:99px;cursor:pointer;transition:.15s}
-  .tab.on{background:var(--mint);border-color:var(--mint);color:#06231a;box-shadow:0 4px 14px rgba(61,220,151,.25)}
-  /* panels */
-  .panel{display:none;animation:fade .18s ease}
-  .panel.on{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  .sec{margin-top:18px}
-  .sec h2{font-size:15px;margin:0 0 3px;display:flex;align-items:center;gap:7px}
-  .sec h2 .tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:#1c2a3d;color:var(--dim)}
-  .sec .hint{font-size:11.5px;color:var(--dim2);margin:0 0 10px}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;overflow:hidden;font-size:13px}
-  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
-  .tscroll table{min-width:100%}
-  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #1d2839;white-space:nowrap}
-  th:first-child,td:first-child{text-align:left;white-space:normal}
-  thead th{background:#101a27;color:var(--dim);font-weight:700;font-size:11.5px}
-  tbody tr:last-child td{border-bottom:none}
-  tfoot td{background:#0f1a26;font-weight:800;border-top:1px solid var(--line)}
-  .muted{color:var(--dim2)}
-  ul.list{margin:8px 0 0;padding:0;list-style:none}
-  ul.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
-    margin-bottom:8px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
-  ul.list li span:last-child{color:var(--dim);text-align:right;font-size:12.5px;flex-shrink:0}
-  ul.list li b{font-weight:700}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-  .chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;background:var(--card2);
-    border:1px solid var(--line);color:var(--dim)}
-  .chip.on{color:var(--mint);border-color:#1f4a3a;background:#0f231c}
-  /* 채널 상태 칩 — 가로로 밀어 보기 */
-  .chips.rail{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
-    scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:14px;padding:1px 22px 6px 14px}
-  .chips.rail::-webkit-scrollbar{display:none}
-  .chips.rail .chip{flex-shrink:0;white-space:nowrap;scroll-snap-align:start}
-  .note{margin-top:22px;font-size:11.5px;color:var(--dim2);line-height:1.65;
-    border-top:1px dashed var(--line);padding-top:14px}
-  .note b{color:var(--dim)}
-  .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px}
-  .b-ok{background:#0f2c22;color:var(--mint)}
-  .b-wait{background:#2c2510;color:var(--amber)}
-  .b-off{background:#2a1720;color:var(--rose)}
-  .b-info{background:#132538;color:var(--sky)}
-  .b-live{background:#3b0d1a;color:#ff8098}
-  /* channel site links */
-  a.chip{text-decoration:none}
-  a.chip:hover{border-color:#2f7259;color:var(--mint);background:#132a22}
-  a.chip.on:hover{background:#14402f}
-  a.lnk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:6px 10px;
-    border-radius:9px;background:#0f231c;border:1px solid #1f4a3a;color:var(--mint);
-    text-decoration:none;transition:.15s;white-space:nowrap}
-  a.lnk::after{content:"↗";font-size:10px;opacity:.7}
-  a.lnk:hover{background:#14362a;border-color:#2f7259}
-  a.lnk.alt{background:var(--card2);border-color:var(--line);color:var(--sky)}
-  a.lnk.alt:hover{background:#1b2b3f;border-color:#2c4a70}
-  .links{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
-  .links.tight{margin:0}
-  td a.sub{color:var(--txt);text-decoration:none;border-bottom:1px dotted #3b5170}
-  td a.sub::after{content:"↗";font-size:9px;margin-left:4px;opacity:.6;color:var(--dim2)}
-  td a.sub:hover{color:var(--mint);border-bottom-color:var(--mint)}
-  td a.sub:hover::after{color:var(--mint);opacity:1}
-  /* 최상단 📦 당근 앵글 주문서 바로가기 */
-  a.quickorder{display:flex;align-items:center;gap:12px;margin:12px 0 2px;padding:14px 15px;
-    border-radius:16px;text-decoration:none;color:#fff;position:relative;overflow:hidden;
-    background:linear-gradient(100deg,#f2600c 0%,#ff7a1f 48%,#ffab2e 100%);
-    border:1px solid #ffb26b;box-shadow:0 8px 24px rgba(255,111,15,.26)}
-  a.quickorder::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(100deg,rgba(255,255,255,.2),rgba(255,255,255,0) 46%)}
-  a.quickorder .qo-ic{font-size:26px;line-height:1;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28))}
-  a.quickorder .qo-tx{flex:1;min-width:0}
-  a.quickorder .qo-t{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.18)}
-  a.quickorder .qo-d{display:block;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.94);
-    margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  a.quickorder .qo-go{flex-shrink:0;font-size:12px;font-weight:900;background:rgba(0,0,0,.24);
-    border-radius:99px;padding:7px 11px;white-space:nowrap}
-  a.quickorder:active{transform:translateY(1px)}
-  @media (max-width:400px){a.quickorder .qo-t{font-size:14.5px}a.quickorder .qo-go{display:none}}
-  /* 채널 바로가기 — 옆으로 밀어 보는 가로 목록 */
-  .railwrap{position:relative;margin:0 -14px}
-  .railwrap::after{content:"";position:absolute;top:0;right:0;bottom:6px;width:38px;pointer-events:none;
-    background:linear-gradient(90deg,rgba(10,16,24,0) 0%,rgba(10,16,24,.85) 55%,#0a1018 100%);
-    border-radius:0 12px 12px 0;opacity:1;transition:opacity .2s}
-  .railwrap.at-end::after{opacity:0}
-  .linkgrid{display:flex;flex-wrap:nowrap;gap:9px;margin-top:4px;
-    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
-    scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:14px;
-    padding:1px 22px 8px 14px}
-  .linkgrid::-webkit-scrollbar{display:none}
-  .linkcard{flex:0 0 auto;width:min(78vw,250px);scroll-snap-align:start;
-    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;
-    display:flex;flex-direction:column}
-  .linkcard .t{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .linkcard .d{font-size:11px;color:var(--dim2);margin:2px 0 8px}
-  .linkcard .links{margin:auto 0 0}
-  .railcue{color:var(--mint);font-weight:700}
-  /* 앱 설치 */
-  .install{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-    background:var(--card);border:1px dashed #2b3d55;border-radius:14px;padding:11px 13px}
-  .install .tx{flex:1;min-width:190px;font-size:12.5px;color:var(--dim);line-height:1.5}
-  .install .tx b{color:var(--txt)}
-  .install button{font:inherit;font-size:13px;font-weight:800;cursor:pointer;
-    background:var(--mint);color:#06231a;border:0;border-radius:10px;padding:10px 14px;
-    box-shadow:0 4px 14px rgba(61,220,151,.22)}
-  .install button[hidden]{display:none}
-  .install .done{font-size:12.5px;font-weight:800;color:var(--mint)}
-  /* 넓은 화면에서는 가로 목록 대신 격자로 펼침 */
-  @media (min-width:720px){
-    .railwrap{margin:0}
-    .railwrap::after{display:none}
-    .linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:9px;
-      overflow:visible;padding:1px 0 8px;scroll-snap-type:none}
-    .linkcard{width:auto}
-    .chips.rail{flex-wrap:wrap;overflow:visible;padding:1px 0 6px;scroll-snap-type:none}
-    .railcue{display:none}
-  }
-  /* 전체 스케줄 */
-  .schsum{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
-  .schsum button{font:inherit;font-size:12px;font-weight:800;cursor:pointer;
-    padding:7px 11px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
-  .schsum button.on{background:#0f231c;border-color:#1f4a3a;color:var(--mint)}
-  .schgroup{font-size:12px;font-weight:800;color:var(--dim);margin:16px 0 7px;
-    display:flex;align-items:center;gap:7px}
-  .schgroup .cnt{font-size:11px;font-weight:800;color:var(--mint);background:#0f231c;
-    border:1px solid #1f4a3a;border-radius:99px;padding:1px 8px}
-  ul.slist{margin:0;padding:0;list-style:none}
-  ul.slist li{background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:11px 12px;margin-bottom:7px}
-  ul.slist li.off{opacity:.62}
-  .srow{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
-  .srow b{font-size:13.5px;font-weight:700;line-height:1.4}
-  .srow .badge{flex-shrink:0;margin-top:2px}
-  .smeta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11.5px;color:var(--dim2);margin-top:5px}
-  .smeta .nx{color:var(--sky);font-weight:700}
-  .smeta .warn{color:var(--amber);font-weight:700}
-  .schsum button small{font-weight:700;font-size:10.5px;color:var(--dim2);margin-left:4px}
-  .schsum button.on small{color:#8fc7b4}
-  /* Verification Gate 표시 */
-  .vsum{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
-  .vsum .vb{font-size:11px;font-weight:700;color:var(--dim2);background:var(--card2);
-    border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-  .vsum .vb b{color:var(--mint);font-weight:800}
-  .vchip{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px}
-  .v-ok{background:#0f2c22;color:var(--mint)}
-  .v-part{background:#2c2510;color:var(--amber)}
-  .v-block{background:#2a1720;color:var(--rose)}
-  .v-fail{background:#3b0d1a;color:#ff8098}
-  .v-none{background:#1c2a3d;color:#7f8ea3}
-  @media (max-width:420px){
-    h1{font-size:20px}.goal .big{font-size:26px}
-    .card .v{font-size:19px}
-    th,td{padding:8px 8px;font-size:12.3px}
-  }
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  font-size:15px; line-height:1.45;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+a{color:inherit}
+h2{font:600 12px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.nil{color:var(--dim);font-weight:500}
+
+/* ---------- L0 상단 고정 요약 바 ---------- */
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar::after{content:'';position:absolute;inset:auto 0 -8px 0;height:8px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.bar-in{max-width:760px;margin:0 auto;padding:8px 12px 7px}
+.b1{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dt{font:700 14px/1 var(--mono);letter-spacing:-.02em}
+.pill{font:700 11px/1 var(--sans);color:#fff;background:var(--red);border-radius:999px;padding:4px 8px}
+.pill.zero{background:var(--chip);color:var(--chipink)}
+.asof{margin-left:auto;font:500 11px/1 var(--mono);color:var(--dim)}
+.b2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kpi{display:flex;flex-direction:column;gap:1px;min-width:0}
+.kpi span{font:600 9.5px/1.1 var(--sans);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b{font:700 13.5px/1.15 var(--mono);letter-spacing:-.03em;white-space:nowrap}
+.kpi b.warn{color:var(--warn)}
+.kpi b.bad{color:var(--red)}
+.g{display:block;height:2px;border-radius:2px;background:var(--line);margin-top:3px;overflow:hidden}
+.g u{display:block;height:100%;background:var(--warn);text-decoration:none}
+
+/* ---------- 공통 섹션 ---------- */
+section{padding:16px 0 2px}
+.sechead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.sechead h2{margin:0}
+.sechead .cnt{font:700 11px/1 var(--mono);color:var(--dim)}
+
+/* ---------- L1 액션 카드 ---------- */
+.acts{display:flex;flex-direction:column;gap:9px}
+.act{position:relative;display:grid;grid-template-columns:58px 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--chip);border-right:1px dashed var(--line);padding:10px 2px}
+.stub b{font:700 17px/1 var(--mono);letter-spacing:-.03em}
+.stub span{font:600 8.5px/1 var(--cond);letter-spacing:.1em;color:var(--dim)}
+.act.over .stub{background:var(--red);border-right-color:rgba(255,255,255,.35)}
+.act.over .stub b,.act.over .stub span{color:#fff}
+.act.soon .stub b{color:var(--warn)}
+.act .bd{padding:11px 12px 11px 13px;min-width:0}
+.act .tag{display:inline-block;font:600 9.5px/1 var(--sans);letter-spacing:.04em;color:var(--chipink);background:var(--chip);border-radius:5px;padding:3px 6px;margin-bottom:6px}
+.act h3{font:600 15px/1.34 var(--sans);letter-spacing:-.015em;margin:0 0 4px;word-break:keep-all}
+.act .due{font:600 11.5px/1.3 var(--mono);color:var(--dim);margin:0 0 5px}
+.act.over .due{color:var(--red)}
+.act .loss{font:400 12.5px/1.42 var(--sans);color:var(--dim);margin:0;word-break:keep-all}
+.act .go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:10px;border-radius:11px;background:var(--ink);color:var(--bg);font:600 13.5px/1 var(--sans);text-decoration:none;padding:0 12px}
+.act .go:active{opacity:.75}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--dim);font-size:13.5px}
+
+/* ---------- L2 퍼널 ---------- */
+.fun{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);padding:10px 4px 9px}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:0 1px}
+.step:not(:last-child)::after{content:'›';position:absolute;right:-4px;top:11px;color:var(--line);font:700 14px/1 var(--sans)}
+.step .k{font:600 9.5px/1.1 var(--sans);color:var(--dim);white-space:nowrap}
+.step .v{font:700 12px/1.2 var(--mono);letter-spacing:-.04em}
+.step .v.nil{color:var(--dim)}
+.step .s{font:500 9px/1.2 var(--mono);color:var(--dim);white-space:nowrap}
+.step .s em{font-style:normal;color:var(--chipink)}
+.bt{display:flex;gap:9px;padding:10px 12px 12px;border-top:1px dashed var(--line);background:linear-gradient(var(--card),var(--chip))}
+.bt .mk{flex:0 0 3px;border-radius:3px;background:var(--warn)}
+.bt .tx{min-width:0}
+.bt .lb{font:700 9.5px/1 var(--cond);letter-spacing:.12em;color:var(--warn);text-transform:uppercase}
+.bt .st{font:600 13.5px/1.3 var(--sans);margin:3px 0 3px}
+.bt .rs{font:400 12px/1.45 var(--sans);color:var(--dim);margin:0;word-break:keep-all}
+.bt .fx{font:500 11.5px/1.4 var(--sans);color:var(--money);margin:5px 0 0}
+
+/* ---------- L3 타임라인 ---------- */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-left:auto}
+.seg button{font:600 11.5px/1 var(--sans);color:var(--dim);background:transparent;border:0;padding:7px 11px;min-height:32px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.tl{position:relative;margin:2px 0 0}
+.day{position:relative;padding:0 0 12px 15px;border-left:1px solid var(--line)}
+.day:last-child{border-left-color:transparent}
+.day::before{content:'';position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line)}
+.day.hot::before{border-color:var(--warn);background:var(--warn)}
+.day.today::before{border-color:var(--ink);background:var(--ink)}
+.day h4{display:flex;align-items:center;gap:6px;font:700 11.5px/1 var(--mono);color:var(--dim);margin:0 0 5px}
+.day.hot h4 .cf{font:600 9px/1 var(--sans);color:var(--warn);background:rgba(149,96,10,.12);border-radius:4px;padding:2px 5px}
+.day.today h4{color:var(--ink)}
+.day.hot{background:linear-gradient(90deg,rgba(149,96,10,.07),transparent 70%);border-radius:0 8px 8px 0}
+.ev{display:flex;gap:7px;align-items:baseline;padding:2.5px 0}
+.ev .tm{flex:0 0 36px;font:600 10.5px/1.35 var(--mono);color:var(--dim)}
+.ev .tt{font:400 13px/1.38 var(--sans);word-break:keep-all;min-width:0}
+.ev .tp{flex:0 0 auto;font:600 9px/1 var(--sans);color:var(--chipink);background:var(--chip);border-radius:4px;padding:2.5px 5px;order:2}
+.ev.over .tt{color:var(--red)}
+.ev.md .tp{background:rgba(171,43,31,.12);color:var(--red)}
+.ev.ct .tp{background:rgba(149,96,10,.13);color:var(--warn)}
+
+/* ---------- L4 자산·리스크 ---------- */
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;box-shadow:var(--sh);min-width:0}
+.cell .lb{font:600 9.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cell .vv{font:700 17px/1.15 var(--mono);letter-spacing:-.04em;margin:5px 0 2px;white-space:nowrap}
+.cell .vv.warn{color:var(--warn)}
+.cell .vv.bad{color:var(--red)}
+.cell .no{font:400 11px/1.35 var(--sans);color:var(--dim);word-break:keep-all}
+
+/* ---------- L5 아카이브 ---------- */
+details.arc{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+details.arc>summary{display:flex;align-items:center;gap:8px;padding:14px 13px;min-height:48px;cursor:pointer;list-style:none}
+details.arc>summary::-webkit-details-marker{display:none}
+details.arc>summary .t{font:600 13.5px/1.2 var(--sans)}
+details.arc>summary .n{font:500 11px/1 var(--mono);color:var(--dim);margin-left:auto}
+details.arc>summary .cv{font:700 12px/1 var(--sans);color:var(--dim);transition:transform .15s}
+details.arc[open]>summary .cv{transform:rotate(180deg)}
+.arcbody{padding:0 12px 12px;border-top:1px solid var(--line)}
+#q{width:100%;margin:11px 0 8px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:500 14px/1 var(--sans)}
+#q::placeholder{color:var(--dim)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+.chips button{flex:0 0 auto;font:600 11.5px/1 var(--sans);color:var(--chipink);background:var(--chip);border:1px solid transparent;border-radius:999px;padding:8px 11px;min-height:34px}
+.chips button.on{background:var(--ink);color:var(--bg)}
+.arows{list-style:none;margin:10px 0 0;padding:0}
+.arow{display:flex;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.arow:last-child{border-bottom:0}
+.acat{flex:0 0 46px;font:600 9.5px/1.5 var(--sans);color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .main{min-width:0;flex:1}
+.arow b{display:block;font:500 13px/1.35 var(--sans);word-break:keep-all}
+.arow .am{display:block;font:400 11px/1.4 var(--mono);color:var(--dim);margin-top:1px}
+.arow .am b{display:inline;font:600 11px/1.4 var(--mono);color:var(--warn)}
+.arow.off b{color:var(--dim)}
+.arow a.lk{color:var(--money);text-decoration:none;border-bottom:1px solid currentColor}
+.anum{font:500 11px/1 var(--mono);color:var(--dim);margin:9px 0 0}
+
+/* ---------- 하단 독 ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.dock-in{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 13.5px/1 var(--sans);text-decoration:none}
+.dock a.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.foot{padding:16px 2px 6px;color:var(--dim);font:400 11.5px/1.6 var(--sans)}
+.foot b{color:var(--chipink);font-weight:600}
+@media (min-width:720px){
+  .strip{grid-template-columns:repeat(4,1fr)}
+  .act{grid-template-columns:66px 1fr}
+  .act .go{min-height:40px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="bar"><div class="bar-in" id="bar"></div></header>
 
-  <!-- 📦 당근 앵글 주문서 바로가기 (최상단) -->
-  <a class="quickorder" href="https://script.google.com/macros/s/AKfycby35l-lvSbun4nYM_GrqqezPK84zUNqp5VSm4Wgn-ZpqnGhjbQY6c2UNtyRoaj7U9WK9Q/exec" target="_blank" rel="noopener" aria-label="당근 앵글 주문서 (좋아서사요) 새 창에서 열기">
-    <span class="qo-ic" aria-hidden="true">📦</span>
-    <span class="qo-tx">
-      <b class="qo-t">당근 앵글 주문서 (좋아서사요)</b>
-      <span class="qo-d">당근 중고거래 앵글 주문서 · 새 창에서 열기</span>
-    </span>
-    <span class="qo-go">주문서 열기 ↗</span>
-  </a>
+<main class="wrap">
+  <section id="l1"></section>
+  <section id="l2"></section>
+  <section id="l3"></section>
+  <section id="l4"></section>
+  <section id="l5"></section>
+  <p class="foot" id="foot"></p>
+</main>
 
-  <header>
-    <div class="brand">
-      <span class="dot"></span>MONVIA · 사업 운영 현황
-      <span class="live"><i></i>LIVE</span>
-      <span class="stamp" style="font-size:10.5px;color:#6b7c93">12-17 20:00 갱신</span>
-    </div>
-    <h1>몬비아 사업 <b>전산 대시보드</b></h1>
-    <div class="sub">기준일 2026-12-17 (목) 20:00 · 스케줄 136건 전수 스캔(활성 49 · 일시정지 87) · 정산은 12-09 김치 1호·12-14 스토어 첫 정산 실입금 확인분 · 고객 개인정보 미포함</div>
-    <div class="sub" style="margin-top:4px">채널 이름이나 <b style="color:#9fd9c0">🔗 칩</b>을 누르면 해당 사이트가 새 탭으로 열립니다</div>
-
-    <!-- 신규 주문 발생 배너 (주문접수·배송준비가 있을 때만 깜빡임) -->
-    <div class="alertbar" id="newOrderBanner">
-      <div class="hd">🚨 신규 주문 발생 <span class="cnt" id="newOrderCount">0</span></div>
-      <div class="body" id="newOrderBody"></div>
-    </div>
-
-    <div class="install" id="installBox">
-      <div class="tx"><b>📲 앱으로 설치하면</b> 주소창 없이 전체화면으로 열리고, 홈화면 아이콘으로 바로 실행됩니다.</div>
-      <button id="installBtn" hidden>앱으로 설치하기</button>
-      <span class="done" id="installedTag" hidden>✓ 앱으로 실행 중</span>
-      <div class="tx" id="installHint" hidden style="flex-basis:100%;font-size:11.5px;color:var(--dim2)">자동 설치 안내가 뜨지 않으면 Chrome 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 홈 화면에 추가)를 눌러 주세요.</div>
-    </div>
-  </header>
-
-  <!-- 목표 (V5.0 + V5.1 표기 통일) -->
-  <div class="goal">
-    <div class="top">
-      <span class="lbl">🎯 목표 · V5.1 정산 기준</span>
-      <span class="val">정산 완료 <b class="up">85,804원</b> <span style="font-size:11px">· 예상 수익은 달성률에 넣지 않음</span></span>
-    </div>
-    <div class="big">858,800<small>원</small></div>
-    <div class="bar"><i style="width:10%"></i></div>
-    <div class="foot"><span>1차 30일 현실 목표 · 달성 10%</span><span>남은 금액 772,996원</span></div>
-    <div class="tiers">
-      <span><b>1차 30일</b>858,800원 · 첫 확정 정산</span>
-      <span><b>V5.0 월 목표</b>5,000,000원 · 90일 로드맵</span>
-      <span><b>확장 목표</b>10,000,000원 · 11-18 설정(보류)</span>
-    </div>
-  </div>
-
-  <!-- 요약 (V5.1 2·3항: 예상 / 확정 / 지출 분리) -->
-  <div class="grid">
-    <div class="card">
-      <div class="k">정산 완료 금액</div>
-      <div class="v up">85,804<small>원</small></div>
-      <div class="n">당근 김치 52,993 + 스마트스토어 32,811 · 3호 25,045는 미확인</div>
-    </div>
-    <div class="card">
-      <div class="k">정산·구매확정 대기 예상 순마진</div>
-      <div class="v up">+13,791<small>원</small></div>
-      <div class="n">김치 3호 4,045 · 몬비아 밥솥 6,746 · 커넥트 3,000 (스토어 마진 미확인)</div>
-    </div>
-    <div class="card">
-      <div class="k">쿠팡 확정 매출</div>
-      <div class="v">1,211<small>원</small></div>
-      <div class="n">11월 리포트 확정 · <b>12월 0원</b> · 입금 데이터 미확인</div>
-    </div>
-    <div class="card">
-      <div class="k">기록된 현금지출</div>
-      <div class="v down">123,490<small>원</small></div>
-      <div class="n">일일 73,600 + 광고 15,000 + 구독 27,990 + 초기화 6,900 · Google One 미반영</div>
-    </div>
-    <div class="card">
-      <div class="k">실현 순이익 (확정 기준)</div>
-      <div class="v up">+102,713<small>원</small></div>
-      <div class="n">226,203(앵글 216,000 · 김치 확정 8,992 · 쿠팡 1,211) − 123,490</div>
-    </div>
-    <div class="card">
-      <div class="k">누적 매출 (11~12월)</div>
-      <div class="v">1,575,500<small>원</small></div>
-      <div class="n">앵글 1,377,000 · 김치 80,700 · 스토어 37,900 · 몬비아 79,900</div>
-    </div>
-    <div class="card">
-      <div class="k">주문 건수</div>
-      <div class="v">15<small>건</small></div>
-      <div class="n">김치 3 · 스토어 1 · 앵글 9건 31개 · 몬비아 1 · 커넥트 1</div>
-    </div>
-    <div class="card">
-      <div class="k">신규 주문·문의</div>
-      <div class="v unk">감시 재개</div>
-      <div class="n">주문 감시 30분 · 12-16 21:30 6채널 신규 문의 <b>0건</b></div>
-    </div>
-  </div>
-
-  <!-- ===== 통합 실시간 알림 피드 (전체매출 요약 아래) ===== -->
-  <div class="ncenter" id="ncenter">
-    <div class="head">
-      <div class="title"><span class="live"><i></i>LIVE</span> 통합 알림 피드
-        <span class="badge b-live" id="feedCount">0</span>
-      </div>
-      <div class="stamp" id="feedStamp">마지막 확인 12-17 20:00</div>
-    </div>
-    <div class="mon">
-      <span>신규주문 <b id="monNew">0</b> · 배송준비 <b id="monReady">0</b> · 배송중 <b>1</b></span>
-      <span>활성 스케줄 <b>49건</b> · 일시정지 87건</span>
-      <span>정산 점검 <b>12-20 22:30</b> · V5.1 10항목</span>
-    </div>
-    <div class="nfilter" id="nfilter">
-      <button data-c="all" class="on">전체</button>
-      <button data-c="order">🛒 주문·매출</button>
-      <button data-c="blog">📝 블로그·수익</button>
-      <button data-c="sns">📸 인스타·SNS</button>
-      <button data-c="sch">⏰ 스케줄</button>
-      <button data-c="contest">🏆 공모전</button>
-      <button data-c="music">🎵 음악</button>
-      <button data-c="svc">🌐 서비스</button>
-    </div>
-    <ul class="feed" id="feedList"></ul>
-  </div>
-
-  <!-- ===== 주문 현황 (채널 뱃지) ===== -->
-  <div class="sec">
-    <h2>📦 주문 현황 <span class="tag">채널 · 품목 · 일시 · 상태</span></h2>
-    <p class="hint">주문이 어느 채널로 들어왔는지 뱃지 색으로 구분됩니다 · 12-09~12-17 실측</p>
-    <div class="chsum">
-      <div class="box"><div class="k"><span class="ch ch-naver">네이버 스마트스토어</span></div><div class="v">1<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">37,900원 · 정산 완료 32,811</div></div>
-      <div class="box"><div class="k"><span class="ch ch-dangn">당근 김치총각</span></div><div class="v">3<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">80,700원 · 정산 52,993</div></div>
-      <div class="box"><div class="k"><span class="ch ch-dangn">당근 몬비아</span></div><div class="v">1<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">79,900원 · 배송중(한진)</div></div>
-      <div class="box"><div class="k"><span class="ch ch-connect">쇼핑커넥트</span></div><div class="v">1<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">37,000원 · 수익 3,000 대기</div></div>
-      <div class="box"><div class="k"><span class="ch ch-kmong">크몽</span></div><div class="v">0<span style="font-size:11px;color:#6b7c93">건</span></div><div class="n">전자책 판매 개시(12-16 승인)</div></div>
-    </div>
-    <div class="orders" id="orderList"></div>
-  </div>
-
-  <!-- 탭 -->
-  <nav class="tabs">
-    <div class="row" id="tabbar">
-      <button class="tab on" data-t="all">📊 전체</button>
-      <button class="tab" data-t="schedule">🗓️ 활성 스케줄</button>
-      <button class="tab" data-t="dangn">🥕 당근</button>
-      <button class="tab" data-t="store">🛒 스마트스토어</button>
-      <button class="tab" data-t="blog">📝 블로그·커넥트</button>
-      <button class="tab" data-t="music">🎵 음원·유튜브</button>
-      <button class="tab" data-t="contest">🏆 공모전</button>
-      <button class="tab" data-t="atomy">🌿 애터미</button>
-    </div>
-  </nav>
-
-  <!-- ============ 전체 스케줄 ============ -->
-  <section class="panel" id="p-schedule">
-    <div class="sec">
-      <h2>🗓️ 활성 스케줄 <span class="tag" id="schTag">불러오는 중</span></h2>
-      <p class="hint" id="schNote">scheduled-actions 실측 + 검증 대장 기준 · 불러오는 중…</p>
-      <div class="vsum" id="verSum"></div>
-      <div class="schsum" id="schSum"></div>
-    </div>
-    <div id="schBody"></div>
-  </section>
-
-  <!-- ============ 전체 ============ -->
-  <section class="panel on" id="p-all">
-    <div class="sec">
-      <h2>채널별 매출·정산 <span class="tag">예상 / 확정 분리</span></h2>
-      <p class="hint">결제일 기준 · 2026-11-14 ~ 12-17 · <b>정산 완료</b>는 구매확정 후 실제 입금된 금액만 셈합니다</p>
-      <table>
-        <thead><tr><th>채널</th><th>주문</th><th>매출(결제)</th><th>정산 완료</th><th>순마진</th></tr></thead>
-        <tbody>
-          <tr><td><span class="ch ch-dangn">당근 김치총각</span> <a class="sub" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">주문</a></td><td>3건</td><td>80,700</td><td class="up">52,993</td><td class="up">+13,037 <span class="unk">확정 8,992 · 예상 4,045</span></td></tr>
-          <tr><td><span class="ch ch-naver">네이버 스마트스토어</span> <a class="sub" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">몬비아몰</a></td><td>1건</td><td>37,900</td><td class="up">32,811</td><td class="unk">공급가 미확인</td></tr>
-          <tr><td><span class="ch ch-dangn">당근 몬비아</span> <span class="muted">(그로우셀)</span></td><td>1건</td><td>79,900</td><td class="unk">10,246 예상</td><td class="up">+6,746 <span class="unk">예상</span></td></tr>
-          <tr><td><span class="ch ch-dangn">당근 앵글선반</span> <span class="muted">직거래</span></td><td>9건 31개</td><td>1,377,000</td><td class="up">1,377,000 <span class="unk">확정 매출</span></td><td class="up">+216,000 <span class="unk">확정</span></td></tr>
-          <tr><td><span class="ch ch-connect">쇼핑커넥트</span> <span class="muted">13화 갓김치</span></td><td>1건</td><td>37,000</td><td class="unk">0 · 3,000 예상</td><td class="up">+3,000 <span class="unk">예상</span></td></tr>
-          <tr><td><span class="ch ch-etc">쿠팡 파트너스</span> <span class="muted">11월 4건</span></td><td>4건</td><td>40,350</td><td>1,211 <span class="unk">입금 미확인</span></td><td class="up">+1,211 <span class="unk">확정</span></td></tr>
-          <tr><td><span class="ch ch-kmong">크몽</span> <span class="muted">몬비아글방</span></td><td>0건</td><td>0</td><td>0</td><td class="unk">노출·클릭 데이터 미확인</td></tr>
-        </tbody>
-        <tfoot><tr><td>합계</td><td>19건</td><td>1,652,850</td><td>1,464,215</td><td>+239,994</td></tr></tfoot>
-      </table>
-      <p class="hint" style="margin-top:8px">순마진 239,994원 = <b>확정 225,203원</b>(앵글 216,000 · 김치 8,992 · 쿠팡 1,211은 입금 미확인) + <b>예상 13,791원</b>(김치 3호 4,045 · 몬비아 6,746 · 커넥트 3,000). 스마트스토어는 정산 32,811원이 실입금됐지만 여수농협 공급가가 확인되지 않아 마진을 계산하지 않습니다. 쿠팡 40,350원은 고객 결제액이고 수수료 1,211원만 우리 몫입니다.</p>
-    </div>
-
-    <div class="sec">
-      <h2>V5.1 퍼널 <span class="tag">방문 → 실제 순이익</span></h2>
-      <p class="hint"><b>데이터 미확인</b>은 0이 아니라 <b>측정하지 않았다</b>는 뜻입니다</p>
-      <table>
-        <thead><tr><th>단계</th><th>블로그</th><th>스마트스토어</th><th>당근 김치</th><th>크리에이터샵·제휴</th><th>크몽</th></tr></thead>
-        <tbody>
-          <tr><td>방문자</td><td>일 조회 약 20</td><td class="unk">데이터 미확인</td><td>7일 129 <span class="muted">(12-02)</span></td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td></tr>
-          <tr><td>상품 클릭</td><td>30일 11</td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td><td class="unk">데이터 미확인</td></tr>
-          <tr><td>주문</td><td>1건</td><td>1건</td><td>3건</td><td>1건</td><td>0건 <span class="muted">(전자책 판매 개시)</span></td></tr>
-          <tr><td>확정 매출</td><td>0</td><td>37,900</td><td>80,700</td><td>37,000</td><td>0</td></tr>
-          <tr><td>정산 완료</td><td class="down">0</td><td>32,811 <span class="unk">12-14</span></td><td>52,993 <span class="unk">잔여 25,045 미확인</span></td><td class="down">0</td><td>0</td></tr>
-          <tr><td>실제 순이익</td><td class="down">0</td><td class="unk">공급가 미확인</td><td>8,992 <span class="unk">확정 · +4,045 예상</span></td><td class="down">0</td><td>0</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sec">
-      <h2>정산 원장 <span class="tag">예상 vs 확정</span></h2>
-      <p class="hint">구매확정 전 금액은 “정산 예정”으로만 적습니다 · 정산 완료 합계 85,804원</p>
-      <table>
-        <thead><tr><th>건</th><th>채널</th><th>결제</th><th>상태</th><th>정산</th><th>순마진</th></tr></thead>
-        <tbody>
-          <tr><td>#5732969</td><td>당근</td><td>37,900</td><td>구매확정 12-06</td><td class="up">36,650 · 12-09 입금완료</td><td class="up">+5,650 <span class="unk">확정</span></td></tr>
-          <tr><td>#5747286</td><td>당근</td><td>16,900</td><td>구매확정</td><td class="up">16,343 · 12-04 입금완료</td><td class="up">+3,342 <span class="unk">확정</span></td></tr>
-          <tr><td>#5778239</td><td>당근</td><td>25,900</td><td>구매확정 12-10</td><td class="unk">25,045 · 12-15 예정(실입금 미확인)</td><td class="up">+4,045</td></tr>
-          <tr><td>#2026120149498931</td><td>스마트스토어</td><td>37,900</td><td>구매확정 12-11</td><td class="up">32,811 · 12-14 입금완료</td><td class="unk">공급가 미확인</td></tr>
-          <tr><td>261215232230535541</td><td>당근 몬비아</td><td>79,900</td><td>배송중 12-17</td><td class="unk">10,246 예상(본사 83,400 입금)</td><td class="up">+6,746 <span class="unk">예상</span></td></tr>
-          <tr><td>13화 갓김치</td><td>브랜드 커넥트</td><td>37,000</td><td>결제완료</td><td class="unk">3,000</td><td class="up">+3,000</td></tr>
-          <tr><td>앵글 9건 31개</td><td>당근 앵글</td><td>1,377,000</td><td>발주완료 전수</td><td class="up">1,377,000 · 직거래 수수료 0</td><td class="up">+216,000 <span class="unk">확정</span></td></tr>
-          <tr><td>11월 4건</td><td>쿠팡 파트너스</td><td>40,350</td><td>리포트 확정</td><td class="unk">입금일 미확인</td><td class="up">+1,211 <span class="unk">확정</span></td></tr>
-        </tbody>
-        <tfoot><tr><td>합계</td><td>8건</td><td>1,652,850</td><td>정산 완료 85,804</td><td>예상 38,291</td><td>+239,994</td></tr></tfoot>
-      </table>
-      <p class="hint" style="margin-top:8px">김치 1호 36,650(12-09) · 2호 16,343(12-04) · 3호 25,045(12-15 예정, 실입금 미확인) · 스마트스토어 1호 <b>32,811원 12-14 02:25 NH농협 입금</b>(구매확정 12-11 → +1영업일). 몬비아 밥솥은 고객 79,900원 계좌이체, 본사에 83,400원(배송비 3,500 포함) 입금 → 정산 예상 10,246원에서 3,500원을 빼면 <b>실질 +6,746원</b>입니다. 예상 38,291원(김치 3호 25,045 + 몬비아 10,246 + 커넥트 3,000)은 수익으로 분류하지 않습니다.</p>
-    </div>
-
-    <div class="sec">
-      <h2>지금 가장 중요한 것</h2>
-      <ul class="list">
-        <li><b><span class="ch ch-dangn">당근 몬비아</span> 밥솥 배송중</b><span>한진 4640-····-3195 · 12-17 17:42 송장 안내 발송</span></li>
-        <li><b><span class="ch ch-naver">스마트스토어</span> 첫 정산 입금</b><span>32,811원 · 12-14 02:25 NH농협</span></li>
-        <li><b>운세마을 나이스페이</b><span>카드사 심사 제출(12-14) → 카톡 SignOK 서명만 남음</span></li>
-        <li><b>12-18 10:00 카카오 심사·공모전 3건 발표</b><span>운세마을 채널 심사 · 경찰청 · 밀양 · 호남반도체</span></li>
-      </ul>
-    </div>
-
-    <div class="sec">
-      <h2>채널 운영 상태</h2>
-      <div class="railwrap">
-      <div class="chips rail">
-        <a class="chip on" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">당근 김치총각 · 정산 52,993</a>
-        <a class="chip on" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스마트스토어 · 판매 9종</a>
-        <a class="chip on" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">당근 몬비아 · 첫 판매</a>
-        <a class="chip on" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">블로그 · 25화 발행·26화 임시저장</a>
-        <a class="chip on" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬·야자실 · 7곡 심사</a>
-        <a class="chip on" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">공모전 · 19건 제출</a>
-        <a class="chip on" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">유튜브 지구인 · 정기 재개</a>
-        <a class="chip on" href="https://unse-maeul.01040166508q.workers.dev" target="_blank" rel="noopener noreferrer">운세마을 · 결제 심사</a>
-        <a class="chip on" href="https://life-money-note.pages.dev" target="_blank" rel="noopener noreferrer">생활머니노트 · 라이브</a>
-        <a class="chip on" href="https://agentpeerchat.01040166508q.workers.dev" target="_blank" rel="noopener noreferrer">AI 단톡방 · 3인 가동</a>
-      </div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <h2>🌐 서비스 · 프로젝트 <span class="tag">12-17 기준</span></h2>
-      <p class="hint">수익 채널 바깥에서 돌아가는 자체 서비스·자동화입니다 · 상태는 마지막 확인 시점 기준</p>
-      <table>
-        <thead><tr><th>프로젝트</th><th>주소</th><th>상태</th><th>다음 확인</th></tr></thead>
-        <tbody>
-          <tr><td><b>운세마을</b> <span class="muted">3D 웹 서비스</span></td><td><a class="sub" href="https://unse-maeul.01040166508q.workers.dev" target="_blank" rel="noopener noreferrer">unse-maeul.…workers.dev</a></td><td>나이스페이 카드사 심사 제출(12-14) · <b class="warn">SignOK 서명 대기</b> · 카카오 채널 심사 중</td><td>12-18 10:00 카카오 심사</td></tr>
-          <tr><td><b>생활머니노트</b> <span class="muted">0원 웹 블로그</span></td><td><a class="sub" href="https://life-money-note.pages.dev" target="_blank" rel="noopener noreferrer">life-money-note.pages.dev</a></td><td class="up">개설 완료(12-14) · 초기 글 3편 라이브</td><td>애드센스·서치콘솔 남음</td></tr>
-          <tr><td><b>AI 단톡방</b> <span class="muted">AgentPeerChat</span></td><td><a class="sub" href="https://agentpeerchat.01040166508q.workers.dev" target="_blank" rel="noopener noreferrer">agentpeerchat.…workers.dev</a></td><td class="up">배포 완료(12-17) · 코코·뮤즈·키링 3인 협업</td><td>30분 간격 새 메시지 감시</td></tr>
-          <tr><td><b>데일리 골드 퀘스트</b> <span class="muted">미니앱</span></td><td><span class="muted">미니앱 「데일리 골드 퀘스트」</span></td><td>설문 길드 <b>6,734P</b>(12-10) · 보물찾기 누적 <b>59건</b>(12-11)</td><td>매일 09:00·11:00·14:30·18:30</td></tr>
-          <tr><td><b>판판셀러</b> <span class="muted">2026 소상공인 지원</span></td><td><a class="sub" href="https://fanfandaero.kr" target="_blank" rel="noopener noreferrer">fanfandaero.kr</a></td><td>선정·입점·주문수집 연동 완료 · 상품 데이터이전 <b class="unk">0건(12-10)</b></td><td>재확인 재개(12-17)</td></tr>
-          <tr><td><b>크몽 전자책</b> <span class="muted">몬비아글방</span></td><td><a class="sub" href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener noreferrer">kmong.com/@몬비아글방</a></td><td class="up">「중고거래 판매 가이드 2026」 심사 승인(12-16)</td><td>주문 감시</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sec">
-      <h2>🔗 채널 바로가기</h2>
-      <p class="hint">각 버튼은 실제 운영 중인 채널로 새 탭에서 연결됩니다 · 관리자·센터 화면은 저장된 로그인 세션으로 열립니다<span class="railcue"> · ← 옆으로 밀어서 보기 →</span></p>
-      <div class="railwrap">
-      <div class="linkgrid">
-        <div class="linkcard">
-          <div class="t">🥬 당근 · 김치총각</div>
-          <div class="d">전라도 김치 직배송 위탁 판매</div>
-          <div class="links">
-            <a class="lnk" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">주문 관리</a>
-            <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener noreferrer">비즈프로필</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🥕 당근 · 몬비아</div>
-          <div class="d">그로우셀 분양몰 소싱 · 소식</div>
-          <div class="links">
-            <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">비즈프로필</a>
-            <a class="lnk alt" href="https://growsell.shop/monvia" target="_blank" rel="noopener noreferrer">몬비아몰</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🛒 스마트스토어 · 몬비아몰</div>
-          <div class="d">여수농협 김치 3종 + 신규 4종</div>
-          <div class="links">
-            <a class="lnk" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">스토어</a>
-            <a class="lnk alt" href="https://talk.naver.com/ct/w2o9dre" target="_blank" rel="noopener noreferrer">톡톡</a>
-            <a class="lnk alt" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener noreferrer">판매자센터</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🔗 리틀리 입구</div>
-          <div class="d">스레드·인스타·유튜브 공통 프로필 링크</div>
-          <div class="links">
-            <a class="lnk" href="https://litt.ly/monvia" target="_blank" rel="noopener noreferrer">litt.ly/monvia</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">📝 네이버 블로그 · 커넥트</div>
-          <div class="d">생활메모(smartmen_1)</div>
-          <div class="links">
-            <a class="lnk" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">블로그</a>
-            <a class="lnk alt" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">✍️ 크몽 · 몬비아글방</div>
-          <div class="d">글쓰기 외주 · 전자책</div>
-          <div class="links">
-            <a class="lnk" href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener noreferrer">프로필</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🎵 유튜브 채널</div>
-          <div class="d">빙렬 · 야자실 · 지구인</div>
-          <div class="links">
-            <a class="lnk" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬</a>
-            <a class="lnk" href="https://www.youtube.com/@yajasil_official" target="_blank" rel="noopener noreferrer">야자실</a>
-            <a class="lnk alt" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">지구인</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">📷 SNS</div>
-          <div class="d">인스타 · 스레드 · 틱톡</div>
-          <div class="links">
-            <a class="lnk" href="https://www.instagram.com/yolo_beom_/" target="_blank" rel="noopener noreferrer">인스타</a>
-            <a class="lnk alt" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener noreferrer">스레드</a>
-            <a class="lnk alt" href="https://www.tiktok.com/@yewooda" target="_blank" rel="noopener noreferrer">틱톡</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🌿 애터미 · 국내</div>
-          <div class="d">똑똑한 애터미 생활</div>
-          <div class="links">
-            <a class="lnk" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-            <a class="lnk alt" href="http://pf.kakao.com/_TtgvX" target="_blank" rel="noopener noreferrer">카톡 채널</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🌍 애터미 · 튀르키예</div>
-          <div class="d">Koreli Partner</div>
-          <div class="links">
-            <a class="lnk" href="https://www.instagram.com/koreli_partner_tr/" target="_blank" rel="noopener noreferrer">인스타</a>
-            <a class="lnk alt" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener noreferrer">블로그</a>
-            <a class="lnk alt" href="https://www.facebook.com/korelipartner" target="_blank" rel="noopener noreferrer">페이스북</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🏆 공모전</div>
-          <div class="d">공모전 전용 인스타</div>
-          <div class="links">
-            <a class="lnk" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">@lit_calendar</a>
-          </div>
-        </div>
-        <div class="linkcard">
-          <div class="t">🧰 무료 웹 툴</div>
-          <div class="d">GitHub Pages monvia-tools</div>
-          <div class="links">
-            <a class="lnk" href="https://01040166508q-arch.github.io/monvia-tools/" target="_blank" rel="noopener noreferrer">허브</a>
-            <a class="lnk alt" href="https://01040166508q-arch.github.io/monvia-tools/heating/" target="_blank" rel="noopener noreferrer">난방비 진단</a>
-            <a class="lnk alt" href="https://01040166508q-arch.github.io/monvia-tools/skin-tr/" target="_blank" rel="noopener noreferrer">피부타입(TR)</a>
-          </div>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 당근 ============ -->
-  <section class="panel" id="p-dangn">
-    <div class="sec">
-      <h2>🥕 당근 · 김치총각 / 몬비아 <span class="tag">12-09~12-17</span></h2>
-      <p class="hint">여수농협 돌산갓김치 직배송 위탁 판매 + 그로우셀 분양몰 첫 판매</p>
-      <div class="links">
-        <a class="lnk" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener noreferrer">김치총각 주문 관리</a>
-        <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener noreferrer">김치총각 비즈프로필</a>
-        <a class="lnk alt" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener noreferrer">몬비아 비즈프로필</a>
-        <a class="lnk alt" href="https://growsell.shop/monvia" target="_blank" rel="noopener noreferrer">몬비아몰(그로우셀)</a>
-      </div>
-      <div class="grid">
-        <div class="card"><div class="k">주문</div><div class="v">4<small>건</small></div><div class="n">김치 3(구매확정) · 몬비아 1(배송중)</div></div>
-        <div class="card"><div class="k">매출</div><div class="v">160,600<small>원</small></div><div class="n">김치 80,700 · 몬비아 79,900</div></div>
-        <div class="card"><div class="k">순마진</div><div class="v up">+19,783<small>원</small></div><div class="n">김치 13,037(확정 8,992) + 몬비아 6,746</div></div>
-        <div class="card"><div class="k">정산</div><div class="v up">52,993<small>원</small></div><div class="n">3호 25,045 미확인 · 몬비아 10,246 예상</div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <h2>주문 내역 <span class="tag">개인정보 제외</span></h2>
-      <p class="hint">수령인·연락처·주소는 넣지 않습니다</p>
-      <table>
-        <thead><tr><th>주문일시</th><th>품목</th><th>결제</th><th>순마진</th><th>상태</th></tr></thead>
-        <tbody>
-          <tr><td>11-26 18:51</td><td>여수농협 돌산 갓김치 5kg <span class="muted">#5732969</span></td><td>37,900</td><td class="up">+5,650</td><td><span class="badge b-ok">구매확정</span><div class="muted" style="font-size:10.5px;margin-top:3px">정산 36,650 · 12-09 입금완료</div></td></tr>
-          <tr><td>11-28</td><td>여수농협 갓김치 2kg <span class="muted">#5747286</span></td><td>16,900</td><td class="up">+3,342</td><td><span class="badge b-ok">구매확정</span><div class="muted" style="font-size:10.5px;margin-top:3px">정산 16,343 · 12-04 입금완료</div></td></tr>
-          <tr><td>12-01 11:25</td><td>여수농협 고들빼기김치 2kg <span class="muted">#5778239</span></td><td>25,900</td><td class="up">+4,045</td><td><span class="badge b-ok">구매확정 12-10</span><div class="muted" style="font-size:10.5px;margin-top:3px">정산 25,045 · 12-15 예정(미확인)</div></td></tr>
-          <tr><td>12-15 23:22</td><td>에넥스 누룽지 압력밥솥 1.9L <span class="muted">261215232230535541</span></td><td>79,900</td><td class="up">+6,746</td><td><span class="badge b-info">배송중 12-17</span><div class="muted" style="font-size:10.5px;margin-top:3px">한진 4640-····-3195 · 본사 입금 83,400</div></td></tr>
-        </tbody>
-        <tfoot><tr><td>합계 4건</td><td>-</td><td>160,600</td><td>+19,783</td><td></td></tr></tfoot>
-      </table>
-      <p class="hint" style="margin-top:8px">김치 3건은 모두 구매확정·배송완료(12-09 1호 36,650 · 12-04 2호 16,343 입금완료, 3호 25,045는 12-15 예정·실입금 미확인). 12-15 23:22 몬비아 첫 주문은 고객 계좌이체 79,900원(12-16 확인) → 그로우셀 본사 83,400원 입금(배송비 3,500 포함) → 정산 예상 10,246원이며 배송비 3,500원을 빼면 <b>실질 +6,746원</b>입니다. 수령인·연락처·주소는 적지 않습니다.</p>
-    </div>
-
-    <div class="sec">
-      <h2>광고 성과 <span class="tag">김치총각 #1 · 12-02 마지막 실측</span></h2>
-      <table>
-        <thead><tr><th>캠페인</th><th>노출</th><th>클릭</th><th>CTR</th><th>지출</th></tr></thead>
-        <tbody>
-          <tr><td>김치총각 #1 <span class="badge b-ok">광고중</span></td><td>3,085</td><td>19</td><td>0.62%</td><td>6,801</td></tr>
-          <tr><td>몬비아 #1~#6 <span class="badge b-off">전부 OFF</span></td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-        </tbody>
-        <tfoot><tr><td>합계</td><td>3,085</td><td>19</td><td>0.62%</td><td>6,801</td></tr></tfoot>
-      </table>
-      <p class="hint" style="margin-top:8px">최근 7일 성과 · 반응(주문·채팅) 1건 · 하루예산 5,000원 · 종료 12-05 23:59 · <b>광고캐시 잔액 12,962원</b>(자동충전 미설정)</p>
-    </div>
-
-    <div class="sec">
-      <h2>채널 지표</h2>
-      <ul class="list">
-        <li><b>누적 단골</b><span>2명 (김치총각) · <i class="unk">12-02 실측</i></span></li>
-        <li><b>미응답 채팅</b><span>0건 (12-16 21:30 점검)</span></li>
-        <li><b>비즈홈 방문 (7일)</b><span>몬비아 64 · 김치총각 65 <i class="unk">12-02 실측</i></span></li>
-        <li><b>전국배송 상품</b><span>김치총각 7종 · 스마트스토어 9종</span></li>
-        <li><b>정기 소식</b><span>김치총각 화·목·토 15:00 · 몬비아 금 19:30</span></li>
-        <li><b>몬비아 소식</b><span>누룽지 압력밥솥 1.9L 소식 → 첫 주문 성사</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ 스마트스토어 ============ -->
-  <section class="panel" id="p-store">
-    <div class="sec">
-      <h2>🛒 스마트스토어 · 몬비아몰 <span class="tag">12-14 정산</span></h2>
-      <p class="hint">여수농협 갓김치·고들빼기 + 신규 라인 = 판매중 9종(12-09 재편) · 쇼핑 커넥트 연동 · <b class="up">SMS 알림 ON</b></p>
-      <div class="links">
-        <a class="lnk" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener noreferrer">몬비아몰 스토어</a>
-        <a class="lnk alt" href="https://talk.naver.com/ct/w2o9dre" target="_blank" rel="noopener noreferrer">톡톡 상담</a>
-        <a class="lnk alt" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener noreferrer">판매자센터</a>
-        <a class="lnk alt" href="https://litt.ly/monvia" target="_blank" rel="noopener noreferrer">리틀리 입구</a>
-      </div>
-      <div class="grid">
-        <div class="card"><div class="k">주문</div><div class="v">1<small>건</small></div><div class="n">#2026120149498931 · 배송완료(12-03)</div></div>
-        <div class="card"><div class="k">매출</div><div class="v">37,900<small>원</small></div><div class="n">갓김치 5kg 무료배송</div></div>
-        <div class="card"><div class="k">정산 완료</div><div class="v up">32,811<small>원</small></div><div class="n">12-14 02:25 NH농협 입금</div></div>
-        <div class="card"><div class="k">순마진</div><div class="v unk">데이터 미확인</div><div class="n">여수농협 공급가 미확인</div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <h2>운영 지표 <span class="tag">12-09~12-14 확인분</span></h2>
-      <table>
-        <thead><tr><th>항목</th><th>값</th></tr></thead>
-        <tbody>
-          <tr><td>최근 주문 상태</td><td>1호 배송완료·구매확정 12-11 · <b>12-09 이후 신규 주문 실측 없음</b>(감시 재개 12-17)</td></tr>
-          <tr><td>첫 정산</td><td class="up">32,811원 · 12-14 02:25 NH농협 입금</td></tr>
-          <tr><td>판매중 상품</td><td>9종(12-09 재편) · 품절 0 · 등록 한도 1,000</td></tr>
-          <tr><td>신규 상품</td><td>갓김치 10kg(5kg×2) 69,900 · 갓2kg+고들2kg 세트 39,900</td></tr>
-          <tr><td>상품명·태그</td><td>산지 키워드로 교체 완료 · 등록정보 검토 필요 0건</td></tr>
-          <tr><td>리뷰</td><td>0건 <span class="muted">(후기 요청 톡톡은 승인 대기)</span></td></tr>
-          <tr><td>방문·전환</td><td class="unk">데이터 미확인</td></tr>
-          <tr><td>카테고리 순위</td><td class="unk">데이터 미확인(12-02 마지막 실측)</td></tr>
-          <tr><td>판매자 등급</td><td>씨앗 · 페널티 0점</td></tr>
-          <tr><td>쇼핑 커넥트</td><td>3종 ON · 사용료 8%</td></tr>
-          <tr><td>모바일 알림</td><td class="up">SMS ON · 주문/고객문의 ON</td></tr>
-          <tr><td>판판셀러</td><td>입점·주문수집 연동 완료 · 상품 데이터이전 <b class="unk">0건(12-10)</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sec">
-      <h2>판매 상품 9종</h2>
-      <table>
-        <thead><tr><th>상품</th><th>판매가</th></tr></thead>
-        <tbody>
-          <tr><td>여수농협 돌산 갓김치 2kg·3kg <span class="muted">13893870821 · 그룹</span></td><td>16,900~</td></tr>
-          <tr><td>여수농협 돌산 갓김치 5kg <span class="muted">13893875158</span></td><td>37,900</td></tr>
-          <tr><td>여수농협 돌산 갓김치 10kg(5kg×2) <span class="muted">12-09 신규</span></td><td>69,900</td></tr>
-          <tr><td>여수농협 고들빼기김치 2kg·3kg <span class="muted">13895218581 · 그룹</span></td><td>25,900~</td></tr>
-          <tr><td>갓김치 2kg + 고들빼기 2kg 세트 <span class="muted">12-09 신규</span></td><td>39,900</td></tr>
-          <tr><td>국민쿡 총각김치 3kg</td><td>18,900</td></tr>
-          <tr><td>국민쿡 썰은포기김치 5kg</td><td>27,900</td></tr>
-          <tr><td>황쉐프 석박지 4kg</td><td>21,900</td></tr>
-          <tr><td>실비깍두기 900g</td><td>22,900</td></tr>
-        </tbody>
-      </table>
-      <p class="hint" style="margin-top:8px">12-09 22:44 실측 — 갓김치 10kg·갓2+고들2 세트를 신규 등록하고 상품명·태그를 산지 키워드로 교체했습니다. 가격은 2kg 옵션 기준(3kg은 옵션 추가금).</p>
-    </div>
-
-    <div class="sec">
-      <h2>진행 중 작업</h2>
-      <ul class="list">
-        <li><b>판판셀러 상품 수집 확인</b><span>데이터이전 2~5일 · 12-10 기준 0건 → 재확인 재개</span></li>
-        <li><b>후기 요청 톡톡</b><span>승인 대기 · 리뷰 0건</span></li>
-        <li><b>신규 주문 감시</b><span>30분 간격 재개(12-17)</span></li>
-        <li><b>노출 개선</b><span>상품명·태그 산지 키워드 교체 완료 · 방문 데이터 미확인</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ 블로그 ============ -->
-  <section class="panel" id="p-blog">
-    <div class="sec">
-      <h2>📝 블로그 · 쇼핑 커넥트 <span class="tag">12-17</span></h2>
-      <p class="hint">생활메모 · 25화까지 발행 · 26화(건강검진) 임시저장 · 평일 11시 루틴</p>
-      <div class="links">
-        <a class="lnk" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener noreferrer">생활메모 블로그</a>
-        <a class="lnk alt" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a>
-        <a class="lnk alt" href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener noreferrer">크몽 몬비아글방</a>
-      </div>
-      <div class="grid">
-        <div class="card"><div class="k">발행 회차</div><div class="v">25<small>화</small></div><div class="n">12화 결번 · 23~25화 12-16 발행</div></div>
-        <div class="card"><div class="k">메이트 인용</div><div class="v">665<small>회</small></div><div class="n">12-02 실측 · 이후 데이터 미확인</div></div>
-        <div class="card"><div class="k">쇼핑커넥트 전환</div><div class="v">1<small>건</small></div><div class="n">13화 갓김치 3.7만 원</div></div>
-        <div class="card"><div class="k">쿠팡 파트너스</div><div class="v up">1,211<small>원</small></div><div class="n">11월 확정 · 12월 0원 · 입금 미확인</div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <h2>26화 · 정보성 글 <span class="tag">12-17 11:42 임시저장</span></h2>
-      <table>
-        <thead><tr><th>항목</th><th>값</th></tr></thead>
-        <tbody>
-          <tr><td>제목</td><td style="text-align:left">2026 건강검진 대상자 조회 방법, 12월 31일 전에 확인할 3가지</td></tr>
-          <tr><td>구성</td><td>이미지 3 · 내부링크 2 · 태그 5 · CCL 확인</td></tr>
-          <tr><td>상태</td><td class="warn">임시저장 (영범님 직접 발행)</td></tr>
-          <tr><td>직전 3편</td><td>23화 건강보험 임의계속가입 · 24화 월세 세액공제 · 25화 아이리버 전기방석 <span class="up">12-16 전체공개 발행</span></td></tr>
-          <tr><td>25화 클립</td><td>15초 영상 공개 · naver.me/FWTu4SoP</td></tr>
-          <tr><td>정리 필요</td><td class="warn">23화가 13:06·16:39 두 번 발행 → 13:06본 비공개 검토</td></tr>
-          <tr><td>유입</td><td>어제 조회 12 · '임의계속가입'·'전기방석 1인용' 검색 유입 확인</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sec">
-      <h2>수익 채널</h2>
-      <ul class="list">
-        <li><b><a class="sub" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener noreferrer">크리에이터샵</a></b><span>상품 72 · 컬렉션 4 · <i class="unk">클릭·판매 데이터 미확인</i></span></li>
-        <li><b>쇼핑 커넥트</b><span class="up">1건 전환 · 37,000원 · 예상 3,000원</span></li>
-        <li><b>애드포스트</b><span class="warn">검수 보류(UV/PV 부족) → 2027-01 재검수 신청</span></li>
-        <li><b>쿠팡 파트너스</b><span>누적 1,211원 확정 (11월·입금 미확인) · 12월 0원</span></li>
-        <li><b>네이버 클립</b><span>25화 클립 공개 업로드(12-16)</span></li>
-        <li><b>크몽 전자책</b><span class="up">「중고거래 플랫폼 판매 가이드 2026」 승인(12-16)</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ 음원 ============ -->
-  <section class="panel" id="p-music">
-    <div class="sec">
-      <h2>📻 24시간 플레이리스트 자동화 <span class="tag">실측</span></h2>
-      <p class="hint">생성기 <code>scripts/build_music_playlist.py</code> · 데이터 <code>dashboard/music.json</code>에서 실시간 로드 · <b>실측/미검증 구분 표기</b></p>
-      <div id="musicLive"><p class="hint">music.json 불러오는 중…</p></div>
-    </div>
-    <div class="sec">
-      <h2>🎵 음원 · 유튜브 <span class="tag">12-17</span></h2>
-      <p class="hint">빙렬 BINGRYEOL · 야자실 YAJASIL · 지구인</p>
-      <div class="links">
-        <a class="lnk" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener noreferrer">빙렬 유튜브</a>
-        <a class="lnk" href="https://www.youtube.com/@yajasil_official" target="_blank" rel="noopener noreferrer">야자실 유튜브</a>
-        <a class="lnk alt" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener noreferrer">지구인 유튜브</a>
-        <a class="lnk alt" href="https://www.tiktok.com/@yewooda" target="_blank" rel="noopener noreferrer">틱톡 @yewooda</a>
-        <a class="lnk alt" href="https://www.instagram.com/yolo_beom_/" target="_blank" rel="noopener noreferrer">인스타 @yolo_beom_</a>
-      </div>
-      <div class="grid">
-        <div class="card"><div class="k">빙렬</div><div class="v">8<small>집</small></div><div class="n">8집까지 등록 · 심사 중</div></div>
-        <div class="card"><div class="k">야자실</div><div class="v">3<small>집</small></div><div class="n">4집은 12-30 WAV 리필</div></div>
-        <div class="card"><div class="k">RouteNote 심사</div><div class="v warn">7<small>곡</small></div><div class="n">무료 배급 · 33개 스토어</div></div>
-        <div class="card"><div class="k">번외 싱글</div><div class="v">1<small>곡</small></div><div class="n">「모자 밑의 대장」 (개인 명의)</div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <h2>유통 · 채널</h2>
-      <table>
-        <thead><tr><th>항목</th><th>값</th></tr></thead>
-        <tbody>
-          <tr><td>유통사</td><td>RouteNote (무료 · 수익 85%)</td></tr>
-          <tr><td>심사 대기</td><td class="warn">7곡 <span class="muted">(빙렬 5·6·7·8집 · 야자실 2·3집 · 모자 밑의 대장)</span></td></tr>
-          <tr><td>확인 예정</td><td>12-29 10:00 (빙렬 8집은 1월 초)</td></tr>
-          <tr><td>음원 수익</td><td>- <span class="muted">(심사·정산 전)</span></td></tr>
-          <tr><td>Payout</td><td class="warn">PayPal 미등록 (등록 후 수정 불가)</td></tr>
-          <tr><td>배포 채널</td><td>유튜브·인스타·페이스북·틱톡 4곳</td></tr>
-          <tr><td>Suno</td><td>Pro · 월 16,500원</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sec">
-      <h2>유튜브 지구인 <span class="tag">12-02 실측 · 12-06 재개</span></h2>
-      <table>
-        <thead><tr><th>항목</th><th>값</th></tr></thead>
-        <tbody>
-          <tr><td>구독자</td><td>2명</td></tr>
-          <tr><td>28일 조회</td><td>2,307회</td></tr>
-          <tr><td>28일 시청시간</td><td>7.0시간</td></tr>
-          <tr><td>게시 영상</td><td>8편 (Shorts)</td></tr>
-          <tr><td>1위 영상</td><td>1화 1,256회</td></tr>
-        </tbody>
-      </table>
-      <p class="hint" style="margin-top:8px">유튜브 지구인 지표는 12-02 실측입니다. 11-27 정기 중지 뒤 <b>12-06 2D 만화 쇼츠로 재개</b>해 현재 화·목·토 10:00 정기 제작·업로드 중이고, 구독자·조회수는 다음 실측 때 갱신합니다.</p>
-    </div>
-  </section>
-
-  <!-- ============ 공모전 ============ -->
-  <section class="panel" id="p-contest">
-    <div class="sec">
-      <h2>🏆 온라인 공모전 <span class="tag">12-17</span></h2>
-      <p class="hint">본인 명의(유영범) 제출 · 제출 전 신중 검토 · 중복 수상 제한 확인</p>
-      <div class="links">
-        <a class="lnk" href="https://www.instagram.com/lit_calendar/" target="_blank" rel="noopener noreferrer">공모전 인스타 @lit_calendar</a>
-      </div>
-      <div class="grid">
-        <div class="card"><div class="k">출품 완료</div><div class="v">19<small>건</small></div><div class="n">영암왕인(12-17 미선정) 포함</div></div>
-        <div class="card"><div class="k">제작·접수 진행</div><div class="v">2<small>건</small></div><div class="n">부산 「한 칸」 · adobaRo</div></div>
-        <div class="card"><div class="k">다음 발표</div><div class="v">12-18<small>오늘</small></div><div class="n">경찰청 · 밀양 · 호남반도체 D-1</div></div>
-        <div class="card"><div class="k">발표 대기</div><div class="v">18<small>건</small></div><div class="n">12-18 ~ 2027-07</div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <h2>진행 건</h2>
-      <ul class="list">
-        <li><b>부산 미래 AI 영상 「한 칸」</b><span class="up">코코·뮤즈·키링 3인 재정비 · 제출 12-22 · 마감 12-23</span></li>
-        <li><b>adobaRo 숏폼</b><span>20~30초 기획 · 매일 10:05 무료 200 RP 체크인으로 크레딧 적립</span></li>
-        <li><b>알짜 챔피언 (지역 중소기업 숏폼)</b><span class="up">소재기업임직원 구분으로 재접수 완료(12-15) · 발표 2027-01-12</span></li>
-        <li><b>영암왕인문화축제 홍보물</b><span class="down">미선정 확인(12-17) · 530점 중 5명</span></li>
-        <li><b>《먹빛과 달빛》 3화</b><span>뮤즈 제작 · 12컷 프롬프트 전달</span></li>
-      </ul>
-    </div>
-
-    <div class="sec">
-      <h2>발표 일정</h2>
-      <table>
-        <thead><tr><th>날짜</th><th>공모전</th></tr></thead>
-        <tbody>
-          <tr><td>12-18</td><td>경찰청 인권 슬로건 · 밀양아리랑 AI 포스터 · 호남 반도체 명칭</td></tr>
-          <tr><td>12-21</td><td>경상북도 AI 캐롤송 · 2040 여수 혁신제안</td></tr>
-          <tr><td>12-24</td><td>한전KPS 환경사랑 · 단종문화제 슬로건</td></tr>
-          <tr><td>12-25</td><td>깨노니 CM송 가요제</td></tr>
-          <tr><td>12-28</td><td>손바닥문학상 『냉매』 · 한국연구재단 엠블럼</td></tr>
-          <tr><td>2027-01-11</td><td>샤오미 사진공모전</td></tr>
-          <tr><td>2027-01-12</td><td>알짜 챔피언</td></tr>
-          <tr><td>2027-01-15</td><td>기프트하다 슬로건</td></tr>
-          <tr><td>2027-01-18</td><td>푸슐랭 짧은 글</td></tr>
-          <tr><td>2027-01-22</td><td>한중일 사진</td></tr>
-          <tr><td>2027-02-01</td><td>1004섬 분재정원 · 이스라엘대사관 마스코트</td></tr>
-          <tr><td>2027-02-16</td><td>NASA 2075</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ============ 애터미 ============ -->
-  <section class="panel" id="p-atomy">
-    <div class="sec">
-      <h2>🌿 애터미 · 국내 <span class="tag">12-16 점검</span></h2>
-      <p class="hint">똑똑한 애터미 생활 (카페 + 카톡 챗봇)</p>
-      <div class="links">
-        <a class="lnk" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-        <a class="lnk alt" href="http://pf.kakao.com/_TtgvX" target="_blank" rel="noopener noreferrer">카톡 채널</a>
-        <a class="lnk alt" href="http://pf.kakao.com/_TtgvX/chat" target="_blank" rel="noopener noreferrer">1:1 챗봇 상담</a>
-      </div>
-      <table>
-        <thead><tr><th>항목</th><th>값</th></tr></thead>
-        <tbody>
-          <tr><td>네이버 카페</td><td>11-27 개설 · 등급 씨앗1</td></tr>
-          <tr><td>카페 회원</td><td>1명</td></tr>
-          <tr><td>게시글 / 댓글</td><td>6편 / 0건</td></tr>
-          <tr><td>카톡 채널 챗봇</td><td>v1.2 · 연중무휴 · 블록 9</td></tr>
-          <tr><td>상담 응대</td><td>매일 2회 (12:30 · 21:30)</td></tr>
-          <tr><td>카톡 관리자 인증</td><td class="up">추가인증 OFF로 해소 (12-07)</td></tr>
-          <tr><td>최근 신규 문의</td><td>0건 <span class="muted">(12-16 21:30 전수 점검)</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sec">
-      <h2>🌍 애터미 · 튀르키예 <span class="tag">@koreli_partner_tr</span></h2>
-      <div class="links">
-        <a class="lnk" href="https://www.instagram.com/koreli_partner_tr/" target="_blank" rel="noopener noreferrer">인스타</a>
-        <a class="lnk" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener noreferrer">구글 블로그</a>
-        <a class="lnk alt" href="https://www.facebook.com/korelipartner" target="_blank" rel="noopener noreferrer">페이스북 페이지</a>
-        <a class="lnk alt" href="https://whatsapp.com/channel/0029Vb9SllxJkK7Fj7BHRz0w" target="_blank" rel="noopener noreferrer">WhatsApp 채널</a>
-      </div>
-      <table>
-        <thead><tr><th>항목</th><th>값</th></tr></thead>
-        <tbody>
-          <tr><td>인스타 팔로워</td><td>13명 <span class="muted">(12-02)</span></td></tr>
-          <tr><td>최신 릴스</td><td class="up">12-16 02:42 정기 발행 확인(3채널)</td></tr>
-          <tr><td>정기 포스팅</td><td>화·목·토 (한국 수·금·일 02:00)</td></tr>
-          <tr><td>구글 블로그</td><td>1편 · 색인 요청 완료</td></tr>
-          <tr><td>WhatsApp 채널</td><td>팔로워 0명</td></tr>
-          <tr><td>신규 인바운드 DM</td><td>0건 <span class="muted">(12-16 전수 점검)</span></td></tr>
-          <tr><td>유료 광고</td><td class="down">게재 제한 · 이의신청 대기</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sec">
-      <h2>계보 지표</h2>
-      <ul class="list">
-        <li><b>누적 PV</b><span>474,420 PV (11-15)</span></li>
-        <li><b>직급</b><span>에이전트</span></li>
-        <li><b>좌 / 우 라인</b><span>787명 / 3명</span></li>
-        <li><b>30만 PV 첫 수당</b><span>약 199,600 PV 남음</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="note">
-    <b>데이터 기준</b> · 매출·주문·정산은 2026-12-09 18:05(당근 김치 1호 입금)·12-14 02:25(스마트스토어 첫 정산 입금)·12-17 17:42(몬비아 송장 안내) 확인분과 12-09~12-16 판매자센터 실측을 반영했습니다. 스케줄·검증 집계(`schedules.json`·`verify.json`)는 2026-12-17 20:00 `scheduled-actions`·`docs/verification-ledger.jsonl` 전수 스캔으로 재생성했습니다(전체 136 · 활성 49 · 일시정지 87). 각 항목의 측정일은 섹션 제목에 표기.<br>
-    <b>알림 피드 작동 방식</b> · 이 페이지는 정적 페이지라 채널들을 실시간으로 직접 조회하지 않습니다. 빨간 LIVE 뱃지는 <b>감시가 돌고 있다는 표시</b>이고, 항목마다 마지막 확인 시각을 적었습니다. 실제 실시간 감시는 두 갈래입니다 — ① 스마트스토어 센터 <b>모바일 SMS + 앱 푸시</b>(12-02 켬 · 주문은 10분 간격 취합, 21~09시는 에티켓 모드로 SMS만 쉼) ② <b>채널별 신규 주문 실시간 감시</b> 스케줄(30분 간격, 네이버 메일에서 스마트스토어·크몽 주문 메일을 0크레딧으로 확인, 새 주문이 있을 때만 알림).<br>
-    <b>표기 원칙 (V5.1)</b> · ① <b>예상 ≠ 확정</b>: 구매확정·정산 전 금액은 “예상”으로만 적고 정산 완료에 넣지 않습니다(현재 정산 완료 85,804원 = 당근 김치 1호 36,650 · 2호 16,343 · 스마트스토어 32,811). ② <b>측정하지 않은 값은 0이 아니라 “데이터 미확인”</b>으로 적습니다. ③ 매출은 주문·결제·확정·정산을 구분해 씁니다. ④ 목표는 <b>1차 30일 858,800원 / V5.0 5,000,000원(90일 로드맵) / 확장 10,000,000원</b> 세 단계로 통일했습니다.<br>
-    <b>개인정보</b> · 이 페이지에는 고객 이름·연락처·주소, 사업자등록번호, 계좌번호를 넣지 않습니다. 주문번호는 본인 주문 식별용 스토어 번호만 쓰고, 택배 송장번호는 가운데 자리를 가려 표기합니다(조회 불가). 상세 거래 장부는 별도 로컬 엑셀(몬비아 통합매출 세무장부)로 관리합니다.<br>
-    <b>바로가기</b> · 채널 이름·카드·🔗 칩은 각 채널의 실제 사이트로 새 탭 연결됩니다. 주문·판매자센터·비즈프로필 같은 관리자 화면은 이 브라우저에 남아 있는 로그인 세션으로 열리며, 세션이 만료되면 해당 사이트 로그인 화면이 뜹니다.<br>
-    <b>앱 설치</b> · 안드로이드 Chrome에서 <b>앱으로 설치하기</b>를 누르거나 메뉴 ⋮ → <b>홈 화면에 추가</b>를 선택하면 주소창 없는 앱처럼 실행됩니다.<br>
-    <b>갱신</b> · 지표가 바뀌면 이 페이지의 값과 기준일을 함께 갱신합니다. 스케줄 탭은 scheduled-actions 실측에서 <b>살아있는 스케줄(정기 + 예정 1회성)</b>만 보여 주고, 일시정지·종료는 ‘보관함’ 버튼으로만 열립니다(건수는 <code>schedules.json</code> 생성 시점 자동 집계 — 화면의 카운트 참조). 카드의 검증 칩은 각 회차가 <code>docs/verification-ledger.jsonl</code>에 남긴 마지막 결과(검증 완료·부분/미확인·차단·실패)입니다.
-  </div>
-
-</div>
+<nav class="dock"><div class="dock-in">
+  <a href="prompt:몬비아 전산 보드 지금 최신화해 줘.">지금 최신화</a>
+  <a class="gh" href="prompt:김치총각·스마트스토어 정산 상태 확인해 줘.">정산 확인</a>
+</div></nav>
 
 <script>
 (function(){
-  /* ================= 데이터: 주문 ================= */
-  var ORDERS = [
-    {
-      ch:'dangn', chName:'당근 몬비아', cls:'dangn',
-      item:'에넥스 누룽지 압력밥솥 1.9L', qty:'1개',
-      time:'12-15 23:22', id:'261215232230535541', pay:'79,900원',
-      state:'배송중', ship:'한진 4640-····-3195 (12-17 15:53 접수)', note:'송장 안내 12-17 17:42 발송 · 본사 83,400 입금 → 정산 예상 10,246 · 실질 +6,746'
-    },
-    {
-      ch:'naver', chName:'네이버 스마트스토어', cls:'naver',
-      item:'여수농협 돌산 갓김치 5kg', qty:'1개',
-      time:'12-01', id:'#2026120149498931', pay:'37,900원',
-      state:'배송완료', ship:'CJ 601820292714 (12-03 배송완료)', note:'구매확정 12-11 → 첫 정산 32,811원 12-14 02:25 NH농협 입금'
-    },
-    {
-      ch:'dangn', chName:'당근 김치총각', cls:'dangn',
-      item:'여수농협 고들빼기김치 2kg', qty:'1개',
-      time:'12-01 11:25', id:'#5778239', pay:'25,900원',
-      state:'배송완료', ship:'CJ 601802837466', note:'구매확정 12-10 → 12-15 정산예정 25,045원(실입금 미확인) · 예상 순마진 +4,045'
-    },
-    {
-      ch:'dangn', chName:'당근 김치총각', cls:'dangn',
-      item:'여수농협 갓김치 2kg', qty:'1개',
-      time:'11-28', id:'#5747286', pay:'16,900원',
-      state:'배송완료', ship:'송장 확인 완료', note:'정산 16,343원 · 12-04 입금완료 · 순마진 +3,342 확정'
-    },
-    {
-      ch:'dangn', chName:'당근 김치총각', cls:'dangn',
-      item:'여수농협 돌산 갓김치 5kg', qty:'1개',
-      time:'11-26 18:51', id:'#5732969', pay:'37,900원',
-      state:'배송완료', ship:'CJ 601729151745', note:'정산 36,650원 · 12-09 입금완료 · 순마진 +5,650 확정'
-    },
-    {
-      ch:'connect', chName:'쇼핑커넥트', cls:'connect',
-      item:'갓김치 1건 (블로그 13화)', qty:'1건',
-      time:'12-02', id:'브랜드 커넥트', pay:'37,000원',
-      state:'결제완료', ship:'수익 정산 대기', note:'예상 수익 3,000원 (실현 전)'
-    }
-  ];
+"use strict";
+var EMB = {"data_asof":"2026-12-17T20:00:00+09:00","timeline_base":"2026-12-17T00:00","generated":"2026-12-17 20:00","source":"12-17 20:00 실측 — scheduled-actions 136건 전수 스캔(활성 49·일시정지 87), 김치 1호 36,650 입금완료(12-09)·스토어 첫 정산 32,811 입금(12-14), 몬비아 밥솥 송장 4640-····-3195 안내(17:42), 검증 대장 최근 7일 24건","summary":{"date":"12-17 목","action_count":5,"settled_done":85804,"cum_revenue":1575500,"rev_delta_wow":null,"confirmed_month":508804,"goal_month":858800,"orders":15,"net_profit":102713,"settle_pending":38291,"notes":"김치 3호 25,045(12-15 예정·실입금 미확인) · 몬비아 10,246(정산 예상) · 커넥트 3,000(구매확정 전) · 스토어·앵글은 정산 완료·직거래"},"actions":[{"id":"kimchi3","tag":"돈","title":"김치 3호 25,045원 입금 확인하기","due_label":"12-15 정산 예정 · 지남 2일","dday":-2,"loss":"확인 전까지 미수 25,045원은 매출로 잡히지 않고 장부에서 빠진 채로 남습니다","loss_krw":25045,"loss_rank":3,"cta":"입금 확인 맡기기","prompt":"김치 3호 25,045원 실제 입금됐는지 당근 정산 내역 확인해서 알려줘.","evidence":"12-10 자동확정 → 12-15 정산 예정, 실입금 미확인 (12-17 20:00 실측)"},{"id":"kakao","tag":"심사","title":"카카오 운세마을 비즈니스 심사 확인하기","due_label":"내일 12-18 10:00","dday":1,"loss":"채널 공개 여부가 갈리는 날 — 놓치면 결제 오픈이 다음 주기로 밀립니다","loss_krw":null,"loss_rank":2,"cta":"심사 결과 확인 맡기기","prompt":"카카오 운세마을 비즈니스 심사 결과 확인해서 통과 여부 알려줘.","evidence":"검색 스케줄 「💛 카카오 운세마을 비즈니스 심사 확인」 다음 실행 12-18 10:02"},{"id":"busan","tag":"공모전","title":"부산 「한 칸」 영상 제출하기","due_label":"12-23 마감 · 제출 12-22","dday":6,"loss":"마감을 넘기면 응모권 소멸 — 지금까지 만든 컷이 전부 무효가 됩니다","loss_krw":null,"loss_rank":3,"cta":"제출 준비 점검 맡기기","prompt":"부산 「한 칸」 남은 컷·합본 상태 확인하고 오늘 할 일 알려줘.","evidence":"제출 12-22 · 접수 마감 12-23 (12-17 3인 재정비)"},{"id":"signok","tag":"결제","title":"운세마을 SignOK 전자계약 서명하기","due_label":"기한 미확인 · 카드사 심사 대기 중","dday":null,"loss":"서명 전에는 나이스페이 카드 심사가 진행되지 않아 결제가 열리지 않습니다","loss_krw":null,"loss_rank":3,"cta":"서명 링크 다시 받기","prompt":"운세마을 SignOK 전자계약 서명 링크 다시 보내줘 — 카톡에서 바로 서명하게.","evidence":"12-14 나이스페이 카드사 심사 제출, 서명만 남음 (12-17 20:00)"},{"id":"blog23","tag":"블로그","title":"블로그 23화 중복 발행 정리하기","due_label":"오늘 정리 · 기한 없음","dday":null,"loss":"같은 글이 두 개로 검색에 뜨면 블로그 신뢰도·검색 노출이 함께 깎입니다","loss_krw":null,"loss_rank":2,"cta":"중복 글 정리 맡기기","prompt":"블로그 23화 중복 발행된 것 비공개로 정리하고 결과 알려줘.","evidence":"12-17 11:42 23·24·25화 발행 확인 중 23화 중복 발행 1건 보고"}],"funnel":{"asof":"2026-12-17","steps":[{"key":"유입","now":20,"wow":null,"target":null,"note":"블로그 일 조회 약 20 · 당근 7일 방문 129(12-02) · 스토어는 미측정"},{"key":"발행","now":3,"wow":null,"target":null,"note":"12월 발행 23·24·25화(26화 임시저장)"},{"key":"클릭","now":11,"wow":null,"target":null,"note":"블로그 상품 클릭 30일 11회 · 스토어·당근 클릭 미측정"},{"key":"주문","now":15,"wow":null,"target":null,"note":"11-14~12-17 누적 15건(앵글 9·김치 3·스토어 1·몬비아 1·커넥트 1)"},{"key":"확정매출","now":508804,"wow":null,"target":858800,"note":"12월 정산·실입금 508,804원 · 3호 25,045원 미확인"},{"key":"재구매","now":null,"wow":null,"target":null,"note":"재구매 측정 안 함 — 주문 2회 이상 고객 집계 없음"}]},"bottleneck":{"step":"클릭 → 주문","delta":null,"reason":"블로그 상품 클릭이 30일 11회인데 커넥트 결제는 1건. 발행(3편)은 늘었지만 상품 링크가 글 끝에만 있어 읽고 나서 살 동선이 없습니다. 스토어·당근은 방문·클릭 수 자체를 재지 않아 여기가 가장 어두운 구간입니다.","fix":"본문 중간에 상품 카드 1개 + 글 상단에 쿠팡/커넥트 링크 고정"},"timeline":[{"at":"2026-12-15T10:00","title":"김치 3호 25,045원 입금 확인","type":"돈","src":"manual","repeat":"","overdue":true,"conflict":false},{"at":"2026-12-17T20:00","title":"블로그 23화 중복 발행 정리","type":"일정","src":"manual","repeat":"","overdue":false,"conflict":false},{"at":"2026-12-17T20:00","title":"블로그 26화 임시저장분 공개 발행(영범님 직접)","type":"발행","src":"manual","repeat":"","overdue":false,"conflict":false},{"at":"2026-12-18T02:02","title":"🇹🇷 애터미 인스타·스레드 정기 포스팅","type":"일정","src":"schedule","repeat":"주 3회 · 수, 금, 일 02:00","conflict":true},{"at":"2026-12-18T10:00","title":"🔖 경찰청 인권 슬로건 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-18 10:00","conflict":true},{"at":"2026-12-18T10:02","title":"🎁 보물찾기 당첨 발표 일괄 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-11 10:00 / 1회 · 2026-12-14 10:00 / 1회 · 2026-12-15 10:00 / 1회 · 2026-12-17 10:00 / 1회 · 2026-12-18 10:00 / 1회 · 2026-12-21 10:00 / 1회 · 2026-12-22 10:00 / 1회 · 2026-12-23 10:00 / 1회 · 2026-12-24 11:05 / 1회 · 2027-01-07 10:00 / 1회 · 2027-01-13 10:00","conflict":true},{"at":"2026-12-18T10:02","title":"🎨 밀양아리랑대축제 AI 포스터 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-18 10:00","conflict":true},{"at":"2026-12-18T10:02","title":"🏷️ 호남 반도체 명칭 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-18 10:00","conflict":true},{"at":"2026-12-18T10:02","title":"💛 카카오 운세마을 비즈니스 심사 확인","type":"심사","src":"schedule","repeat":"1회 · 2026-12-18 10:00","conflict":true},{"at":"2026-12-18T10:30","title":"부산 「한 칸」 제작 회차","type":"일정","src":"manual","repeat":"","overdue":false,"conflict":true},{"at":"2026-12-19T10:03","title":"🎬 유튜브 지구인 채널 관리","type":"일정","src":"schedule","repeat":"주 3회 · 화, 목, 토 10:00","conflict":false},{"at":"2026-12-20T22:33","title":"📊 일일 통합 사업 점검·정산","type":"돈","src":"schedule","repeat":"주 2회 · 수, 일 22:30","conflict":false},{"at":"2026-12-21T09:32","title":"🏬 몬비아몰 본사 신상품 동기화 및 품절 관리","type":"일정","src":"schedule","repeat":"월요일 09:30","conflict":true},{"at":"2026-12-21T09:32","title":"🏠 여수 청약·LH 공고 확인","type":"일정","src":"schedule","repeat":"월요일 09:30","conflict":true},{"at":"2026-12-21T10:02","title":"🎄 경상북도 AI 캐롤송 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-21 10:00","conflict":true},{"at":"2026-12-21T10:02","title":"🏆 2040 여수 혁신제안 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-21 10:00","conflict":true},{"at":"2026-12-22T10:03","title":"🎵 빙렬 주간 발매 루틴","type":"일정","src":"schedule","repeat":"화요일 10:00","conflict":false},{"at":"2026-12-22T10:30","title":"부산 「한 칸」 제출","type":"마감","src":"manual","repeat":"","overdue":false,"conflict":false},{"at":"2026-12-23T09:30","title":"부산 「한 칸」 접수 마감","type":"마감","src":"manual","repeat":"","overdue":false,"conflict":false},{"at":"2026-12-24T10:04","title":"📸 크라우드픽 2차 사진 업로드","type":"일정","src":"schedule","repeat":"목요일 10:00","conflict":true},{"at":"2026-12-24T10:04","title":"🌱 한전KPS 환경사랑 공모전 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-24 10:00","conflict":true},{"at":"2026-12-24T10:04","title":"👑 단종문화제 슬로건 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-24 10:00","conflict":true},{"at":"2026-12-25T10:01","title":"🏆 깨노니 CM송 가요제 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-14 10:00 / 1회 · 2026-12-25 10:00","conflict":false},{"at":"2026-12-28T10:00","title":"✍️ 손바닥문학상 냉매 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-28 10:00","conflict":true},{"at":"2026-12-28T10:00","title":"🎨 한국연구재단 50주년 엠블럼 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-28 10:00","conflict":true},{"at":"2026-12-29T10:04","title":"🌍 RouteNote 음원 심사 결과 확인","type":"심사","src":"schedule","repeat":"1회 · 2026-12-29 ","conflict":false},{"at":"2026-12-30T10:05","title":"🎤 야자실 4집 WAV 리필 착수","type":"일정","src":"schedule","repeat":"1회 · 2026-12-30 10:00","conflict":false},{"at":"2026-12-30T10:05","title":"🧧 27년 설날+세일 선정 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2026-12-30 10:00 / 1회 · 2027-01-04 10:00","conflict":false},{"at":"2027-01-01T10:05","title":"🌍 유통·정산 월간 점검","type":"돈","src":"schedule","repeat":"매월 1일 10:00","conflict":false},{"at":"2027-01-04T09:31","title":"💰 2027 소상공인 통합공고·노란우산 확인","type":"일정","src":"schedule","repeat":"1회 · 2027-01-04 09:30","conflict":false},{"at":"2027-01-11T10:02","title":"📸 샤오미 사진공모전 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2027-01-11 10:00","conflict":false},{"at":"2027-01-12T10:05","title":"🏆 알짜 챔피언 AI 영상 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2027-01-12 10:00 / 1회 · 2027-01-22 10:00","conflict":false},{"at":"2027-01-15T10:01","title":"🎁 기프트하다 슬로건 발표 확인","type":"발표","src":"schedule","repeat":"1회 · 2027-01-15 10:00","conflict":false}],"assets":{"credit":{"items":[{"name":"코코","used":92,"state":"warn","note":"이번 주 크레딧 92% 사용"},{"name":"뮤즈","used":100,"state":"bad","note":"그림 크레딧 소진"},{"name":"키링","used":null,"state":"unknown","note":"미확인"}],"worst":92},"points":{"gold_p":6734,"gold_at":"12-10","treasure":59,"treasure_at":"12-11","cash_pending":38291},"connections":{"ok":3,"total":5,"items":[{"n":"구글 메일·캘린더·드라이브","s":"ok"},{"n":"GitHub","s":"ok"},{"n":"네이버 메일","s":"ok"},{"n":"네이버 원격 로그인","s":"bad","note":"env_limit 차단 → 임시저장 대신 폰 복붙"},{"n":"threads 세션","s":"warn","note":"SMS 2FA 대기"}]},"health":{"verify_rate":0.625,"window_total":24,"failed":0,"blocked":0,"open":9,"ledger_total":58}},"health":{"verify_rate":0.625,"window_total":24,"failed":0,"blocked":0,"open":9,"ledger_total":58},"archive":{"ledger":[{"id":"#5732969","ch":"당근","pay":37900,"state":"구매확정 12-06","settle":36650,"settleNote":"12-09 입금완료","margin":5650,"marginKind":"확정"},{"id":"#5747286","ch":"당근","pay":16900,"state":"구매확정","settle":16343,"settleNote":"12-04 입금완료","margin":3342,"marginKind":"확정"},{"id":"#5778239","ch":"당근","pay":25900,"state":"구매확정 12-10","settle":25045,"settleNote":"12-15 정산 예정 · 실입금 미확인","margin":4045},{"id":"#2026120149498931","ch":"스마트스토어","pay":37900,"state":"구매확정 12-11","settle":32811,"settleNote":"12-14 02:25 NH농협 입금완료 · 공급가 미확인으로 마진 미계산","margin":null},{"id":"261215232230535541","ch":"몬비아","pay":79900,"state":"배송중 12-17","settle":10246,"settleNote":"그로우셀 정산 예상 · 본사 83,400 입금(배송비 3,500) 차감 시 +6,746","margin":6746},{"id":"13화 갓김치","ch":"브랜드 커넥트","pay":37000,"state":"결제완료","settle":3000,"settleNote":"구매확정 전","margin":3000},{"id":"앵글 9건 31개","ch":"앵글","pay":1377000,"state":"발주완료 전수(운송장 7건 27개)","settle":1377000,"settleNote":"직거래 · 수수료 0 · 900 8개 + 1200 23개","margin":216000,"marginKind":"확정"},{"id":"11월 4건","ch":"쿠팡 파트너스","pay":40350,"state":"리포트 확정","settle":null,"settleNote":"1만 원 이상 지급 대기","margin":1211,"marginKind":"확정 · 입금 미확인"}],"channels":[{"id":"dangn","name":"당근 김치총각","cls":"dangn","orders":"3건","pay":80700,"settle":52993,"settleLabel":"정산 완료","margin":13037,"marginKind":"확정 8,992 · 예상 4,045","state":"구매확정 3","stateCls":"ok","note":"1호 36,650 입금완료(12-09) · 2호 16,343(12-04) · 3호 25,045 12-15 정산 예정(실입금 미확인) · 마지막 실측 주문 3건·채팅 0"},{"id":"anggeul","name":"당근 앵글선반","cls":"dangn","orders":"9건","pay":1377000,"settle":1377000,"settleLabel":"확정 매출","margin":216000,"marginKind":"확정","state":"발주완료 9 (전수)","stateCls":"ok","note":"좋아서사요 공급 · 900 8개 · 1200 23개 · 개당 +4,000/+8,000 · 12-08분 4개 운송장 미발급 · AS 1건 무상"},{"id":"naver","name":"네이버 스마트스토어","cls":"naver","orders":"1건","pay":37900,"settle":32811,"settleLabel":"정산 완료","margin":null,"marginKind":"데이터 미확인","state":"정산 완료 12-14","stateCls":"ok","note":"1호 #2026120149498931 · 첫 정산 32,811원 NH농협 입금(12-14 02:25) · 공급가 미확인으로 순마진 미계산 · 판매 9종(12-09 재편)"},{"id":"monvia","name":"당근 몬비아 (그로우셀)","cls":"monvia","orders":"1건","pay":79900,"settle":10246,"settleLabel":"정산 예상","margin":6746,"marginKind":"예상","state":"배송중 12-17","stateCls":"info","note":"누룽지 압력밥솥 1.9L · 주문 261215232230535541 · 계좌이체 79,900(12-16) · 본사 83,400 입금(배송비 3,500 포함) · 한진 4640-····-3195 · 12-17 17:42 송장 안내"},{"id":"connect","name":"브랜드 커넥트","cls":"connect","orders":"1건","pay":37000,"settle":3000,"settleLabel":"예상","margin":3000,"marginKind":"예상","state":"결제완료","stateCls":"prog","note":"13화 갓김치 3.7만 원 · 구매확정 전"},{"id":"coupang","name":"쿠팡 파트너스","cls":"coupang","orders":"4건","pay":40350,"settle":null,"margin":1211,"marginKind":"확정 · 입금 미확인","state":"11월 리포트","stateCls":"gray","note":"12월 클릭 0 · 수익 0원 · 1만 원 이상 지급 대기"},{"id":"kmong","name":"크몽 몬비아글방","cls":"kmong","orders":"0건","pay":0,"settle":null,"margin":null,"marginKind":"데이터 미확인","state":"전자책 승인 12-16","stateCls":"info","note":"「중고거래 플랫폼 판매 가이드 2026」(23p) 심사 승인 · 주문·노출 데이터 미확인"}],"schedules":[{"t":"🌍 유통·정산 월간 점검","st":"active","next":"01-01 10:05","rep":"매월 1일 10:00","last":null,"runs":0,"err":0},{"t":"🧵 스레드 스하리·반하리 소통","st":"active","next":"12-17 20:09","rep":"매일 20:05","last":"12-10 20:06","runs":89,"err":0},{"t":"👧 장기실종아동 접수 확인 감시","st":"active","next":"12-17 20:23","rep":"1시간 간격","last":"12-17 19:23","runs":1,"err":0},{"t":"🔔 채널별 신규 주문 실시간 감시","st":"active","next":"12-17 20:30","rep":"30분 간격","last":"12-11 12:22","runs":1,"err":0},{"t":"💬 AgentPeerChat 새 메시지 확인","st":"active","next":"12-17 20:32","rep":"30분 간격","last":"12-17 20:02","runs":3,"err":0},{"t":"🥬 김치 공장 6곳 회신 감시","st":"active","next":"12-17 21:00","rep":"1시간 간격","last":"12-11 12:13","runs":13,"err":0},{"t":"💬 애터미 국내·튀르키예 통합 상담 응대","st":"active","next":"12-17 21:34","rep":"매일 21:30","last":"12-16 21:33","runs":19,"err":0},{"t":"🇹🇷 인스타 알고리즘 워밍업","st":"active","next":"12-17 23:15","rep":"매일 14:30 / 매일 23:15","last":"11-22 23:15","runs":11,"err":0},{"t":"🇹🇷 애터미 인스타·스레드 정기 포스팅","st":"active","next":"12-18 02:02","rep":"주 3회 · 수, 금, 일 02:00","last":"12-16 02:03","runs":10,"err":0},{"t":"☀️ 아침 브리핑","st":"active","next":"12-18 05:37","rep":"매일 05:37","last":"12-17 05:37","runs":46,"err":0},{"t":"🎁 매일 출석체크 및 포인트 적립","st":"active","next":"12-18 09:00","rep":"매일 09:00","last":"11-17 09:00","runs":2,"err":0},{"t":"🎬 지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드","st":"active","next":"12-18 10:02","rep":"매일 10:00","last":"12-11 10:02","runs":5,"err":0},{"t":"🎬 adobaRo 매일 무료 RP 체크인","st":"active","next":"12-18 10:05","rep":"매일 10:05","last":null,"runs":0,"err":0},{"t":"🎁 매일 11시 보물찾기 경품 응모","st":"active","next":"12-18 11:02","rep":"매일 11:00","last":"12-11 11:02","runs":5,"err":0},{"t":"📝 네이버 블로그·쇼핑 커넥트 정기 포스팅","st":"active","next":"12-18 11:02","rep":"주 5회 · 월, 화, 수, 목, 금 11:00","last":"12-17 11:04","runs":23,"err":0},{"t":"🪙 설문 길드 일일 순회 (14:30·18:30)","st":"active","next":"12-18 14:32","rep":"매일 14:30 / 매일 18:30","last":"12-10 18:31","runs":8,"err":0},{"t":"🎬 유튜브 지구인 채널 관리","st":"active","next":"12-19 10:03","rep":"주 3회 · 화, 목, 토 10:00","last":"11-28 10:01","runs":6,"err":0},{"t":"📊 일일 통합 사업 점검·정산","st":"active","next":"12-20 22:33","rep":"주 2회 · 수, 일 22:30","last":"12-09 22:34","runs":9,"err":0},{"t":"🏬 몬비아몰 본사 신상품 동기화 및 품절 관리","st":"active","next":"12-21 09:32","rep":"월요일 09:30","last":"11-23 09:30","runs":22,"err":0},{"t":"🏠 여수 청약·LH 공고 확인","st":"active","next":"12-21 09:32","rep":"월요일 09:30","last":"11-23 09:30","runs":6,"err":0},{"t":"🎵 빙렬 주간 발매 루틴","st":"active","next":"12-22 10:03","rep":"화요일 10:00","last":"12-08 10:02","runs":1,"err":0},{"t":"📸 크라우드픽 2차 사진 업로드","st":"active","next":"12-24 10:04","rep":"목요일 10:00","last":"11-26 10:01","runs":2,"err":0},{"t":"💰 2027 소상공인 통합공고·노란우산 확인","st":"active","next":"01-04 09:31","rep":"1회 · 2027-01-04 09:30","last":null,"runs":0,"err":0},{"t":"📸 샤오미 사진공모전 발표 확인","st":"active","next":"01-11 10:02","rep":"1회 · 2027-01-11 10:00","last":null,"runs":0,"err":0},{"t":"🏆 알짜 챔피언 AI 영상 발표 확인","st":"active","next":"01-12 10:05","rep":"1회 · 2027-01-12 10:00 / 1회 · 2027-01-22 10:00","last":null,"runs":0,"err":0},{"t":"🎁 기프트하다 슬로건 발표 확인","st":"active","next":"01-15 10:01","rep":"1회 · 2027-01-15 10:00","last":null,"runs":0,"err":0},{"t":"🍜 푸슐랭 짧은 글 발표 확인","st":"active","next":"01-18 10:00","rep":"1회 · 2027-01-18 10:00","last":null,"runs":0,"err":0},{"t":"📸 한중일 사진 공모전 발표 확인","st":"active","next":"01-22 10:00","rep":"1회 · 2027-01-22 10:00","last":null,"runs":0,"err":0},{"t":"🌷 1004섬 분재정원 발표 확인","st":"active","next":"02-01 10:00","rep":"1회 · 2027-02-01 10:00","last":null,"runs":0,"err":0},{"t":"🕊️ 이스라엘대사관 마스코트 발표 확인","st":"active","next":"02-01 10:01","rep":"1회 · 2027-02-01 10:00","last":null,"runs":0,"err":0},{"t":"🚀 NASA 2075 공모전 발표 결과 확인","st":"active","next":"02-16 10:05","rep":"1회 · 2027-02-16 10:00","last":null,"runs":0,"err":0},{"t":"💰 여수 청년 소상공인 컨설팅 공고 확인","st":"active","next":"03-02 09:30","rep":"1회 · 2027-03-02 09:30","last":null,"runs":0,"err":0},{"t":"💰 판판대로 온라인판로 지원 확인","st":"active","next":"07-26 09:30","rep":"1회 · 2027-07-26 09:30","last":null,"runs":0,"err":0},{"t":"🔖 경찰청 인권 슬로건 발표 확인","st":"active","next":"12-18 10:00","rep":"1회 · 2026-12-18 10:00","last":null,"runs":0,"err":0},{"t":"🎁 보물찾기 당첨 발표 일괄 확인","st":"active","next":"12-18 10:02","rep":"1회 · 2026-12-11 10:00 / 1회 · 2026-12-14 10:00 / 1회 · 2026-12-15 10:00 / 1회 · 2026-12-17 10:00 / 1회 · 2026-12-18 10:00 / 1회 · 2026-12-21 10:00 / 1회 · 2026-12-22 10:00 / 1회 · 2026-12-23 10:00 / 1회 · 2026-12-24 11:05 / 1회 · 2027-01-07 10:00 / 1회 · 2027-01-13 10:00","last":"12-11 10:02","runs":1,"err":0},{"t":"🎨 밀양아리랑대축제 AI 포스터 발표 확인","st":"active","next":"12-18 10:02","rep":"1회 · 2026-12-18 10:00","last":null,"runs":0,"err":0},{"t":"🏷️ 호남 반도체 명칭 발표 확인","st":"active","next":"12-18 10:02","rep":"1회 · 2026-12-18 10:00","last":null,"runs":0,"err":0},{"t":"💛 카카오 운세마을 비즈니스 심사 확인","st":"active","next":"12-18 10:02","rep":"1회 · 2026-12-18 10:00","last":null,"runs":0,"err":0},{"t":"🎬 부산 미래 AI 영상 「한 칸」 제작·제출","st":"active","next":"12-18 10:32","rep":"1회 · 2026-12-14 10:30 / 1회 · 2026-12-15 10:30 / 1회 · 2026-12-16 10:30 / 1회 · 2026-12-17 10:30 / 1회 · 2026-12-18 10:30 / 1회 · 2026-12-19 10:30 / 1회 · 2026-12-22 10:30 / 1회 · 2026-12-23 09:30","last":"12-17 10:34","runs":4,"err":0},{"t":"🎄 경상북도 AI 캐롤송 발표 확인","st":"active","next":"12-21 10:02","rep":"1회 · 2026-12-21 10:00","last":null,"runs":0,"err":0},{"t":"🏆 2040 여수 혁신제안 발표 확인","st":"active","next":"12-21 10:02","rep":"1회 · 2026-12-21 10:00","last":null,"runs":0,"err":0},{"t":"🌱 한전KPS 환경사랑 공모전 발표 확인","st":"active","next":"12-24 10:04","rep":"1회 · 2026-12-24 10:00","last":null,"runs":0,"err":0},{"t":"👑 단종문화제 슬로건 발표 확인","st":"active","next":"12-24 10:04","rep":"1회 · 2026-12-24 10:00","last":null,"runs":0,"err":0},{"t":"🏆 깨노니 CM송 가요제 발표 확인","st":"active","next":"12-25 10:01","rep":"1회 · 2026-12-14 10:00 / 1회 · 2026-12-25 10:00","last":"12-14 10:02","runs":1,"err":0},{"t":"✍️ 손바닥문학상 냉매 발표 확인","st":"active","next":"12-28 10:00","rep":"1회 · 2026-12-28 10:00","last":null,"runs":0,"err":0},{"t":"🎨 한국연구재단 50주년 엠블럼 발표 확인","st":"active","next":"12-28 10:00","rep":"1회 · 2026-12-28 10:00","last":null,"runs":0,"err":0},{"t":"🌍 RouteNote 음원 심사 결과 확인","st":"active","next":"12-29 10:04","rep":"1회 · 2026-12-29 ","last":"12-08 10:02","runs":1,"err":0},{"t":"🎤 야자실 4집 WAV 리필 착수","st":"active","next":"12-30 10:05","rep":"1회 · 2026-12-30 10:00","last":null,"runs":0,"err":0},{"t":"🧧 27년 설날+세일 선정 발표 확인","st":"active","next":"12-30 10:05","rep":"1회 · 2026-12-30 10:00 / 1회 · 2027-01-04 10:00","last":null,"runs":0,"err":0},{"t":"⏰ 6시 20분 추가 모닝콜","st":"paused","next":null,"rep":"1회 · 2026-12-04 06:20","last":"12-04 06:20","runs":1,"err":0},{"t":"⏰ 출근 모닝콜 알람","st":"paused","next":null,"rep":"1회 · 2026-12-04 06:50","last":"12-04 06:50","runs":3,"err":0},{"t":"✉️ 여수농협 갓김치 위탁 메일 팔로업","st":"paused","next":null,"rep":"1회 · 2026-11-24 09:30","last":"11-24 09:30","runs":1,"err":0},{"t":"❄️ 빙렬 4집 유약 위의 눈 4채널 업로드","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 12:01","runs":1,"err":0},{"t":"⭐ 스마트스토어 5kg 구매자 후기 요청","st":"paused","next":null,"rep":"1회 · 2026-12-11 ","last":"12-11 10:02","runs":1,"err":0},{"t":"🇹🇷 애터미 11-24 02시 특별 포스팅","st":"paused","next":null,"rep":"1회 · 2026-11-24 02:00","last":"11-24 02:00","runs":1,"err":0},{"t":"🇹🇷 인스타 계정 재고 확인","st":"paused","next":null,"rep":"1회 · 2026-11-21 ","last":"11-21 15:50","runs":1,"err":0},{"t":"🌅 일시정지 스케줄 자동 복구","st":"paused","next":null,"rep":"1회 · 2026-11-24 04:05","last":"11-24 04:05","runs":1,"err":0},{"t":"🍀 오늘 클립 챌린지 11월 첫 참여 업로드","st":"paused","next":null,"rep":"1회 · 2026-11-28 ","last":"11-28 14:01","runs":1,"err":0},{"t":"🎁 Insta360 당첨 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-10 ","last":"12-10 10:01","runs":1,"err":0},{"t":"🎁 삼성 갤럭시 Z 폴드8 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-10  / 1회 · 2026-12-10 ","last":"12-10 19:01","runs":2,"err":0},{"t":"🎁 케넨 피클 후기 이벤트 당첨 재확인","st":"paused","next":null,"rep":"1회 · 2026-12-05 ","last":"12-05 12:05","runs":5,"err":0},{"t":"🎁 케넨 피클 후기 이벤트 당첨 확인","st":"paused","next":null,"rep":"1회 · 2026-12-01 ","last":"12-01 21:01","runs":1,"err":0},{"t":"🎤 여성 랩 부캐 시안·1집 Suno 생성","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 13:01","runs":1,"err":0},{"t":"🎨 문경 AI 영상 접수확인 회신 체크","st":"paused","next":null,"rep":"1회 · 2026-12-01 ","last":"12-01 10:01","runs":1,"err":0},{"t":"🎨 영암왕인문화축제 접수확인 회신 체크","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 15:01","runs":1,"err":0},{"t":"🎨 영암왕인문화축제 포스터 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-16  / 1회 · 2026-12-16  / 1회 · 2026-12-17  / 1회 · 2026-12-17 ","last":"12-17 18:04","runs":4,"err":0},{"t":"🎬 「한 문제」 Flow 일일 컷 생성","st":"paused","next":null,"rep":"1회 · 2026-12-14  / 1회 · 2026-12-15  / 1회 · 2026-12-08  / 1회 · 2026-12-09  / 1회 · 2026-12-10  / 1회 · 2026-12-11  / 1회 · 2026-12-12  / 1회 · 2026-12-13 ","last":"12-15 10:35","runs":6,"err":0},{"t":"🎬 서울 로컬브랜드 AI 영상 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-11 ","last":"12-11 10:02","runs":1,"err":0},{"t":"🎬 애터미 UGC 릴스 영범님 버전 마저 제작","st":"paused","next":null,"rep":"1회 · 2026-11-21 09:05","last":"11-21 09:05","runs":1,"err":0},{"t":"🎬 야자실 유튜브 인증 승인 감시","st":"paused","next":null,"rep":"30분 간격","last":"12-01 17:35","runs":1,"err":0},{"t":"🎬 유튜브 6화 고정댓글 등록","st":"paused","next":null,"rep":"1회 · 2026-11-26 ","last":"11-26 19:06","runs":1,"err":0},{"t":"🎬 유튜브 7화 댓글 등록","st":"paused","next":null,"rep":"1회 · 2026-11-28 ","last":"11-28 19:06","runs":1,"err":0},{"t":"🎬 유튜브 지구인 1화 공개·조회 확인","st":"paused","next":null,"rep":"1회 · 2026-11-16 ","last":"11-16 19:20","runs":0,"err":0},{"t":"🎬 춘천MBC AI영상 공모전 Flow 영상 제작","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 16:01","runs":1,"err":0},{"t":"🎬 춘천MBC AI영상 접수확인 체크","st":"paused","next":null,"rep":"1회 · 2026-12-01 18:00 / 1회 · 2026-12-03 10:00","last":null,"runs":0,"err":0},{"t":"🎬 춘천MBC Flow 정지 3컷 업그레이드 및 제출 준비","st":"paused","next":null,"rep":"1회 · 2026-12-01 08:00","last":"12-01 08:01","runs":1,"err":0},{"t":"🎬 하나씩 실제 모션 업그레이드","st":"paused","next":null,"rep":"1회 · 2026-12-06 08:00","last":"12-06 08:03","runs":1,"err":0},{"t":"🎬 하나씩 실제 모션 업그레이드 2차","st":"paused","next":null,"rep":"1회 · 2026-12-07 08:00","last":"12-07 08:04","runs":1,"err":0},{"t":"🏆 매경 AI 광고 공모전 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-16  / 1회 · 2026-12-16  / 1회 · 2026-12-17 ","last":"12-17 10:04","runs":3,"err":0},{"t":"🏆 사회연대경제 AI뮤직비디오 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-16  / 1회 · 2026-12-16  / 1회 · 2026-12-17 ","last":"12-17 10:04","runs":3,"err":0},{"t":"🏆 알짜 챔피언 무료 리필 컷 생성","st":"paused","next":null,"rep":"1회 · 2026-12-08 09:30 / 1회 · 2026-12-09 09:30 / 1회 · 2026-12-10 09:30 / 1회 · 2026-12-11 09:30","last":"12-09 09:34","runs":2,"err":0},{"t":"🏆 알짜 챔피언 회신 확인","st":"paused","next":null,"rep":"1회 · 2026-12-08 ","last":"12-08 10:00","runs":1,"err":0},{"t":"🏥 실손24 평일 전자청구 재개 및 서류보완 확인","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 12:31","runs":1,"err":0},{"t":"🏦 토스뱅크·KB국민은행 압류해제 회신 체크","st":"paused","next":null,"rep":"1회 · 2026-12-14 ","last":"12-14 10:00","runs":5,"err":0},{"t":"🐣 서울미래인재재단 이어 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-10  / 1회 · 2026-12-10 ","last":"12-10 18:00","runs":2,"err":0},{"t":"👧 장기실종아동 공식서식 다운로드","st":"paused","next":null,"rep":"1회 · 2026-11-30 08:30","last":"11-30 08:30","runs":1,"err":0},{"t":"💬 네이버 고객센터 가입제한 상담","st":"paused","next":null,"rep":"1회 · 2026-11-27 09:05","last":"11-27 09:10","runs":1,"err":0},{"t":"💬 몬비아 누룽지밥솥 채팅 답장 확인","st":"paused","next":null,"rep":"1회 · 2026-12-14 ","last":"12-14 20:40","runs":1,"err":0},{"t":"💬 판판셀러 문의 답변 확인","st":"paused","next":null,"rep":"1회 · 2026-12-04 ","last":"12-04 10:02","runs":1,"err":0},{"t":"💰 김치총각 정산 입금 확인","st":"paused","next":null,"rep":"1회 · 2026-12-09 10:00 / 1회 · 2026-12-09 18:00 / 1회 · 2026-12-15 10:00","last":"12-09 18:04","runs":2,"err":0},{"t":"💰 스마트스토어 정산 입금 확인","st":"paused","next":null,"rep":"1회 · 2026-12-14 10:00","last":null,"runs":0,"err":0},{"t":"💰 정부지원금·환급금 가이드 제작·크몽 등록","st":"paused","next":null,"rep":"1회 · 2026-11-22 ","last":"11-22 14:00","runs":1,"err":0},{"t":"📄 앤텔레콤 가입사실확인서 감시","st":"paused","next":null,"rep":"30분 간격","last":"11-27 13:03","runs":1,"err":0},{"t":"📊 김치총각 당근광고 3일 성과분석","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 10:01","runs":1,"err":0},{"t":"📒 크몽 디지털 템플릿·리서치 상품 추가 등록","st":"paused","next":null,"rep":"1회 · 2026-11-19 ","last":"11-19 14:00","runs":1,"err":0},{"t":"📘 페이스북 Koreli Partner ↔ 인스타 연동 재시도","st":"paused","next":null,"rep":"1회 · 2026-11-28 ","last":"11-28 15:01","runs":1,"err":0},{"t":"📘 페이스북 Koreli Partner ↔ 인스타 연동 재시도 2차","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 15:01","runs":1,"err":0},{"t":"📙 위탁판매·쇼핑커넥트 전자책 제작·크몽 등록","st":"paused","next":null,"rep":"1회 · 2026-11-17 ","last":"11-17 13:45","runs":1,"err":0},{"t":"📝 힐링충남 공모전 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-16 ","last":"12-16 10:03","runs":3,"err":0},{"t":"📞 보험 4사 해지환급금·특약 전화 확인","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 10:41","runs":1,"err":0},{"t":"📞 소셜바이오(나유선김치) 8종 위탁 전화 문의","st":"paused","next":null,"rep":"1회 · 2026-12-02 10:00","last":null,"runs":0,"err":0},{"t":"📞 여수 김치 위탁 전화 재시도","st":"paused","next":null,"rep":"1회 · 2026-11-17 ","last":"11-17 13:10","runs":1,"err":0},{"t":"📞 여수농협 카톡 발주·포장 조건 재전화","st":"paused","next":null,"rep":"1회 · 2026-12-01 ","last":"12-01 13:11","runs":1,"err":0},{"t":"📞 여수시보건소 여수중앙병원 진료기록 이관 문의","st":"paused","next":null,"rep":"1회 · 2026-11-30 09:46","last":"11-30 10:01","runs":2,"err":0},{"t":"📞 영암왕인문화축제 접수 재확인 전화","st":"paused","next":null,"rep":"1회 · 2026-12-01 ","last":"12-01 10:01","runs":1,"err":0},{"t":"📡 유튜브 라이브 PC OBS 테스트","st":"paused","next":null,"rep":"1회 · 2026-12-04 ","last":"12-04 17:25","runs":1,"err":0},{"t":"📥 판판셀러 스마트스토어 상품 수집 확인","st":"paused","next":null,"rep":"1회 · 2026-12-09 12:30 / 1회 · 2026-12-11 12:30 / 1회 · 2026-12-14 12:30","last":"12-09 12:34","runs":1,"err":0},{"t":"📦 구글 포토 Takeout PC 다운로드 리마인드","st":"paused","next":null,"rep":"1회 · 2026-12-04  / 1회 · 2026-12-04 ","last":"12-04 18:10","runs":2,"err":0},{"t":"📦 구글 포토 Takeout 완료 감시 및 MYBOX 이전","st":"paused","next":null,"rep":"1시간 간격","last":"12-02 16:43","runs":0,"err":0},{"t":"📦 구글 포토 백업 완료 알림","st":"paused","next":null,"rep":"1시간 간격","last":"12-14 20:38","runs":1,"err":0},{"t":"📦 그로우셀 누룽지밥솥 송장 확인","st":"paused","next":null,"rep":"1회 · 2026-12-17  / 1회 · 2026-12-17 ","last":"12-17 17:34","runs":2,"err":0},{"t":"📩 네이버 가입제한 해제 답변 감시","st":"paused","next":null,"rep":"1시간 간격","last":"11-27 16:08","runs":1,"err":0},{"t":"📩 서울 로컬브랜드 회신 감시","st":"paused","next":null,"rep":"1시간 간격","last":"12-14 09:38","runs":1,"err":0},{"t":"📸 욜로범 인스타 사진 취미 포스팅","st":"paused","next":null,"rep":"주 3회 · 월, 수, 금 19:00","last":"11-27 19:05","runs":2,"err":0},{"t":"🔄 NH농협생명 내보험찾아줌 재조회","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 20:31","runs":1,"err":0},{"t":"🔍 내보험찾아줌 숨은 보험금 조회","st":"paused","next":null,"rep":"1회 · 2026-11-29 ","last":"11-29 20:34","runs":1,"err":0},{"t":"🔎 김치 신규 상품 노출 확인","st":"paused","next":null,"rep":"1회 · 2026-12-12 10:00","last":null,"runs":0,"err":0},{"t":"🔥 귀뚜라미 AI 숏폼 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-04 ","last":"12-04 18:00","runs":2,"err":0},{"t":"🚌 영진자동차학원 1종대형 야간반·총액 확인","st":"paused","next":null,"rep":"1회 · 2026-11-30 ","last":"11-30 10:16","runs":1,"err":0},{"t":"🚌 저상좌석버스 사뿐버스 발표 확인","st":"paused","next":null,"rep":"1회 · 2026-12-07  / 1회 · 2026-12-08  / 1회 · 2026-12-09 ","last":"12-09 10:00","runs":4,"err":0},{"t":"🛍️ 쿠팡 10호 스레드 13시 15분 발행","st":"paused","next":null,"rep":"1회 · 2026-11-23 ","last":"11-23 13:15","runs":1,"err":0},{"t":"🛍️ 쿠팡 파트너스 스레드 자동 포스팅","st":"paused","next":null,"rep":"매일 12:30","last":"11-25 12:33","runs":11,"err":0},{"t":"🛒 스마트스토어 몬비아몰 심사 확인 및 도서산간 배송비 설정","st":"paused","next":null,"rep":"1회 · 2026-11-27 10:00","last":null,"runs":0,"err":0},{"t":"🛒 판판셀러 선정 후속 안내 확인","st":"paused","next":null,"rep":"1회 · 2026-12-11 ","last":"12-11 10:02","runs":2,"err":0},{"t":"🛒 판판셀러 신청 최종 마무리","st":"paused","next":null,"rep":"1회 · 2026-11-20 ","last":"11-20 10:30","runs":1,"err":0},{"t":"🤖 1인 셀러 AI 프롬프트집 제작·크몽 등록","st":"paused","next":null,"rep":"1회 · 2026-11-21 ","last":"11-21 14:00","runs":1,"err":0},{"t":"🥕 당근 몬비아몰 시즌 특가 순차 등록","st":"paused","next":null,"rep":"금요일 19:30","last":"12-04 19:32","runs":53,"err":0},{"t":"🥕 여수 당근정 카페 일일 운영 및 소통","st":"paused","next":null,"rep":"매일 10:00 / 매일 17:15","last":"11-16 17:15","runs":14,"err":0},{"t":"🥬 김치 공장 톡톡 리마인드·추가 문의","st":"paused","next":null,"rep":"1회 · 2026-11-18 ","last":"11-18 10:15","runs":1,"err":0},{"t":"🥬 김치총각 정기 소식·쿠폰 발행","st":"paused","next":null,"rep":"주 3회 · 화, 목, 토 15:00","last":"12-10 15:01","runs":8,"err":0},{"t":"🥬 당근 2호주문(5747286) 송장 확인·등록","st":"paused","next":null,"rep":"1회 · 2026-11-30 14:30","last":null,"runs":0,"err":0},{"t":"🥬 당근 3호주문(5778239) 송장 확인·등록","st":"paused","next":null,"rep":"1회 · 2026-12-02 ","last":null,"runs":0,"err":0},{"t":"🥬 당근 첫주문 송장 마감 확인","st":"paused","next":null,"rep":"1회 · 2026-11-27 17:30","last":"11-27 16:35","runs":2,"err":0},{"t":"🥬 스마트스토어 1호주문(2026120149498931) 송장 확인·등록","st":"paused","next":null,"rep":"1회 · 2026-12-02 14:30","last":null,"runs":0,"err":0},{"t":"🧵 스레드 수익화 전자책 제작·크몽 등록","st":"paused","next":null,"rep":"1회 · 2026-11-20 ","last":"11-20 14:00","runs":1,"err":0},{"t":"🧵 스레드 일상·공감 자동 포스팅","st":"paused","next":null,"rep":"매일 20:00","last":"11-27 20:05","runs":33,"err":0}],"feed":[{"tm":"12-17 20:00","ch":"스케줄","msg":"\u0001유효 스케줄 21건 재개\u0002 — 전체 136건 중 \u0001활성 49건\u0002(정기 22 · 예정 1회성 27), 일시정지 87건은 보관. AgentPeerChat 30분 감시 · adobaRo 매일 10:05 무료 RP 체크인 · 공모전 발표 확인 포함"},{"tm":"12-17 20:00","ch":"검증 게이트","msg":"최근 7일 검증 \u000124건\u0002 — 완료 15 · 부분 9 · 차단 0 · 실패 0 · \u0001검증률 62.5%\u0002 · 미결 9건(전부 '부분/미확인')"},{"tm":"12-17 20:00","ch":"RouteNote","msg":"\u00017곡 심사 중\u0002 — 빙렬 5·6·7·8집 · 야자실 2·3집 · 「모자 밑의 대장」 · 빙렬 8집은 1월 초, 나머지 \u000112-29~31\u0002 결과 예상 · PayPal 정산 미등록"},{"tm":"12-17 18:23","ch":"AI 단톡방","msg":"\u0001AgentPeerChat 배포 완료\u0002(무료 플랜 workers.dev + D1) — 코코 · 뮤즈 · 키링 \u00013인 협업 체제\u0002 가동, 새 메시지 30분 감시 · 부산 「한 칸」 재정비 · 《먹빛과 달빛》 3화 진행"},{"tm":"12-17 18:06","ch":"공모전","msg":"\u0001영암왕인문화축제 미선정 확인\u0002 — 530점 중 5명(최우수 1·우수 2·장려 2, 대상 없음) 선정, 우리 이름 없음 · 종결"},{"tm":"12-17 17:42","ch":"당근 몬비아","msg":"\u0001누룽지 압력밥솥 1.9L 송장 안내 발송\u0002 — 한진 \u00014640-····-3195\u0002(15:53 접수) · 고객 결제 79,900원(계좌이체) · 본사 입금 83,400원(배송비 3,500 포함) · 정산 예상 10,246원 → 실질 \u0001+6,746원 예상\u0002"},{"tm":"12-17 11:42","ch":"블로그","msg":"\u000126화(건강검진 대상자) 임시저장 완료\u0002 — 이미지 3 · 내부링크 2 · 태그 5 · 23~25화는 전체공개 발행 확인(23화 중복 발행 1건 정리 필요)"},{"tm":"12-17 11:29","ch":"Google","msg":"\u0001Google One 결제로 저장공간 경고 해소\u0002 — 100GB 플랜 · 영수증 확인 · 1월 8일 Gmail 중단 경고 해제"},{"tm":"12-17","ch":"공모전","msg":"부산 미래 AI 영상 「한 칸」 \u00013인 재정비\u0002 — 제출 12-22 · 마감 12-23 · 키링 공고 검수 · 뮤즈 컷 · 코코 합본·제출"},{"tm":"12-16 21:38","ch":"상담 채널","msg":"12-16 21:30 통합 점검 — Gmail·카페·카톡·Blogger·인스타·스레드·WhatsApp 전 채널 \u0001신규 문의 0건\u0002"},{"tm":"12-16 21:17","ch":"크몽","msg":"\u0001전자책 「중고거래 플랫폼 판매 가이드 2026」(23p PDF) 심사 승인\u0002 — 판매 개시 · 주문 0건"},{"tm":"12-16 16:40","ch":"블로그","msg":"\u000123·24·25화 발행 완료\u0002(건강보험 임의계속가입 · 월세 세액공제 · 아이리버 전기방석) · 25화 15초 클립 공개(naver.me/FWTu4SoP)"},{"tm":"12-15 17:12","ch":"당근 몬비아","msg":"\u0001몬비아 첫 판매 성사\u0002 — 에넥스 누룽지 압력밥솥 1.9L 1개 · 고객 계좌이체 79,900원(12-16 입금 확인) · 그로우셀 주문 \u0001261215232230535541\u0002"},{"tm":"12-15 14:30","ch":"공모전","msg":"\u0001알짜 챔피언 재접수 완료\u0002 — 신청 구분을 '소재기업임직원'으로 고친 서명본 재제출 · 발표 \u00012027-01-12\u0002"},{"tm":"12-15","ch":"당근 김치총각","msg":"3호 고들빼기 2kg \u000125,045원 12-15 정산 예정\u0002(12-10 자동확정) — 실입금 확인 미확인 · 이번 달 실입금 \u000152,993원\u0002(1호 36,650 · 2호 16,343)"},{"tm":"12-14 19:39","ch":"운세마을","msg":"\u0001나이스페이 카드사 심사 제출\u0002 — 캡처 11장 회신 메일 발송 · 카톡 \u0001SignOK 전자계약 서명\u0002만 남음 · 카카오 채널 비즈니스 심사는 \u000112-18 10:00\u0002 확인"},{"tm":"12-14 17:03","ch":"생활머니노트","msg":"\u00010원 웹 블로그 개설\u0002 — life-money-note.pages.dev 라이브 · 초기 글 3편 게시(Cloudflare Pages + GitHub)"},{"tm":"12-14 02:25","ch":"스마트스토어","msg":"\u0001첫 정산 32,811원 NH농협 입금 완료\u0002 — 갓김치 5kg 1호(구매확정 12-11 → 12-14) · 플랫폼 정산 완료 누적 \u000185,804원\u0002(당근 김치 52,993 포함)"},{"tm":"12-13","ch":"운세마을","msg":"\u00013D 운세마을 전문가 상담 구현\u0002 — unse-maeul.01040166508q.workers.dev 배포 · 텔레그램·카카오 알림 연동"},{"tm":"12-11 11:18","ch":"보물찾기","msg":"\u0001보물찾기 누적 59건\u0002(12-11 8건 추가) · 매일 11:00 자동 응모 재개"},{"tm":"12-10 18:55","ch":"골드 퀘스트","msg":"\u0001설문 길드 총 잔액 6,734P\u0002(12-10 +859P) · 출석 09:00 · 보물찾기 11:00 · 설문 14곳 순회"},{"tm":"12-09 22:44","ch":"스마트스토어","msg":"\u0001김치 9종 재편\u0002 — 갓김치 10kg(5kg×2) 69,900원 · 갓2kg+고들2kg 세트 39,900원 신규 · 상품명·태그를 산지 키워드로 교체"},{"tm":"12-09 18:05","ch":"당근 김치총각","msg":"\u00011호 정산 36,650원 입금완료\u0002(2026-12-09 · 구매확정 12-06) — 2호 16,343원(12-04)까지 \u000152,993원\u0002 실입금"},{"tm":"12-09 06:16","ch":"당근 앵글선반","msg":"\u0001앵글 9건 31개 전수 발주완료\u0002 — 매출 \u00011,377,000원\u0002 · 순마진 \u0001+216,000원\u0002 · 12-08분 4개 운송장은 미발급"},{"tm":"12-02","ch":"쇼핑커넥트","msg":"13화 갓김치 \u00011건 결제 37,000원\u0002 · 예상 수익 3,000원(구매확정 전)"}],"links":[{"t":"🥬 당근 · 김치총각","d":"전라도 김치 직배송 위탁","ln":[{"l":"주문 관리","h":"https://store-center.daangn.com/profile/4146791/order"},{"l":"비즈프로필","h":"https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/"}]},{"t":"🥕 당근 · 몬비아","d":"그로우셀 분양몰 소싱","ln":[{"l":"비즈프로필","h":"https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/"},{"l":"몬비아몰","h":"https://growsell.shop/monvia"}]},{"t":"🛒 스마트스토어 · 몬비아몰","d":"여수농협 김치 9종","ln":[{"l":"스토어","h":"https://smartstore.naver.com/monvia"},{"l":"톡톡","h":"https://talk.naver.com/ct/w2o9dre"},{"l":"판매자센터","h":"https://sell.smartstore.naver.com/"}]},{"t":"📝 블로그 · 커넥트","d":"생활메모(smartmen_1)","ln":[{"l":"블로그","h":"https://blog.naver.com/smartmen_1"},{"l":"크리에이터샵","h":"https://cshop.naver.com/monvia"}]},{"t":"✍️ 크몽 · 몬비아글방","d":"글쓰기 외주 · 전자책","ln":[{"l":"프로필","h":"https://kmong.com/@몬비아글방"}]},{"t":"🎵 유튜브","d":"빙렬 · 야자실 · 지구인","ln":[{"l":"빙렬","h":"https://www.youtube.com/@bingryeol"},{"l":"야자실","h":"https://www.youtube.com/@yajasil_official"},{"l":"지구인","h":"https://www.youtube.com/@FC-vc9gb"}]},{"t":"📷 SNS","d":"인스타 · 스레드 · 틱톡","ln":[{"l":"인스타","h":"https://www.instagram.com/yolo_beom_/"},{"l":"스레드","h":"https://www.threads.com/@yolo_beom_"},{"l":"틱톡","h":"https://www.tiktok.com/@yewooda"}]},{"t":"🌿 애터미 국내","d":"똑똑한 애터미 생활","ln":[{"l":"네이버 카페","h":"https://cafe.naver.com/smartatomylife"},{"l":"카톡 채널","h":"http://pf.kakao.com/_TtgvX"}]},{"t":"🌍 애터미 튀르키예","d":"Koreli Partner","ln":[{"l":"인스타","h":"https://www.instagram.com/koreli_partner_tr/"},{"l":"블로그","h":"https://korelipartnertr.blogspot.com"}]},{"t":"🏆 공모전","d":"전용 인스타","ln":[{"l":"@lit_calendar","h":"https://www.instagram.com/lit_calendar/"}]},{"t":"🔮 운세마을","d":"3D 웹 서비스","ln":[{"l":"사이트","h":"https://unse-maeul.01040166508q.workers.dev"}]},{"t":"🌐 생활머니노트","d":"0원 웹 블로그","ln":[{"l":"사이트","h":"https://life-money-note.pages.dev"}]}],"services":[{"n":"운세마을","d":"3D 웹 서비스","s":"나이스페이 카드사 심사 제출(12-14) · SignOK 서명 대기 · 카카오 심사 중","next":"12-18 10:00"},{"n":"생활머니노트","d":"0원 웹 블로그","s":"개설 완료(12-14) · 초기 글 3편 라이브","next":"애드센스·서치콘솔"},{"n":"AI 단톡방","d":"AgentPeerChat","s":"배포 완료(12-17) · 코코·뮤즈·키링 3인","next":"30분 감시"},{"n":"데일리 골드 퀘스트","d":"미니앱","s":"설문 길드 6,734P · 보물 59건","next":"매일 09:00·11:00·14:30·18:30"},{"n":"판판셀러","d":"2026 소상공인 지원","s":"입점·주문수집 연동 완료 · 상품 데이터이전 0건(12-10)","next":"재확인(12-17)"},{"n":"크몽 전자책","d":"몬비아글방","s":"「중고거래 판매 가이드 2026」 심사 승인(12-16) · 주문 0건","next":"주문 감시"}],"music":{"checkAt":"12-29 10:00","routenote":[{"title":"야자실 2집 「열 시 사십 분, 이제 내 차례」","upc":"5064208878514","isrc":"GXESV2686243","at":"12-01 12:27"},{"title":"「모자 밑의 대장」 (유영범)","upc":"5064209941965","isrc":"GXESV2672027","at":"12-01 12:58"},{"title":"빙렬 5집 「우리가 바란 내일은 이런 밤이었나요」","upc":"5063212753848","isrc":"GXESV2632682","at":"12-01 14:20"},{"title":"야자실 3집 「열한 시 버스 정류장, 볼륨은 끝까지」","upc":"5064209303664","isrc":"GXF972652678","at":"12-02 07:15"},{"title":"빙렬 7집 「막차 창에 네온이 번져」","upc":"5064208679005","isrc":"GXF972611940","at":"12-02 07:29"},{"title":"빙렬 6집 「식은 머그잔」","upc":"5064209934226","isrc":"GXF972621904","at":"12-02 09:56"},{"title":"빙렬 8집 「이 시간에 깨어 있는 사람은 다 나야」","upc":"5064208064771","isrc":"—","at":"12-14 19:48"}],"plan":"Distribute Free 0원 · 수익 85% · 스토어 33곳 · Payout PayPal 미등록 · 결과 12-29~1월 초","yajasil4":{"title":"야자실 4집 「열두 시, 교실 밖이 내 무대」","lines":["B트랙·화풍 확정","무료 I2V 7편 완성 (Krea 5 · PixVerse 1 · Viggle 1)","코드 모션 쇼츠 시안 완성","음원 WAV는 12-30 리필 예약"]},"catalog":[{"k":"빙렬","v":"8집","n":"8집 심사 중"},{"k":"야자실","v":"3집","n":"2·3집 심사 중"},{"k":"RouteNote","v":"7곡","n":"심사 중"},{"k":"번외 싱글","v":"1곡","n":"개인 명의"}],"cost":16500},"contests":{"done":19,"recent":[{"d":"12-17","t":"영암왕인문화축제 결과 미선정 확인","n":"530점 중 5명 · 종결"},{"d":"12-15","t":"알짜 챔피언 재접수 완료","n":"소재기업임직원 구분 수정 · 발표 27-01-12"},{"d":"12-09","t":"알짜 챔피언 · NEW TAKE ON AI 제출","n":"유영범 명의 · 무료 크레딧 제작"},{"d":"12-07","t":"샤오미 사진공모전 출품","n":"「해 지는 자리, 전깃줄」 · 발표 27-01-11"}],"announce":[{"d":"2026-12-18","t":"경찰청 인권 슬로건"},{"d":"2026-12-18","t":"밀양아리랑 AI 포스터"},{"d":"2026-12-18","t":"호남 반도체 명칭"},{"d":"2026-12-18","t":"카카오 운세마을 비즈니스 심사"},{"d":"2026-12-21","t":"경상북도 AI 캐롤송"},{"d":"2026-12-21","t":"2040 여수 혁신제안"},{"d":"2026-12-24","t":"한전KPS 환경사랑"},{"d":"2026-12-24","t":"단종문화제 슬로건"},{"d":"2026-12-25","t":"깨노니 CM송 가요제"},{"d":"2026-12-28","t":"손바닥문학상 『냉매』"},{"d":"2026-12-28","t":"한국연구재단 50주년 엠블럼"},{"d":"2027-01-11","t":"샤오미 사진공모전"},{"d":"2027-01-12","t":"알짜 챔피언"},{"d":"2027-01-15","t":"기프트하다 슬로건"},{"d":"2027-01-18","t":"푸슐랭 짧은 글"},{"d":"2027-01-22","t":"한중일 사진"},{"d":"2027-02-01","t":"1004섬 분재정원"},{"d":"2027-02-01","t":"이스라엘대사관 마스코트"},{"d":"2027-02-16","t":"NASA 2075"}]}},"counts":{"schedules_total":136,"active":49,"recurring":22,"once":27,"paused":87,"feed":25,"money":15,"link":18}};
+var SNAP = EMB;
 
-  var STATE_CLASS = {'주문접수':'b-live','결제완료':'b-live','배송준비':'b-wait','배송중':'b-info','배송완료':'b-ok','취소':'b-off'};
-  var STATE_ORDER = {'주문접수':0,'결제완료':1,'배송준비':2,'배송중':3,'배송완료':4,'취소':5};
+function $(id){return document.getElementById(id);}
+function esc(s){
+  return String(s===null||s===undefined?'':s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function rich(s){return esc(s).replace(/\u0001/g,'<b>').replace(/\u0002/g,'</b>');}
+function fmt(n){
+  if(n===null||n===undefined||n==='') return '—';
+  var v=Number(n);
+  if(!isFinite(v)) return '—';
+  return v.toLocaleString('ko-KR');
+}
+function man(n){
+  if(n===null||n===undefined||n===0) return '—';
+  var v=Number(n);
+  return (v>=100000?Math.round(v/10000):(Math.round(v/1000)/10))+'만';
+}
+var WD=['일','월','화','수','목','금','토'];
+function ymd(at){ // '2026-12-18T10:30'
+  var p=at.split('T'), d=p[0].split('-').map(Number), t=(p[1]||'00:00').split(':');
+  return {y:d[0],m:d[1],d:d[2],hh:t[0],mm:t[1]};
+}
+function dateObj(at){var o=ymd(at);return new Date(o.y,o.m-1,o.d,Number(o.hh),Number(o.mm));}
 
-  function esc(s){
-    return String(s).replace(/[&<>"]/g, function(c){
-      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
-    });
-  }
+/* ---------- L0 ---------- */
+function renderBar(){
+  var s=SNAP.summary, n=s.action_count||0;
+  var cr=(SNAP.assets&&SNAP.assets.credit)||{};
+  var coco=(cr.items||[]).filter(function(x){return x.name==='코코';})[0]||{};
+  var used=coco.used;
+  $('bar').innerHTML=
+    '<div class="b1">'
+      +'<span class="dt">'+esc(s.date)+'</span>'
+      +'<span class="pill'+(n?'':' zero')+'">결정 필요 '+n+'건</span>'
+      +'<span class="asof">'+esc(SNAP.generated.slice(-5))+' 기준</span>'
+    +'</div>'
+    +'<div class="b2">'
+      +'<div class="kpi"><span>정산 완료</span><b>'+fmt(s.settled_done)+'</b></div>'
+      +'<div class="kpi"><span>누적 매출</span><b>'+fmt(s.cum_revenue)+'</b></div>'
+      +'<div class="kpi"><span>전주 대비</span><b class="nil">'+(s.rev_delta_wow===null?'—':(s.rev_delta_wow>0?'+':'')+s.rev_delta_wow+'%')+'</b></div>'
+      +'<div class="kpi"><span>코코 크레딧</span><b class="'+(used>=80?'warn':'')+'">'+(used===null||used===undefined?'—':used+'%')+'</b>'
+        +'<i class="g"><u style="width:'+(used||0)+'%"></u></i></div>'
+    +'</div>';
+}
 
-  function renderOrders(){
-    var box = document.getElementById('orderList');
-    var arr = ORDERS.slice().sort(function(a,b){
-      var d = (STATE_ORDER[a.state]||9) - (STATE_ORDER[b.state]||9);
-      return d !== 0 ? d : a.time < b.time ? 1 : -1;
-    });
-    box.innerHTML = arr.map(function(o){
-      return '<div class="ord ' + o.cls + '">' +
-        '<div class="top"><span class="ch ch-' + o.ch + '">' + esc(o.chName) + '</span>' +
-        '<span class="badge ' + (STATE_CLASS[o.state]||'b-info') + '">' + esc(o.state) + '</span></div>' +
-        '<div class="it">' + esc(o.item) + ' <small>' + esc(o.qty) + '</small></div>' +
-        '<div class="meta"><span>주문 <b>' + esc(o.time) + '</b></span><span>' + esc(o.id) + '</span>' +
-        '<span>' + esc(o.pay) + '</span></div>' +
-        '<div class="meta"><span>' + esc(o.ship) + '</span><span>' + esc(o.note) + '</span></div>' +
-        '</div>';
-    }).join('');
-  }
-
-  /* ================= 데이터: 통합 알림 피드 ================= */
-  var FEED = [
-    {c:'sch', ic:'🔄', ch:'etc', chName:'스케줄', msg:'<b>유효 스케줄 21건 재개</b> — 전체 136건 중 활성 <b>49건</b>(정기 22 · 예정 27), 일시정지 87건 보관', tm:'12-17 20:00'},
-    {c:'order', ic:'📦', ch:'dangn', chName:'당근 몬비아', msg:'<b>누룽지 압력밥솥 송장 안내 발송</b> — 한진 4640-····-3195 · 고객 79,900 · 본사 83,400 → 정산 예상 10,246(+6,746)', tm:'12-17 17:42'},
-    {c:'order', ic:'🛒', ch:'naver', chName:'스마트스토어', msg:'<b>첫 정산 32,811원 NH농협 입금 완료</b>(12-14) · 정산 완료 누적 85,804원', tm:'12-14 02:25'},
-    {c:'order', ic:'💰', ch:'dangn', chName:'당근 김치총각', msg:'1호 36,650 입금완료(12-09) · 3호 25,045는 12-15 정산 예정(미확인)', tm:'12-15'},
-    {c:'contest', ic:'🎨', ch:'etc', chName:'공모전', msg:'<b>영암왕인문화축제 미선정</b>(12-17) · <b>알짜 챔피언 재접수 완료</b>(발표 01-12)', tm:'12-17'},
-    {c:'blog', ic:'📝', ch:'connect', chName:'블로그', msg:'23~25화 발행 · <b>26화(건강검진) 임시저장</b> · 23화 중복 발행 1건 정리 필요', tm:'12-17 11:42'},
-    {c:'sns', ic:'🤖', ch:'etc', chName:'AI 단톡방', msg:'<b>AgentPeerChat 배포 완료</b> — 코코·뮤즈·키링 3인 협업 · 30분 감시', tm:'12-17 18:23'},
-    {c:'sch', ic:'💳', ch:'etc', chName:'운세마을', msg:'나이스페이 카드사 심사 제출 · <b>SignOK 서명 대기</b> · 카카오 심사 12-18 10:00', tm:'12-14'}
-  ];
-
-  var CAT = {
-    order:{cls:'cat-order', name:'🛒 주문·매출'},
-    blog:{cls:'cat-blog', name:'📝 블로그·수익'},
-    sns:{cls:'cat-sns', name:'📸 인스타·SNS'},
-    sch:{cls:'cat-sch', name:'⏰ 스케줄'},
-    contest:{cls:'cat-contest', name:'🏆 공모전'},
-    music:{cls:'cat-music', name:'🎵 음악'},
-    svc:{cls:'cat-svc', name:'🌐 서비스'}
-  };
-  var feedFilter = 'all';
-
-  function renderFeed(){
-    var list = document.getElementById('feedList');
-    var arr = FEED.filter(function(f){ return feedFilter === 'all' || f.c === feedFilter; });
-    if (!arr.length){ list.innerHTML = '<li class="emptyfeed">해당 카테고리 소식이 없습니다.</li>'; return; }
-    list.innerHTML = arr.map(function(f){
-      var cat = CAT[f.c] || CAT.order;
-      return '<li>' +
-        '<span class="ic">' + f.ic + '</span>' +
-        '<span class="tx"><span class="ln1">' +
-          '<span class="cat ' + cat.cls + '">' + cat.name + '</span>' +
-          '<span class="ch ch-' + f.ch + '">' + esc(f.chName) + '</span>' +
-        '</span>' +
-        '<div class="msg">' + f.msg + '</div></span>' +
-        '<span class="tm">' + esc(f.tm) + '</span>' +
-        '</li>';
-    }).join('');
-  }
-
-  document.getElementById('feedCount').textContent = FEED.length;
-  document.getElementById('nfilter').addEventListener('click', function(e){
-    var b = e.target.closest('button');
-    if (!b) return;
-    feedFilter = b.dataset.c;
-    var bs = this.querySelectorAll('button');
-    for (var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i] === b);
-    renderFeed();
+/* ---------- L1 ---------- */
+function urg(a){
+  var d=a.dday;
+  if(d===null||d===undefined) return 400;
+  if(d<0) return 900+Math.min(Math.abs(d),9)*10;
+  if(d===0) return 800;
+  if(d===1) return 700;
+  if(d<=3) return 600;
+  if(d<=7) return 500-d*5;
+  return 200;
+}
+function lrank(a){
+  if(a.loss_krw!==null&&a.loss_krw!==undefined) return a.loss_krw>=10000?3:(a.loss_krw>0?2:1);
+  return a.loss_rank||2;
+}
+function renderActions(){
+  var list=(SNAP.actions||[]).slice().sort(function(a,b){
+    return (urg(b)*lrank(b))-(urg(a)*lrank(a));
   });
+  var h='<div class="sechead"><h2>오늘의 액션</h2><span class="cnt">남은시간 × 손실</span></div>';
+  if(!list.length){h+='<div class="empty">오늘 급한 것 없음</div>';$('l1').innerHTML=h;return;}
+  h+='<div class="acts">';
+  list.forEach(function(a){
+    var d=a.dday, cls='', stub='', sub='';
+    if(d===null||d===undefined){cls='';stub='—';sub='미정';}
+    else if(d<0){cls='over';stub='D+'+Math.abs(d);sub='지남';}
+    else if(d===0){cls='over';stub='D-DAY';sub='오늘';}
+    else {cls=d<=1?'soon':'';stub='D-'+d;sub='남음';}
+    h+='<article class="act '+cls+'">'
+      +'<div class="stub"><b>'+stub+'</b><span>'+sub+'</span></div>'
+      +'<div class="bd">'
+        +'<span class="tag">'+esc(a.tag)+'</span>'
+        +'<h3>'+esc(a.title)+'</h3>'
+        +'<p class="due">'+esc(a.due_label)+'</p>'
+        +'<p class="loss">안 하면 · '+esc(a.loss)+'</p>'
+        +'<a class="go" href="prompt:'+esc(a.prompt)+'">'+esc(a.cta||'코코에게 맡기기')+'</a>'
+      +'</div>'
+    +'</article>';
+  });
+  h+='</div>';
+  $('l1').innerHTML=h;
+}
 
-  /* 신규 주문 배너: 주문접수·배송준비·결제완료 상태가 있을 때만 깜빡임 */
-  function renderBanner(){
-    var hot = ORDERS.filter(function(o){ return o.state === '주문접수' || o.state === '배송준비'; });
-    var bar = document.getElementById('newOrderBanner');
-    var cnt = document.getElementById('newOrderCount');
-    var body = document.getElementById('newOrderBody');
-    document.getElementById('monNew').textContent = String(ORDERS.filter(function(o){ return o.state === '주문접수'; }).length);
-    document.getElementById('monReady').textContent = String(ORDERS.filter(function(o){ return o.state === '배송준비'; }).length);
-    if (!hot.length){ bar.classList.remove('on'); return; }
-    cnt.textContent = hot.length;
-    body.innerHTML = hot.map(function(o){
-      return '<span class="ch ch-' + o.ch + '">' + esc(o.chName) + '</span> ' +
-             esc(o.item) + ' · ' + esc(o.pay) + ' · <b>' + esc(o.state) + '</b> <span style="opacity:.8">(' + esc(o.time) + ')</span>';
-    }).join('<br>');
-    bar.classList.add('on');
+/* ---------- L2 ---------- */
+function renderFunnel(){
+  var f=SNAP.funnel||{steps:[]}, bt=SNAP.bottleneck||{};
+  var h='<div class="sechead"><h2>수익 퍼널</h2><span class="cnt">현재 · 전주 · 목표</span></div>';
+  h+='<div class="fun"><div class="pipe">';
+  f.steps.forEach(function(s){
+    h+='<div class="step"><div class="k">'+esc(s.key)+'</div>'
+      +'<div class="v'+(s.now===null?' nil':'')+'">'+fmt(s.now)+'</div>'
+      +'<div class="s">전 '+(s.wow===null?'—':'<em>'+fmt(s.wow)+'</em>')+'</div>'
+      +'<div class="s">목 '+(s.target===null?'—':'<em>'+man(s.target)+'</em>')+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="bt"><div class="mk"></div><div class="tx">'
+    +'<div class="lb">지금 새는 곳</div>'
+    +'<div class="st">'+esc(bt.step||'—')+(bt.delta===null||bt.delta===undefined?' <span class="nil" style="font:500 12px var(--mono)">전주 —</span>':' '+bt.delta)+'</div>'
+    +'<p class="rs">'+esc(bt.reason||'')+'</p>'
+    +(bt.fix?'<p class="fx">바로 할 것 · '+esc(bt.fix)+'</p>':'')
+    +'</div></div>';
+  h+='</div>';
+  $('l2').innerHTML=h;
+}
+
+/* ---------- L3 ---------- */
+var TL_RANGE=7;
+function renderTimeline(){
+  var tl=(SNAP.timeline||[]).slice().sort(function(a,b){return a.at<b.at?-1:a.at>b.at?1:0;});
+  var base=dateObj(SNAP.timeline_base||'2026-12-17T00:00');
+  var end=new Date(base.getTime()+TL_RANGE*864e5);
+  var start=new Date(base.getTime()-4*864e5);
+  var days={},order=[];
+  tl.forEach(function(e){
+    var d=dateObj(e.at);
+    if(d>end||d<start) return;
+    var k=e.at.slice(0,10);
+    if(!days[k]){days[k]={k:k,ev:[],hot:false,today:false};order.push(k);}
+    days[k].ev.push(e);
+    if(e.conflict) days[k].hot=true;
+    if(k===SNAP.timeline_base.slice(0,10)) days[k].today=true;
+  });
+  var h='<div class="sechead"><h2>타임라인</h2>'
+    +'<div class="seg"><button data-r="7" class="'+(TL_RANGE===7?'on':'')+'">7일</button>'
+    +'<button data-r="30" class="'+(TL_RANGE===30?'on':'')+'">30일</button></div></div>';
+  h+='<div class="tl">';
+  order.forEach(function(k){
+    var g=days[k], o=ymd(g.k+'T00:00');
+    var hot=g.hot;
+    h+='<div class="day'+(hot?' hot':'')+(g.today?' today':'')+'">'
+      +'<h4>'+String(o.m).padStart(2,'0')+'-'+String(o.d).padStart(2,'0')+' ('+WD[new Date(o.y,o.m-1,o.d).getDay()]+')'
+      +(hot?'<span class="cf">일정 '+g.ev.filter(function(e){return e.type==='마감'||e.type==='발표'||e.type==='심사';}).length+'건 겹침</span>':'')
+      +'</h4>';
+    g.ev.forEach(function(e){
+      var tt=ymd(e.at);
+      h+='<div class="ev'+(e.overdue?' over':'')+(e.type==='마감'?' md':'')+(e.type==='공모전'?' ct':'')+'">'
+        +'<span class="tm">'+(tt.hh+':'+tt.mm)+'</span>'
+        +'<span class="tp">'+esc(e.type)+'</span>'
+        +'<span class="tt">'+esc(e.title)+'</span>'
+      +'</div>';
+    });
+    h+='</div>';
+  });
+  if(!order.length) h+='<div class="empty">이 구간에 잡힌 일정이 없습니다</div>';
+  h+='</div>';
+  $('l3').innerHTML=h;
+  $('l3').querySelectorAll('.seg button').forEach(function(b){
+    b.onclick=function(){TL_RANGE=Number(b.getAttribute('data-r'));renderTimeline();};
+  });
+}
+
+/* ---------- L4 ---------- */
+function renderAssets(){
+  var a=SNAP.assets||{};
+  var cr=a.credit||{}, coco=(cr.items||[]).filter(function(x){return x.name==='코코';})[0]||{};
+  var muz=(cr.items||[]).filter(function(x){return x.name==='뮤즈';})[0]||{};
+  var mul=(cr.items||[]).filter(function(x){return x.name==='키링';})[0]||{};
+  var pt=a.points||{}, cn=a.connections||{}, he=a.health||SNAP.health||{};
+  var connOk=(cn.items||[]).filter(function(x){return x.s!=='ok';});
+  var h='<div class="sechead"><h2>자산 · 리스크</h2><span class="cnt">숫자만</span></div>';
+  h+='<div class="strip">'
+    +'<div class="cell"><div class="lb">크레딧</div>'
+      +'<div class="vv '+(coco.used>=80?'warn':'')+'">코코 '+(coco.used===null||coco.used===undefined?'—':coco.used+'%')+'</div>'
+      +'<div class="no">뮤즈 그림 '+(muz.used===100?'소진':(muz.used===null||muz.used===undefined?'—':muz.used+'%'))+' · 키링 '+(mul.used===null||mul.used===undefined?'—':mul.used+'%')+'</div></div>'
+    +'<div class="cell"><div class="lb">포인트 · 미출금</div>'
+      +'<div class="vv">'+fmt(pt.gold_p)+'P</div>'
+      +'<div class="no">보물 '+fmt(pt.treasure)+'건 · 미수 정산 '+fmt(pt.cash_pending)+'원</div></div>'
+    +'<div class="cell"><div class="lb">연결 · 로그인</div>'
+      +'<div class="vv '+(connOk.length?'warn':'')+'">'+(cn.ok||0)+'/'+(cn.total||0)+'</div>'
+      +'<div class="no">'+connOk.map(function(x){return esc(x.n)+' '+(x.s==='bad'?'차단':'대기');}).join(' · ')+'</div></div>'
+    +'<div class="cell"><div class="lb">실패 · 미확인</div>'
+      +'<div class="vv '+(he.verify_rate<0.8?'warn':'')+'">'+(he.verify_rate===null?'—':Math.round(he.verify_rate*1000)/10+'%')+'</div>'
+      +'<div class="no">검증 '+fmt(he.window_total)+'건 중 · 미결 '+fmt(he.open)+'건 · 실패 '+fmt(he.failed)+'</div></div>'
+  +'</div>';
+  $('l4').innerHTML=h;
+}
+
+/* ---------- L5 ---------- */
+var ARC=[], ARC_FILTER='all', ARC_Q='';
+function buildArchive(){
+  var A=SNAP.archive||{}, C=SNAP.counts||{};
+  ARC=[];
+  (A.ledger||[]).forEach(function(r){
+    ARC.push({cat:'주문',g:'money',t:r.id+' · '+r.ch+' '+fmt(r.pay)+'원',
+      m:'정산 '+(r.settle===null?'미확인':fmt(r.settle))+(r.settleNote?' · '+r.settleNote:'')+' · 마진 '+(r.margin===null?'미확인':fmt(r.margin))});
+  });
+  (A.channels||[]).forEach(function(c){
+    ARC.push({cat:'채널',g:'money',t:c.name+' · '+(c.state||''),
+      m:'주문 '+c.orders+' · 매출 '+fmt(c.pay)+' · 정산 '+fmt(c.settle)});
+  });
+  (A.schedules||[]).forEach(function(s){
+    var act=s.st==='active';
+    ARC.push({cat:act?'스케줄':'일시정지',g:act?'sched-active':'sched-paused',t:s.t,
+      m:(s.next?'다음 '+s.next:'다음 —')+(s.rep?' · '+s.rep:'')+(s.err?' · 오류 '+s.err:''),off:!act});
+  });
+  (A.feed||[]).forEach(function(f){
+    ARC.push({cat:'피드',g:'feed',t:f.msg,m:f.tm+' · '+f.ch,rich:true});
+  });
+  (A.links||[]).forEach(function(l){
+    ARC.push({cat:'채널',g:'link',t:l.t+' — '+l.d,m:(l.ln||[]).map(function(x){return x.l;}).join(' · '),
+      links:l.ln});
+  });
+  (A.services||[]).forEach(function(s){
+    ARC.push({cat:'서비스',g:'link',t:s.n+' — '+s.d,m:s.s+' · 다음 '+s.next});
+  });
+  SNAP._c=C;
+}
+function renderArchive(){
+  var C=SNAP.counts||{};
+  var h='<details class="arc"><summary><span class="t">아카이브 · 표</span>'
+    +'<span class="n">스케줄 '+(C.schedules_total||0)+' · 피드 '+ARC.filter(function(r){return r.g==='feed';}).length+'</span>'
+    +'<span class="cv">▾</span></summary><div class="arcbody">'
+    +'<input id="q" type="search" placeholder="검색 — 스케줄 · 주문 · 피드 · 채널" value="'+esc(ARC_Q)+'">'
+    +'<div class="chips" id="af">'
+      +chip('all','전체',ARC.length)
+      +chip('sched-active','활성',C.active||0)
+      +chip('sched-paused','일시정지',C.paused||0)
+      +chip('money','주문·매출',C.money||0)
+      +chip('feed','피드',C.feed||0)
+      +chip('link','채널·서비스',C.link||0)
+    +'</div><ul class="arows" id="ar"></ul><p class="anum" id="an"></p>'
+    +'</div></details>';
+  $('l5').innerHTML=h;
+  var q=$('q');
+  q.oninput=function(){ARC_Q=q.value.trim();paintArchive();};
+  $('af').querySelectorAll('button').forEach(function(b){
+    b.onclick=function(){
+      ARC_FILTER=b.getAttribute('data-f');
+      $('af').querySelectorAll('button').forEach(function(x){x.className=x===b?'on':'';});
+      paintArchive();
+    };
+  });
+  paintArchive();
+}
+function chip(g,label,n){
+  return '<button data-f="'+g+'" class="'+(ARC_FILTER===g?'on':'')+'">'+label+' '+n+'</button>';
+}
+function paintArchive(){
+  var rows=ARC.filter(function(r){
+    if(ARC_FILTER!=='all'&&r.g!==ARC_FILTER) return false;
+    if(!ARC_Q) return true;
+    var hay=(r.t+' '+(typeof r.m==='string'?r.m:'')+' '+r.cat).toLowerCase();
+    return hay.indexOf(ARC_Q.toLowerCase())>=0;
+  });
+  var h='',lim=Math.min(rows.length,240);
+  for(var i=0;i<lim;i++){
+    var r=rows[i];
+    h+='<li class="arow'+(r.off?' off':'')+'"><span class="acat">'+esc(r.cat)+'</span><div class="main">'
+      +'<b>'+(r.rich?rich(r.t):esc(r.t))+'</b>'
+      +'<span class="am">'+(r.rich?esc(r.m):esc(r.m))+'</span>'
+      +(r.links&&r.links.length?'<span class="am">'+r.links.map(function(x){
+          return '<a class="lk" href="'+esc(x.h)+'">'+esc(x.l)+'</a>';
+        }).join(' · ')+'</span>':'')
+    +'</div></li>';
   }
+  if(!rows.length) h='<li class="arow"><span class="acat">—</span><div class="main"><b>검색 결과 없음</b></div></li>';
+  $('ar').innerHTML=h;
+  $('an').textContent='표시 '+Math.min(rows.length,240)+' / 검색 ' + rows.length + ' · 전체 '+ARC.length;
+}
 
-  renderOrders();
-  renderFeed();
-  renderBanner();
-
-  /* feed.json 이 있으면 그것을 최신 피드로 사용 (스케줄이 이 파일만 갱신해도 화면이 바뀜) */
-  fetch('./feed.json', {cache:'no-store'})
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+/* ---------- 부트 ---------- */
+function render(){
+  renderBar();renderActions();renderFunnel();renderTimeline();renderAssets();
+  buildArchive();renderArchive();
+  $('foot').innerHTML='수치는 <b>'+esc(SNAP.generated)+'</b> 실측 · '+esc(SNAP.source||'')
+    +'<br>예상과 확정은 섞지 않고, 측정하지 않은 값은 0이 아니라 <b>—</b>로 표시합니다.';
+}
+function boot(){
+  try{
+    var raw=localStorage.getItem('board.snapshot');
+    if(raw){var v=JSON.parse(raw);if(v&&v.data_asof)SNAP=v;}
+  }catch(e){}
+  if(!SNAP) return;
+  render();
+  fetch('snapshot.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
     .then(function(d){
-      if (!d || !d.items || !d.items.length) return;
-      FEED = d.items;
-      document.getElementById('feedCount').textContent = FEED.length;
-      if (d.updated_at) document.getElementById('feedStamp').textContent = '마지막 확인 ' + d.updated_at;
-      renderFeed();
-    })
-    .catch(function(){});
-
-  /* ---------- 가로 스와이프 목록 끝 감지 (오른쪽 페이드 힌트) ---------- */
-  var rails = [];
-  function railSync(){
-    for (var i=0;i<rails.length;i++){
-      var r = rails[i], sc = r.sc, max = sc.scrollWidth - sc.clientWidth;
-      r.box.classList.toggle('at-end', max < 4 || sc.scrollLeft >= max - 4);
-    }
-  }
-  var railBoxes = document.querySelectorAll('.railwrap');
-  for (var rb=0;rb<railBoxes.length;rb++){
-    var box = railBoxes[rb], sc = box.querySelector('.linkgrid, .chips');
-    if (!sc) continue;
-    rails.push({box:box, sc:sc});
-    sc.addEventListener('scroll', railSync, {passive:true});
-  }
-  window.addEventListener('resize', railSync);
-  railSync();
-
-  /* ================= 탭 ================= */
-  var bar = document.getElementById('tabbar');
-  var tabs = bar.querySelectorAll('.tab');
-  var panels = document.querySelectorAll('.panel');
-  function show(id, scroll){
-    if (!document.getElementById('p-' + id)) return;
-    for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].dataset.t === id);
-    for (var j=0;j<panels.length;j++) panels[j].classList.toggle('on', panels[j].id === 'p-' + id);
-    if (scroll !== false) window.scrollTo({top:0,behavior:'smooth'});
-    railSync();
-  }
-  bar.addEventListener('click', function(e){
-    var b = e.target.closest('.tab');
-    if(b) show(b.dataset.t);
-  });
-  var h = (location.hash||'').replace('#','');
-  if (h) show(h, false);
-  window.addEventListener('hashchange', function(){
-    show((location.hash||'').replace('#',''), false);
-  });
-
-  // 좁은 화면에서 표가 페이지를 밀지 않도록 표마다 가로 스크롤 래퍼를 씌운다
-  var tables = document.querySelectorAll('table');
-  for (var t=0;t<tables.length;t++){
-    var el = tables[t];
-    if (el.parentNode.classList.contains('tscroll')) continue;
-    var box = document.createElement('div');
-    box.className = 'tscroll';
-    el.parentNode.insertBefore(box, el);
-    box.appendChild(el);
-  }
-
-  /* ---------- 활성 스케줄 + Verification Gate ---------- */
-  var SCH = null, view = 'active';
-  var schBody = document.getElementById('schBody');
-  var schSum = document.getElementById('schSum');
-  var schNote = document.getElementById('schNote');
-  var verSum = document.getElementById('verSum');
-  var schTag = document.getElementById('schTag');
-  var STLABEL = {recurring:'정기', once:'예정', paused:'일시정지', done:'종료'};
-  var STCLS = {recurring:'b-ok', once:'b-info', paused:'b-off', done:'b-wait'};
-  var VLABEL = {verified_complete:'검증 완료', partial:'부분/미확인', blocked:'차단', failed:'실패'};
-  var VCLS = {verified_complete:'v-ok', partial:'v-part', blocked:'v-block', failed:'v-fail'};
-
-  function vchip(v){
-    if (!v) return '<span class="vchip v-none">검증 기록 없음</span>';
-    var lab = VLABEL[v.outcome] || esc(v.outcome);
-    var tip = (v.note || '') + (v.evidence ? ' · ' + v.evidence : '');
-    return '<span class="vchip ' + (VCLS[v.outcome] || 'v-none') + '" title="' + esc(tip) + '">' +
-      lab + (v.at ? ' · ' + esc(v.at) : '') + '</span>';
-  }
-
-  function schCard(i, off){
-    return '<li' + (off ? ' class="off"' : '') + '>' +
-      '<div class="srow"><b>' + esc(i.title) + '</b><span class="badge ' + STCLS[i.status] + '">' + STLABEL[i.status] + '</span></div>' +
-      '<div class="smeta"><span>' + esc(i.repeat) + '</span>' +
-        (i.next ? '<span class="nx">다음 ' + esc(i.next) + '</span>' : '') + '</div>' +
-      '<div class="smeta">' +
-        (i.last_run ? '<span>최근 실행 ' + esc(i.last_run) + '</span>' : '<span>실행 기록 없음</span>') +
-        (i.runs ? '<span>누적 ' + i.runs + '회</span>' : '') +
-        (i.error_runs ? '<span class="warn">오류 이력 ' + i.error_runs + '회</span>' : '') +
-        vchip(i.verify) + '</div></li>';
-  }
-
-  function schGroup(title, arr, off){
-    if (!arr.length) return '';
-    return '<div class="sec"><div class="schgroup">' + title + '<span class="cnt">' + arr.length + '</span></div><ul class="slist">' +
-      arr.map(function(i){ return schCard(i, off); }).join('') + '</ul></div>';
-  }
-
-  function renderVer(){
-    var v = SCH.verify || {}, c = v.counts || {};
-    var rate = (v.verified_rate === null || v.verified_rate === undefined) ? null : Math.round(v.verified_rate * 100);
-    verSum.innerHTML =
-      '<span class="vb">필수 검증 게이트 <b>' + SCH.counts.verified_gate + '건</b> 적용</span>' +
-      '<span class="vb">최근 ' + (v.window_days || 7) + '일 검증 <b>' + (v.window_total || 0) + '건</b>' +
-        (rate === null ? '' : ' · 성공률 <b>' + rate + '%</b>') + '</span>' +
-      '<span class="vb">미완·차단 <b>' + (v.open_count || 0) + '건</b></span>' +
-      '<span class="vb" style="color:#7f8ea3">‘검증 기록 없음’ = 게이트 도입(12-03) 후 아직 기록 없음</span>';
-  }
-
-  function renderSch(){
-    if (!SCH) return;
-    var c = SCH.counts;
-    schTag.textContent = c.active + '건';
-    schSum.innerHTML =
-      '<button data-v="active" class="' + (view === 'active' ? 'on' : '') + '">살아있는 스케줄 ' + c.active +
-        '<small>정기 ' + c.recurring + ' · 예정 ' + c.once + '</small></button>' +
-      '<button data-v="archive" class="' + (view === 'archive' ? 'on' : '') + '">보관함 ' + (c.paused + c.done) +
-        '<small>일시정지 ' + c.paused + ' · 종료 ' + c.done + '</small></button>';
-    if (view === 'active') {
-      schBody.innerHTML =
-        schGroup('정기 루틴 · 검증 게이트 적용', SCH.items.filter(function(i){ return i.status === 'recurring'; }), false) +
-        schGroup('예정 1회성', SCH.items.filter(function(i){ return i.status === 'once'; }), false);
-    } else {
-      schBody.innerHTML =
-        schGroup('일시정지 · 영범님이 멈춘 ' + c.paused + '건 (건드리지 않음)', SCH.archive.filter(function(i){ return i.status === 'paused'; }), true) +
-        schGroup('종료 · 예정일이 지난 1회성', SCH.archive.filter(function(i){ return i.status === 'done'; }), true);
-    }
-    if (!schBody.innerHTML) schBody.innerHTML = '<p class="hint">해당하는 스케줄이 없습니다.</p>';
-    renderVer();
-  }
-  schSum.addEventListener('click', function(e){
-    var b = e.target.closest('button');
-    if (!b) return;
-    view = b.dataset.v;
-    renderSch();
-  });
-  fetch('./schedules.json', {cache:'no-store'})
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(d){
-      SCH = d;
-      schNote.textContent = '살아있는 스케줄 ' + d.counts.active + '건(정기 ' + d.counts.recurring + ' + 예정 ' + d.counts.once +
-        ') · 일시정지 ' + d.counts.paused + '건은 보관함으로 분리 · 기준 ' + d.generated_at + ' KST';
-      renderSch();
-    })
-    .catch(function(){
-      schNote.textContent = '스케줄 데이터를 불러오지 못했습니다. 새로고침하거나 인터넷 연결을 확인해 주세요.';
-    });
-
-  /* ---------- 음원·유튜브 24시간 플레이리스트 (music.json) ---------- */
-  (function(){
-    var box = document.getElementById('musicLive');
-    if (!box) return;
-    function esc2(s){
-      return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
-        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
-      });
-    }
-    function shareStr(o){
-      if (!o) return '—';
-      return Object.keys(o).map(function(k){ return k + ' ' + o[k] + '%'; }).join(' · ');
-    }
-    function card(k, v, n){
-      return '<div class="card"><div class="k">' + k + '</div><div class="v">' + v +
-             '</div><div class="n">' + n + '</div></div>';
-    }
-    function renderMusic(d){
-      var L = d.library || {}, G = d.genres || {}, P = d.playlists || {}, Y = d.youtube || {};
-      var C = d.cost || {}, R = d.revenue || {}, I = d.incidents || {};
-      var gl = [['lofi','Lo-fi 힙합'],['jazz','카페 재즈'],['piano','피아노'],['ambient','앰비언트']];
-      var gRows = gl.map(function(x){
-        var b = G[x[0]] || {};
-        var miss = (b.playable || 0) === 0;
-        return '<tr><td>' + x[1] + ' <span class="muted">' + x[0] + '</span></td><td>' +
-          (b.target_pct == null ? '—' : b.target_pct + '%') + '</td><td>' +
-          (b.registered == null ? '—' : b.registered) + ' / ' + (b.playable == null ? '—' : b.playable) +
-          '</td><td class="' + (miss ? 'warn' : 'up') + '">' +
-          (miss ? '보유 곡 0 — 목표 미충족' : '정상') + '</td></tr>';
-      }).join('');
-      var pRows = [['60min','1시간'],['120min','2시간'],['180min','3시간']].map(function(x){
-        var p = P[x[0]] || {};
-        var dur = p.duration_sec ? (p.duration_sec / 60).toFixed(2) + '분(실측)' :
-                  (p.planned_min ? p.planned_min + '분(편성)' : '—');
-        return '<tr><td>' + x[1] + '</td><td class="' + (p.file ? 'up' : 'warn') + '">' +
-          esc2(p.status || '—') + '</td><td>' + dur + '</td><td>' + esc2(shareStr(p.shares_pct)) +
-          '</td><td>' + esc2(p.check || '—') + '</td></tr>';
-      }).join('');
-      var U = Y.upload_test || {}, V = Y.live || {};
-      var uLink = U.url ? '<a class="sub" href="' + esc2(U.url) + '" target="_blank" rel="noopener noreferrer">' + esc2(U.video_id || U.url) + '</a>' : '—';
-      var eRows = (d.recent_errors || []).map(function(e){
-        return '<li><b>' + esc2(e.item) + '</b><span class="' + (/해결/.test(e.status) ? 'up' : 'warn') + '">' +
-          esc2(e.at) + ' · ' + esc2(e.status) + '</span><br><span class="muted">' + esc2(e.detail) + '</span></li>';
-      }).join('');
-      box.innerHTML =
-        '<div class="grid">' +
-          card('전체 음원', (L.tracks_registered || 0) + '<small>곡</small>',
-               '편성 가능 ' + (L.tracks_playable || 0) + '곡 · 검사 OK ' + (L.scan ? L.scan.ok : 0) + ' · 중복 ' + (L.scan ? L.scan.duplicates : 0)) +
-          card('음원 길이', (L.playable_minutes == null ? '—' : L.playable_minutes) + '<small>분</small>',
-               '곡 추가 없이 1시간을 채우면 반복 재생됨') +
-          card('플레이리스트', '1<small>편</small>', '60분 렌더 완료 · 2·3시간은 편성만 검증') +
-          card('유튜브 라이브', '<span style="font-size:14px">' + esc2((V.status || '미검증').replace(' 해금 대기', '')) + '</span>',
-               ((V.status || '').indexOf('해금 대기') >= 0 ? '해금 대기 · ' : '') + '송출기 미구축(PC OBS/VPS)') +
-        '</div>' +
-        '<h2 style="margin-top:16px">장르별 음원 <span class="tag">' + esc2(d.data_class || '') + '</span></h2>' +
-        '<table><thead><tr><th>장르</th><th>목표 비중</th><th>등록 / 편성 가능</th><th>상태</th></tr></thead><tbody>' + gRows + '</tbody></table>' +
-        '<p class="hint" style="margin-top:6px">' + esc2(L.weight_check || '') + '</p>' +
-        '<h2 style="margin-top:16px">플레이리스트 현황</h2>' +
-        '<table><thead><tr><th>편성</th><th>상태</th><th>길이</th><th>실제 비중</th><th>검증</th></tr></thead><tbody>' + pRows + '</tbody></table>' +
-        '<h2 style="margin-top:16px">유튜브</h2>' +
-        '<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody>' +
-          '<tr><td>업로드 테스트 <span class="muted">(테스트 데이터)</span></td><td class="up">' + esc2(U.status || '미검증') +
-            ' · ' + esc2(U.privacy || '') + ' · ' + esc2(U.duration_sec ? U.duration_sec + '초' : '') + ' · ' + esc2(U.resolution || '') + '</td></tr>' +
-          '<tr><td>테스트 영상</td><td>' + uLink + '</td></tr>' +
-          '<tr><td>저작권 검사</td><td class="up">' + esc2(U.copyright_check || '미검증') + '</td></tr>' +
-          '<tr><td>썸네일·메타데이터</td><td>' + esc2(U.thumbnail || '미검증') + ' · 아동용 ' + esc2(U.audience || '—') + '</td></tr>' +
-          '<tr><td>라이브 방송 <span class="muted">(실제 데이터)</span></td><td class="warn">' + esc2(V.status || '미검증') +
-            (V.available_at ? ' (' + esc2(V.available_at) + ')' : '') + '</td></tr>' +
-        '</tbody></table>' +
-        '<h2 style="margin-top:16px">장애 · 자동 복구</h2>' +
-        '<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody>' +
-          '<tr><td>모니터링</td><td class="warn">' + esc2(I.status || '미연결') + '</td></tr>' +
-          '<tr><td>복구 이력</td><td>' + ((I.history && I.history.length) ? I.history.length + '건' : '이력 없음(송출 환경 미구축)') + '</td></tr>' +
-        '</tbody></table>' +
-        '<h2 style="margin-top:16px">비용 · 수익</h2>' +
-        '<table><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody>' +
-          '<tr><td>월 제작비</td><td>' + Number(C.monthly_production_krw || 0).toLocaleString() + '원</td></tr>' +
-          '<tr><td>월 송출비</td><td>' + Number(C.monthly_streaming_krw || 0).toLocaleString() + '원 <span class="muted">(서버 미도입)</span></td></tr>' +
-          '<tr><td>실제 수익</td><td>' + Number(R.actual_krw || 0).toLocaleString() + '원</td></tr>' +
-          '<tr><td>실제 순이익</td><td class="' + ((R.net_profit_krw || 0) < 0 ? 'warn' : 'up') + '">' + Number(R.net_profit_krw || 0).toLocaleString() + '원</td></tr>' +
-          '<tr><td>예상 수익</td><td>' + (R.expected_krw == null ? '미산정 <span class="muted">(실제 수익과 구분)</span>' : Number(R.expected_krw).toLocaleString() + '원') + '</td></tr>' +
-        '</tbody></table>' +
-        '<p class="hint" style="margin-top:6px">' + esc2(R.note || '') + '</p>' +
-        '<h2 style="margin-top:16px">최근 오류 · 작업 시간</h2>' +
-        '<ul class="list">' + (eRows || '<li>기록 없음</li>') + '</ul>' +
-        '<p class="hint" style="margin-top:6px">기준 ' + esc2(d.updated_at || '') + ' KST · 최근 작업 ' + esc2(d.last_work_at || '') + ' · ' + esc2(d.test_data_policy || '') + '</p>';
-    }
-    fetch('./music.json', {cache:'no-store'})
-      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(renderMusic)
-      .catch(function(){
-        box.innerHTML = '<p class="hint">music.json을 불러오지 못했습니다. 새로고침하거나 인터넷 연결을 확인해 주세요.</p>';
-      });
-  })();
-
-  /* ---------- 앱 설치 (PWA) ---------- */
-  var installBox = document.getElementById('installBox');
-  var installBtn = document.getElementById('installBtn');
-  var installHint = document.getElementById('installHint');
-  var deferred = null;
-  var standalone = window.matchMedia('(display-mode: standalone)').matches ||
-                   window.matchMedia('(display-mode: minimal-ui)').matches ||
-                   window.navigator.standalone === true;
-  if (standalone) installBox.style.display = 'none';
-
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault();
-    deferred = e;
-    installBtn.hidden = false;
-    installHint.hidden = true;
-  });
-  installBtn.addEventListener('click', function(){
-    if (!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function(c){
-      if (c.outcome === 'accepted') installBox.style.display = 'none';
-      deferred = null;
-      installBtn.hidden = true;
-    });
-  });
-  window.addEventListener('appinstalled', function(){ installBox.style.display = 'none'; });
-  if (!standalone) setTimeout(function(){ if (installBtn.hidden) installHint.hidden = false; }, 2500);
-
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(function(){});
-    });
-  }
+      if(d&&d.data_asof&&(!SNAP.data_asof||d.data_asof>=SNAP.data_asof)){SNAP=d;render();}
+    }).catch(function(){});
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+else boot();
 })();
 </script>
 </body>
