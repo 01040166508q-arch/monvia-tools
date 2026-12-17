@@ -35,7 +35,7 @@ h2{font:600 12px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;col
 .nil{color:var(--dim);font-weight:500}
 
 /* ---------- L0 상단 고정 요약 바 ---------- */
-.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 16px -14px rgba(0,0,0,.55)}
 .bar::after{content:'';position:absolute;inset:auto 0 -8px 0;height:8px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 .bar-in{max-width:760px;margin:0 auto;padding:8px 12px 7px}
 .b1{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -325,7 +325,7 @@ function renderTimeline(){
     var hot=g.hot;
     h+='<div class="day'+(hot?' hot':'')+(g.today?' today':'')+'">'
       +'<h4>'+String(o.m).padStart(2,'0')+'-'+String(o.d).padStart(2,'0')+' ('+WD[new Date(o.y,o.m-1,o.d).getDay()]+')'
-      +(hot?'<span class="cf">겹침 '+g.ev.filter(function(e){return e.type==='마감'||e.type==='발표'||e.type==='심사';}).length+'건 겹침</span>':'')
+      +(hot?'<span class="cf">'+g.ev.filter(function(e){return e.type==='마감'||e.type==='발표'||e.type==='심사';}).length+'건 겹침</span>':'')
       +'</h4>';
     g.ev.forEach(function(e){
       var tt=ymd(e.at);
