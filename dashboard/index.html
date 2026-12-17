@@ -291,7 +291,7 @@ function renderFunnel(){
   h+='</div>';
   h+='<div class="bt"><div class="mk"></div><div class="tx">'
     +'<div class="lb">지금 새는 곳</div>'
-    +'<div class="st">'+esc(bt.step||'—')+(bt.delta===null||bt.delta===undefined?' <span class="nil" style="font:500 12px var(--mono)">전주 —</span>':' '+bt.delta)+'</div>'
+    +'<div class="st">'+esc(bt.step||'—')+(bt.delta===null||bt.delta===undefined?'<span class="nil" style="font:500 12px var(--mono);margin-left:6px">전주 —</span>':' '+bt.delta)+'</div>'
     +'<p class="rs">'+esc(bt.reason||'')+'</p>'
     +(bt.fix?'<p class="fx">바로 할 것 · '+esc(bt.fix)+'</p>':'')
     +'</div></div>';
@@ -325,7 +325,7 @@ function renderTimeline(){
     var hot=g.hot;
     h+='<div class="day'+(hot?' hot':'')+(g.today?' today':'')+'">'
       +'<h4>'+String(o.m).padStart(2,'0')+'-'+String(o.d).padStart(2,'0')+' ('+WD[new Date(o.y,o.m-1,o.d).getDay()]+')'
-      +(hot?'<span class="cf">일정 '+g.ev.filter(function(e){return e.type==='마감'||e.type==='발표'||e.type==='심사';}).length+'건 겹침</span>':'')
+      +(hot?'<span class="cf">겹침 '+g.ev.filter(function(e){return e.type==='마감'||e.type==='발표'||e.type==='심사';}).length+'건 겹침</span>':'')
       +'</h4>';
     g.ev.forEach(function(e){
       var tt=ymd(e.at);
@@ -458,7 +458,8 @@ function paintArchive(){
 function render(){
   renderBar();renderActions();renderFunnel();renderTimeline();renderAssets();
   buildArchive();renderArchive();
-  $('foot').innerHTML='수치는 <b>'+esc(SNAP.generated)+'</b> 실측 · '+esc(SNAP.source||'')
+  var src=String(SNAP.source||'').replace(/^\d{2}-\d{2} \d{2}:\d{2} 실측\s*[—-]\s*/,'');
+  $('foot').innerHTML='수치는 <b>'+esc(SNAP.generated)+'</b> 기준 실측 · '+esc(src)
     +'<br>예상과 확정은 섞지 않고, 측정하지 않은 값은 0이 아니라 <b>—</b>로 표시합니다.';
 }
 function newer(a,b){
