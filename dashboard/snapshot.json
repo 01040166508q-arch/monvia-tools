@@ -2087,8 +2087,12 @@
    },
    {
     "t": "🎵 유튜브",
-    "d": "빙렬 · 야자실 · 지구인",
+    "d": "지구인 · 빙렬 · 야자실 · MoonInk",
     "ln": [
+     {
+      "l": "지구인",
+      "h": "https://www.youtube.com/@FC-vc9gb"
+     },
      {
       "l": "빙렬",
       "h": "https://www.youtube.com/@bingryeol"
@@ -2098,8 +2102,8 @@
       "h": "https://www.youtube.com/@yajasil_official"
      },
      {
-      "l": "지구인",
-      "h": "https://www.youtube.com/@FC-vc9gb"
+      "l": "MoonInk",
+      "h": "https://www.youtube.com/@MoonInkStudio_AI"
      }
     ]
    },
