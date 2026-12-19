@@ -7,9 +7,9 @@
   "scripts": {
     "dev": "wrangler dev --config server/wrangler.toml --local",
     "deploy": "wrangler deploy --config server/wrangler.toml",
-    "check": "node --check client/network-payment.js && node --check server/src/index.js && sha256sum client/index.html",
+    "check": "node --check client/network-payment.js && node --check client/report-ui.js && node --check server/src/index.js && node --check server/src/report.js && sha256sum client/index.html",
     "build": "npm run check",
-    "test": "node server/test/index.test.mjs && node server/test/back-guard.test.mjs && node server/test/biz-footer.test.mjs"
+    "test": "node server/test/index.test.mjs && node server/test/back-guard.test.mjs && node server/test/biz-footer.test.mjs && node server/test/report.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

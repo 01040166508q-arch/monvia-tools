@@ -9,9 +9,11 @@
 <title>운세마을</title>
 <meta name="application-name" content="운세마을" />
 <meta name="apple-mobile-web-app-title" content="운세마을" />
-<meta property="og:title" content="운세마을" />
+<meta property="og:title" content="운세마을 — AI 사주 리포트" />
+<meta property="og:description" content="생년월일시 한 번이면 AI 사주 리포트가 바로 나옵니다. 결제 전 총평은 무료, 결제 후 즉시 생성·30일 재열람." />
+<meta name="twitter:card" content="summary" />
 <meta property="og:site_name" content="운세마을" />
-<meta name="description" content="달이 뜨면 열리는 운세마을 — 오늘의 운세·사주·타로·손금·궁합을 골목에서 즐겨요" />
+<meta name="description" content="생년월일시로 사주 원국을 계산해 AI가 만드는 사주 리포트 — 결제 전에 총평 무료 미리보기, 결제 후 즉시 생성, 30일 재열람. 오늘의 운세·무료 만세력·타로·궁합도 무료로 볼 수 있어요." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1387,6 +1389,8 @@
   <div id="barWrap"><div id="bar"></div></div>
   <div id="barPct">0%</div>
   <button id="enterBtn">운세마을로 들어가기</button>
+  <p class="introOr" id="introReportLead">골목을 거닐지 않아도 돼요 — 생년월일시만 넣으면 <b>AI 사주 리포트</b>가 바로 나옵니다. 결제 전에 총평은 무료.</p>
+  <button id="introReportBtn" type="button">🔮 AI 사주 리포트 보기 (무료 미리보기)</button>
   <div class="hint">PC · WASD 이동, 마우스 드래그로 둘러보기<br/>모바일 · 왼쪽 화면 눌러 조이스틱 이동, 오른쪽 화면 드래그로 둘러보기<br/>공원 서쪽 길 끝에는 바닷가 해변도 있어요 🌊<br/>👕 꾸미기 · ✨ 리액션 · 💬 이웃과 대화하고 친구도 맺어 보세요<br/>🎈 가입·결제 없이 즐기는 무료 놀이터도 열려 있어요<br/>🐱 달이·🐶 복실이·🕊️ 해변 갈매기에게 간식도 줄 수 있어요<br/>🔍 ＋－ 버튼·핀치로 아바타 줌인아웃, 🥽 메타 모드로 몰입해서 걸어보세요</div>
 </div>
 
@@ -1707,24 +1711,11 @@
     <div class="fNavWrap">
       <button type="button" class="fNavArrow" id="fNavPrev" aria-label="이전 항목 보기">‹</button>
       <div id="fNav">
-      <button type="button" data-view="hub" class="on">마을 안내</button>
-      <button type="button" data-view="profile">⭐ 내 정보</button>
-      <button type="button" data-view="play">🎈 무료 놀이터</button>
-      <button type="button" data-view="today">오늘의 운세</button>
-      <button type="button" data-view="prayer">기도 올리기</button>
-      <button type="button" data-view="meditation">🧘 명상</button>
-      <button type="button" data-view="saju">사주</button>
-      <button type="button" data-view="tarot">타로</button>
-      <button type="button" data-view="detail">상세 풀이</button>
-      <button type="button" data-view="gift">💝 마음 전하기</button>
+      <button type="button" data-view="hub" class="on">홈</button>
+      <button type="button" data-view="report">AI 사주 리포트</button>
+      <button type="button" data-view="calendar">무료 만세력</button>
       <button type="button" data-view="compat">궁합</button>
-      <button type="button" data-view="match">💘 운명 다리</button>
-      <button type="button" data-view="palm">손금·관상</button>
-      <button type="button" data-view="mbti">MBTI</button>
-      <button type="button" data-view="calendar">역술 달력</button>
-      <button type="button" data-view="teller">역술가 상담</button>
-      <button type="button" data-view="expert">전문가 상담</button>
-      <button type="button" data-view="reviews">⭐ 이용 후기</button>
+      <button type="button" data-view="mypage">마이페이지</button>
       </div>
       <button type="button" class="fNavArrow" id="fNavNext" aria-label="다음 항목 보기">›</button>
     </div>
@@ -1755,32 +1746,98 @@
   <div class="fBody" id="fBody">
 
     <div class="fview active" data-view="hub">
-      <p class="hubIntro">골목 가게에 직접 걸어가도 되고, 여기서 바로 골라도 돼요. <strong>가입·결제 없이</strong> 대부분 무료예요. <strong>⭐ 내 정보</strong>를 한 번 넣으면 오늘의 운세·사주·궁합까지 바로 열리고, 정보는 이 기기에만 저장돼요.</p>
-      <div class="freeStrip"><button type="button" id="hubPlayBtn">🎈 무료 놀이터 바로 열기</button><span class="soft">가입 없이</span><span class="soft">결제 강요 없이</span><span class="soft">사진은 선택</span><span class="soft">🔒 정보는 이 기기에만</span><span class="soft">상세 풀이 1,900원 · 하루 패스 4,900원</span></div>
-      <div class="spots">
-        <div class="spotGroup">먼저 시작해요</div>
-        <button type="button" class="spot" data-go="play"><span class="ic">🎈</span><h4>무료 놀이터</h4><p>포춘쿠키·행운 뽑기·꿈 해몽·마음 날씨까지 부담 없이 바로 즐겨요</p><span class="where">📍 가입·결제 없이 바로</span></button>
-        <button type="button" class="spot" data-go="profile"><span class="ic">⭐</span><h4>내 정보 한 번 입력</h4><p>이름·생년월일·태어난 시간을 넣으면 모든 기능이 클릭만으로 열려요</p><span class="where">📍 먼저 여기부터</span></button>
-        <div class="spotGroup">오늘과 마음</div>
-        <button type="button" class="spot" data-go="today"><span class="ic">✦</span><h4>오늘의 운세</h4><p>총운·재물·애정·건강과 행운의 것들</p><span class="where">📍 공원 소원등 나무</span></button>
-        <button type="button" class="spot" data-go="prayer"><span class="ic">🙏</span><h4>달빛 기도터</h4><p>소원을 적어 등불과 함께 기도를 올려요</p><span class="where">📍 공원 달빛 기도터 · 첫 기도 무료</span></button>
-        <button type="button" class="spot" data-go="meditation"><span class="ic">🧘</span><h4>달빛 명상</h4><p>호흡·바디스캔·감사 명상으로 마음을 쉬어요</p><span class="where">📍 공원 달빛 기도터 옆 · 무료</span></button>
-        <div class="spotGroup">깊이 보는 운세</div>
-        <button type="button" class="spot" data-go="saju"><span class="ic">☰</span><h4>사주 명리관</h4><p>생년월일시로 사주팔자와 오행 풀이</p><span class="where">📍 골목길 왼쪽 가게</span></button>
-        <button type="button" class="spot" data-go="tarot"><span class="ic">☾</span><h4>타로 점집</h4><p>메이저 아르카나 22장, 세 장을 직접 골라요</p><span class="where">📍 공원 입구 오른쪽</span></button>
-        <button type="button" class="spot" data-go="palm"><span class="ic">✋</span><h4>손금·관상방</h4><p>사진을 띄우고 특징을 골라 풀이를 받아요</p><span class="where">📍 골목길 왼쪽 가게</span></button>
-        <button type="button" class="spot" data-go="mbti"><span class="ic">✧</span><h4>성격 별자리</h4><p>8개 질문으로 MBTI와 운세 조언까지</p><span class="where">📍 옥상 쉼터 망원경</span></button>
-        <button type="button" class="spot" data-go="calendar"><span class="ic">▦</span><h4>역술 달력</h4><p>날마다의 간지와 손없는날을 확인해요</p><span class="where">📍 골목 입구 게시판</span></button>
-        <button type="button" class="spot" data-go="detail"><span class="ic">🔮</span><h4>상세 풀이</h4><p>기본 풀이보다 깊게, 흐름과 시기와 실천 조언까지</p><span class="where">💳 상세 1,900원 · 하루 패스 4,900원</span></button>
-        <div class="spotGroup">인연과 선물</div>
-        <button type="button" class="spot" data-go="compat"><span class="ic">♥</span><h4>궁합 다리</h4><p>두 사람의 오행과 띠로 인연을 재어봐요</p><span class="where">📍 공원 안쪽 다리</span></button>
-        <button type="button" class="spot" data-go="match"><span class="ic">💘</span><h4>운명 다리</h4><p>궁합·성격·취향·거리·나이대로 인연을 이어줘요</p><span class="where">📍 궁합 다리 옆 붉은 실</span></button>
-        <button type="button" class="spot" data-go="gift"><span class="ic">💝</span><h4>마음 전하기</h4><p>커피 쿠폰부터 선물세트까지, 기프티콘 전문몰에서 마음을 전해요</p><span class="where">📍 운세마을 안내소 옆 · 기프티콘 전문몰</span></button>
-        <div class="spotGroup">전문가 상담</div>
-        <button type="button" class="spot" data-go="teller"><span class="ic">☯</span><h4>달빛 역술가</h4><p>궁금한 걸 물으면 대화로 답해줘요</p><span class="where">📍 공원 달빛 정자</span></button>
-        <button type="button" class="spot" data-go="expert"><span class="ic">🧑‍🏫</span><h4>전문가 상담</h4><p>전문가 정보를 확인하고 상담료 결제까지</p><span class="where">📍 공원 달빛 정자 옆 상담 안내판</span></button>
+      <div class="uc-wrap">
+        <div class="uc-hero">
+          <p class="uc-kicker">가입 없이 · 무료 미리보기</p>
+          <h3 class="uc-h1">생년월일시 한 번이면,<br>AI 사주 리포트가 바로 나옵니다</h3>
+          <p class="uc-sub">사람이 상담하지 않습니다. 생년월일시로 사주 원국을 계산해 AI가 리포트를 자동으로 만들고, 결제가 끝나면 그 자리에서 열립니다. 결제 전에 총평은 무료로 보여 드려요.</p>
+          <div class="uc-heroBtns">
+            <button type="button" class="uc-btn primary" data-uc-go="report">무료 미리보기 받기</button>
+            <button type="button" class="uc-btn" data-uc-go="calendar">무료 만세력 보기</button>
+          </div>
+        </div>
+
+        <div class="uc-sec">
+          <h4 class="uc-h4">AI 사주 리포트 3종 <span>결제 후 즉시 생성 · 30일 재열람</span></h4>
+          <div class="uc-tiers" id="ucHomeTiers"></div>
+          <p class="uc-note">모든 리포트는 결제 전에 총평을 무료로 볼 수 있고, 결제 화면에서 청약철회 제한 안내에 동의해야 결제가 됩니다.</p>
+        </div>
+
+        <div class="uc-sec">
+          <h4 class="uc-h4">먼저 무료로 써 보세요 <span>가입 없이 바로</span></h4>
+          <div class="uc-grid">
+            <button type="button" class="uc-card" data-uc-go="today"><span class="ic">✦</span><span class="t">오늘의 운세</span><span class="d">총운·재물·애정·건강과 행운의 것들</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="saju"><span class="ic">☰</span><span class="t">사주 명리관</span><span class="d">사주팔자와 오행을 직접 확인</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="calendar"><span class="ic">▦</span><span class="t">무료 만세력</span><span class="d">날마다의 간지와 손없는날</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="tarot"><span class="ic">☾</span><span class="t">타로 점집</span><span class="d">메이저 아르카나 22장에서 세 장</span><span class="tag">무료</span></button>
+          </div>
+        </div>
+
+        <div class="uc-sec">
+          <h4 class="uc-h4">그 밖에 <span>마을 안내소</span></h4>
+          <div class="uc-grid">
+            <button type="button" class="uc-card" data-uc-go="compat"><span class="ic">♥</span><span class="t">궁합</span><span class="d">두 사람의 오행과 띠로 인연 보기</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="mypage"><span class="ic">🧾</span><span class="t">마이페이지</span><span class="d">받은 리포트 다시 보기</span><span class="tag">30일 보관</span></button>
+            <button type="button" class="uc-card" data-uc-go="palm"><span class="ic">✋</span><span class="t">손금·관상</span><span class="d">사진을 띄우고 특징을 골라 보기</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="mbti"><span class="ic">✧</span><span class="t">성격 별자리</span><span class="d">8개 질문으로 MBTI와 운세 조언</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="prayer"><span class="ic">🙏</span><span class="t">달빛 기도터</span><span class="d">소원을 적어 등불과 함께 올려요</span><span class="tag">첫 기도 무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="meditation"><span class="ic">🧘</span><span class="t">달빛 명상</span><span class="d">호흡·바디스캔으로 마음 쉬기</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="play"><span class="ic">🎈</span><span class="t">무료 놀이터</span><span class="d">포춘쿠키·행운 뽑기·꿈 해몽</span><span class="tag">무료</span></button>
+            <button type="button" class="uc-card" data-uc-go="gift"><span class="ic">💝</span><span class="t">마음 전하기</span><span class="d">기프티콘으로 마음을 전해요</span><span class="tag">유료 상품</span></button>
+            <button type="button" class="uc-card" data-uc-go="profile"><span class="ic">⭐</span><span class="t">내 정보</span><span class="d">한 번 넣으면 모든 기능이 클릭으로</span><span class="tag">이 기기에만 저장</span></button>
+            <button type="button" class="uc-card" data-uc-go="reviews"><span class="ic">💬</span><span class="t">이용 후기</span><span class="d">먼저 써 본 사람들의 이야기</span><span class="tag">보기</span></button>
+          </div>
+        </div>
+
+        <div class="uc-trust">
+          <b>운영 안내</b> — AI 사주 리포트는 생년월일시의 간지·오행을 계산해 AI가 자동 생성하는 참고·오락용 콘텐츠입니다. 미래를 확정적으로 예측하지 않고, 의료·법률·투자 판단을 대신하지 않습니다. 리포트는 결제 후 즉시 제공되어 제공이 시작된 뒤에는 청약철회가 제한되며, 결제일로부터 30일 동안 다시 볼 수 있습니다. 사업자 정보는 화면 맨 아래에 있습니다.
+        </div>
       </div>
-      <p class="note" style="margin-top:12px">재미와 위로를 위한 풀이예요. 중요한 결정은 현실의 정보와 함께 판단하세요.</p>
+    </div>
+
+    <div class="fview" data-view="report">
+      <div class="uc-wrap">
+        <div class="vHead"><span class="sigil">🔮</span><h3>AI 사주 리포트</h3><span class="sub">무료 미리보기 → 결제 → 즉시 생성</span></div>
+        <span class="place">📍 운세마을 · AI 리포트실</span><span class="freeBadge">결제 후 30일 재열람</span>
+        <form class="uc-form" id="ucForm" autocomplete="off">
+          <div class="row2">
+            <div class="uc-field"><label for="ucName">이름 (닉네임 가능)</label>
+              <input id="ucName" name="ucName" type="text" maxlength="20" placeholder="예: 곲목손님" spellcheck="false"></div>
+            <div class="uc-field"><label for="ucGender">성별 (선택 · 대운 방향 참고)</label>
+              <select id="ucGender" name="ucGender"><option value="">선택 안 함</option><option value="f">여성</option><option value="m">남성</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="uc-field"><label for="ucCal">달력</label>
+              <select id="ucCal" name="ucCal"><option value="solar">양력</option><option value="lunar">음력</option><option value="lunarLeap">음력 윤달</option></select></div>
+            <div class="uc-field"><label for="ucDate">생년월일</label>
+              <input id="ucDate" name="ucDate" type="date" min="1900-01-01" max="2026-12-31"></div>
+          </div>
+          <div class="uc-field"><label for="ucTime">태어난 시간 (모르면 비워 두세요)</label>
+            <input id="ucTime" name="ucTime" type="time">
+            <label class="uc-inline"><input type="checkbox" id="ucTimeUnknown"><span>태어난 시간을 몰라요</span></label>
+            <p class="uc-note" style="margin-top:6px">시간을 넣으면 시주까지 반영합니다. 모르면 세 기둥으로 풀이해요.</p>
+          </div>
+          <div class="uc-field"><label for="ucQuestion">지금 가장 궁금한 것 (선택)</label>
+            <textarea id="ucQuestion" name="ucQuestion" maxlength="160" placeholder="예: 올해 이직해도 괜찮을지, 시기까지 알고 싶어요"></textarea></div>
+          <button class="uc-btn primary wide" id="ucPreviewBtn" type="submit">무료 미리보기 보기</button>
+          <p class="uc-err" id="ucErr"></p>
+          <p class="uc-note">미리보기는 무료예요. 사주 원국과 오행, 총평까지 먼저 보시고 결제를 결정하세요.</p>
+        </form>
+        <div id="ucPreview"></div>
+        <div id="ucTiers" class="uc-tiers" style="margin-top:16px"></div>
+        <div id="ucPayBox"></div>
+        <div id="ucReport" class="uc-report"></div>
+        <p class="uc-note" id="ucMineTeaser" style="cursor:pointer;text-align:center;margin-top:18px">받은 리포트는 [마이페이지]에서 30일 동안 다시 볼 수 있어요 →</p>
+      </div>
+    </div>
+
+    <div class="fview" data-view="mypage">
+      <div class="uc-wrap">
+        <div class="vHead"><span class="sigil">🧾</span><h3>마이페이지</h3><span class="sub">받은 리포트 다시 보기</span></div>
+        <span class="place">📍 운세마을 · 내 리포트</span><span class="freeBadge">재열람 30일</span>
+        <div id="ucMypageList" style="margin-top:14px"></div>
+        <div class="uc-trust">이 브라우저에서 받은 리포트를 보여 드려요. 다른 기기에서 보려면 리포트 화면의 <b>재열람 링크</b>를 저장해 두세요. 결제·환불 문의: 고객센터 010-8278-3217 · yewooda@naver.com</div>
+      </div>
     </div>
 
     <div class="fview" data-view="profile">
@@ -2116,7 +2173,7 @@
       <div class="result" id="tarotResult"></div>
     </div>
 
-    <div class="fview" data-view="detail">
+    <div class="fview" data-view="detail" style="display:none" data-uc-retired="1">
       <div class="vHead"><span class="sigil">🔮</span><h3>상세 풀이</h3><span class="sub">기본 풀이는 무료, 더 깊이 볼 때만 가볍게</span></div>
       <span class="place">📍 운세마을 안내소 · 상세 풀이</span><span class="freeBadge">1,900원 · 선택 결제</span>
       <div class="detailPrice">
@@ -2492,7 +2549,7 @@
       </form>
     </div>
 
-    <div class="fview" data-view="expert">
+    <div class="fview" data-view="expert" style="display:none" data-uc-retired="1">
       <div class="vHead"><span class="sigil">🧑‍🏫</span><h3>전문가 상담</h3><span class="sub">전문가 정보를 확인하고 상담 신청·결제까지 한 번에</span></div>
       <span class="place">📍 솔바람 공원 · 달빛 정자 옆 상담 안내판</span><span class="freeBadge">상담료 결제 · 수수료 포함</span>
       <p class="note" style="margin:4px 0 6px">위에서 분야별 전문가 정보와 검증 기준을 먼저 확인하고, 아래에서 분야·희망 전문가·시간을 고르고 상담료를 결제하면 접수가 완료돼요. 결제가 끝나면 EX 접수번호가 발급되고, 고른 전문가(고르지 않으면 조건에 맞는 승인 전문가)에게 배정돼요. 플랫폼 수수료는 상담료 안에 포함돼 신청자에게 따로 붙지 않아요. 하루 패스(4,900원)가 있으면 전문가 상담이 10% 할인돼요. 상담료는 10분 단위로, 손금·관상·타로·기도·축원은 10분 7,900원부터, 종합 운세는 8,900원, 사주·궁합은 10분 9,900원부터예요.</p>

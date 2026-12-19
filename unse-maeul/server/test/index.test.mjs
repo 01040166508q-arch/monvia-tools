@@ -39,7 +39,10 @@ class MemStorage {
 function makeEnv(over = {}) {
   const storage = new MemStorage();
   const doPending = [];
-  const ledger = new Ledger({ storage, waitUntil: (p) => { doPending.push(p); } }, over);
+  /* 전문가 상담 코드는 기본 비활성(원천사 금지업종 대응)이라, 기존 상담 테스트는 플래그를 켜서 돌린다.
+   * 기본값이 꺼져 있는지는 아래 [0] 구역에서 따로 확인한다. */
+  const base = { EXPERT_CONSULT_ENABLED: '1', ...over };
+  const ledger = new Ledger({ storage, waitUntil: (p) => { doPending.push(p); } }, base);
   const roomHits = [];
   const env = {
     ASSETS: {
@@ -52,7 +55,7 @@ function makeEnv(over = {}) {
       idFromName: (n) => n,
       get: () => ({ fetch: async (u, init) => { roomHits.push(String(u)); return new Response('{"ok":true}', { status: 200 }); } }),
     },
-    ...over,
+    ...base,
   };
   return { env, storage, ledger, roomHits, doPending };
 }

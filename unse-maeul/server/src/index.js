@@ -37,6 +37,9 @@
  * NICEPAY_CLIENT_KEY / NICEPAY_SECRET_KEY 가 없으면 Mock 결제 모드(실제 청구 없음).
  */
 import { ADMIN_HTML } from './admin.js';
+import {
+  REPORT_PRODUCTS, REPORT_KEEP_DAYS, normalizeBirth, buildPreview, buildReport, reportSummary,
+} from './report.js';
 
 /* 테스트용 내부 함수 노출 (알림 포맷·서명 검증) */
 export {
@@ -44,12 +47,22 @@ export {
   joinAlertText, nextJoinLog, notifyJoin, telegramFeedbackText, feedbackId,
 };
 
+/* 유료 디지털 상품
+ * 2026-12-19: 나이스페이 심사 보완(12-18 16:44)에 따라 '전문상담가 이용권'(상담사 연결)을 내리고
+ * 결제 즉시 자동 생성되는 AI 사주 리포트 3종으로 대체했다(REPORT_PRODUCTS).
+ * 마음전달 기프트는 상담과 무관한 메시지 상품이라 그대로 둔다. */
 const PRODUCTS = {
   'gift-heart':    { name: '마음전달 기프트 (하트 메시지)', amount: 1900, kind: 'gift' },
   'gift-coffee':   { name: '마음전달 기프트 (커피 한 잔 마음)', amount: 1900, kind: 'gift' },
   'gift-flower':   { name: '마음전달 기프트 (꽃 한 송이 마음)', amount: 1900, kind: 'gift' },
-  'expert-ticket': { name: '전문상담가 이용권 (비의료 고민대화/운세)', amount: 1900, kind: 'ticket' },
 };
+
+/* 전문가 상담(expert_consult)은 원천사 금지업종(상담사 신점·사주 상담) 우려로 기본 비활성.
+ * 코드는 남겨 두되, 상담 기능을 다시 열려면 Worker 변수 EXPERT_CONSULT_ENABLED=1 을 넣어야 한다.
+ * (화면에서도 '전문가 상담' 메뉴는 내렸다 — client/index.html · report-ui.js) */
+function expertEnabled(env) {
+  return String(env && env.EXPERT_CONSULT_ENABLED).toLowerCase() === '1' || String(env && env.EXPERT_CONSULT_ENABLED).toLowerCase() === 'true';
+}
 
 /* 온라인 기왓장: 결제가 끝나면 3D 기도터에 봉안되고 서버(Ledger)에 저장되는 소원 기왓장.
  * 테마와 금액은 서버에서 고정 검증한다 (클라이언트 금액 조작 불가). */
@@ -82,6 +95,7 @@ const EXPERT_MINUTES = [10, 20, 30];
 const EXPERT_MODES = ['채팅 상담', '음성 상담', '영상 상담'];
 const EXPERT_TIMES = ['오전', '오후', '저녁', '밤'];
 const CONSULT_KEEP = 300;          // 상담 접수 보관 건수
+const REPORT_KEEP = 1000;          // AI 리포트 보관 건수
 const CONSULT_STATUSES = ['접수완료', '배정완료', '상담완료'];
 const TILE_STATUSES = ['접수완료', '봉안완료'];
 
@@ -219,6 +233,14 @@ function telegramText(p) {
     lines.push('봉안자: ' + (p.applicantName || '-') + ' · ' + (p.phone || '-'));
     lines.push('기와: ' + (p.themeName || p.theme || '-'));
     if (p.wish) lines.push('소원: ' + p.wish);
+    lines.push('관리자: ' + base + '/admin');
+  } else if (p.kind === 'report') {
+    lines.push('구분: AI 사주 리포트');
+    lines.push('상품: ' + (p.productName || 'AI 사주 리포트'));
+    lines.push('접수번호: ' + p.orderNo);
+    lines.push('결제 금액: ' + won(p.amount));
+    lines.push('신청자: ' + (p.applicantName || '-'));
+    lines.push('안내: 결제 즉시 자동 생성 · 재열람 30일');
     lines.push('관리자: ' + base + '/admin');
   } else {
     lines.push('구분: ' + (p.productName || '이용권·기프트'));
@@ -379,6 +401,14 @@ function solapiText(p) {
       p.wish ? '소원: ' + String(p.wish).slice(0, 80) : '',
     ].filter(Boolean).join('\n');
   }
+  if (p.kind === 'report') {
+    return ['[운세마을] AI 사주 리포트 결제',
+      '상품 ' + (p.productName || 'AI 사주 리포트'),
+      '접수번호 ' + (p.orderNo || '-'),
+      '결제 ' + won(p.amount),
+      '신청자 ' + (p.applicantName || '-'),
+    ].filter(Boolean).join('\n');
+  }
   return ['[운세마을] ' + (p.productName || '이용권·기프트') + ' 결제',
     p.orderNo ? '주문번호 ' + p.orderNo : '',
     '결제 ' + won(p.amount),
@@ -396,7 +426,7 @@ function buildSolapiMessage(env, to, text, p) {
       kakaoOptions: {
         pfId: pfId, templateId: templateId, disableSms: false,
         variables: {
-          '#{구분}': p.kind === 'consult' ? '전문가 상담' : (p.kind === 'tile' ? '기왓장 봉안' : (p.productName || '이용권')),
+          '#{구분}': p.kind === 'consult' ? '전문가 상담' : (p.kind === 'tile' ? '기왓장 봉안' : (p.kind === 'report' ? 'AI 사주 리포트' : (p.productName || '이용권'))),
           '#{접수번호}': p.orderNo || '',
           '#{금액}': Number(p.amount || 0).toLocaleString('ko-KR') + '원',
           '#{신청자}': p.applicantName || '-',
@@ -625,8 +655,11 @@ export class Ledger {
         });
       }
 
-      /* --- 전문가 상담 (expert_consult): 분야·시간으로 금액을 서버가 계산 --- */
+      /* --- 전문가 상담 (expert_consult): 기본 비활성 (원천사 금지업종 대응) --- */
       if (body.productId === 'expert_consult') {
+        if (!expertEnabled(this.env)) {
+          return json({ ok: false, error: '전문가 상담 판매는 운영하지 않아요. AI 사주 리포트를 이용해 주세요.' }, 410);
+        }
         const fieldKey = expertFieldKey(body.field);
         if (!fieldKey) return json({ ok: false, error: '상담 분야를 다시 골라 주세요' }, 400);
         const field = EXPERT_FIELDS[fieldKey];
@@ -672,6 +705,40 @@ export class Ledger {
         });
       }
 
+      /* --- AI 사주 리포트 (ai-report-*): 결제 즉시 자동 생성되는 디지털 콘텐츠 ---
+       * 생년월일시(만세력 계산값 포함)는 주문에 넣어 두고, 결제 승인 뒤 서버가 리포트를 만들어
+       * 다시 볼 수 있게 보관한다. 클라이언트는 생년월일시만 보내고 내용은 서버가 만든다. */
+      if (REPORT_PRODUCTS[body.productId]) {
+        const product = REPORT_PRODUCTS[body.productId];
+        const birth = normalizeBirth(body.birth);
+        if (!birth) return json({ ok: false, error: '생년월일(과 태어난 시간)을 확인해 주세요' }, 400);
+        if (body.consent !== true) {
+          return json({ ok: false, error: '결제 전 청약철회 제한 안내에 동의해 주세요' }, 400);
+        }
+        if (product.firstOnly) {
+          const mine = (await this.ctx.storage.get('reports')) || [];
+          const bought = mine.filter((r) => r.clientId === clientId).length;
+          if (bought > 0) {
+            return json({
+              ok: false, code: 'FIRST_ONLY_USED',
+              error: '1,900원 입문 리포트는 첫 결제 1회만 쓸 수 있어요. 기본(2,900원) 또는 풀패키지(4,900원)로 진행해 주세요.',
+            }, 409);
+          }
+        }
+        const orderId = 'unse-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+        const order = {
+          orderId, productId: product.id, amount: product.amount, kind: 'report',
+          clientId, room: clampRoom(body.room), status: 'prepared', createdAt: Date.now(),
+          report: { birth, tier: product.tier, productName: product.name, consentAt: Date.now() },
+        };
+        await this.ctx.storage.put('order:' + orderId, order);
+        return json({
+          ok: true, orderId, amount: product.amount, goodsName: product.goodsName,
+          mock, clientKey: mock ? null : this.env.NICEPAY_CLIENT_KEY,
+          preview: buildPreview(birth),
+        });
+      }
+
       const product = PRODUCTS[body.productId];
       if (!product) return json({ ok: false, error: '없는 상품이에요' }, 400);
       const orderId = 'unse-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -698,6 +765,13 @@ export class Ledger {
         if (order.kind === 'consult') {
           const c = order.consultOrderNo ? await this.ctx.storage.get('consult:' + order.consultOrderNo) : null;
           return json({ ok: true, alreadyPaid: true, consultation: publicConsultation(c), room: order.room, productId: order.productId });
+        }
+        if (order.kind === 'report') {
+          const r = order.reportOrderNo ? await this.ctx.storage.get('report:' + order.reportOrderNo) : null;
+          return json({
+            ok: true, alreadyPaid: true, room: order.room, productId: order.productId,
+            report: r ? r.report : null, reportKey: order.reportKey || '', summary: r ? reportSummary(r.report) : null,
+          });
         }
         return json({ ok: true, alreadyPaid: true, balance: await this.balance(order.clientId), room: order.room });
       }
@@ -738,6 +812,16 @@ export class Ledger {
         return json({ ok: true, mock, consultation: publicConsultation(consultation), room: order.room, productId: order.productId });
       }
 
+      /* AI 사주 리포트: 결제 승인 완료 즉시 리포트를 생성해 보관하고 RP 접수번호를 발급 */
+      if (order.kind === 'report') {
+        const issued = await this.issueReport(order);
+        await this.ctx.storage.put('order:' + order.orderId, order);
+        return json({
+          ok: true, mock, room: order.room, productId: order.productId,
+          report: issued.report, reportKey: issued.key, summary: reportSummary(issued.report),
+        });
+      }
+
       await this.ctx.storage.put('order:' + order.orderId, order);
       const bal = await this.balance(order.clientId);
       bal[order.kind] = (bal[order.kind] || 0) + 1;
@@ -766,6 +850,33 @@ export class Ledger {
       if (!want) return json({ ok: false, error: '접수번호가 필요해요' }, 400);
       const one = await this.ctx.storage.get('consult:' + want);
       return json({ ok: true, count: one ? 1 : 0, consultations: one ? [publicConsultation(one)] : [] });
+    }
+
+    /* AI 사주 리포트 다시 보기 (접수번호 + 열람키) / 내 리포트 목록(clientId) */
+    if (url.pathname === '/reports' && request.method === 'GET') {
+      const want = clean(url.searchParams.get('orderNo'), 40).trim();
+      if (want) {
+        const one = await this.ctx.storage.get('report:' + want);
+        if (!one) return json({ ok: false, error: '리포트를 찾을 수 없어요. 접수번호를 확인해 주세요.' }, 404);
+        if (clean(url.searchParams.get('rk'), 64) !== one.key) {
+          return json({ ok: false, error: '열람 키가 맞지 않아요. 마이페이지에서 다시 열어 주세요.' }, 403);
+        }
+        if (Date.now() > Number(one.report.expiresAt || 0)) {
+          return json({ ok: false, code: 'EXPIRED', error: '재열람 기간(' + REPORT_KEEP_DAYS + '일)이 지났어요.', summary: reportSummary(one.report) }, 410);
+        }
+        return json({ ok: true, report: one.report, summary: reportSummary(one.report) });
+      }
+      const clientId = clean(url.searchParams.get('clientId'), 64);
+      if (!clientId) return json({ ok: false, error: 'clientId가 필요해요' }, 400);
+      const all = (await this.ctx.storage.get('reports')) || [];
+      const mine = all.filter((r) => r.clientId === clientId);
+      return json({
+        ok: true, count: mine.length,
+        items: mine.map((r) => ({
+          ...reportSummary(r.report), reportKey: r.key,
+          expired: Date.now() > Number(r.report.expiresAt || 0),
+        })),
+      });
     }
 
     /* '불편해요' 신고·제안 접수 — 서버에 저장하고 관리자 텔레그램으로 1건 알린다 */
@@ -845,16 +956,21 @@ export class Ledger {
       return json({ ok: true, id, removed: 1 });
     }
 
-    /* 관리자: 기왓장 + 전문가 상담 접수 내역 (연락처·고민 포함) — 인증은 Worker 에서 확인 */
+    /* 관리자: 기왓장 + 전문가 상담 접수 내역 + AI 리포트 판매 내역 — 인증은 Worker 에서 확인 */
     if (url.pathname === '/admin/orders') {
       const tiles = (await this.ctx.storage.get('tiles')) || [];
       const consultations = (await this.ctx.storage.get('consultations')) || [];
+      const reports = (await this.ctx.storage.get('reports')) || [];
       const received = consultations.filter((c) => (c.status || '접수완료') === '접수완료').length;
       const tileNew = tiles.filter((t) => (t.status || '접수완료') === '접수완료').length;
       return json({
         ok: true,
-        counts: { consultations: consultations.length, received, tiles: tiles.length, tileNew },
+        counts: { consultations: consultations.length, received, tiles: tiles.length, tileNew, reports: reports.length },
         consultations: consultations.map((c) => ({ ...c })),
+        reports: reports.map((r) => ({
+          ...reportSummary(r.report), amount: r.amount, clientId: r.clientId,
+          question: (r.report && r.report.sections.find((s) => s.quote) || {}).quote || '',
+        })),
         tiles: tiles.map((t) => ({
           ...t, themeName: t.themeName || TILE_THEMES[t.theme] || '', phone: t.phone || '',
           status: t.status || '접수완료',
@@ -994,6 +1110,51 @@ export class Ledger {
     return consultation;
   }
 
+  /* AI 사주 리포트 저장 + RP 접수번호·열람키 발급 (orderNo 중복 방지)
+   * 결제 승인 순간에 리포트를 만들어 두므로, 다시 들어와도 같은 내용을 본다. */
+  async issueReport(order) {
+    const meta = order.report || {};
+    const paidAt = order.paidAt || Date.now();
+    const kst = new Date(paidAt + 9 * 3600 * 1000);
+    const stamp = String(kst.getUTCFullYear()) +
+      String(kst.getUTCMonth() + 1).padStart(2, '0') +
+      String(kst.getUTCDate()).padStart(2, '0');
+    const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let orderNo = null;
+    for (let i = 0; i < 6 && !orderNo; i++) {
+      let code = '';
+      for (let j = 0; j < 4; j++) code += CODE[Math.floor(Math.random() * CODE.length)];
+      const cand = 'RP' + stamp + '-' + code;
+      if (!(await this.ctx.storage.get('report:' + cand))) orderNo = cand;
+    }
+    if (!orderNo) orderNo = 'RP' + stamp + '-' + paidAt.toString(36).toUpperCase().slice(-4);
+    const bytes = new Uint8Array(12);
+    crypto.getRandomValues(bytes);
+    const key = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+
+    const report = buildReport(meta.birth, meta.tier || 'basic', orderNo, paidAt);
+    report.productName = meta.productName || '';
+    report.amount = order.amount;
+
+    const entry = { orderNo, clientId: order.clientId, key, amount: order.amount, report };
+    await this.ctx.storage.put('report:' + orderNo, entry);
+    const list = (await this.ctx.storage.get('reports')) || [];
+    list.unshift(entry);
+    await this.ctx.storage.put('reports', list.slice(0, REPORT_KEEP));
+    order.reportOrderNo = orderNo;
+    order.reportKey = key;
+
+    const notify = {
+      kind: 'report', orderNo, amount: order.amount,
+      applicantName: meta.birth ? meta.birth.name : '',
+      productName: meta.productName || (REPORT_PRODUCTS[order.productId] || {}).name || 'AI 사주 리포트',
+      tier: meta.tier || '', baseUrl: this.env.PUBLIC_BASE_URL || '',
+    };
+    notifyTelegram(this.env, this.ctx, notify);
+    notifySms(this.env, this.ctx, notify);
+    return { report, key };
+  }
+
   async balance(clientId) {
     if (!clientId) return { gift: 0, ticket: 0 };
     return (await this.ctx.storage.get('balance:' + clientId)) || { gift: 0, ticket: 0 };
@@ -1042,7 +1203,9 @@ export default {
       return json({
         ok: true, service: 'unse-maeul-original-fullstack',
         mockPayments: !(env.NICEPAY_CLIENT_KEY && env.NICEPAY_SECRET_KEY),
-        expertConsult: true,
+        expertConsult: expertEnabled(env),
+        aiReports: true, reportKeepDays: REPORT_KEEP_DAYS,
+        products: REPORT_PRODUCTS,
         admin: !!env.ADMIN_PASSWORD,
         telegram: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_ADMIN_CHAT_ID),
         feedback: true,
@@ -1060,6 +1223,16 @@ export default {
 
     if ((url.pathname === '/api/payments/prepare' || url.pathname === '/api/payments/create') && request.method === 'POST') {
       return ledger().fetch(new Request('https://ledger/prepare', request));
+    }
+    /* AI 사주 리포트: 무료 미리보기(결제 전) · 다시 보기 · 내 리포트 목록 */
+    if (url.pathname === '/api/reports/preview' && request.method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const birth = normalizeBirth(body.birth);
+      if (!birth) return json({ ok: false, error: '생년월일(과 태어난 시간)을 확인해 주세요' }, 400);
+      return json({ ok: true, preview: buildPreview(birth) });
+    }
+    if (url.pathname === '/api/reports' && request.method === 'GET') {
+      return ledger().fetch(new Request('https://ledger/reports' + url.search, { method: 'GET' }));
     }
     /* 관리자 페이지 · 관리자 API (ADMIN_PASSWORD Secret 으로 인증) */
     if (url.pathname === '/admin' || url.pathname === '/admin/') {
@@ -1114,8 +1287,9 @@ export default {
           .fetch('https://room/notify', { method: 'POST', body: JSON.stringify({ productId: data.productId, tile: data.tile }) })
           .catch(() => {}));
         notifyWebhook(env, ctx, paidPayload(data));
-        /* 기프트·이용권은 발급 기록이 따로 없으니 여기서 텔레그램·문자 알림 */
-        if (!data.tile && !data.consultation) {
+        /* 기프트·이용권은 발급 기록이 따로 없으니 여기서 텔레그램·문자 알림
+         * (기왓장·상담·AI 리포트는 각자 발급 단계에서 알림을 보낸다) */
+        if (!data.tile && !data.consultation && !data.report) {
           const prod = PRODUCTS[data.productId];
           const notify = {
             kind: 'gift', orderNo: body.orderId || '', amount: prod ? prod.amount : 0,
@@ -1153,7 +1327,7 @@ export default {
           .fetch('https://room/notify', { method: 'POST', body: JSON.stringify({ productId: data.productId, tile: data.tile }) })
           .catch(() => {}));
         notifyWebhook(env, ctx, paidPayload(data));
-        if (!data.tile && !data.consultation) {
+        if (!data.tile && !data.consultation && !data.report) {
           const prod = PRODUCTS[data.productId];
           const notify = {
             kind: 'gift', orderNo: orderId, amount: prod ? prod.amount : 0,
@@ -1168,7 +1342,9 @@ export default {
         ? '&tileOrder=' + encodeURIComponent(data.tile.orderNo) : '';
       const consultQ = data.ok && data.consultation && data.consultation.orderNo
         ? '&consultOrder=' + encodeURIComponent(data.consultation.orderNo) : '';
-      return Response.redirect(url.origin + '/?paid=' + (data.ok ? encodeURIComponent(orderId) : 'fail') + tileQ + consultQ, 302);
+      const reportQ = data.ok && data.report && data.report.orderNo
+        ? '&reportOrder=' + encodeURIComponent(data.report.orderNo) + '&rk=' + encodeURIComponent(data.reportKey || '') : '';
+      return Response.redirect(url.origin + '/?paid=' + (data.ok ? encodeURIComponent(orderId) : 'fail') + tileQ + consultQ + reportQ + '#report', 302);
     }
 
     /* 정적 자산: 원본 HTML은 응답 시에만 연동 스크립트 주입 (파일 무수정) */
@@ -1178,8 +1354,8 @@ export default {
     if (isHtml && assetRes.ok) {
       const html = await assetRes.text();
       const injected = html.includes('</body>')
-        ? html.replace('</body>', '<script src="/network-payment.js" defer></script>\n</body>')
-        : html + '<script src="/network-payment.js" defer></script>';
+        ? html.replace('</body>', '<script src="/network-payment.js" defer></script>\n<script src="/report-ui.js" defer></script>\n</body>')
+        : html + '<script src="/network-payment.js" defer></script><script src="/report-ui.js" defer></script>';
       return new Response(injected, {
         status: assetRes.status,
         headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },

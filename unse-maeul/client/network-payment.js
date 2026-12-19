@@ -246,22 +246,23 @@
   payBtn.id = 'unsePayBtn';
   payBtn.type = 'button';
   payBtn.setAttribute('data-no-i18n', '');
-  payBtn.textContent = L('💝 마음전달 · 이용권', '💝 Gifts · Pass');
+  payBtn.textContent = L('💝 마음전달 기프트', '💝 Gift');
   document.body.appendChild(payBtn);
 
+  /* 2026-12-19: '전문상담가 이용권'은 원천사 금지업종 우려로 내렸다(나이스페이 심사 보완).
+   * 유료 운세 상품은 화면 안 'AI 사주 리포트'(/report-ui.js)로만 판매한다. */
   var PRODUCTS = [
     { id: 'gift-heart', ko: '💝 마음전달 기프트 (하트 메시지)', en: '💝 Heart message gift', amount: 1900 },
     { id: 'gift-coffee', ko: '☕ 마음전달 기프트 (커피 한 잔 마음)', en: '☕ Coffee gift', amount: 1900 },
-    { id: 'gift-flower', ko: '🌸 마음전달 기프트 (꽃 한 송이 마음)', en: '🌸 Flower gift', amount: 1900 },
-    { id: 'expert-ticket', ko: '🧑‍🏫 전문상담가 이용권', en: '🧑‍🏫 Expert consultation pass', amount: 1900 }
+    { id: 'gift-flower', ko: '🌸 마음전달 기프트 (꽃 한 송이 마음)', en: '🌸 Flower gift', amount: 1900 }
   ];
   var panel = document.createElement('div');
   panel.id = 'unsePayPanel';
   panel.setAttribute('data-no-i18n', '');
   function panelHTML() {
-    return '<h3>' + L('💝 마음전달 · 전문상담 이용권', '💝 Gifts & expert consultation') + '</h3>' +
-      '<p>' + L('마음전달 기프트는 이웃에게 보내는 비환전성 선물·메시지 아이템이에요. 전문상담가 이용권은 비의료 고민대화/운세 콘텐츠 이용권이에요.',
-        'Gifts are non-exchangeable in-app items you send to a neighbor. The expert pass covers non-medical counseling and fortune content.') +
+    return '<h3>' + L('💝 마음전달 기프트', '💝 Gift') + '</h3>' +
+      '<p>' + L('이웃에게 보내는 비환전성 선물·메시지 아이템이에요. 유료 운세 상품은 [AI 사주 리포트] 탭에서 확인하실 수 있어요.',
+        'Gifts are non-exchangeable in-app items you send to a neighbor. Paid fortune reports are on the AI report tab.') +
       ' <span id="unseBalance"></span></p>' +
       PRODUCTS.map(function (p) {
         return '<div class="unseItem"><span>' + L(p.ko, p.en) + '<br><b>' + p.amount.toLocaleString() + L('원', ' KRW') + '</b></span>' +
@@ -297,7 +298,7 @@
 
   /* 원본 언어 토글이 바뀌면 이 레이어 문구도 같이 바뀌게 */
   function applyOwnLang() {
-    payBtn.textContent = L('💝 마음전달 · 이용권', '💝 Gifts · Pass');
+    payBtn.textContent = L('💝 마음전달 기프트', '💝 Gift');
     panel.innerHTML = panelHTML();
     var bizLabel = L('사업자 정보', 'Business information');
     [bizFooterTop, bizFooterPanel].forEach(function (f) {
@@ -349,6 +350,14 @@
       document.head.appendChild(s);
     });
   }
+  /* 다른 화면(AI 사주 리포트)이 같은 나이스페이 결제창 설정을 쓰도록 열어 둔다 */
+  window.__unsePay = {
+    loadNicePay: loadNicePay,
+    clientId: clientId,
+    room: function () { return room; },
+    send: function (obj) { try { send(obj); } catch (e) {} },
+    refreshBalance: function () { try { refreshBalance(); } catch (e) {} }
+  };
   function buy(productId) {
     payMsg('주문 만드는 중…');
     fetch('/api/payments/prepare', {
