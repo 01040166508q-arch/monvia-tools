@@ -1,17 +1,29 @@
 {
- "generated_at": "2026-12-17T20:00:00+09:00",
+ "generated_at": "2026-12-19T10:45:00+09:00",
  "window_days": 7,
- "ledger_total": 58,
- "window_total": 24,
+ "ledger_total": 62,
+ "window_total": 18,
  "counts": {
-  "verified_complete": 15,
-  "partial": 9,
+  "verified_complete": 11,
+  "partial": 7,
   "blocked": 0,
   "failed": 0
  },
- "verified_rate": 0.625,
- "open_count": 9,
+ "verified_rate": 0.611,
+ "open_count": 7,
  "open_items": [
+  {
+   "schedule_id": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
+   "run_at": "2026-12-18T02:03:31+09:00",
+   "outcome": "partial",
+   "note": "크레딧 92%+ 소진 상태(04:00 리셋 전)로 무거운 브라우저 발행 유예"
+  },
+  {
+   "schedule_id": "💬-애터미-카페-카톡-상담-응대",
+   "run_at": "2026-12-17T21:34:36+09:00",
+   "outcome": "partial",
+   "note": "크레딧 92%+ 소진 상태로 Gmail만 경량 확인 후 브라우저 6채널 순회는 내일 21:30으로 유예"
+  },
   {
    "schedule_id": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
    "run_at": "2026-12-16T11:14:04+09:00",
@@ -41,56 +53,32 @@
    "run_at": "2026-12-14T10:33:03+09:00",
    "outcome": "partial",
    "note": "오늘(12-14) Flow 무료 일일 50크레딧을 한 문제 잔여 5컷 생성에 우선 배정함. 부산 한 칸은 12-15 한 문제 2컷 완료 후 잔여 30크레딧부터 순차 착수 예정"
-  },
-  {
-   "schedule_id": "🎬-한-문제-flow-일일-컷-생성",
-   "run_at": "2026-12-11T10:50:39+09:00",
-   "outcome": "partial",
-   "note": "12-11 회차: Flow 50크레딧 소진, 5컷 생성 → S13·S14·S16 합격(클린 저장), S15·S21 불합격(재생성). 남은 AI컷 6개(S15·S20~S24)."
-  },
-  {
-   "schedule_id": "⭐-스마트스토어-5kg-후기-요청",
-   "run_at": "2026-12-11T10:22:57+09:00",
-   "outcome": "partial",
-   "note": "구매확정 완료·리뷰 0건 확인. 후기 요청 톡톡은 영범님 승인 대기로 미발송. 정산예정 2026-12-14 32,811원"
-  },
-  {
-   "schedule_id": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
-   "run_at": "2026-12-11T03:57:03+09:00",
-   "outcome": "partial",
-   "note": "E00779 릴스 v2(Hafif asidik) 교체 재업로드 완료(v1 DgxrFP0J54M 삭제, 03:57 발행), threads 세션은 SMS 2FA 대기로 @koreli_partner_tr 유지"
-  },
-  {
-   "schedule_id": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
-   "run_at": "2026-12-11T02:53:19+09:00",
-   "outcome": "partial",
-   "note": "Derma Real Cica Jel Temizleyici(E00779, 581,76 TL) 릴스 02:19·스레드 02:24·Blogger 20:47 TR·WhatsApp 02:50 발행, 현지 답글 4건. 영상 pH 수치 칩 오류 1건(캡션 수정·v2 렌더 완료, 게시본 교체는 사용자 결정 대기). 신규 DM 0. threads 원복은 SMS 2FA 차단"
   }
  ],
  "lastBy": [
+  {
+   "id": "my-day-preparation",
+   "at": "12-19 05:40",
+   "out": "verified_complete",
+   "note": "12-19 토요일 아침 스캔·브리핑 완료 (나이스페이 보완 선택·부산 한 칸·서울 로컬브랜드 미회신)"
+  },
+  {
+   "id": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
+   "at": "12-18 02:03",
+   "out": "partial",
+   "note": "크레딧 92%+ 소진 상태(04:00 리셋 전)로 무거운 브라우저 발행 유예"
+  },
+  {
+   "id": "💬-애터미-카페-카톡-상담-응대",
+   "at": "12-17 21:34",
+   "out": "partial",
+   "note": "크레딧 92%+ 소진 상태로 Gmail만 경량 확인 후 브라우저 6채널 순회는 내일 21:30으로 유예"
+  },
   {
    "id": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
    "at": "12-17 11:48",
    "out": "verified_complete",
    "note": "26화 정보성 임시저장·서버 재오픈 검증(이미지 3·내부링크 2·CCL·태그5) + 23·24·25화 발행 확인(23화 중복 발행 1건 보고) + 이웃 댓글 3건"
-  },
-  {
-   "id": "my-day-preparation",
-   "at": "12-17 05:58",
-   "out": "verified_complete",
-   "note": "2026-12-17 05:37 아침 브리핑 정상 완료"
-  },
-  {
-   "id": "💬-애터미-카페-카톡-상담-응대",
-   "at": "12-16 21:38",
-   "out": "verified_complete",
-   "note": "12-16 21:30 통합 점검: 전 채널 신규 고객 문의 0건"
-  },
-  {
-   "id": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
-   "at": "12-16 02:42",
-   "out": "verified_complete",
-   "note": "Atomy Spirulina E00178 1.120,99 TL 캐러셀 6장(신뢰 축) 02:16 KST · 스레드 257자+Sağlık 태그 02:30 · 현지 답글 3건 · WhatsApp 채널 공유 02:37 · 신규 DM 0건 · 세션 IG=koreli/Threads=yolo_beom 원복(2FA 불필요) · 라벨 미입력 1건"
   },
   {
    "id": "🎬-한-문제-flow-일일-컷-생성",

@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-17 20:00",
+ "generated_at": "2026-12-19 10:45",
  "counts": {
-  "total": 136,
+  "total": 140,
   "active": 49,
-  "recurring": 22,
-  "once": 27,
-  "paused": 87,
+  "recurring": 24,
+  "once": 25,
+  "paused": 91,
   "done": 0,
-  "verified_gate": 22
+  "verified_gate": 24
  },
  "verify": {
   "window_days": 7,
-  "window_total": 24,
+  "window_total": 18,
   "counts": {
-   "verified_complete": 15,
-   "partial": 9,
+   "verified_complete": 11,
+   "partial": 7,
    "blocked": 0,
    "failed": 0
   },
-  "verified_rate": 0.625,
-  "open_count": 9
+  "verified_rate": 0.611,
+  "open_count": 7
  },
  "items": [
   {
@@ -34,23 +34,12 @@
    "status": "recurring"
   },
   {
-   "folder": "threads-engagement",
-   "title": "🧵 스레드 스하리·반하리 소통",
-   "repeat": "매일 20:05",
-   "next": "12-17 20:09",
-   "last_run": "12-10 20:06",
-   "runs": 89,
-   "error_runs": 0,
-   "verify": null,
-   "status": "recurring"
-  },
-  {
-   "folder": "👧-장기실종아동-문의회신-감시",
-   "title": "👧 장기실종아동 접수 확인 감시",
-   "repeat": "1시간 간격",
-   "next": "12-17 20:23",
-   "last_run": "12-17 19:23",
-   "runs": 1,
+   "folder": "🌙-moonink-격주-3d-애니-제작",
+   "title": "🌙 MoonInk 격주 3D 애니 제작·검수",
+   "repeat": "매월 1일 10:00 / 매월 15일 10:00",
+   "next": "01-01 10:05",
+   "last_run": null,
+   "runs": 0,
    "error_runs": 0,
    "verify": null,
    "status": "recurring"
@@ -59,20 +48,9 @@
    "folder": "🔔-채널별-신규주문-실시간-감시",
    "title": "🔔 채널별 신규 주문 실시간 감시",
    "repeat": "30분 간격",
-   "next": "12-17 20:30",
-   "last_run": "12-11 12:22",
+   "next": "12-19 11:00",
+   "last_run": "12-19 10:30",
    "runs": 1,
-   "error_runs": 0,
-   "verify": null,
-   "status": "recurring"
-  },
-  {
-   "folder": "💬-agentpeerchat-새-메시지-확인",
-   "title": "💬 AgentPeerChat 새 메시지 확인",
-   "repeat": "30분 간격",
-   "next": "12-17 20:32",
-   "last_run": "12-17 20:02",
-   "runs": 3,
    "error_runs": 0,
    "verify": null,
    "status": "recurring"
@@ -81,8 +59,8 @@
    "folder": "🥬-김치-공장-회신-감시",
    "title": "🥬 김치 공장 6곳 회신 감시",
    "repeat": "1시간 간격",
-   "next": "12-17 21:00",
-   "last_run": "12-11 12:13",
+   "next": "12-19 11:00",
+   "last_run": "12-19 10:00",
    "runs": 13,
    "error_runs": 0,
    "verify": {
@@ -94,93 +72,12 @@
    "status": "recurring"
   },
   {
-   "folder": "💬-애터미-카페-카톡-상담-응대",
-   "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
-   "repeat": "매일 21:30",
-   "next": "12-17 21:34",
-   "last_run": "12-16 21:33",
-   "runs": 19,
-   "error_runs": 0,
-   "verify": {
-    "outcome": "verified_complete",
-    "at": "12-16 21:38",
-    "note": "12-16 21:30 통합 점검: 전 채널 신규 고객 문의 0건",
-    "evidence": "Gmail·네이버카페(글/댓글/채팅)·카톡채널(10807686)·Blogger·인스타(@koreli_partner_tr)·스레드·WhatsApp 전수 확인(신규 0건)"
-   },
-   "status": "recurring"
-  },
-  {
-   "folder": "🇹🇷-인스타-알고리즘-워밍업",
-   "title": "🇹🇷 인스타 알고리즘 워밍업",
-   "repeat": "매일 14:30 / 매일 23:15",
-   "next": "12-17 23:15",
-   "last_run": "11-22 23:15",
-   "runs": 11,
-   "error_runs": 0,
-   "verify": null,
-   "status": "recurring"
-  },
-  {
-   "folder": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
-   "title": "🇹🇷 애터미 인스타·스레드 정기 포스팅",
-   "repeat": "주 3회 · 수, 금, 일 02:00",
-   "next": "12-18 02:02",
-   "last_run": "12-16 02:03",
-   "runs": 10,
-   "error_runs": 0,
-   "verify": {
-    "outcome": "verified_complete",
-    "at": "12-16 02:42",
-    "note": "Atomy Spirulina E00178 1.120,99 TL 캐러셀 6장(신뢰 축) 02:16 KST · 스레드 257자+Sağlık 태그 02:30 · 현지 답글 3건 · WhatsApp 채널 공유 02:37 · 신규 DM 0건 · 세션 IG=koreli/Threads=yolo_beom 원복(2FA 불필요) · 라벨 미입력 1건",
-    "evidence": "https://www.instagram.com/p/Dg-i3xnkzOq/ · threads.com/@koreli_partner_tr/post/Dg-jVTBEkUX · https://korelipartnertr.blogspot.com/2026/12/atomy-spirulina-yorumu-400-mg-120.html"
-   },
-   "status": "recurring"
-  },
-  {
-   "folder": "my-day-preparation",
-   "title": "☀️ 아침 브리핑",
-   "repeat": "매일 05:37",
-   "next": "12-18 05:37",
-   "last_run": "12-17 05:37",
-   "runs": 46,
-   "error_runs": 0,
-   "verify": {
-    "outcome": "verified_complete",
-    "at": "12-17 05:58",
-    "note": "2026-12-17 05:37 아침 브리핑 정상 완료",
-    "evidence": "여수 날씨(8°C/체감1°C, 미세먼지 좋음), Gmail 8스레드·미회신 4건, 네이버메일 20폴더 전수(크몽 전자책 승인·셀2웰 83,400원 입금), Google 캘린더·Drive, GitHub 2저장소 확인 완료"
-   },
-   "status": "recurring"
-  },
-  {
-   "folder": "🎁-매일-출석체크-포인트-적립",
-   "title": "🎁 매일 출석체크 및 포인트 적립",
-   "repeat": "매일 09:00",
-   "next": "12-18 09:00",
-   "last_run": "11-17 09:00",
-   "runs": 2,
-   "error_runs": 0,
-   "verify": null,
-   "status": "recurring"
-  },
-  {
-   "folder": "🎬-지구인-2d-만화-쇼핑쇼츠-정기-제작",
-   "title": "🎬 지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드",
-   "repeat": "매일 10:00",
-   "next": "12-18 10:02",
-   "last_run": "12-11 10:02",
-   "runs": 5,
-   "error_runs": 0,
-   "verify": null,
-   "status": "recurring"
-  },
-  {
-   "folder": "🎬-adobaro-매일-무료-rp-체크인",
-   "title": "🎬 adobaRo 매일 무료 RP 체크인",
-   "repeat": "매일 10:05",
-   "next": "12-18 10:05",
-   "last_run": null,
-   "runs": 0,
+   "folder": "💬-agentpeerchat-새-메시지-확인",
+   "title": "💬 AgentPeerChat 새 메시지 확인",
+   "repeat": "30분 간격",
+   "next": "12-19 11:02",
+   "last_run": "12-19 10:32",
+   "runs": 72,
    "error_runs": 0,
    "verify": null,
    "status": "recurring"
@@ -189,8 +86,8 @@
    "folder": "🎁-매일-11시-보물찾기-경품-응모",
    "title": "🎁 매일 11시 보물찾기 경품 응모",
    "repeat": "매일 11:00",
-   "next": "12-18 11:02",
-   "last_run": "12-11 11:02",
+   "next": "12-19 11:03",
+   "last_run": "12-18 11:02",
    "runs": 5,
    "error_runs": 0,
    "verify": {
@@ -202,39 +99,126 @@
    "status": "recurring"
   },
   {
-   "folder": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
-   "title": "📝 네이버 블로그·쇼핑 커넥트 정기 포스팅",
-   "repeat": "주 5회 · 월, 화, 수, 목, 금 11:00",
-   "next": "12-18 11:02",
-   "last_run": "12-17 11:04",
-   "runs": 23,
+   "folder": "👧-장기실종아동-문의회신-감시",
+   "title": "👧 장기실종아동 접수 확인 감시",
+   "repeat": "1시간 간격",
+   "next": "12-19 11:23",
+   "last_run": "12-19 10:23",
+   "runs": 1,
    "error_runs": 0,
-   "verify": {
-    "outcome": "verified_complete",
-    "at": "12-17 11:48",
-    "note": "26화 정보성 임시저장·서버 재오픈 검증(이미지 3·내부링크 2·CCL·태그5) + 23·24·25화 발행 확인(23화 중복 발행 1건 보고) + 이웃 댓글 3건",
-    "evidence": "https://blog.naver.com/smartmen_1?Redirect=Write& (임시저장 2026.12.17 11:42 / 제목 2026 건강검진 대상자 조회 방법, 12월 31일 전에 확인할 3가지 / 증빙 downloads/2026-12-17/blog26_draft_list-2026-12-17-114304.png)"
-   },
+   "verify": null,
+   "status": "recurring"
+  },
+  {
+   "folder": "🇹🇷-인스타-알고리즘-워밍업",
+   "title": "🇹🇷 인스타 알고리즘 워밍업",
+   "repeat": "매일 14:30 / 매일 23:15",
+   "next": "12-19 14:30",
+   "last_run": "12-18 23:15",
+   "runs": 13,
+   "error_runs": 0,
+   "verify": null,
    "status": "recurring"
   },
   {
    "folder": "🪙-설문-길드-일일-순회",
    "title": "🪙 설문 길드 일일 순회 (14:30·18:30)",
    "repeat": "매일 14:30 / 매일 18:30",
-   "next": "12-18 14:32",
-   "last_run": "12-10 18:31",
-   "runs": 8,
+   "next": "12-19 14:33",
+   "last_run": "12-18 18:32",
+   "runs": 10,
    "error_runs": 0,
    "verify": null,
    "status": "recurring"
   },
   {
-   "folder": "🎬-유튜브-지구인-채널-관리",
-   "title": "🎬 유튜브 지구인 채널 관리",
-   "repeat": "주 3회 · 화, 목, 토 10:00",
-   "next": "12-19 10:03",
-   "last_run": "11-28 10:01",
-   "runs": 6,
+   "folder": "threads-engagement",
+   "title": "🧵 스레드 스하리·반하리 소통",
+   "repeat": "매일 20:05",
+   "next": "12-19 20:08",
+   "last_run": "12-18 20:07",
+   "runs": 91,
+   "error_runs": 0,
+   "verify": null,
+   "status": "recurring"
+  },
+  {
+   "folder": "💬-애터미-카페-카톡-상담-응대",
+   "title": "💬 애터미 국내·튀르키예 통합 상담 응대",
+   "repeat": "매일 21:30",
+   "next": "12-19 21:33",
+   "last_run": "12-18 21:32",
+   "runs": 20,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "partial",
+    "at": "12-17 21:34",
+    "note": "크레딧 92%+ 소진 상태로 Gmail만 경량 확인 후 브라우저 6채널 순회는 내일 21:30으로 유예",
+    "evidence": "gmail_checked_only(credit_92pct_limit)"
+   },
+   "status": "recurring"
+  },
+  {
+   "folder": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
+   "title": "🇹🇷 애터미 인스타·스레드 정기 포스팅",
+   "repeat": "주 3회 · 수, 금, 일 02:00",
+   "next": "12-20 02:03",
+   "last_run": "12-18 02:02",
+   "runs": 11,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "partial",
+    "at": "12-18 02:03",
+    "note": "크레딧 92%+ 소진 상태(04:00 리셋 전)로 무거운 브라우저 발행 유예",
+    "evidence": "credit_92pct_limit(before_0400_reset)"
+   },
+   "status": "recurring"
+  },
+  {
+   "folder": "my-day-preparation",
+   "title": "☀️ 아침 브리핑",
+   "repeat": "매일 05:37",
+   "next": "12-20 05:37",
+   "last_run": "12-19 05:37",
+   "runs": 48,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "verified_complete",
+    "at": "12-19 05:40",
+    "note": "12-19 토요일 아침 스캔·브리핑 완료 (나이스페이 보완 선택·부산 한 칸·서울 로컬브랜드 미회신)",
+    "evidence": "Gmail 11스레드·Naver 11건·Calendar 0건·Drive 0건·GitHub 15커밋·여수 3~8도(강수0%)"
+   },
+   "status": "recurring"
+  },
+  {
+   "folder": "🎁-매일-출석체크-포인트-적립",
+   "title": "🎁 매일 출석체크 및 포인트 적립",
+   "repeat": "매일 09:00",
+   "next": "12-20 09:00",
+   "last_run": "12-19 09:00",
+   "runs": 4,
+   "error_runs": 0,
+   "verify": null,
+   "status": "recurring"
+  },
+  {
+   "folder": "🎬-지구인-2d-만화-쇼핑쇼츠-정기-제작",
+   "title": "🎬 지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드",
+   "repeat": "매일 10:00",
+   "next": "12-20 10:03",
+   "last_run": "12-19 10:03",
+   "runs": 7,
+   "error_runs": 0,
+   "verify": null,
+   "status": "recurring"
+  },
+  {
+   "folder": "🎬-adobaro-매일-무료-rp-체크인",
+   "title": "🎬 adobaRo 매일 무료 RP 체크인",
+   "repeat": "매일 10:05",
+   "next": "12-20 10:05",
+   "last_run": "12-19 10:05",
+   "runs": 2,
    "error_runs": 0,
    "verify": null,
    "status": "recurring"
@@ -278,6 +262,33 @@
    "status": "recurring"
   },
   {
+   "folder": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
+   "title": "📝 네이버 블로그·쇼핑 커넥트 정기 포스팅",
+   "repeat": "주 5회 · 월, 화, 수, 목, 금 11:00",
+   "next": "12-21 11:02",
+   "last_run": "12-18 11:02",
+   "runs": 23,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "verified_complete",
+    "at": "12-17 11:48",
+    "note": "26화 정보성 임시저장·서버 재오픈 검증(이미지 3·내부링크 2·CCL·태그5) + 23·24·25화 발행 확인(23화 중복 발행 1건 보고) + 이웃 댓글 3건",
+    "evidence": "https://blog.naver.com/smartmen_1?Redirect=Write& (임시저장 2026.12.17 11:42 / 제목 2026 건강검진 대상자 조회 방법, 12월 31일 전에 확인할 3가지 / 증빙 downloads/2026-12-17/blog26_draft_list-2026-12-17-114304.png)"
+   },
+   "status": "recurring"
+  },
+  {
+   "folder": "🎬-유튜브-지구인-채널-관리",
+   "title": "🎬 유튜브 지구인 채널 관리",
+   "repeat": "주 3회 · 화, 목, 토 10:00",
+   "next": "12-22 10:03",
+   "last_run": "12-19 10:03",
+   "runs": 7,
+   "error_runs": 0,
+   "verify": null,
+   "status": "recurring"
+  },
+  {
    "folder": "🎵-빙렬-주간-발매-루틴",
    "title": "🎵 빙렬 주간 발매 루틴",
    "repeat": "화요일 10:00",
@@ -300,6 +311,17 @@
    "next": "12-24 10:04",
    "last_run": "11-26 10:01",
    "runs": 2,
+   "error_runs": 0,
+   "verify": null,
+   "status": "recurring"
+  },
+  {
+   "folder": "🔍-금감원-금융교육-공모전-공고-확인",
+   "title": "🔍 금감원 금융교육 공모전 공고 확인",
+   "repeat": "주 2회 · 화, 금 09:00",
+   "next": null,
+   "last_run": null,
+   "runs": 0,
    "error_runs": 0,
    "verify": null,
    "status": "recurring"
@@ -426,74 +448,14 @@
    "status": "once"
   },
   {
-   "folder": "🔖-경찰청-인권-슬로건-발표-확인",
-   "title": "🔖 경찰청 인권 슬로건 발표 확인",
-   "repeat": "1회 · 2026-12-18 10:00",
-   "next": "12-18 10:00",
-   "last_run": null,
-   "runs": 0,
-   "error_runs": 0,
-   "verify": null,
-   "status": "once"
-  },
-  {
    "folder": "🎁-보물찾기-발표-일괄-확인",
    "title": "🎁 보물찾기 당첨 발표 일괄 확인",
    "repeat": "1회 · 2026-12-11 10:00 / 1회 · 2026-12-14 10:00 / 1회 · 2026-12-15 10:00 / 1회 · 2026-12-17 10:00 / 1회 · 2026-12-18 10:00 / 1회 · 2026-12-21 10:00 / 1회 · 2026-12-22 10:00 / 1회 · 2026-12-23 10:00 / 1회 · 2026-12-24 11:05 / 1회 · 2027-01-07 10:00 / 1회 · 2027-01-13 10:00",
-   "next": "12-18 10:02",
-   "last_run": "12-11 10:02",
-   "runs": 1,
+   "next": "12-21 10:02",
+   "last_run": "12-18 10:02",
+   "runs": 2,
    "error_runs": 0,
    "verify": null,
-   "status": "once"
-  },
-  {
-   "folder": "🎨-밀양아리랑대축제-발표-확인",
-   "title": "🎨 밀양아리랑대축제 AI 포스터 발표 확인",
-   "repeat": "1회 · 2026-12-18 10:00",
-   "next": "12-18 10:02",
-   "last_run": null,
-   "runs": 0,
-   "error_runs": 0,
-   "verify": null,
-   "status": "once"
-  },
-  {
-   "folder": "🏷️-호남-반도체-명칭-발표-확인",
-   "title": "🏷️ 호남 반도체 명칭 발표 확인",
-   "repeat": "1회 · 2026-12-18 10:00",
-   "next": "12-18 10:02",
-   "last_run": null,
-   "runs": 0,
-   "error_runs": 0,
-   "verify": null,
-   "status": "once"
-  },
-  {
-   "folder": "💛-카카오-운세마을-비즈니스심사-확인",
-   "title": "💛 카카오 운세마을 비즈니스 심사 확인",
-   "repeat": "1회 · 2026-12-18 10:00",
-   "next": "12-18 10:02",
-   "last_run": null,
-   "runs": 0,
-   "error_runs": 0,
-   "verify": null,
-   "status": "once"
-  },
-  {
-   "folder": "🎬-부산-미래-ai-영상-한-칸-제작",
-   "title": "🎬 부산 미래 AI 영상 「한 칸」 제작·제출",
-   "repeat": "1회 · 2026-12-14 10:30 / 1회 · 2026-12-15 10:30 / 1회 · 2026-12-16 10:30 / 1회 · 2026-12-17 10:30 / 1회 · 2026-12-18 10:30 / 1회 · 2026-12-19 10:30 / 1회 · 2026-12-22 10:30 / 1회 · 2026-12-23 09:30",
-   "next": "12-18 10:32",
-   "last_run": "12-17 10:34",
-   "runs": 4,
-   "error_runs": 0,
-   "verify": {
-    "outcome": "partial",
-    "at": "12-14 10:33",
-    "note": "오늘(12-14) Flow 무료 일일 50크레딧을 한 문제 잔여 5컷 생성에 우선 배정함. 부산 한 칸은 12-15 한 문제 2컷 완료 후 잔여 30크레딧부터 순차 착수 예정",
-    "evidence": "flow_daily_50cr_used_by_han_munje"
-   },
    "status": "once"
   },
   {
@@ -516,6 +478,44 @@
    "runs": 0,
    "error_runs": 0,
    "verify": null,
+   "status": "once"
+  },
+  {
+   "folder": "💛-솔라피-알림톡-템플릿-검수-확인",
+   "title": "💛 솔라피 알림톡 템플릿 검수 확인",
+   "repeat": "1회 · 2026-12-21 10:00",
+   "next": "12-21 10:02",
+   "last_run": null,
+   "runs": 0,
+   "error_runs": 0,
+   "verify": null,
+   "status": "once"
+  },
+  {
+   "folder": "🔍-서치콘솔-사이트맵-수집-확인",
+   "title": "🔍 서치콘솔 사이트맵 수집 확인",
+   "repeat": "1회 · 2026-12-21 ",
+   "next": "12-21 10:02",
+   "last_run": "12-19 10:03",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null,
+   "status": "once"
+  },
+  {
+   "folder": "🎬-부산-미래-ai-영상-한-칸-제작",
+   "title": "🎬 부산 미래 AI 영상 「한 칸」 제작·제출",
+   "repeat": "1회 · 2026-12-14 10:30 / 1회 · 2026-12-15 10:30 / 1회 · 2026-12-16 10:30 / 1회 · 2026-12-17 10:30 / 1회 · 2026-12-18 10:30 / 1회 · 2026-12-19 10:30 / 1회 · 2026-12-22 10:30 / 1회 · 2026-12-23 09:30",
+   "next": "12-22 10:33",
+   "last_run": "12-19 10:33",
+   "runs": 6,
+   "error_runs": 0,
+   "verify": {
+    "outcome": "partial",
+    "at": "12-14 10:33",
+    "note": "오늘(12-14) Flow 무료 일일 50크레딧을 한 문제 잔여 5컷 생성에 우선 배정함. 부산 한 칸은 12-15 한 문제 2컷 완료 후 잔여 30크레딧부터 순차 착수 예정",
+    "evidence": "flow_daily_50cr_used_by_han_munje"
+   },
    "status": "once"
   },
   {
@@ -784,6 +784,17 @@
    "status": "paused"
   },
   {
+   "folder": "🎨-밀양아리랑대축제-발표-확인",
+   "title": "🎨 밀양아리랑대축제 AI 포스터 발표 확인",
+   "repeat": "1회 · 2026-12-18 ",
+   "next": null,
+   "last_run": "12-18 10:02",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null,
+   "status": "paused"
+  },
+  {
    "folder": "🎨-영암왕인문화축제-접수확인-회신-체크",
    "title": "🎨 영암왕인문화축제 접수확인 회신 체크",
    "repeat": "1회 · 2026-11-30 ",
@@ -1009,6 +1020,17 @@
    "status": "paused"
   },
   {
+   "folder": "🏷️-호남-반도체-명칭-발표-확인",
+   "title": "🏷️ 호남 반도체 명칭 발표 확인",
+   "repeat": "1회 · 2026-12-18 ",
+   "next": null,
+   "last_run": "12-18 10:02",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null,
+   "status": "paused"
+  },
+  {
    "folder": "🐣-서울미래인재재단-발표-확인",
    "title": "🐣 서울미래인재재단 이어 발표 확인",
    "repeat": "1회 · 2026-12-10  / 1회 · 2026-12-10 ",
@@ -1025,6 +1047,17 @@
    "repeat": "1회 · 2026-11-30 08:30",
    "next": null,
    "last_run": "11-30 08:30",
+   "runs": 1,
+   "error_runs": 0,
+   "verify": null,
+   "status": "paused"
+  },
+  {
+   "folder": "💛-카카오-운세마을-비즈니스심사-확인",
+   "title": "💛 카카오 운세마을 비즈니스 심사 확인",
+   "repeat": "1회 · 2026-12-18 ",
+   "next": null,
+   "last_run": "12-18 10:02",
    "runs": 1,
    "error_runs": 0,
    "verify": null,
@@ -1367,6 +1400,17 @@
    "next": null,
    "last_run": null,
    "runs": 0,
+   "error_runs": 0,
+   "verify": null,
+   "status": "paused"
+  },
+  {
+   "folder": "🔖-경찰청-인권-슬로건-발표-확인",
+   "title": "🔖 경찰청 인권 슬로건 발표 확인",
+   "repeat": "1회 · 2026-12-18  / 1회 · 2026-12-18 ",
+   "next": null,
+   "last_run": "12-18 18:00",
+   "runs": 2,
    "error_runs": 0,
    "verify": null,
    "status": "paused"
