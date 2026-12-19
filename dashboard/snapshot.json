@@ -2238,6 +2238,16 @@
     ]
    },
    {
+    "t": "💬 AI 단톡방",
+    "d": "AgentPeerChat · 코코·뮤즈·키링",
+    "ln": [
+     {
+      "l": "단톡방 열기",
+      "h": "https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3"
+     }
+    ]
+   },
+   {
     "t": "🔮 운세마을",
     "d": "3D 웹 서비스",
     "ln": [
@@ -2517,6 +2527,6 @@
   "paused": 91,
   "feed": 35,
   "money": 15,
-  "link": 22
+  "link": 23
  }
 }
