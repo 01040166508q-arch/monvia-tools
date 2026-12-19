@@ -15,17 +15,36 @@
 
 export const REPORT_KEEP_DAYS = 30;
 
+/* 만 14세 미만 이용 제한 — 개인정보보호법 제22조의2(아동의 개인정보 보호).
+ * 법정대리인 동의 확인 절차를 두는 대신 만 14세 미만은 이용 자체를 막는다. */
+export const REPORT_MIN_AGE = 14;
+
+/* 기준 시각(now)의 한국 날짜 기준 만 나이. 생년월일이 잘못됐으면 -1. */
+export function ageAt(solar, now = Date.now()) {
+  const by = Number(solar && solar.y), bm = Number(solar && solar.m), bd = Number(solar && solar.d);
+  if (!(by >= 1900) || !(bm >= 1 && bm <= 12) || !(bd >= 1 && bd <= 31)) return -1;
+  const k = new Date(Number(now) + 9 * 3600 * 1000); // KST
+  const today = (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
+  let age = k.getUTCFullYear() - by;
+  if (today < bm * 100 + bd) age -= 1;
+  return age;
+}
+export function isUnderMinAge(solar, now = Date.now()) {
+  return ageAt(solar, now) < REPORT_MIN_AGE;
+}
+
 export const REPORT_PRODUCTS = {
   'ai-report-light': {
     id: 'ai-report-light', tier: 'light', amount: 1900, firstOnly: true,
-    name: 'AI 사주 리포트 · 입문',
-    goodsName: '운세마을 AI 사주 리포트 · 입문',
-    summary: '총평과 오늘의 흐름까지 — 처음 사는 분을 위한 가벼운 리포트',
+    badge: '첫 결제 1회 한정',
+    name: 'AI 사주 리포트 · 입문 (첫 결제 1회 한정)',
+    goodsName: '운세마을 AI 사주 리포트 · 입문 (첫 결제 1회 한정)',
+    summary: '첫 결제 1회 한정 — 총평과 오늘의 흐름까지, 처음 사는 분을 위한 가벼운 리포트',
     gives: ['사주 원국 4기둥', '총평·성격 요약', '오늘의 흐름과 실천 3가지'],
     volume: '약 1,200자 · 결제 후 바로',
   },
   'ai-report-basic': {
-    id: 'ai-report-basic', tier: 'basic', amount: 2900,
+    id: 'ai-report-basic', tier: 'basic', amount: 2900, badge: '가장 많이 선택',
     name: 'AI 사주 리포트 · 기본',
     goodsName: '운세마을 AI 사주 리포트 · 기본 6영역',
     summary: '일·재물·애정·건강·관계·성장 6영역을 한 번에',
@@ -33,7 +52,7 @@ export const REPORT_PRODUCTS = {
     volume: '약 3,000자 · 결제 후 바로',
   },
   'ai-report-full': {
-    id: 'ai-report-full', tier: 'full', amount: 4900,
+    id: 'ai-report-full', tier: 'full', amount: 4900, badge: '',
     name: 'AI 사주 리포트 · 풀패키지',
     goodsName: '운세마을 AI 사주 리포트 · 풀패키지',
     summary: '6영역에 12개월 흐름과 올해의 고비까지',
@@ -561,7 +580,8 @@ export function buildPreview(birth) {
     headline: dm.text + ' · ' + J(EL_HANJA[strong], '이', '가') + ' 앞서고 ' + J(EL_HANJA[weak], '이', '가') + ' 숙제인 사주',
     summary: summary.paragraphs[0],
     lockedTitles: lockTitles('full'),
-    previewNote: '미리보기는 무료입니다. 전체 리포트는 결제 후 바로 생성되며, 결제일로부터 ' + REPORT_KEEP_DAYS + '일 동안 다시 볼 수 있습니다.',
+    keepDays: REPORT_KEEP_DAYS,
+    previewNote: '미리보기는 무료입니다. 전체 리포트는 결제 후 바로 생성되며, 결제일로부터 ' + REPORT_KEEP_DAYS + '일 동안 다시 볼 수 있습니다. 생년월일시도 그 ' + REPORT_KEEP_DAYS + '일 뒤 서버에서 삭제됩니다.',
   };
 }
 

@@ -38,7 +38,8 @@
  */
 import { ADMIN_HTML } from './admin.js';
 import {
-  REPORT_PRODUCTS, REPORT_KEEP_DAYS, normalizeBirth, buildPreview, buildReport, reportSummary,
+  REPORT_PRODUCTS, REPORT_KEEP_DAYS, REPORT_MIN_AGE, normalizeBirth, buildPreview, buildReport, reportSummary,
+  isUnderMinAge,
 } from './report.js';
 
 /* 테스트용 내부 함수 노출 (알림 포맷·서명 검증) */
@@ -712,8 +713,16 @@ export class Ledger {
         const product = REPORT_PRODUCTS[body.productId];
         const birth = normalizeBirth(body.birth);
         if (!birth) return json({ ok: false, error: '생년월일(과 태어난 시간)을 확인해 주세요' }, 400);
+        /* 입력 화면 동의 — 생년월일시 수집·이용 동의(보관 30일). 결제 화면에는 청약철회 제한 동의만 둔다. */
+        if (body.privacyConsent !== true) {
+          return json({ ok: false, code: 'PRIVACY_CONSENT_REQUIRED', error: '생년월일시 수집·이용 동의(보관 ' + REPORT_KEEP_DAYS + '일)에 동의해 주세요' }, 400);
+        }
+        /* 만 14세 미만 이용 제한 — 개인정보보호법 제22조의2 */
+        if (isUnderMinAge(birth.solar)) {
+          return json({ ok: false, code: 'UNDER_14', error: '만 ' + REPORT_MIN_AGE + '세 미만은 이용할 수 없어요. (개인정보보호법 제22조의2에 따라 법정대리인 동의 없이 아동의 개인정보를 수집하지 않습니다.)' }, 400);
+        }
         if (body.consent !== true) {
-          return json({ ok: false, error: '결제 전 청약철회 제한 안내에 동의해 주세요' }, 400);
+          return json({ ok: false, code: 'CONSENT_REQUIRED', error: '결제 전 청약철회 제한 안내에 동의해 주세요' }, 400);
         }
         if (product.firstOnly) {
           const mine = (await this.ctx.storage.get('reports')) || [];
@@ -721,15 +730,17 @@ export class Ledger {
           if (bought > 0) {
             return json({
               ok: false, code: 'FIRST_ONLY_USED',
-              error: '1,900원 입문 리포트는 첫 결제 1회만 쓸 수 있어요. 기본(2,900원) 또는 풀패키지(4,900원)로 진행해 주세요.',
+              error: '1,900원 입문 리포트는 첫 결제 1회 한정이에요. 기본(2,900원) 또는 풀패키지(4,900원)로 진행해 주세요.',
             }, 409);
           }
         }
+        /* 보관 기간(30일)이 지난 리포트·미결제 주문의 생년월일시는 새 주문 때 정리한다 */
+        await this.purgeExpiredReports();
         const orderId = 'unse-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
         const order = {
           orderId, productId: product.id, amount: product.amount, kind: 'report',
           clientId, room: clampRoom(body.room), status: 'prepared', createdAt: Date.now(),
-          report: { birth, tier: product.tier, productName: product.name, consentAt: Date.now() },
+          report: { birth, tier: product.tier, productName: product.name, consentAt: Date.now(), privacyConsentAt: Date.now() },
         };
         await this.ctx.storage.put('order:' + orderId, order);
         return json({
@@ -1112,9 +1123,37 @@ export class Ledger {
 
   /* AI 사주 리포트 저장 + RP 접수번호·열람키 발급 (orderNo 중복 방지)
    * 결제 승인 순간에 리포트를 만들어 두므로, 다시 들어와도 같은 내용을 본다. */
+  /* 개인정보 보관 기간(30일) 정리 — 재열람 기간이 지난 리포트와 생년월일시가 남은 미결제 주문을 실제로 삭제한다.
+   * 화면·방침의 '30일 재열람 / 서버 보관 30일'과 같은 숫자(REPORT_KEEP_DAYS)를 쓴다. */
+  async purgeExpiredReports(now = Date.now()) {
+    const t = Number(now) || Date.now();
+    const list = (await this.ctx.storage.get('reports')) || [];
+    const alive = [], dead = [];
+    for (const r of list) {
+      const exp = r && r.report ? Number(r.report.expiresAt || 0) : 0;
+      if (exp && t <= exp) alive.push(r); else dead.push(r);
+    }
+    if (dead.length) {
+      for (const r of dead) await this.ctx.storage.delete('report:' + r.orderNo);
+      await this.ctx.storage.put('reports', alive);
+    }
+    /* 결제 전 이탈한 주문(생년월일시가 남아 있음) — storage.list 를 지원하는 Cloudflare DO 런타임에서만 */
+    if (typeof this.ctx.storage.list === 'function') {
+      try {
+        const keepMs = REPORT_KEEP_DAYS * 24 * 3600 * 1000;
+        const orders = await this.ctx.storage.list({ prefix: 'order:' });
+        for (const [k, o] of orders) {
+          if (o && o.report && o.report.birth && t - Number(o.createdAt || 0) > keepMs) await this.ctx.storage.delete(k);
+        }
+      } catch (e) {}
+    }
+    return dead.length;
+  }
+
   async issueReport(order) {
     const meta = order.report || {};
     const paidAt = order.paidAt || Date.now();
+    await this.purgeExpiredReports(paidAt);
     const kst = new Date(paidAt + 9 * 3600 * 1000);
     const stamp = String(kst.getUTCFullYear()) +
       String(kst.getUTCMonth() + 1).padStart(2, '0') +
@@ -1152,6 +1191,11 @@ export class Ledger {
     };
     notifyTelegram(this.env, this.ctx, notify);
     notifySms(this.env, this.ctx, notify);
+    /* 주문 레코드에는 생년월일시 원본을 남기지 않는다 — 서버 보관은 report:<RP> 한 곳으로 모으고 30일 뒤 파기 */
+    order.report = {
+      tier: meta.tier || '', productName: meta.productName || '',
+      consentAt: meta.consentAt || 0, privacyConsentAt: meta.privacyConsentAt || 0,
+    };
     return { report, key };
   }
 
@@ -1204,7 +1248,7 @@ export default {
         ok: true, service: 'unse-maeul-original-fullstack',
         mockPayments: !(env.NICEPAY_CLIENT_KEY && env.NICEPAY_SECRET_KEY),
         expertConsult: expertEnabled(env),
-        aiReports: true, reportKeepDays: REPORT_KEEP_DAYS,
+        aiReports: true, reportKeepDays: REPORT_KEEP_DAYS, reportMinAge: REPORT_MIN_AGE,
         products: REPORT_PRODUCTS,
         admin: !!env.ADMIN_PASSWORD,
         telegram: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_ADMIN_CHAT_ID),
@@ -1229,7 +1273,15 @@ export default {
       const body = await request.json().catch(() => ({}));
       const birth = normalizeBirth(body.birth);
       if (!birth) return json({ ok: false, error: '생년월일(과 태어난 시간)을 확인해 주세요' }, 400);
-      return json({ ok: true, preview: buildPreview(birth) });
+      /* 입력 화면에서 받은 생년월일시 수집·이용 동의(보관 30일) — 서버에서도 확인한다 */
+      if (body.privacyConsent !== true) {
+        return json({ ok: false, code: 'PRIVACY_CONSENT_REQUIRED', error: '생년월일시 수집·이용 동의(보관 ' + REPORT_KEEP_DAYS + '일)에 체크해 주세요.' }, 400);
+      }
+      /* 만 14세 미만 이용 제한 — 개인정보보호법 제22조의2 */
+      if (isUnderMinAge(birth.solar)) {
+        return json({ ok: false, code: 'UNDER_14', error: '만 ' + REPORT_MIN_AGE + '세 미만은 이용할 수 없어요. (개인정보보호법 제22조의2에 따라 법정대리인 동의 없이 아동의 개인정보를 수집하지 않습니다.)' }, 400);
+      }
+      return json({ ok: true, preview: buildPreview(birth), keepDays: REPORT_KEEP_DAYS });
     }
     if (url.pathname === '/api/reports' && request.method === 'GET') {
       return ledger().fetch(new Request('https://ledger/reports' + url.search, { method: 'GET' }));

@@ -1790,7 +1790,7 @@
         </div>
 
         <div class="uc-trust">
-          <b>운영 안내</b> — AI 사주 리포트는 생년월일시의 간지·오행을 계산해 AI가 자동 생성하는 참고·오락용 콘텐츠입니다. 미래를 확정적으로 예측하지 않고, 의료·법률·투자 판단을 대신하지 않습니다. 리포트는 결제 후 즉시 제공되어 제공이 시작된 뒤에는 청약철회가 제한되며, 결제일로부터 30일 동안 다시 볼 수 있습니다. 사업자 정보는 화면 맨 아래에 있습니다.
+          <b>운영 안내</b> — AI 사주 리포트는 생년월일시의 간지·오행을 계산해 AI가 자동 생성하는 참고·오락용 콘텐츠입니다. 미래를 확정적으로 예측하지 않고, 의료·법률·투자 판단을 대신하지 않습니다. 리포트는 결제 후 즉시 제공되어 제공이 시작된 뒤에는 청약철회가 제한되며, 결제일로부터 30일 동안 다시 볼 수 있습니다. 입력한 생년월일시도 같은 30일 동안 서버에 보관된 뒤 삭제됩니다. 1,900원 입문 리포트는 첫 결제 1회 한정입니다. 사업자 정보는 화면 맨 아래에 있습니다.
         </div>
       </div>
     </div>
@@ -1819,6 +1819,11 @@
           </div>
           <div class="uc-field"><label for="ucQuestion">지금 가장 궁금한 것 (선택)</label>
             <textarea id="ucQuestion" name="ucQuestion" maxlength="160" placeholder="예: 올해 이직해도 괜찮을지, 시기까지 알고 싶어요"></textarea></div>
+          <div class="uc-consent" id="ucPrivacyBox">
+            <label class="uc-check"><input type="checkbox" id="ucPrivacyConsent"><span><b>생년월일시 수집·이용에 동의합니다 (보관 30일).</b> (필수)</span></label>
+            <p class="uc-note" style="margin:8px 0 0">수집 항목: 생년월일시(선택: 이름·성별·질문) · 이용 목적: AI 사주 리포트 생성과 30일 재열람 · 보관 기간: 결제일로부터 30일 뒤 서버에서 삭제 · 동의를 거부하면 이용할 수 없어요.</p>
+            <p class="uc-note" style="margin:6px 0 0"><b>만 14세 미만은 이용할 수 없어요.</b> (개인정보보호법 제22조의2에 따라 법정대리인 동의 없이 아동의 개인정보를 수집하지 않아요.)</p>
+          </div>
           <button class="uc-btn primary wide" id="ucPreviewBtn" type="submit">무료 미리보기 보기</button>
           <p class="uc-err" id="ucErr"></p>
           <p class="uc-note">미리보기는 무료예요. 사주 원국과 오행, 총평까지 먼저 보시고 결제를 결정하세요.</p>
@@ -1862,7 +1867,7 @@
           <select id="pfGender"><option value="f">여성</option><option value="m">남성</option></select></div>
       </div>
       <p class="note" style="margin:12px 0 0">시간을 모르면 정오로 두세요. 오늘의 운세·사주·궁합 첫 번째 사람·역술가 상담·기도/전문가 신청서에 자동으로 들어가요.</p>
-      <div class="privacyNote">🔒 <b>개인정보는 이 기기 밖으로 나가지 않아요.</b> 서버 전송·회원가입 없이 이 기기 브라우저에만 저장되고, 사주 풀이에 이름은 쓰이지 않아요. 연락처는 신청서를 만들 때만 쓰이는 선택 입력이에요. 지우고 싶으면 아래 <b>내 정보 지우기</b>나 설정(⚙️)의 <b>모두 지우기</b>를 누르세요.</div>
+      <div class="privacyNote">🔒 <b>내 정보(이름·연락처·생일)는 이 기기 브라우저에만 저장돼요.</b> 서버 전송·회원가입 없이 이 기기에만 연결되고, 사주 풀이에 이름은 쓰이지 않아요. 연락처는 신청서를 만들 때만 쓰이는 선택 입력이에요. 다만 <b>AI 사주 리포트</b>에서 입력한 생년월일시는 리포트 생성을 위해 서버로 전송되어 보관 <b>30일</b> 뒤 삭제돼요. 지우고 싶으면 아래 <b>내 정보 지우기</b>나 설정(⚙️)의 <b>모두 지우기</b>를 누르세요.</div>
       <button class="fbtn primary" id="pfSaveBtn" type="button" style="margin-top:18px;width:100%">⭐ 이 정보로 전부 열기</button>
       <p class="note" id="pfStatus" style="margin-top:12px">아직 내 정보가 없어요. 넣고 위 버튼을 누르면 오늘의 운세와 사주가 바로 준비돼요.</p>
       <div class="spots" id="pfJump" style="margin-top:16px">

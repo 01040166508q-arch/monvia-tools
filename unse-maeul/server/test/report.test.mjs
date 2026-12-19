@@ -14,7 +14,7 @@
  */
 import assert from 'node:assert/strict';
 import worker, { Ledger } from '../src/index.js';
-import { REPORT_PRODUCTS, buildPreview, buildReport, normalizeBirth } from '../src/report.js';
+import { REPORT_PRODUCTS, REPORT_KEEP_DAYS, REPORT_MIN_AGE, buildPreview, buildReport, normalizeBirth, ageAt, isUnderMinAge } from '../src/report.js';
 
 const ORIGIN = 'https://unse-maeul.test';
 let passed = 0, failed = 0;
@@ -88,6 +88,10 @@ await okAsync('health: AI 리포트 3종 가격(1,900/2,900/4,900) · 재열람 
   assert.equal(d.products['ai-report-basic'].amount, 2900);
   assert.equal(d.products['ai-report-full'].amount, 4900);
   assert.equal(d.products['expert-ticket'], undefined, '전문상담가 이용권은 내렸다');
+  assert.equal(d.reportMinAge, 14, '만 14세 미만 이용 제한');
+  assert.equal(d.products['ai-report-light'].firstOnly, true);
+  assert.match(d.products['ai-report-light'].name, /첫 결제 1회 한정/);
+  assert.match(d.products['ai-report-light'].goodsName, /첫 결제 1회 한정/);
 });
 await okAsync('전문가 상담 주문은 기본값에서 410 (금지업종 대응)', async () => {
   const r = await api(makeEnv().env, ctx(), '/api/payments/prepare', {
@@ -109,15 +113,46 @@ await okAsync('리포트 엔진: 같은 생년월일시는 같은 미리보기(�
 
 console.log('\n[1] 무료 미리보기 API');
 await okAsync('정상 생년월일 → 사주 원국·오행·총평', async () => {
-  const d = await jsonOf(await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: BIRTH } }));
+  const d = await jsonOf(await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: BIRTH, privacyConsent: true } }));
   assert.equal(d.ok, true);
   assert.equal(d.preview.pillars.length, 4);
   assert.ok(d.preview.headline.includes('사주'));
+  assert.equal(d.keepDays, 30, '미리보기 응답에도 보관 기간 30일이 실린다');
 });
 await okAsync('시간 모름 → 세 기둥으로 미리보기 (시주 없음)', async () => {
-  const d = await jsonOf(await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: BIRTH_NO_TIME } }));
+  const d = await jsonOf(await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: BIRTH_NO_TIME, privacyConsent: true } }));
   assert.equal(d.ok, true);
   assert.equal(d.preview.pillars.length, 3);
+});
+await okAsync('생년월일시 수집·이용 동의(입력 화면) 없으면 미리보기 400', async () => {
+  const r = await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: BIRTH } });
+  assert.equal(r.status, 400);
+  const d = await jsonOf(r);
+  assert.equal(d.code, 'PRIVACY_CONSENT_REQUIRED');
+  assert.match(d.error, /수집·이용 동의/);
+});
+await okAsync('만 14세 미만은 미리보기·주문 모두 막힌다 (개인정보보호법 제22조의2)', async () => {
+  const now = new Date(Date.now() + 9 * 3600 * 1000);
+  const y = now.getUTCFullYear() - 10;
+  const withTime = (s) => s < 10 ? '0' + s : String(s);
+  const child = {
+    name: '아이', gender: '', cal: 'solar',
+    solar: { y, m: 1, d: 1, h: null, mi: null },
+    pillars: { year: ['갑', '자'], month: ['병', '인'], day: ['무', '진'], hour: null },
+  };
+  assert.equal(isUnderMinAge({ y, m: 1, d: 1 }), true);
+  assert.equal(isUnderMinAge({ y: 1984, m: 7, d: 2 }), false);
+  assert.equal(REPORT_MIN_AGE, 14);
+  const r = await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: child, privacyConsent: true } });
+  assert.equal(r.status, 400);
+  const d = await jsonOf(r);
+  assert.equal(d.code, 'UNDER_14');
+  assert.match(d.error, /만 14세 미만/);
+  const r2 = await api(makeEnv().env, ctx(), '/api/payments/prepare', {
+    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-kid', consent: true, privacyConsent: true, birth: child },
+  });
+  assert.equal(r2.status, 400);
+  assert.equal((await jsonOf(r2)).code, 'UNDER_14');
 });
 await okAsync('잘못된 날짜·간지는 400', async () => {
   const bad = [
@@ -127,7 +162,7 @@ await okAsync('잘못된 날짜·간지는 400', async () => {
     { ...BIRTH, pillars: { year: ['갑', '자'], month: ['신', '미'], day: ['경', '신'], hour: ['신', '사'] }, solar: { y: 1984, m: 7, d: 2, h: 9, mi: 0 } },
   ];
   for (const b of bad.slice(0, 3)) {
-    const r = await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: b } });
+    const r = await api(makeEnv().env, ctx(), '/api/reports/preview', { method: 'POST', body: { birth: b, privacyConsent: true } });
     assert.equal(r.status, 400, JSON.stringify(b.solar));
   }
 });
@@ -143,15 +178,27 @@ await okAsync('동의 체크 없으면 400', async () => {
   assert.equal(r.status, 400);
   assert.match((await jsonOf(r)).error, /동의/);
 });
+await okAsync('청약철회 동의(결제 화면) 없으면 400 · 생년월일시 수집·이용 동의 없으면 400', async () => {
+  const r1 = await api(envBox.env, c, '/api/payments/prepare', {
+    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-1', privacyConsent: true, birth: BIRTH },
+  });
+  assert.equal(r1.status, 400);
+  assert.equal((await jsonOf(r1)).code, 'CONSENT_REQUIRED');
+  const r2 = await api(envBox.env, c, '/api/payments/prepare', {
+    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-1', consent: true, birth: BIRTH },
+  });
+  assert.equal(r2.status, 400);
+  assert.equal((await jsonOf(r2)).code, 'PRIVACY_CONSENT_REQUIRED');
+});
 await okAsync('생년월일이 없으면 400', async () => {
   const r = await api(envBox.env, c, '/api/payments/prepare', {
-    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-1', consent: true },
+    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-1', consent: true, privacyConsent: true },
   });
   assert.equal(r.status, 400);
 });
 await okAsync('기본 2,900원 — 클라이언트가 보낸 금액(100원)은 무시', async () => {
   const d = await jsonOf(await api(envBox.env, c, '/api/payments/prepare', {
-    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-1', consent: true, birth: BIRTH, amount: 100 },
+    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-1', consent: true, privacyConsent: true, birth: BIRTH, amount: 100 },
   }));
   assert.equal(d.ok, true);
   assert.equal(d.amount, 2900);
@@ -197,16 +244,17 @@ await okAsync('중복 confirm → 같은 리포트를 다시 주지 않고 그�
 });
 await okAsync('입문(1,900)은 첫 결제 1회만 — 이미 산 브라우저는 409', async () => {
   const r = await api(envBox.env, c, '/api/payments/prepare', {
-    method: 'POST', body: { productId: 'ai-report-light', clientId: 'c-1', consent: true, birth: BIRTH },
+    method: 'POST', body: { productId: 'ai-report-light', clientId: 'c-1', consent: true, privacyConsent: true, birth: BIRTH },
   });
   assert.equal(r.status, 409);
   const d = await jsonOf(r);
   assert.equal(d.code, 'FIRST_ONLY_USED');
   assert.match(d.error, /2,900/);
+  assert.match(d.error, /첫 결제 1회 한정/);
 });
 await okAsync('다른 브라우저는 입문 1,900원 구매 가능', async () => {
   const d = await jsonOf(await api(envBox.env, c, '/api/payments/prepare', {
-    method: 'POST', body: { productId: 'ai-report-light', clientId: 'c-2', consent: true, birth: BIRTH_NO_TIME },
+    method: 'POST', body: { productId: 'ai-report-light', clientId: 'c-2', consent: true, privacyConsent: true, birth: BIRTH_NO_TIME },
   }));
   assert.equal(d.ok, true);
   assert.equal(d.amount, 1900);
@@ -246,7 +294,7 @@ await okAsync('30일이 지나면 410 EXPIRED', async () => {
   const box = makeEnv();
   const cc = ctx();
   const prep = await jsonOf(await api(box.env, cc, '/api/payments/prepare', {
-    method: 'POST', body: { productId: 'ai-report-full', clientId: 'c-3', consent: true, birth: BIRTH },
+    method: 'POST', body: { productId: 'ai-report-full', clientId: 'c-3', consent: true, privacyConsent: true, birth: BIRTH },
   }));
   const paid = await jsonOf(await api(box.env, cc, '/api/payments/confirm', {
     method: 'POST', body: { orderId: prep.orderId, clientId: 'c-3', mock: true },
@@ -259,6 +307,38 @@ await okAsync('30일이 지나면 410 EXPIRED', async () => {
   const d = await jsonOf(r);
   assert.equal(d.code, 'EXPIRED');
   assert.ok(d.summary.orderNo);
+});
+await okAsync('보관 30일이 지난 리포트는 새 주문 때 서버에서 실제로 삭제된다', async () => {
+  const box = makeEnv();
+  const cc = ctx();
+  const prep = await jsonOf(await api(box.env, cc, '/api/payments/prepare', {
+    method: 'POST', body: { productId: 'ai-report-full', clientId: 'c-p1', consent: true, privacyConsent: true, birth: BIRTH },
+  }));
+  const paid = await jsonOf(await api(box.env, cc, '/api/payments/confirm', {
+    method: 'POST', body: { orderId: prep.orderId, clientId: 'c-p1', mock: true },
+  }));
+  const entry = await box.storage.get('report:' + paid.report.orderNo);
+  entry.report.expiresAt = Date.now() - 1000;
+  await box.storage.put('report:' + paid.report.orderNo, entry);
+  const prep2 = await jsonOf(await api(box.env, cc, '/api/payments/prepare', {
+    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-p2', consent: true, privacyConsent: true, birth: BIRTH_NO_TIME },
+  }));
+  assert.equal(prep2.ok, true);
+  assert.equal(await box.storage.get('report:' + paid.report.orderNo), undefined, '만료된 리포트 본문(생년월일시 포함)이 삭제된다');
+  const list = (await box.storage.get('reports')) || [];
+  assert.ok(!list.some((r) => r.orderNo === paid.report.orderNo), '목록에서도 빠진다');
+});
+await okAsync('결제가 끝나면 주문 레코드에 생년월일시 원본을 남기지 않는다', async () => {
+  const box = makeEnv();
+  const cc = ctx();
+  const prep = await jsonOf(await api(box.env, cc, '/api/payments/prepare', {
+    method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-scrub', consent: true, privacyConsent: true, birth: BIRTH },
+  }));
+  assert.ok(box.storage.map.get('order:' + prep.orderId).report.birth, '결제 전에는 주문에 생년월일시가 있다');
+  await api(box.env, cc, '/api/payments/confirm', { method: 'POST', body: { orderId: prep.orderId, clientId: 'c-scrub', mock: true } });
+  const order = box.storage.map.get('order:' + prep.orderId);
+  assert.equal(order.report.birth, undefined, '결제 후 주문 레코드에서 생년월일시를 지운다');
+  assert.equal(order.status, 'paid');
 });
 
 console.log('\n[5] 관리자 주문 목록 · 상태');
@@ -278,7 +358,7 @@ await okAsync('/api/payments/return → /?paid=…&reportOrder=RP…&rk=…#repo
   const box = makeEnv({ NICEPAY_CLIENT_KEY: 'ck_test', NICEPAY_SECRET_KEY: 'sk_test' });
   const cc = ctx();
   const prep = await jsonOf(await api(box.env, cc, '/api/payments/prepare', {
-    method: 'POST', body: { productId: 'ai-report-full', clientId: 'c-9', consent: true, birth: BIRTH },
+    method: 'POST', body: { productId: 'ai-report-full', clientId: 'c-9', consent: true, privacyConsent: true, birth: BIRTH },
   }));
   assert.equal(prep.mock, false);
   const orig = globalThis.fetch;
@@ -312,7 +392,7 @@ await okAsync('리포트 결제 → 관리자 텔레그램 1건 · 구분은 AI 
     const box = makeEnv({ TELEGRAM_BOT_TOKEN: '123:TEST', TELEGRAM_ADMIN_CHAT_ID: '111' });
     const cc = ctx();
     const prep = await jsonOf(await api(box.env, cc, '/api/payments/prepare', {
-      method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-7', consent: true, birth: BIRTH },
+      method: 'POST', body: { productId: 'ai-report-basic', clientId: 'c-7', consent: true, privacyConsent: true, birth: BIRTH },
     }));
     await api(box.env, cc, '/api/payments/confirm', { method: 'POST', body: { orderId: prep.orderId, clientId: 'c-7', mock: true } });
     await Promise.all([...cc.pending, ...box.doPending]);

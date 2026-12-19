@@ -10,6 +10,11 @@
  *
  * 나이스페이 심사 대응(2026-12-18 보완)
  *   - 상품명에 'AI 자동 생성'을 명시하고, '전문가 상담' 메뉴는 화면에서 내렸다.
+ *
+ * 키링 검수(2026-12-19) 반영
+ *   - 입력 화면에 '생년월일시 수집·이용 동의(보관 30일)' 체크박스 1개, 만 14세 미만 이용 제한(개인정보보호법 제22조의2).
+ *   - 결제 화면에는 청약철회 제한 동의만 둔다(개인정보 동의를 결제 화면에 몰아 넣지 않는다).
+ *   - 1,900원 입문 상품은 '첫 결제 1회 한정' 문구로 명확히 표기한다.
  */
 (function () {
   'use strict';
@@ -17,6 +22,7 @@
   window.__unseReportUI = true;
 
   var KEEP_DAYS = 30;
+  var MIN_AGE = 14;
   var CLIENT_KEY = 'unse-client-id';
   var BIRTH_KEY = 'unse-birth-v1';
   var MINE_KEY = 'unse-report-mine-v1';
@@ -217,7 +223,7 @@
 
   /* ---------------- 상품 정보 (서버 /api/health 의 products 를 우선 사용) ---------------- */
   var TIER_FALLBACK = [
-    { id: 'ai-report-light', amount: 1900, name: 'AI 사주 리포트 · 입문', short: '입문', badge: '첫 결제 1회',
+    { id: 'ai-report-light', amount: 1900, name: 'AI 사주 리포트 · 입문 (첫 결제 1회 한정)', short: '입문', badge: '첫 결제 1회 한정', firstOnly: true,
       gives: ['사주 원국 4기둥', '총평·성격 요약', '오늘의 흐름과 실천 3가지'], volume: '약 1,200자' },
     { id: 'ai-report-basic', amount: 2900, name: 'AI 사주 리포트 · 기본', short: '기본', badge: '가장 많이 선택',
       gives: ['사주 원국·오행 분석', '6영역 풀이', '실천 5가지'], volume: '약 3,000자' },
@@ -233,7 +239,8 @@
       return {
         id: p.id, amount: p.amount, name: p.name,
         short: TIER_FALLBACK[i].short,
-        badge: p.firstOnly ? '첫 결제 1회' : (p.tier === 'basic' ? '가장 많이 선택' : ''),
+        firstOnly: !!p.firstOnly,
+        badge: p.firstOnly ? '첫 결제 1회 한정' : (p.badge || (p.tier === 'basic' ? '가장 많이 선택' : '')),
         gives: p.gives || TIER_FALLBACK[i].gives,
         volume: String(p.volume || TIER_FALLBACK[i].volume).replace(/\s*·.*$/, '')
       };
@@ -272,6 +279,15 @@
     } catch (e) { return null; }
   }
 
+  /* 한국 날짜 기준 만 나이 — 만 14세 미만은 이용할 수 없다(개인정보보호법 제22조의2) */
+  function ageAt(y, m, d) {
+    var now = new Date();
+    var age = now.getFullYear() - Number(y);
+    var md = (now.getMonth() + 1) * 100 + now.getDate();
+    if (md < Number(m) * 100 + Number(d)) age -= 1;
+    return age;
+  }
+
   function readForm() {
     var name = ($('ucName') && $('ucName').value || '').trim();
     var gender = ($('ucGender') && $('ucGender').value) || '';
@@ -285,6 +301,12 @@
     if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return { error: '생년월일을 다시 확인해 주세요.' };
     var y = parts[0], m = parts[1], d = parts[2];
 
+    /* 입력 화면 동의 — 판문월일시 수집·이용 동의(보관 30일). 결제 화면에는 청약철회 제한 동의만 둔다. */
+    var privacyChk = $('ucPrivacyConsent');
+    if (!privacyChk || !privacyChk.checked) {
+      return { error: '생년월일시 수집·이용 동의(보관 ' + KEEP_DAYS + '일)에 체크해 주세요.' };
+    }
+
     var sy = y, sm = m, sd = d;
     if (cal !== 'solar') {
       if (!window.Lunar) return { error: '음력 환산 도구를 불러오지 못했어요. 양력으로 바꿔 넣어 주세요.' };
@@ -295,6 +317,9 @@
       } catch (e) {
         return { error: '음력 ' + y + '년 ' + m + '월 ' + d + '일에 해당하는 날짜를 찾지 못했어요. 윤달 여부를 확인해 주세요.' };
       }
+    }
+    if (ageAt(sy, sm, sd) < MIN_AGE) {
+      return { error: '만 ' + MIN_AGE + '세 미만은 이용할 수 없어요. (개인정보보호법 제22조의2에 따라 법정대리인 동의 없이 아동의 개인정보를 수집하지 않습니다.)' };
     }
 
     var hour = null, minute = 0;
@@ -329,9 +354,9 @@
     return '<button type="button" class="uc-tier' + (selected ? ' on' : '') + '" data-tier="' + t.id + '" aria-pressed="' + (selected ? 'true' : 'false') + '">'
       + (t.badge ? '<span class="badge">' + esc(t.badge) + '</span>' : '')
       + '<h5>' + esc(t.name) + '</h5>'
-      + '<div class="amt">' + won(t.amount) + '</div>'
+      + '<div class="amt">' + won(t.amount) + (t.firstOnly ? ' <small>첫 결제 1회 한정</small>' : '') + '</div>'
       + '<ul>' + t.gives.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>'
-      + '<div class="vol">' + esc(t.volume) + ' · 결제 후 바로 생성</div>'
+      + '<div class="vol">' + (t.firstOnly ? '첫 결제 1회 한정 · ' : '') + esc(t.volume) + ' · 결제 후 바로 생성</div>'
       + '</button>';
   }
   function renderHomeTiers() {
@@ -393,7 +418,7 @@
     if (btn) { btn.disabled = true; btn.textContent = '만세력 계산 중…'; }
     jsonFetch('/api/reports/preview', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ birth: state.birth })
+      body: JSON.stringify({ birth: state.birth, privacyConsent: true })
     }).then(function (d) {
       if (!d.ok || !d.preview) throw new Error(d.error || '미리보기를 만들지 못했어요.');
       state.preview = d.preview;
@@ -408,8 +433,17 @@
       showPreviewError((e && e.message) || '미리보기를 만들지 못했어요.');
     }).then(function () {
       state.busy = false;
-      if (btn) { btn.disabled = false; btn.textContent = '무료 미리보기 보기'; }
+      if (btn) btn.textContent = '무료 미리보기 보기';
+      updatePreviewBtn();
     });
+  }
+
+  /* 입력 화면 동의 체크 전에는 무료 미리보기 버튼을 잠근다 */
+  function updatePreviewBtn() {
+    var btn = $('ucPreviewBtn');
+    if (!btn) return;
+    var chk = $('ucPrivacyConsent');
+    btn.disabled = !(chk && chk.checked) || state.busy;
   }
 
   function renderPreview() {
@@ -442,7 +476,7 @@
       + '<div class="uc-consent">'
       + '<p><b>결제 전에 확인해 주세요.</b><br>'
       + '· 리포트는 결제가 끝나는 즉시 자동으로 만들어지고 화면에 바로 열립니다(평균 1분 이내, 사람이 작성·상담하지 않습니다).<br>'
-      + '· 결제일로부터 <b>' + KEEP_DAYS + '일</b> 동안 [마이페이지]에서 다시 볼 수 있습니다.<br>'
+      + '· 결제일로부터 <b>' + KEEP_DAYS + '일</b> 동안 [마이페이지]에서 다시 볼 수 있고, 입력한 생년월일시도 같은 <b>' + KEEP_DAYS + '일</b> 동안 서버에 보관된 뒤 삭제됩니다.<br>'
       + '· 무료 미리보기(총평)는 결제 전에 확인하실 수 있습니다.</p>'
       + '<label class="uc-check"><input type="checkbox" id="ucConsent"><span>위 내용을 확인했고, 리포트가 즉시 제공되어 <b>제공이 시작된 뒤에는 청약철회가 제한</b>되는 것에 동의합니다. (필수)</span></label>'
       + '</div>'
@@ -483,7 +517,7 @@
     jsonFetch('/api/payments/prepare', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        productId: tier, clientId: clientId(), room: 1, consent: true, birth: state.birth
+        productId: tier, clientId: clientId(), room: 1, consent: true, privacyConsent: true, birth: state.birth
       })
     }).then(function (order) {
       if (!order || !order.ok || !order.orderId) {
@@ -655,7 +689,7 @@
           + (expired ? '' : '<button type="button" class="uc-btn" data-open="' + esc(it.orderNo) + '" data-rk="' + esc(it.reportKey || '') + '">다시 보기</button>')
           + '</div>';
       }).join('') + '</div>'
-        + '<p class="uc-note">리포트는 결제일로부터 ' + KEEP_DAYS + '일 동안 다시 볼 수 있어요. 기간이 지난 리포트는 다시 열리지 않습니다.</p>'
+        + '<p class="uc-note">리포트는 결제일로부터 ' + KEEP_DAYS + '일 동안 다시 볼 수 있어요. 생년월일시도 같은 ' + KEEP_DAYS + '일 동안 서버에 보관된 뒤 삭제되고, 기간이 지난 리포트는 다시 열리지 않습니다.</p>'
         + '<button type="button" class="uc-btn" data-go-report style="margin-top:12px">새 리포트 받기</button>';
       box.querySelectorAll('[data-open]').forEach(function (b) {
         b.addEventListener('click', function () { openReport(b.getAttribute('data-open'), b.getAttribute('data-rk')); });
@@ -757,6 +791,9 @@
     if (tUnknown) tUnknown.addEventListener('change', function () {
       if ($('ucTime')) $('ucTime').disabled = tUnknown.checked;
     });
+    var pChk = $('ucPrivacyConsent');
+    if (pChk) pChk.addEventListener('change', updatePreviewBtn);
+    updatePreviewBtn();
 
     /* 홈 카드 이동 */
     document.addEventListener('click', function (e) {
