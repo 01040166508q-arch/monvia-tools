@@ -1,7 +1,7 @@
 {
   "name": "몬비아 전산 보드",
   "short_name": "전산 보드",
-  "description": "몬비아 사업 운영 전산 보드 · 오늘의 액션·수익 퍼널·타임라인·자산 리스크·아카이브",
+  "description": "몬비아 사업 운영 전산 보드 — 바로가기 퀵링크 · 오늘/이번 주 일정 · 전체 스케줄 · 공모전 · 수익 한눈에",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/monvia-tools/dashboard/",
@@ -14,8 +14,8 @@
     "browser"
   ],
   "orientation": "portrait",
-  "background_color": "#f3f0e9",
-  "theme_color": "#f3f0e9",
+  "background_color": "#0c1320",
+  "theme_color": "#0c1320",
   "categories": [
     "business",
     "productivity"
@@ -42,50 +42,46 @@
   ],
   "shortcuts": [
     {
-      "name": "오늘의 액션",
-      "short_name": "액션",
-      "url": "/monvia-tools/dashboard/#l1",
+      "name": "바로가기",
+      "short_name": "바로가기",
+      "url": "/monvia-tools/dashboard/#go",
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "sizes": "192x192"
         }
       ]
     },
     {
-      "name": "수익 퍼널",
-      "short_name": "퍼널",
-      "url": "/monvia-tools/dashboard/#l2",
+      "name": "오늘 일정",
+      "short_name": "오늘",
+      "url": "/monvia-tools/dashboard/#today",
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "sizes": "192x192"
         }
       ]
     },
     {
-      "name": "유튜브 채널",
-      "short_name": "유튜브",
-      "url": "/monvia-tools/dashboard/#yt",
+      "name": "공모전",
+      "short_name": "공모전",
+      "url": "/monvia-tools/dashboard/#contests",
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "sizes": "192x192"
         }
       ]
     },
     {
-      "name": "아카이브",
-      "short_name": "아카이브",
-      "url": "/monvia-tools/dashboard/#l5",
+      "name": "전체 스케줄",
+      "short_name": "스케줄",
+      "url": "/monvia-tools/dashboard/#all",
       "icons": [
         {
           "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "sizes": "192x192"
         }
       ]
     }
