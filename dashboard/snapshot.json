@@ -46,6 +46,11 @@
      "t": "당근 몬비아 비즈프로필",
      "d": "bizprofile · 관리자 홈",
      "h": "https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/"
+    },
+    {
+     "t": "몬비아 47호 — 양말 WF306C1",
+     "d": "12.25 16:59 · 19,900원 / 2세트 35,900원 · 배송비 쿠폰 2,500원(2027-01-01 만료)",
+     "h": "https://bizprofile.daangn.com/biz_accounts/4110299/manager/posts/?postId=6b2e2258c8e2d7e1c4613de6"
     }
    ]
   },
@@ -2237,6 +2242,6 @@
   "paused": 15,
   "stale_once": 89,
   "draft": 0,
-  "quicklinks": 45
+  "quicklinks": 46
  }
 }
