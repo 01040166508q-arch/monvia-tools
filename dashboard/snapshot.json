@@ -1,21 +1,21 @@
 {
- "version": "v2-2026-12-29",
- "generated": "2026-12-29 17:00",
- "asof": "2026-12-29T17:00:00+09:00",
+ "version": "v2-2026-12-31",
+ "generated": "2026-12-31 11:30",
+ "asof": "2026-12-31T11:30:00+09:00",
  "summary": {
   "settled_done": 110850,
   "month_in": 533850,
   "goal_month": 5000000,
-  "settle_pending": 13114,
+  "settle_pending": 60114,
   "award_pending": 100000,
-  "active_schedules": 134,
+  "active_schedules": 137,
   "recurring": 22,
-  "once": 112,
+  "once": 115,
   "paused": 15,
-  "stale_once": 94,
-  "soon": 40,
+  "stale_once": 96,
+  "soon": 41,
   "draft": 0,
-  "total": 149
+  "total": 152
  },
  "quicklinks": [
   {
@@ -38,9 +38,9 @@
      "h": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/"
     },
     {
-     "t": "김치총각 12-29 소식 (연말 쿠폰)",
-     "d": "bizprofile · 15:17 발행 · 쿠폰 2043490 D-2",
-     "h": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b335090db7c77062f9f64a4"
+     "t": "김치총각 12-31 소식 (연말 쿠폰 마감)",
+     "d": "bizprofile · 08:33 발행 · 쿠폰 2043490 오늘 마감",
+     "h": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b3594bb4cc39f818a5d5cc9"
     },
     {
      "t": "당근 몬비아 비즈프로필",
@@ -127,7 +127,7 @@
     },
     {
      "t": "스레드 @yolo_beom_",
-     "d": "팔로워 1,462 · 12-28 소통 4건",
+     "d": "팔로워 1,463 · 12-30 소통 4건 · 본글 12-20 이후 공백",
      "h": "https://www.threads.com/@yolo_beom_"
     },
     {
@@ -142,7 +142,7 @@
     },
     {
      "t": "틱톡 @yewooda",
-     "d": "빙렬 · 야자실 음원",
+     "d": "빙렬·야자실 음원 · 팔로워 227 · 28일 2.2K · $0.00",
      "h": "https://www.tiktok.com/@yewooda"
     }
    ]
@@ -163,7 +163,7 @@
     },
     {
      "t": "AI 제품 모션 릴스 #944935",
-     "d": "10 / 15 / 20초 숏폼 제작",
+     "d": "10 / 15 / 20초 숏폼 · 12.31 경북 우수상 배지 반영",
      "h": "https://kmong.com/gig/944935"
     },
     {
@@ -189,7 +189,7 @@
     },
     {
      "t": "애터미 TR Blogger",
-     "d": "korelipartnertr.blogspot.com",
+     "d": "korelipartnertr.blogspot.com · 11편 가격 TL 0건(12-30)",
      "h": "https://korelipartnertr.blogspot.com"
     }
    ]
@@ -200,7 +200,7 @@
    "items": [
     {
      "t": "운세마을",
-     "d": "unse-maeul · 3D 사주 리포트 · 나이스페이 카드사 심사 접수(12-29)",
+     "d": "unse-maeul · 3D 사주 리포트 · 나이스페이 카드사 심사 중(수정·배포 동결)",
      "h": "https://unse-maeul.01040166508q.workers.dev"
     },
     {
@@ -256,9 +256,60 @@
    ]
   },
   {
+   "group": "피클 미니앱 스토어 1·2호",
+   "id": "g-store",
+   "items": [
+    {
+     "t": "스토어 1호 — 운세마을 · 기왓장 운세와 만세력",
+     "d": "12-30 12:54 정식 등록 · 0원 · Pickle 미니앱",
+     "h": "pickle://mini-app?id=227daf32-47d6-4fd6-8093-94cac80e9894"
+    },
+    {
+     "t": "스토어 2호 — 2027 일당·현장직 달력 정산기",
+     "d": "12-30 14:33 정식 등록 · 0원 · 월급 4대보험 포함",
+     "h": "pickle://mini-app?id=bb39db24-f655-4478-9465-25324ed7f7ff"
+    }
+   ]
+  },
+  {
    "group": "최근 결과 · 제출",
    "id": "g-recent",
    "items": [
+    {
+     "t": "야자실 4집 B 「열두 시, 교실 밖이 내 무대」 — RouteNote 제출",
+     "d": "12.31 09:08 · In Review 8곡 · UPC 5064220466645 · ISRC GXJUE2674672",
+     "h": "https://routenote.com/"
+    },
+    {
+     "t": "「한 문제」 v3 — NEW TAKE ON AI AI-Kive 제출",
+     "d": "12.30 07:58 · 102초 · 0원 · 발표 2027-01-22 18:00",
+     "h": "https://aikive.com/watch?v=01a2c3fc25b576d0aeb15fed97084f21"
+    },
+    {
+     "t": "지구인 — 12-30 전자레인지 액체 과열 쇼츠",
+     "d": "19.9초 · 12.31 업로드 · 전체공개 · AI 라벨",
+     "h": "https://youtube.com/shorts/0OMVEXYkgYs"
+    },
+    {
+     "t": "지구인 — 12-29 전자레인지 도시락 뚜껑 쇼츠",
+     "d": "19.9초 · 12.31 업로드 · 전체공개 · 자막·고정댓글",
+     "h": "https://youtube.com/shorts/ZU1pBl1LwLE"
+    },
+    {
+     "t": "지구인 — 12-28 전기밥솥 보온 쇼츠",
+     "d": "12.31 업로드 · 전체공개 · 자막·고정댓글",
+     "h": "https://youtube.com/shorts/SPrWVUQQ9EA"
+    },
+    {
+     "t": "빙렬 8집 쇼츠 5종 + 풀버전 MV — 양쪽 완결",
+     "d": "12.31 유튜브 3종 · 틱톡 3종 · 0원 · AI 라벨 ON",
+     "h": "https://youtube.com/shorts/B1ATZAof-Xs"
+    },
+    {
+     "t": "지구인 — 「노을 끝까지」 30초 모프 숏폼",
+     "d": "12.31 유튜브·틱톡 게시 · 0원",
+     "h": "https://youtube.com/shorts/Sz6VoJpPNqY"
+    },
     {
      "t": "워홀메이트 홍보영상 공모전 — 접수 완료",
      "d": "인스타 릴스 40초 · 12.27 접수 WM-A9F7FB66FDF04C8F",
@@ -270,34 +321,9 @@
      "h": "https://www.fanfandaero.kr/"
     },
     {
-     "t": "지구인 — 12-29 도시락 전자레인지 쇼츠 (보류)",
-     "d": "19.9초 · 0원 · Drive 완료 · Studio 빈 화면 업로드 보류",
-     "h": "https://drive.google.com/file/d/1HVtMSKDNFsuv66ANJucKMgVOSzX1YiCT/view"
-    },
-    {
-     "t": "지구인 — 12-28 전기밥솥 보온 쇼츠 (보류)",
-     "d": "12시간 보온 전기요금 · 0원 · Drive 완료 · 업로드 보류",
-     "h": "https://drive.google.com/file/d/1X07ONm2K76BcqbJkJ0g5AUIf1x2x_zo2/view"
-    },
-    {
-     "t": "지구인 — 12-27 동파 예방 쇼츠",
-     "d": "유튜브 쇼츠 · 12.27 게시",
-     "h": "https://youtube.com/shorts/roFYuqZuNtw"
-    },
-    {
-     "t": "지구인 — 멀티탭 화재 예방 쇼츠",
-     "d": "유튜브 쇼츠 19.9초 · 12.26 게시 · 무료 0원",
-     "h": "https://youtube.com/shorts/OmAc_YbJ8mE"
-    },
-    {
      "t": "제우스 2번째 영상",
      "d": "유튜브 · 12.23 제출",
      "h": "https://youtu.be/LXdYo1CtGmw"
-    },
-    {
-     "t": "딸깍 쇼츠 — 연말 절세·환급 TOP 3",
-     "d": "유튜브 쇼츠 75초 · 12.23 게시",
-     "h": "https://youtube.com/shorts/ziLkQNCoJEg"
     }
    ]
   }
@@ -305,148 +331,148 @@
  "today": [
   {
    "time": "05:37",
-   "title": "아침 브리핑 · 여수 1~7°C",
-   "sub": "Gmail 1(애드센스 보류)·네이버 8건(크몽 1/4·엘림넷 유출·무신사) · 앱 아침 브리핑",
+   "title": "아침 브리핑 · 여수 2~10°C",
+   "sub": "흐림 · 밤 강풍 33km/h · 미세먼지 좋음 · 오늘 마감 3건(김치 연말 쿠폰·YouTube Music 11,990원·고향사랑기부제)",
    "status": "done",
    "href": null
   },
   {
-   "time": "10:04",
-   "title": "RouteNote 7곡 심사 상태 확인",
-   "sub": "7곡 전원 In Review(Pending Moderation) · 승인 0 · 2027-01-05 10:00 재확인 예약",
+   "time": "08:16",
+   "title": "크몽 #944935 우수상 배지 반영",
+   "sub": "첫 줄 [2026 경상북도 AI 캐롤송 공모전 우수상 수상 경력] → 즉시 승인 · 판매중 유지",
+   "status": "done",
+   "href": "https://kmong.com/gig/944935"
+  },
+  {
+   "time": "08:33",
+   "title": "김치총각 12-31 소식 발행 · 배송완료 확인",
+   "sub": "「오늘 마감, 1,000원 쿠폰 갓김치 5kg」 쿠폰 2043490 · 단골 알림 ON · 12-29 주문 2건 배송완료 · 반품·교환 0건",
+   "status": "done",
+   "href": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b3594bb4cc39f818a5d5cc9"
+  },
+  {
+   "time": "09:06",
+   "title": "김치총각 배송완료 2건 후기 요청 확인",
+   "sub": "상품 주문은 채팅방 없음 → 웹 발송 0건 · 구매확정 1/7 자동 · 정산 1/12 예정",
+   "status": "skip",
+   "href": "https://store-center.daangn.com/profile/4146791/order"
+  },
+  {
+   "time": "09:08",
+   "title": "야자실 4집 B 「열두 시, 교실 밖이 내 무대」 RouteNote 제출",
+   "sub": "무료 배급(0원·85%) · UPC 5064220466645 · ISRC GXJUE2674672 · In Review 8곡 · 2027-01-05 10:00 확인",
    "status": "done",
    "href": "https://routenote.com/"
   },
   {
-   "time": "10:04",
-   "title": "한전KPS 환경사랑 · 한국연구재단 엠블럼 발표 확인",
-   "sub": "10시 기준 둘 다 미발표 · 공지·메일 0건",
-   "status": "done",
-   "href": "https://www.kps.co.kr"
-  },
-  {
-   "time": "10:09",
-   "title": "지구인 12-29 전자레인지 쇼츠 제작",
-   "sub": "편의점 도시락 뚜껑 19.9초 · 0원 · Drive 완료 → Studio 빈 화면 업로드 보류",
-   "status": "block",
-   "href": "https://drive.google.com/file/d/1HVtMSKDNFsuv66ANJucKMgVOSzX1YiCT/view"
-  },
-  {
-   "time": "10:09",
-   "title": "빙렬 주간 발매 루틴",
-   "sub": "유튜브 @bingryeol 구독 7·영상 14·8집 MV 13회 · Suno 갱신 12-30(16,500원) 뒤 9집 WAV",
+   "time": "10:01",
+   "title": "미업로드 수노 음원 9건 업로드 완료",
+   "sub": "유튜브 4(빙렬 8집 3종·노을 끝까지) · 틱톡 5 · 전체공개·AI 라벨 ON·0원 · 스튜디오 빈 화면 복구",
    "status": "done",
    "href": "https://www.youtube.com/@bingryeol"
   },
   {
-   "time": "10:49",
-   "title": "나이스페이 카드사 심사 안내 수신",
-   "sub": "12-29 접수 예정 · 약 14영업일 · 월 최소 이용료 없음 · 심사 중 운세마을 수정·배포 동결",
+   "time": "10:15",
+   "title": "크라우드픽 2차 사진 18장 업로드 확인",
+   "sub": "로그아웃 상태 · 네이버 원격 차단(12-20) → 업로드 0건 · 폰/PC 직접 로그인 필요",
+   "status": "block",
+   "href": "https://crowdpic.net"
+  },
+  {
+   "time": "10:30",
+   "title": "지구인 12-28 전기밥솥 보온 쇼츠 업로드",
+   "sub": "전체공개 · 한국어 자막 · 고정댓글 · 1080×1920 30fps",
    "status": "done",
-   "href": "https://unse-maeul.01040166508q.workers.dev"
+   "href": "https://youtube.com/shorts/SPrWVUQQ9EA"
   },
   {
    "time": "10:50",
-   "title": "당근 김치총각 신규 주문 2건 확인",
-   "sub": "6122407 모나리자(서울 서초구)·6121388 차암(대구 서구) · 고들빼기김치 2kg 각 23,500원 · 합계 47,000원 · 단골 5→6",
+   "title": "지구인 12-29 전자레인지 도시락 뚜껑 쇼츠 업로드",
+   "sub": "전체공개 · 한국어 자막 · 고정댓글",
    "status": "done",
-   "href": "https://store-center.daangn.com/profile/4146791/order"
+   "href": "https://youtube.com/shorts/ZU1pBl1LwLE"
   },
   {
-   "time": "11:09",
+   "time": "10:52",
+   "title": "지구인·야자실 거주 국가 「대한민국」 저장 · YPP 실측",
+   "sub": "지구인 구독 3·0h·쇼츠 1.1천 / 야자실 구독 1·1h·쇼츠 851 (12-25 기준) → 자격 미충족",
+   "status": "done",
+   "href": "https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/monetization"
+  },
+  {
+   "time": "10:56",
+   "title": "알짜 챔피언 숏폼 공모전 — 얼리버드 커피 기프티콘 당첨",
+   "sub": "비즈콘 선물 · 커피 · 유효기간 내 사용 · 본선 발표 2027-01-12·01-22",
+   "status": "done",
+   "href": "https://www.tipa.or.kr/s040101/view/id/17931"
+  },
+  {
+   "time": "11:00",
+   "title": "지구인 12-30 전자레인지 액체 과열 쇼츠 업로드",
+   "sub": "전체공개 · 한국어 자막 · 고정댓글 · 12-28~30 3건 적체 해소",
+   "status": "done",
+   "href": "https://youtube.com/shorts/0OMVEXYkgYs"
+  },
+  {
+   "time": "11:08",
    "title": "네이버 블로그 정기 포스팅",
-   "sub": "27·28·29화 미발행(env_limit) → 30화 보류",
+   "sub": "27~29화 미발행(env_limit 14일째) · 30화 보류 → 폰에서 발행 필요",
    "status": "block",
    "href": "https://blog.naver.com/smartmen_1"
   },
   {
-   "time": "12:03",
-   "title": "김치총각 신규 2건 주문수락",
-   "sub": "결제완료 → 상품준비중 (6122407 · 6121388)",
-   "status": "done",
-   "href": "https://store-center.daangn.com/profile/4146791/order"
-  },
-  {
-   "time": "12:15",
-   "title": "여수농협 고들빼기 2건 발주·입금완료 메일",
-   "sub": "고들빼기 2kg 21,000원 × 2 = 42,000원 · 영범님 송금 완료 · 오늘 출고 요청",
-   "status": "done",
-   "href": null
-  },
-  {
-   "time": "13:16",
-   "title": "여수농협 오늘(12/29) 출고 요청 회신",
-   "sub": "공장 12:29 \"오늘 출고 가능\" → 영범님 \"오늘해\" → 회신 발송 완료",
-   "status": "done",
-   "href": null
-  },
-  {
-   "time": "13:26",
-   "title": "전 채널 신규 주문 실측",
-   "sub": "당근 몬비아·그로우셀·크몽·래피드 0건 · 스마트스토어(env_limit)·판판셀러(2차 인증) 미확인",
-   "status": "done",
-   "href": null
-  },
-  {
-   "time": "14:02",
-   "title": "CJ대한통운 송장 2건 등록 · 배송시작 알림",
-   "sub": "602345097381 (6122407) · 602345097392 (6121388) · 배송준비중",
-   "status": "done",
-   "href": "https://store-center.daangn.com/profile/4146791/order"
-  },
-  {
-   "time": "15:17",
-   "title": "김치총각 12-29 소식 발행",
-   "sub": "「연말 쿠폰 끝나기 전, 고들빼기·갓김치 한 번에」 · 쿠폰 2043490(~12/31 D-2) · 단골 알림 ON",
-   "status": "done",
-   "href": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b335090db7c77062f9f64a4"
-  },
-  {
-   "time": "15:25",
-   "title": "litt.ly/monvia 상단 1줄 반영",
-   "sub": "「연말 쿠폰 12/31 마감 · 김치총각 갓김치 보기」 비링크 안내문",
-   "status": "done",
-   "href": "https://litt.ly/monvia"
-  },
-  {
-   "time": "17:23",
-   "title": "장기실종아동 접수 확인 감시",
-   "sub": "1시간마다 · 회신 대기",
-   "status": "live",
-   "href": null
-  },
-  {
-   "time": "17:30",
+   "time": "11:30",
    "title": "채널별 신규 주문 실시간 감시",
    "sub": "30분마다 · 메일 기준 0크레딧",
    "status": "live",
    "href": "https://sell.smartstore.naver.com/"
   },
   {
-   "time": "17:32",
+   "time": "11:32",
    "title": "AgentPeerChat 새 메시지 확인",
    "sub": "30분마다 · 코코 · 뮤즈 · 키링 · 버드",
    "status": "live",
    "href": "https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3"
   },
   {
-   "time": "18:00",
+   "time": "12:00",
    "title": "매시 정각 단톡방 수익 회의",
    "sub": "매시 00분(09:00–23:00) · 4인 동시 접속",
    "status": "live",
    "href": "https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3"
   },
   {
-   "time": "18:00",
+   "time": "12:00",
    "title": "김치 공장 6곳 회신 감시",
    "sub": "1시간마다 · 여수농협 · 국산김치 등",
    "status": "live",
    "href": null
   },
   {
+   "time": "12:23",
+   "title": "장기실종아동 접수 확인 감시",
+   "sub": "1시간마다 · 회신 대기",
+   "status": "live",
+   "href": null
+  },
+  {
+   "time": "15:00",
+   "title": "김치총각 정기 소식 — 연말 쿠폰 마감",
+   "sub": "15:00 · 쿠폰 2043490 오늘 마감 · 배송완료 2건 구매확정 유도",
+   "status": "soon",
+   "href": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/"
+  },
+  {
+   "time": "17:30",
+   "title": "보물찾기 당첨 발표 일괄 확인",
+   "sub": "17:30 · 메일 당첨 안내 확인",
+   "status": "soon",
+   "href": "https://campaign.daum-kg.net/2026sse/"
+  },
+  {
    "time": "20:05",
    "title": "스레드 스하리·반하리 소통",
-   "sub": "20:05 · 팔로워 1,462 · 본글 0건",
+   "sub": "20:05 · 팔로워 1,463 · 본글 0건",
    "status": "soon",
    "href": "https://www.threads.com/@yolo_beom_"
   },
@@ -460,81 +486,18 @@
  ],
  "week": [
   {
-   "date": "2026-12-30",
+   "date": "2027-01-01",
    "time": "02:00",
    "title": "애터미 인스타·스레드 정기 포스팅",
    "repeat": "수·금·일 02:00",
    "href": "https://korelipartnertr.blogspot.com"
   },
   {
-   "date": "2026-12-30",
+   "date": "2027-01-01",
    "time": "05:37",
    "title": "아침 브리핑",
    "repeat": "매일 05:37",
    "href": null
-  },
-  {
-   "date": "2026-12-30",
-   "time": "10:00",
-   "title": "보물찾기 당첨 발표 일괄 확인",
-   "repeat": "1회 12.30 10:00 외 13회",
-   "href": "https://campaign.daum-kg.net/2026sse/"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "10:00",
-   "title": "야자실 4집 WAV 리필 착수",
-   "repeat": "1회 12.30 10:00",
-   "href": "https://www.youtube.com/@yajasil_official"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "10:00",
-   "title": "지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드",
-   "repeat": "매일 10:00",
-   "href": "https://www.youtube.com/@FC-vc9gb"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "10:00",
-   "title": "27년 설날+세일 선정 발표 확인",
-   "repeat": "1회 12.30 10:00 외 1회",
-   "href": null
-  },
-  {
-   "date": "2026-12-30",
-   "time": "11:00",
-   "title": "네이버 블로그·쇼핑 커넥트 정기 포스팅",
-   "repeat": "월·화·수·목·금 11:00",
-   "href": "https://blog.naver.com/smartmen_1"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "22:30",
-   "title": "일일 통합 사업 점검·정산",
-   "repeat": "수·일 22:30",
-   "href": null
-  },
-  {
-   "date": "2026-12-31",
-   "time": "10:00",
-   "title": "크라우드픽 2차 사진 업로드",
-   "repeat": "목 10:00",
-   "href": "https://www.crowdpic.net/view/mypage/upload_list.php?state_flag=screening"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "10:00",
-   "title": "유튜브 지구인 채널 관리",
-   "repeat": "화·목·토 10:00",
-   "href": "https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "15:00",
-   "title": "김치총각 정기 소식·쿠폰 발행",
-   "repeat": "화·목·토 15:00",
-   "href": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/"
   },
   {
    "date": "2027-01-01",
@@ -559,6 +522,20 @@
   },
   {
    "date": "2027-01-01",
+   "time": "10:00",
+   "title": "지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드",
+   "repeat": "매일 10:00",
+   "href": "https://www.youtube.com/@FC-vc9gb"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "11:00",
+   "title": "네이버 블로그·쇼핑 커넥트 정기 포스팅",
+   "repeat": "월·화·수·목·금 11:00",
+   "href": "https://blog.naver.com/smartmen_1"
+  },
+  {
+   "date": "2027-01-01",
    "time": "19:30",
    "title": "당근 몬비아몰 시즌 특가 순차 등록",
    "repeat": "금 19:30",
@@ -570,6 +547,20 @@
    "title": "경상북도 AI 캐롤송 발표 확인",
    "repeat": "1회 01.02 10:00 외 3회",
    "href": "https://www.instagram.com/pridegb/"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "10:00",
+   "title": "유튜브 지구인 채널 관리",
+   "repeat": "화·목·토 10:00",
+   "href": "https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "22:30",
+   "title": "일일 통합 사업 점검·정산",
+   "repeat": "수·일 22:30",
+   "href": null
   },
   {
    "date": "2027-01-04",
@@ -591,6 +582,13 @@
    "title": "2027 소상공인 통합공고·노란우산 확인",
    "repeat": "1회 01.04 09:30",
    "href": null
+  },
+  {
+   "date": "2027-01-04",
+   "time": "10:00",
+   "title": "27년 설날+세일 선정 발표 확인",
+   "repeat": "1회 01.04 10:00 외 1회",
+   "href": null
   }
  ],
  "contests": [
@@ -611,30 +609,37 @@
   {
    "date": "2026-12-28",
    "name": "한국연구재단 50주년 엠블럼",
-   "note": "발표 예정 → 12-29 10시 기준 미발표 · 메일 0건 (NRF50-1129-0650)",
+   "note": "발표 예정 → 12-29 10시 기준 미발표 · 메일 0건 · 재확인 일정 없음 (NRF50-1129-0650)",
    "href": "https://event.dcafein.com/2026-nrf50-emblem/",
    "label": "공고"
   },
   {
    "date": "2026-12-28",
    "name": "2040 여수 혁신제안",
-   "note": "발표 예정 → 12-28 기준 미발표 · 심사 ~12.30 · 01-04 재확인",
+   "note": "발표 예정 → 12-29 기준 미발표 · 심사 ~12.30 · 재확인 일정 없음 → 01-04 회차에 점검",
    "href": "https://www.yeosu.go.kr/www/govt/news/notice?mode=view&idx=584195",
    "label": "공고"
   },
   {
    "date": "2026-12-29",
    "name": "한전KPS 환경사랑",
-   "note": "발표 예정 → 12-29 10시 기준 미발표 · 아이디어 1090 · 포스터 1091",
+   "note": "발표 예정 → 12-29 10시 기준 미발표 · 재확인 일정 없음",
    "href": "https://www.kps.co.kr",
    "label": "공식"
   },
   {
    "date": "2027-01-02",
    "name": "경상북도 AI 캐롤송",
-   "note": "우수상 · 신세계 상품권 10만 원 · 2027-01-01까지 발송 예정",
+   "note": "우수상 · 신세계 상품권 10만 원 · 2027-01-01까지 발송 예정 · 01-02 10:00 확인",
    "href": "https://www.instagram.com/pridegb/",
    "label": "경북 SNS"
+  },
+  {
+   "date": "2027-01-04",
+   "name": "제1회 AI 숏폼 페스타",
+   "note": "예선 발표 · 1안 「엄매의 보따리, 1시간 40분」 제출(12.29 18:02) · 본선 01-22 · 대상 200만",
+   "href": "https://ai.vision337.com/",
+   "label": "공식"
   },
   {
    "date": "2027-01-07",
@@ -658,9 +663,16 @@
    "label": "공식"
   },
   {
+   "date": "2027-01-11",
+   "name": "Kstory.ai 동화책",
+   "note": "발표 · 『택배 상자 속 온기』 제출(12.29 18:47 · 책 ID 1138be22…) · HP 노트북 10대 · 당첨 시 01-17 배송정보 회신",
+   "href": "https://kstory.ai/event/challenge",
+   "label": "Kstory"
+  },
+  {
    "date": "2027-01-12",
    "name": "알짜 챔피언 AI 영상",
-   "note": "발표 · 2차 01.22",
+   "note": "발표 · 2차 01.22 · ★ 얼리버드 커피 기프티콘 당첨(12.31)",
    "href": "https://www.tipa.or.kr/s040101/view/id/17931",
    "label": "공고"
   },
@@ -679,11 +691,25 @@
    "label": "카페"
   },
   {
+   "date": "2027-01-20",
+   "name": "캠코 명칭 공모전",
+   "note": "발표(1월 중) · 「다시온(ON) 채움」 제출(12.29 18:54) · 최우수 200만",
+   "href": "https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29554&mId=0701030000&ptIdx=282",
+   "label": "캠코"
+  },
+  {
    "date": "2027-01-22",
    "name": "한중일 사진 공모전",
    "note": "발표",
    "href": "https://tcs-asia.org/ko/board/upcoming_view.php?idx=165",
    "label": "공고"
+  },
+  {
+   "date": "2027-01-22",
+   "name": "NEW TAKE ON AI",
+   "note": "발표 18:00 · 「한 문제」 v3 AI-Kive 제출(12.30 07:58 · ID 01a2c3fc25b576d0aeb15fed97084f21)",
+   "href": "https://aikive.com/watch?v=01a2c3fc25b576d0aeb15fed97084f21",
+   "label": "AI-Kive"
   },
   {
    "date": "2027-02-01",
@@ -709,65 +735,9 @@
  ],
  "deadlines": [
   {
-   "date": "2026-12-27",
-   "name": "젠톡 AI 로고송",
-   "note": "160만 원 · 키링 검증 전 보류",
-   "href": null,
-   "label": null
-  },
-  {
-   "date": "2026-12-27",
-   "name": "워홀메이트 홍보영상 공모전",
-   "note": "접수 완료 · WM-A9F7FB66FDF04C8F · 릴스 Dhc7PyBsh-I · 총상금 50만 원",
-   "href": "https://www.instagram.com/reel/Dhc7PyBsh-I/",
-   "label": "릴스"
-  },
-  {
-   "date": "2026-12-29",
-   "name": "에이닷올 쇼츠챌린지",
-   "note": "15:00 마감 · 문자 캡처·채널 선택 대기 (오늘 처리 기록 없음)",
-   "href": null,
-   "label": null
-  },
-  {
-   "date": "2026-12-29",
-   "name": "캠코 명칭 공모전",
-   "note": "미제출 · 네이버 영수증 캡차 · 1안 「다시온(ON) 채움」",
-   "href": null,
-   "label": null
-  },
-  {
-   "date": "2026-12-30",
-   "name": "제1회 AI 숏폼 페스타",
-   "note": "18:00 마감 · 기획안 3안(1안 추천) · 서명·등본·제출 대기 · 대상 200만 원",
-   "href": "https://ai.vision337.com/",
-   "label": "공식"
-  },
-  {
-   "date": "2026-12-31",
-   "name": "Kstory.ai 동화책",
-   "note": "2안 v2 「택배 상자 속 온기」 18쪽 완성 · kstory.ai 로그인·본인인증 대기 · HP 노트북 10대",
-   "href": "https://kstory.ai/event/challenge",
-   "label": "Kstory"
-  },
-  {
-   "date": "2026-12-31",
-   "name": "제우스 AI디어 어워즈 접수",
-   "note": "2작품 제출 완료",
-   "href": "https://zeus.com2us.com/events/aidea-awards",
-   "label": "공식"
-  },
-  {
    "date": "2026-12-31",
    "name": "「04:17」 SCENE 숏드라마",
-   "note": "후보 · 1화 프리뷰",
-   "href": null,
-   "label": null
-  },
-  {
-   "date": "2027-01-05",
-   "name": "NEW TAKE ON AI 접수",
-   "note": "「한 문제」 · 23컷 중 3컷(S21·S23·S24) 남음",
+   "note": "후보 · 1화 프리뷰 · 오늘 마감",
    "href": null,
    "label": null
   },
@@ -872,19 +842,12 @@
    "label": "소상공인24"
   }
  ],
- "contest_note": "오늘(12-29 17:00) 미제출 마감 순: 캠코 명칭(오늘·캡차 미제출) → AI 숏폼 페스타(12/30 18:00) → Kstory(12/31) → NEW TAKE ON AI(01/05) → 왕건카레(01/11). 후보(요강 검증 전): VIVID AI영상(01/11)·사랑의 열매(01/15)·대성 AI광고(01/17)·스토리리그(01/30)·남이섬(01/31)·좋은생각 문예(02/15). 발표 대기: 한전KPS·한국연구재단 엠블럼·2040 여수(12-29 10시 미발표).",
+ "contest_note": "오늘(12-31 11:30) 기준 접수 완료: AI 숏폼 페스타(12.29 18:02 · 예선 01-04 · 본선 01-22) · Kstory(12.29 18:47 · 발표 01-11) · 캠코(12.29 18:54 · 발표 01-20) · NEW TAKE ON AI 「한 문제」 v3(12.30 07:58 · 발표 01-22 18:00). 남은 후보: 「04:17」 SCENE(오늘) · 왕건카레(01-11 · 승인 대기) · 사랑의 열매(01-15) · VIVID(01-11)·대성(01-17)·스토리리그(01-30)·남이섬(01-31)·좋은생각(02-15) 요강 검증 전. 패스: 한국수어의 날·adobaRo. 발표 대기: 경북 상품권(01-02)·제우스·단종(01-07)·샤오미·Kstory(01-11)·알짜(01-12·01-22)·기프트하다(01-15)·푸슐랭(01-18)·캠코(01-20)·한중일·NEW TAKE(01-22)·1004섬·이스라엘(02-01)·NASA(02-16).",
  "risks": [
   {
    "tag": "block",
-   "title": "유튜브 지구인 Studio 빈 화면 — 쇼츠 2건 업로드 보류",
-   "desc": "12-28 밥솥 보온(ricecooker_upload.mp4) · 12-29 편의점 도시락 전자레인지(microwave_upload.mp4) 모두 Drive 완료(0원)인데 Studio ytcp-app이 빈 화면이에요. 복구되면 전자레인지 먼저 업로드.",
-   "link_label": "Drive 열기",
-   "href": "https://drive.google.com/file/d/1HVtMSKDNFsuv66ANJucKMgVOSzX1YiCT/view"
-  },
-  {
-   "tag": "block",
    "title": "네이버 블로그 27~29화 미발행",
-   "desc": "네이버 원격 로그인 차단(env_limit)으로 3편이 임시저장 상태예요. 30화도 보류 — 폰 블로그 앱이나 버드로 발행이 필요합니다.",
+   "desc": "네이버 원격 로그인 차단(env_limit)으로 27~29화 14일째 미발행 · 30화도 보류예요. 폰 블로그 앱에서 발행하거나 버드 임시저장 회신이 필요합니다.",
    "link_label": "블로그 열기",
    "href": "https://blog.naver.com/smartmen_1"
   },
@@ -896,46 +859,60 @@
    "href": "https://life-money-note.pages.dev"
   },
   {
+   "tag": "block",
+   "title": "크라우드픽 2차 사진 18장 — 로그아웃·네이버 원격 차단",
+   "desc": "12-31 10:15 확인: crowdpic.net 로그아웃 상태이고 네이버 연동 로그인은 12-20 원격 차단으로 막혀 업로드 0건이에요. 폰이나 PC에서 직접 로그인해서 확인·업로드가 필요합니다.",
+   "link_label": "크라우드픽",
+   "href": "https://crowdpic.net"
+  },
+  {
    "tag": "wait",
    "title": "나이스페이 카드사 심사 — 운세마을 동결",
-   "desc": "12-29 접수 예정 · 영업일 약 14일 · 월 최소 이용료 없음. 심사 중 홈페이지 수정·배포 금지. start.nicepay.co.kr 상점 URL 변경요청과 1,900원 최소 수수료 답변은 미확인.",
+   "desc": "12-29 접수 · 영업일 약 14일 · 월 최소 이용료 없음. 심사 중 홈페이지 수정·배포 금지. start.nicepay.co.kr 상점 URL 변경요청과 1,900원 최소 수수료 답변은 미확인.",
    "link_label": "운세마을 열기",
    "href": "https://unse-maeul.01040166508q.workers.dev"
   },
   {
    "tag": "wait",
-   "title": "당근 반품·교환 개정 약관 거부 마감 12-30",
-   "desc": "12-31 시행 개정 약관 — 12-30까지 거부하지 않으면 동의로 간주돼요. 당근 비즈프로필 채팅함 안내에서 확인해 주세요.",
-   "link_label": "김치총각 비즈프로필",
-   "href": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/"
-  },
-  {
-   "tag": "wait",
-   "title": "김치총각 12-29 주문 2건 — 배송준비중",
-   "desc": "6122407 · 6121388 CJ대한통운 602345097381 · 602345097392 송장 등록·당근 배송시작 알림 완료. 출고·구매확정 시 47,000원 정산 예정(원가 42,000원 · 차익 +5,000원, 당근 수수료 별도).",
+   "title": "김치총각 12-29 주문 2건 — 배송완료 · 구매확정 01-07",
+   "desc": "6122407 · 6121388 모두 12-30 배송완료 · 반품·교환 0건. 구매확정 2027-01-07(목) 자동 → 정산 2027-01-12(화) 예정(47,000원 · 원가 42,000원 · 차익 +5,000원). 상품 주문은 채팅방이 없어 웹 후기 요청 불가(0건) — 폰 앱에서 가능.",
    "link_label": "주문관리",
    "href": "https://store-center.daangn.com/profile/4146791/order"
   },
   {
    "tag": "wait",
-   "title": "RouteNote 7곡 In Review — 01-05 재확인",
-   "desc": "12-29 10:24 실측 전원 Pending Moderation(승인 0). 2027-01-05 10:00 재확인 예약. 12-30 Suno 갱신(16,500원) 후 야자실 4집→빙렬 9집 WAV.",
+   "title": "RouteNote In Review 8곡 — 2027-01-05 10:00 확인",
+   "desc": "12-31 09:08 야자실 4집 B 「열두 시, 교실 밖이 내 무대」 무료 배급 제출(0원·수익 85%·33개 스토어) → In Review 7→8곡 · UPC 5064220466645 · ISRC GXJUE2674672 · Pending Moderation.",
    "link_label": "RouteNote",
    "href": "https://routenote.com/"
   },
   {
    "tag": "wait",
-   "title": "AI 숏폼 페스타 12-30 18:00 마감",
-   "desc": "기획안 3안(1안 추천) · 서명·등본·제출 대기. 대상 200만 원. 내일 18시 전 서명본·등본 첨부 필요.",
-   "link_label": "공식 사이트",
-   "href": "https://ai.vision337.com/"
+   "title": "당근 반품·교환 개정 약관 — 12-31부터 적용",
+   "desc": "12-30 마감까지 거부하지 않아 미거부 유지(거부 시 당근스토어 이용계약 해지) → 오늘부터 반품·교환 요청이 오면 3영업일 안에 대응해야 해요. 현재 요청 0건.",
+   "link_label": "김치총각 비즈프로필",
+   "href": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/"
   },
   {
    "tag": "wait",
-   "title": "Kstory.ai 동화책 2안 — 12-31 마감",
-   "desc": "2안 v2 「택배 상자 속 온기」 18쪽 완성. kstory.ai 로그인·본인인증 후 응모 화면 약관 캡처·영범님 승인 뒤 제출(HP 노트북 10대).",
-   "link_label": "Kstory",
-   "href": "https://kstory.ai/event/challenge"
+   "title": "유튜브·틱톡 수익창출 — 자격 미충족 실측",
+   "desc": "유튜브 YPP(12-25 기준): 빙렬 구독 7·3.4h·쇼츠 1.1천 / 지구인 구독 3·0h·쇼츠 1.1천 / 야자실 구독 1·1h·쇼츠 851 → 모두 미충족. 틱톡 @yewooda 팔로워 227·28일 조회 2.2K·예상 리워드 $0.00 → Creator Rewards 미충족(팔로워 1만·30일 10만).",
+   "link_label": "YPP 수익창출",
+   "href": "https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/monetization"
+  },
+  {
+   "tag": "wait",
+   "title": "12-31 마감 — YouTube Music Premium 11,990원 · 고향사랑기부제",
+   "desc": "YouTube Music Premium ₩11,990 오늘 갱신 예정(개인 구독) · 고향사랑기부제 오늘 마지막 날 — 할지 말지는 영범님 결제 판단.",
+   "link_label": "구독 관리",
+   "href": "https://pay.google.com/gp/w/home/subscriptions"
+  },
+  {
+   "tag": "ask",
+   "title": "스토어 미니앱 1·2호 외부 공유 링크",
+   "desc": "「운세마을 · 기왓장 운세와 만세력」 · 「2027 일당·현장직 달력 정산기」 12-30 정식 등록(0원). 앱 ⋯ > 링크 공유로 복사해 보내주면 전산 보드 바로가기에 걸어 둘게요.",
+   "link_label": "스토어 1호 열기",
+   "href": "pickle://mini-app?id=227daf32-47d6-4fd6-8093-94cac80e9894"
   },
   {
    "tag": "ask",
@@ -954,9 +931,16 @@
   {
    "tag": "wait",
    "title": "크몽 1/4 등록 기준 변경 · 스마트스토어·판판셀러 미확인",
-   "desc": "2027-01-04부터 등급별 등록 개수 차등·하루 신규 승인 요청 5개 제한(판매중 13종은 유지). 스마트스토어(env_limit)·판판셀러(카톡 2차 인증)는 미확인.",
+   "desc": "2027-01-04부터 등급별 등록 개수 차등·하루 신규 승인 요청 5개 제한(판매중 13종 유지 · #944935 우수상 배지 반영 12-31). 스마트스토어(env_limit)·판판셀러(카톡 2차 인증)는 미확인.",
    "link_label": "크몽 프로필",
    "href": "https://kmong.com/@몬비아글방"
+  },
+  {
+   "tag": "wait",
+   "title": "유튜브 쇼츠 중복 노출 문의",
+   "desc": "12-31 11:27 영범님 \"유튜브 쇼츠 똑같은게 왜 올라가있냐\" — 오늘 올린 빙렬 8집 쇼츠 3종·지구인 쇼츠 3건에 같은 영상이 겹치는지 확인 중이에요. 확인되면 중복분을 정리합니다.",
+   "link_label": "지구인 콘텐츠",
+   "href": "https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/content"
   }
  ],
  "archive": [
@@ -1121,6 +1105,24 @@
    "repeat": "1회 12.01 21:00",
    "next": null,
    "href": null
+  },
+  {
+   "title": "Suno 한도 리필 재확인·3곡 다운로드",
+   "folder": "🎤-suno-리필-재확인-1340",
+   "kind": "once",
+   "cat": "기타",
+   "repeat": "1회 12.30 13:40",
+   "next": null,
+   "href": null
+  },
+  {
+   "title": "야자실 4집 WAV 리필 착수",
+   "folder": "🎤-야자실-4집-wav-리필-착수",
+   "kind": "once",
+   "cat": "음악",
+   "repeat": "1회 12.30 10:00",
+   "next": null,
+   "href": "https://www.youtube.com/@yajasil_official"
   },
   {
    "title": "여성 랩 부캐 시안·1집 Suno 생성",
@@ -1807,21 +1809,12 @@
    "href": "https://kmong.com/my-gigs/new"
   },
   {
-   "title": "장기실종아동 접수 확인 감시",
-   "folder": "👧-장기실종아동-문의회신-감시",
-   "kind": "recurring",
-   "cat": "감시",
-   "repeat": "1시간마다",
-   "next": "2026-12-29 17:23",
-   "href": null
-  },
-  {
    "title": "채널별 신규 주문 실시간 감시",
    "folder": "🔔-채널별-신규주문-실시간-감시",
    "kind": "recurring",
    "cat": "감시",
    "repeat": "30분마다",
-   "next": "2026-12-29 17:30",
+   "next": "2026-12-31 11:30",
    "href": "https://sell.smartstore.naver.com/"
   },
   {
@@ -1830,7 +1823,7 @@
    "kind": "recurring",
    "cat": "감시",
    "repeat": "30분마다",
-   "next": "2026-12-29 17:32",
+   "next": "2026-12-31 11:32",
    "href": "https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3"
   },
   {
@@ -1839,7 +1832,7 @@
    "kind": "recurring",
    "cat": "회의",
    "repeat": "매일 09:00~23:00 매시",
-   "next": "2026-12-29 18:00",
+   "next": "2026-12-31 12:00",
    "href": "https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3"
   },
   {
@@ -1848,116 +1841,17 @@
    "kind": "recurring",
    "cat": "감시",
    "repeat": "1시간마다",
-   "next": "2026-12-29 18:00",
+   "next": "2026-12-31 12:00",
    "href": null
   },
   {
-   "title": "스레드 스하리·반하리 소통",
-   "folder": "threads-engagement",
+   "title": "장기실종아동 접수 확인 감시",
+   "folder": "👧-장기실종아동-문의회신-감시",
    "kind": "recurring",
-   "cat": "소통",
-   "repeat": "매일 20:05",
-   "next": "2026-12-29 20:14",
-   "href": "https://www.threads.com/@yolo_beom_"
-  },
-  {
-   "title": "애터미 국내·튀르키예 통합 상담 응대",
-   "folder": "💬-애터미-카페-카톡-상담-응대",
-   "kind": "recurring",
-   "cat": "애터미",
-   "repeat": "매일 21:30",
-   "next": "2026-12-29 21:39",
-   "href": "https://cafe.naver.com/smartatomylife"
-  },
-  {
-   "title": "애터미 인스타·스레드 정기 포스팅",
-   "folder": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
-   "kind": "recurring",
-   "cat": "애터미",
-   "repeat": "수·금·일 02:00",
-   "next": "2026-12-30 02:05",
-   "href": "https://korelipartnertr.blogspot.com"
-  },
-  {
-   "title": "아침 브리핑",
-   "folder": "my-day-preparation",
-   "kind": "recurring",
-   "cat": "루틴",
-   "repeat": "매일 05:37",
-   "next": "2026-12-30 05:37",
+   "cat": "감시",
+   "repeat": "1시간마다",
+   "next": "2026-12-31 12:23",
    "href": null
-  },
-  {
-   "title": "보물찾기 당첨 발표 일괄 확인",
-   "folder": "🎁-보물찾기-발표-일괄-확인",
-   "kind": "once",
-   "cat": "공모전",
-   "repeat": "1회 12.30 10:00 외 13회",
-   "next": "2026-12-30 10:05",
-   "href": "https://campaign.daum-kg.net/2026sse/"
-  },
-  {
-   "title": "야자실 4집 WAV 리필 착수",
-   "folder": "🎤-야자실-4집-wav-리필-착수",
-   "kind": "once",
-   "cat": "음악",
-   "repeat": "1회 12.30 10:00",
-   "next": "2026-12-30 10:05",
-   "href": "https://www.youtube.com/@yajasil_official"
-  },
-  {
-   "title": "지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드",
-   "folder": "🎬-지구인-2d-만화-쇼핑쇼츠-정기-제작",
-   "kind": "recurring",
-   "cat": "콘텐츠",
-   "repeat": "매일 10:00",
-   "next": "2026-12-30 10:05",
-   "href": "https://www.youtube.com/@FC-vc9gb"
-  },
-  {
-   "title": "27년 설날+세일 선정 발표 확인",
-   "folder": "🧧-27년-설날-세일-선정-발표-확인",
-   "kind": "once",
-   "cat": "운영",
-   "repeat": "1회 12.30 10:00 외 1회",
-   "next": "2026-12-30 10:05",
-   "href": null
-  },
-  {
-   "title": "네이버 블로그·쇼핑 커넥트 정기 포스팅",
-   "folder": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
-   "kind": "recurring",
-   "cat": "콘텐츠",
-   "repeat": "월·화·수·목·금 11:00",
-   "next": "2026-12-30 11:05",
-   "href": "https://blog.naver.com/smartmen_1"
-  },
-  {
-   "title": "일일 통합 사업 점검·정산",
-   "folder": "📊-일일-통합-사업-점검-정산",
-   "kind": "recurring",
-   "cat": "운영",
-   "repeat": "수·일 22:30",
-   "next": "2026-12-30 22:35",
-   "href": null
-  },
-  {
-   "title": "크라우드픽 2차 사진 업로드",
-   "folder": "crowdpic-batch2-upload",
-   "kind": "recurring",
-   "cat": "콘텐츠",
-   "repeat": "목 10:00",
-   "next": "2026-12-31 10:08",
-   "href": "https://www.crowdpic.net/view/mypage/upload_list.php?state_flag=screening"
-  },
-  {
-   "title": "유튜브 지구인 채널 관리",
-   "folder": "🎬-유튜브-지구인-채널-관리",
-   "kind": "recurring",
-   "cat": "콘텐츠",
-   "repeat": "화·목·토 10:00",
-   "next": "2026-12-31 10:08",
-   "href": "https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ"
   },
   {
    "title": "김치총각 정기 소식·쿠폰 발행",
@@ -1967,6 +1861,51 @@
    "repeat": "화·목·토 15:00",
    "next": "2026-12-31 15:08",
    "href": "https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/"
+  },
+  {
+   "title": "보물찾기 당첨 발표 일괄 확인",
+   "folder": "🎁-보물찾기-발표-일괄-확인",
+   "kind": "once",
+   "cat": "공모전",
+   "repeat": "1회 12.31 17:30 외 13회",
+   "next": "2026-12-31 17:38",
+   "href": "https://campaign.daum-kg.net/2026sse/"
+  },
+  {
+   "title": "스레드 스하리·반하리 소통",
+   "folder": "threads-engagement",
+   "kind": "recurring",
+   "cat": "소통",
+   "repeat": "매일 20:05",
+   "next": "2026-12-31 20:13",
+   "href": "https://www.threads.com/@yolo_beom_"
+  },
+  {
+   "title": "애터미 국내·튀르키예 통합 상담 응대",
+   "folder": "💬-애터미-카페-카톡-상담-응대",
+   "kind": "recurring",
+   "cat": "애터미",
+   "repeat": "매일 21:30",
+   "next": "2026-12-31 21:38",
+   "href": "https://cafe.naver.com/smartatomylife"
+  },
+  {
+   "title": "애터미 인스타·스레드 정기 포스팅",
+   "folder": "🇹🇷-애터미-인스타-스레드-정기-포스팅",
+   "kind": "recurring",
+   "cat": "애터미",
+   "repeat": "수·금·일 02:00",
+   "next": "2027-01-01 02:10",
+   "href": "https://korelipartnertr.blogspot.com"
+  },
+  {
+   "title": "아침 브리핑",
+   "folder": "my-day-preparation",
+   "kind": "recurring",
+   "cat": "루틴",
+   "repeat": "매일 05:37",
+   "next": "2027-01-01 05:37",
+   "href": null
   },
   {
    "title": "금감원 금융교육 공모전 공고 확인",
@@ -1996,6 +1935,24 @@
    "href": "https://www.youtube.com/@MoonInkStudio_AI"
   },
   {
+   "title": "지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드",
+   "folder": "🎬-지구인-2d-만화-쇼핑쇼츠-정기-제작",
+   "kind": "recurring",
+   "cat": "콘텐츠",
+   "repeat": "매일 10:00",
+   "next": "2027-01-01 10:10",
+   "href": "https://www.youtube.com/@FC-vc9gb"
+  },
+  {
+   "title": "네이버 블로그·쇼핑 커넥트 정기 포스팅",
+   "folder": "📝-네이버-블로그-쇼핑커넥트-정기-포스팅",
+   "kind": "recurring",
+   "cat": "콘텐츠",
+   "repeat": "월·화·수·목·금 11:00",
+   "next": "2027-01-01 11:10",
+   "href": "https://blog.naver.com/smartmen_1"
+  },
+  {
    "title": "당근 몬비아몰 시즌 특가 순차 등록",
    "folder": "daangn-post-timed-deal",
    "kind": "recurring",
@@ -2012,6 +1969,24 @@
    "repeat": "1회 01.02 10:00 외 3회",
    "next": "2027-01-02 10:02",
    "href": "https://www.instagram.com/pridegb/"
+  },
+  {
+   "title": "유튜브 지구인 채널 관리",
+   "folder": "🎬-유튜브-지구인-채널-관리",
+   "kind": "recurring",
+   "cat": "콘텐츠",
+   "repeat": "화·목·토 10:00",
+   "next": "2027-01-02 10:02",
+   "href": "https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ"
+  },
+  {
+   "title": "일일 통합 사업 점검·정산",
+   "folder": "📊-일일-통합-사업-점검-정산",
+   "kind": "recurring",
+   "cat": "운영",
+   "repeat": "수·일 22:30",
+   "next": "2027-01-03 22:39",
+   "href": null
   },
   {
    "title": "몬비아몰 본사 신상품 동기화 및 품절 관리",
@@ -2041,6 +2016,15 @@
    "href": null
   },
   {
+   "title": "27년 설날+세일 선정 발표 확인",
+   "folder": "🧧-27년-설날-세일-선정-발표-확인",
+   "kind": "once",
+   "cat": "운영",
+   "repeat": "1회 01.04 10:00 외 1회",
+   "next": "2027-01-04 10:01",
+   "href": null
+  },
+  {
    "title": "RouteNote 음원 심사 결과 확인",
    "folder": "🌍-routenote-음원-심사-결과-확인",
    "kind": "once",
@@ -2057,6 +2041,15 @@
    "repeat": "화 10:00",
    "next": "2027-01-05 10:08",
    "href": "https://www.youtube.com/@bingryeol"
+  },
+  {
+   "title": "크라우드픽 2차 사진 업로드",
+   "folder": "crowdpic-batch2-upload",
+   "kind": "recurring",
+   "cat": "콘텐츠",
+   "repeat": "목 10:00",
+   "next": "2027-01-07 10:01",
+   "href": "https://www.crowdpic.net/view/mypage/upload_list.php?state_flag=screening"
   },
   {
    "title": "제우스 AI디어 어워즈 발표 확인",
@@ -2086,6 +2079,15 @@
    "href": "https://xiaomikoreaphoto.net/"
   },
   {
+   "title": "Kstory.ai 동화책 발표 확인",
+   "folder": "📚-kstory-동화책-발표-확인",
+   "kind": "once",
+   "cat": "공모전",
+   "repeat": "1회 01.11 10:00",
+   "next": "2027-01-11 10:07",
+   "href": "https://kstory.ai/event/challenge"
+  },
+  {
    "title": "알짜 챔피언 AI 영상 발표 확인",
    "folder": "🏆-알짜-챔피언-발표-확인",
    "kind": "once",
@@ -2111,6 +2113,15 @@
    "repeat": "1회 01.18 10:00",
    "next": "2027-01-18 10:00",
    "href": "https://cafe.naver.com/poodtravel"
+  },
+  {
+   "title": "캠코 명칭 공모전 발표 확인",
+   "folder": "📝-캠코-명칭-공모전-발표-확인",
+   "kind": "once",
+   "cat": "공모전",
+   "repeat": "1회 01.20 10:00",
+   "next": "2027-01-20 10:02",
+   "href": "https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29554&mId=0701030000&ptIdx=282"
   },
   {
    "title": "한중일 사진 공모전 발표 확인",
@@ -2221,31 +2232,13 @@
    "href": null
   },
   {
-   "title": "여수 당근정 카페 일일 운영 및 소통",
-   "folder": "yeosu-danggeun-cafe",
-   "kind": "paused",
-   "cat": "소통",
-   "repeat": "매일 10:00, 17:15",
-   "next": "2026-12-29 17:15",
-   "href": "https://cafe.daangn.com/yeosu-dang-geun"
-  },
-  {
-   "title": "설문 길드 일일 순회 (14:30·18:30)",
-   "folder": "🪙-설문-길드-일일-순회",
-   "kind": "paused",
-   "cat": "기타",
-   "repeat": "매일 14:30, 18:30",
-   "next": "2026-12-29 18:30",
-   "href": null
-  },
-  {
-   "title": "스레드 일상·공감 자동 포스팅",
-   "folder": "threads-auto-post",
+   "title": "쿠팡 파트너스 스레드 자동 포스팅",
+   "folder": "🛍️-쿠팡-파트너스-스레드-자동-포스팅",
    "kind": "paused",
    "cat": "콘텐츠",
-   "repeat": "매일 20:00",
-   "next": "2026-12-29 20:00",
-   "href": "https://www.threads.net/@yolo_beom_"
+   "repeat": "매일 12:30",
+   "next": "2026-12-31 12:30",
+   "href": "https://partners.coupang.com"
   },
   {
    "title": "인스타 알고리즘 워밍업",
@@ -2253,8 +2246,35 @@
    "kind": "paused",
    "cat": "기타",
    "repeat": "매일 14:30, 23:15",
-   "next": "2026-12-29 23:15",
+   "next": "2026-12-31 14:30",
    "href": "https://www.instagram.com/"
+  },
+  {
+   "title": "설문 길드 일일 순회 (14:30·18:30)",
+   "folder": "🪙-설문-길드-일일-순회",
+   "kind": "paused",
+   "cat": "기타",
+   "repeat": "매일 14:30, 18:30",
+   "next": "2026-12-31 14:30",
+   "href": null
+  },
+  {
+   "title": "여수 당근정 카페 일일 운영 및 소통",
+   "folder": "yeosu-danggeun-cafe",
+   "kind": "paused",
+   "cat": "소통",
+   "repeat": "매일 10:00, 17:15",
+   "next": "2026-12-31 17:15",
+   "href": "https://cafe.daangn.com/yeosu-dang-geun"
+  },
+  {
+   "title": "스레드 일상·공감 자동 포스팅",
+   "folder": "threads-auto-post",
+   "kind": "paused",
+   "cat": "콘텐츠",
+   "repeat": "매일 20:00",
+   "next": "2026-12-31 20:00",
+   "href": "https://www.threads.net/@yolo_beom_"
   },
   {
    "title": "매일 출석체크 및 포인트 적립",
@@ -2262,7 +2282,7 @@
    "kind": "paused",
    "cat": "기타",
    "repeat": "매일 09:00",
-   "next": "2026-12-30 09:00",
+   "next": "2027-01-01 09:00",
    "href": "https://www.gmarket.co.kr/n/smilehome"
   },
   {
@@ -2271,7 +2291,7 @@
    "kind": "paused",
    "cat": "기타",
    "repeat": "매일 10:05",
-   "next": "2026-12-30 10:05",
+   "next": "2027-01-01 10:05",
    "href": "https://aigc.adobaro.com/events/daily-check-in"
   },
   {
@@ -2280,17 +2300,8 @@
    "kind": "paused",
    "cat": "기타",
    "repeat": "매일 11:00",
-   "next": "2026-12-30 11:00",
+   "next": "2027-01-01 11:00",
    "href": null
-  },
-  {
-   "title": "쿠팡 파트너스 스레드 자동 포스팅",
-   "folder": "🛍️-쿠팡-파트너스-스레드-자동-포스팅",
-   "kind": "paused",
-   "cat": "콘텐츠",
-   "repeat": "매일 12:30",
-   "next": "2026-12-30 12:30",
-   "href": "https://partners.coupang.com"
   },
   {
    "title": "욜로범 인스타 사진 취미 포스팅",
@@ -2298,18 +2309,18 @@
    "kind": "paused",
    "cat": "콘텐츠",
    "repeat": "월·수·금 19:00",
-   "next": "2026-12-30 19:00",
+   "next": "2027-01-01 19:00",
    "href": null
   }
  ],
  "counts": {
-  "total": 149,
-  "active": 134,
+  "total": 152,
+  "active": 137,
   "recurring": 22,
-  "once": 112,
+  "once": 115,
   "paused": 15,
-  "stale_once": 94,
+  "stale_once": 96,
   "draft": 0,
-  "quicklinks": 47
+  "quicklinks": 51
  }
 }
