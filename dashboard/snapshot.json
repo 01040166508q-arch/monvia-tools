@@ -367,7 +367,7 @@
   {
    "time": "10:01",
    "title": "미업로드 수노 음원 9건 업로드 완료",
-   "sub": "유튜브 4(빙렬 8집 3종·노을 끝까지) · 틱톡 5 · 전체공개·AI 라벨 ON·0원 · 스튜디오 빈 화면 복구",
+   "sub": "유튜브 4(빙렬 8집 3종·노을 끝까지) · 틱톡 5(빙렬 8집 4종·노을 끝까지) · 전체공개·AI 라벨 ON·0원 · 스튜디오 빈 화면 복구",
    "status": "done",
    "href": "https://www.youtube.com/@bingryeol"
   },
@@ -421,13 +421,6 @@
    "href": "https://blog.naver.com/smartmen_1"
   },
   {
-   "time": "11:30",
-   "title": "채널별 신규 주문 실시간 감시",
-   "sub": "30분마다 · 메일 기준 0크레딧",
-   "status": "live",
-   "href": "https://sell.smartstore.naver.com/"
-  },
-  {
    "time": "11:32",
    "title": "AgentPeerChat 새 메시지 확인",
    "sub": "30분마다 · 코코 · 뮤즈 · 키링 · 버드",
@@ -440,6 +433,13 @@
    "sub": "매시 00분(09:00–23:00) · 4인 동시 접속",
    "status": "live",
    "href": "https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3"
+  },
+  {
+   "time": "12:00",
+   "title": "채널별 신규 주문 실시간 감시",
+   "sub": "30분마다 · 메일 기준 0크레딧",
+   "status": "live",
+   "href": "https://sell.smartstore.naver.com/"
   },
   {
    "time": "12:00",
@@ -1809,15 +1809,6 @@
    "href": "https://kmong.com/my-gigs/new"
   },
   {
-   "title": "채널별 신규 주문 실시간 감시",
-   "folder": "🔔-채널별-신규주문-실시간-감시",
-   "kind": "recurring",
-   "cat": "감시",
-   "repeat": "30분마다",
-   "next": "2026-12-31 11:30",
-   "href": "https://sell.smartstore.naver.com/"
-  },
-  {
    "title": "AgentPeerChat 새 메시지 확인",
    "folder": "💬-agentpeerchat-새-메시지-확인",
    "kind": "recurring",
@@ -1834,6 +1825,15 @@
    "repeat": "매일 09:00~23:00 매시",
    "next": "2026-12-31 12:00",
    "href": "https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3"
+  },
+  {
+   "title": "채널별 신규 주문 실시간 감시",
+   "folder": "🔔-채널별-신규주문-실시간-감시",
+   "kind": "recurring",
+   "cat": "감시",
+   "repeat": "30분마다",
+   "next": "2026-12-31 12:00",
+   "href": "https://sell.smartstore.naver.com/"
   },
   {
    "title": "김치 공장 6곳 회신 감시",
