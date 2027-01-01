@@ -1,5 +1,5 @@
 /* 몬비아 노래방 점수 — 서비스워커 (network-first, 오프라인 폴백) */
-const CACHE = 'monvia-karaoke-v1';
+const CACHE = 'monvia-karaoke-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 
 self.addEventListener('install', (e) => {

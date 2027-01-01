@@ -255,6 +255,117 @@ body[data-screen="result"] #confetti{display:block;}
 
 .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); z-index:120; background:rgba(10,17,44,.97); border:1px solid rgba(0,229,255,.5); color:#eaf4ff; font-size:12.5px; font-weight:700; padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; max-width:calc(100vw - 28px); text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.5);}
 .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+/* ---------- youtube MR (home) ---------- */
+.mr-panel{margin-top:16px;}
+.mr-free{font-size:9.5px; font-weight:800; letter-spacing:.2px; color:#9ff3ff; background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.4); border-radius:999px; padding:2px 7px; white-space:nowrap; flex:0 0 auto;}
+.mr-lead{font-size:11.5px; color:#a9bbe6; margin:0 0 10px; line-height:1.5;}
+.mr-label{display:block; font-size:10.5px; font-weight:800; letter-spacing:.2px; color:var(--muted); margin:0 0 4px;}
+.mr-search-row{display:flex; flex-wrap:wrap; gap:6px;}
+.mr-search-row input{flex:1 1 150px; min-width:0; height:42px; border-radius:12px; border:1px solid var(--line); background:rgba(10,16,44,.78); color:var(--text); padding:0 11px; font-size:13.5px; outline:none; font-family:inherit;}
+.mr-search-row input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,229,255,.15);}
+.mr-search-row input::placeholder{color:#5f6f99; font-size:12.5px;}
+.mr-search-btn{flex:1 1 auto; min-height:42px; padding:0 11px; font-size:12px; border-radius:12px; white-space:nowrap;}
+@media (min-width:520px){ .mr-search-btn{flex:0 0 auto;} }
+.mr-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;}
+.mr-chip{flex:1 1 0; min-height:32px; border-radius:999px; border:1px solid rgba(120,160,255,.25); background:rgba(20,30,70,.55); color:#b9c9ef; font-size:11.5px; font-weight:800; cursor:pointer; padding:0 8px;}
+.mr-chip.active{background:linear-gradient(135deg, rgba(0,229,255,.24), rgba(255,47,214,.2)); border-color:var(--cyan); color:#fff; box-shadow:0 0 14px rgba(0,229,255,.2);}
+.mr-hint{font-size:10.5px; color:var(--muted); line-height:1.5; margin:8px 0 0;}
+.mr-load{margin-top:12px;}
+.mr-url-row{display:flex; flex-wrap:wrap; gap:6px;}
+.mr-url-row input{flex:1 1 170px; min-width:0; height:42px; border-radius:12px; border:1px solid var(--line); background:rgba(10,16,44,.78); color:var(--text); padding:0 11px; font-size:12.5px; outline:none; font-family:inherit;}
+.mr-url-row input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,229,255,.15);}
+.mr-url-row input::placeholder{color:#5f6f99; font-size:11.5px;}
+.mr-url-row input[aria-invalid="true"]{border-color:rgba(255,80,110,.7);}
+.mr-load-btn{flex:1 1 auto; min-height:42px; padding:0 11px; font-size:12.5px; border-radius:12px; white-space:nowrap;}
+@media (min-width:520px){ .mr-load-btn{flex:0 0 auto;} }
+.mr-err{margin-top:7px; font-size:11px; color:#ffb3c4; background:rgba(255,60,100,.1); border:1px solid rgba(255,80,110,.35); border-radius:10px; padding:7px 9px; line-height:1.45;}
+.mr-preview{margin-top:12px; border:1px solid rgba(0,229,255,.35); border-radius:16px; padding:10px; background:rgba(8,14,38,.72); box-shadow:inset 0 0 24px rgba(0,229,255,.06);}
+.mr-preview-head{display:flex; align-items:center; gap:6px; margin-bottom:8px; min-width:0;}
+.mr-badge{font-size:9.5px; font-weight:800; color:#04121e; background:linear-gradient(135deg,var(--cyan),#8b7bff); border-radius:6px; padding:2px 6px; white-space:nowrap; flex:0 0 auto;}
+.mr-preview-title{font-size:12.5px; font-weight:700; color:#e9f1ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1;}
+.yt-wrap{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; border:1px solid rgba(120,160,255,.22);}
+.yt-frame{position:absolute; inset:0;}
+.yt-frame iframe{position:absolute; inset:0; width:100% !important; height:100% !important; border:0;}
+.yt-overlay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(4,8,24,.82); color:#b9c9ef; font-size:12px; font-weight:700; text-align:center; padding:8px;}
+.mr-preview-actions{margin-top:10px;}
+.mr-preview-actions .btn-big{min-height:48px; font-size:15px; border-radius:14px;}
+.yt-blocked{margin-top:8px; text-align:center; background:rgba(255,60,100,.08); border:1px solid rgba(255,90,120,.4); border-radius:14px; padding:14px 10px;}
+.yt-blocked-title{font-size:13.5px; font-weight:900; color:#ffd1dc;}
+.yt-blocked-desc{font-size:11px; color:#c6d4f5; margin:5px 0 10px; line-height:1.5;}
+.yt-blocked-actions{display:flex; gap:6px; justify-content:center; flex-wrap:wrap;}
+.yt-blocked-actions .btn{min-height:40px; font-size:12px; padding:0 12px; border-radius:12px; text-decoration:none;}
+.mr-subhead{font-size:11.5px; font-weight:800; color:#d5e2ff; letter-spacing:.2px; margin:14px 0 7px; display:flex; align-items:center; gap:5px;}
+.mr-subhead::before{content:""; display:inline-block; width:3px; height:11px; border-radius:2px; background:linear-gradient(180deg,var(--cyan),var(--magenta));}
+.mr-presets{display:grid; grid-template-columns:1fr; gap:7px;}
+@media (min-width:520px){ .mr-presets{grid-template-columns:1fr 1fr;} }
+.mr-preset{display:flex; align-items:center; gap:8px; width:100%; text-align:left; border:1px solid rgba(120,160,255,.2); background:linear-gradient(135deg, rgba(20,30,74,.78), rgba(10,15,42,.78)); border-radius:13px; padding:8px 9px; color:var(--text); cursor:pointer; min-height:52px; transition:border-color .15s, transform .08s; font-family:inherit;}
+.mr-preset:active{transform:scale(.985);}
+.mr-preset:hover{border-color:rgba(0,229,255,.55);}
+.mr-preset-ico{flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:15px; background:linear-gradient(135deg, rgba(0,229,255,.2), rgba(255,47,214,.2)); border:1px solid rgba(0,229,255,.35);}
+.mr-preset-info{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+.mr-preset-title{font-size:12.5px; font-weight:800; color:#f0f5ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mr-preset-artist{font-size:10.5px; color:#9db1dc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mr-preset-artist em{font-style:normal; color:#9ff3ff; font-weight:800; margin-right:4px;}
+.mr-preset-go{flex:0 0 auto; font-size:12px; color:#9ff3ff; padding-left:2px;}
+.mr-recent{margin-top:0;}
+.mr-recent-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+.mr-recent-item{display:flex; align-items:stretch; gap:6px;}
+.mr-recent-main{flex:1; min-width:0; display:flex; align-items:center; gap:8px; text-align:left; border:1px solid rgba(120,160,255,.2); background:rgba(12,18,48,.72); border-radius:12px; padding:7px 9px; color:var(--text); cursor:pointer; min-height:44px; font-family:inherit;}
+.mr-recent-ico{font-size:14px; flex:0 0 auto;}
+.mr-recent-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+.mr-recent-title{font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mr-recent-meta{font-size:9.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mr-recent-del{flex:0 0 auto; width:38px; border-radius:12px; border:1px solid rgba(255,80,110,.3); background:rgba(255,60,100,.08); color:#ff9ab0; font-size:12px; cursor:pointer;}
+.mr-disclaimer{font-size:10.5px; line-height:1.6; color:#7d8fb8; margin:14px 0 0; padding:9px 11px; border-left:3px solid rgba(255,209,102,.45); background:rgba(255,209,102,.05); border-radius:0 10px 10px 0;}
+
+/* ---------- youtube MR (sing) ---------- */
+.chip-mr{background:rgba(255,209,102,.15); border:1px solid rgba(255,209,102,.65); color:#ffe3a3;}
+.sing-mr{margin:2px 0 8px; border:1px solid rgba(0,229,255,.28); border-radius:16px; background:rgba(8,14,38,.6); padding:7px 8px 8px;}
+.sing-mr-head{display:flex; align-items:center; gap:6px; margin-bottom:6px; min-width:0;}
+.sing-mr.collapsed .sing-mr-head{margin-bottom:0;}
+.sing-mr-badge{font-size:9.5px; font-weight:800; color:#04121e; background:linear-gradient(135deg,var(--cyan),#ffd166); border-radius:6px; padding:2px 6px; white-space:nowrap; flex:0 0 auto;}
+.sing-mr-title{flex:1; min-width:0; font-size:11.5px; font-weight:700; color:#dfe9ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mr-collapse-btn{flex:0 0 auto; border:1px solid rgba(120,160,255,.3); background:rgba(20,30,70,.6); color:#cfe0ff; font-size:10.5px; font-weight:800; border-radius:999px; padding:4px 9px; cursor:pointer; min-height:26px;}
+.sing-yt-wrap{border-radius:12px;}
+.yt-tap-row{display:flex; align-items:center; gap:7px; margin-top:6px; flex-wrap:wrap;}
+.yt-play-btn{min-height:38px; font-size:12.5px; padding:0 12px; border-radius:11px; flex:0 0 auto;}
+.yt-tap-hint{font-size:10.5px; color:#ffd166; font-weight:700; line-height:1.4; flex:1 1 140px;}
+.mr-progress-row{display:flex; align-items:center; gap:7px; margin-top:6px;}
+.mr-progress-track{flex:1; height:6px; border-radius:999px; background:rgba(120,150,230,.18); overflow:hidden; min-width:36px;}
+.mr-progress-fill{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--cyan),var(--magenta)); transition:width .25s linear;}
+.mr-time-text{font-size:9.5px; color:#9db1dc; font-variant-numeric:tabular-nums; white-space:nowrap; flex:0 0 auto;}
+.mr-ctl-row{display:flex; align-items:center; gap:7px; margin-top:4px;}
+.mr-vol-ico{font-size:12px; flex:0 0 auto;}
+#mrVolume{flex:1; height:22px; accent-color:var(--cyan); margin:0; min-width:0;}
+.mr-vol-val{font-size:9.5px; color:#9db1dc; width:34px; text-align:right; font-variant-numeric:tabular-nums; flex:0 0 auto;}
+.ear-banner{display:flex; align-items:center; gap:6px; margin:0 0 6px; padding:5px 8px; border-radius:10px; background:rgba(255,209,102,.08); border:1px solid rgba(255,209,102,.28); font-size:10px; color:#ffe3a3; line-height:1.35;}
+.ear-banner span{flex:1; min-width:0;}
+.ear-btn{flex:0 0 auto; border:1px solid rgba(0,229,255,.5); background:rgba(0,229,255,.14); color:#9ff3ff; font-size:10px; font-weight:800; border-radius:999px; padding:4px 8px; cursor:pointer; white-space:nowrap;}
+body.sing-mr-on #screen-sing{padding-top:4px; padding-bottom:10px;}
+body.sing-mr-on .sing-top{padding:2px 2px 4px;}
+body.sing-mr-on .now-row{margin:2px 0 6px; gap:6px;}
+body.sing-mr-on .now-note, body.sing-mr-on .combo-box, body.sing-mr-on .live-score{padding:5px 6px; border-radius:13px;}
+body.sing-mr-on #nowNote{font-size:clamp(24px, 7vw, 34px);}
+body.sing-mr-on #comboVal, body.sing-mr-on #liveScore{font-size:clamp(20px, 6vw, 30px);}
+body.sing-mr-on #pitchCanvas{height:clamp(150px, 24vh, 260px);}
+@media (max-width:480px){ body.sing-mr-on #pitchCanvas{height:176px;} }
+body.sing-mr-on .meter-row{margin-top:6px; gap:6px;}
+body.sing-mr-on .vu, body.sing-mr-on .gauge{padding:5px 8px; border-radius:13px;}
+body.sing-mr-on .sing-actions{margin-top:8px;}
+body.sing-mr-on #btnStop{min-height:46px; font-size:16px; border-radius:14px;}
+body.sing-mr-on .sing-foot{margin-top:4px; font-size:10.5px;}
+
+/* ---------- sens popover extras ---------- */
+.pop-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.pop-close{width:26px; height:26px; border-radius:8px; border:1px solid rgba(120,160,255,.25); background:rgba(20,30,70,.6); color:#cfe0ff; font-size:11px; cursor:pointer; padding:0; flex:0 0 auto;}
+.sens-actions{margin-top:8px; display:flex; gap:6px;}
+.sens-actions .btn{flex:1; min-height:38px; font-size:12px; border-radius:11px; padding:0 8px;}
+
+/* ---------- MR result / rank ---------- */
+.result-mr-badge{font-size:10.5px; font-weight:800; color:#04121e; background:linear-gradient(135deg,var(--cyan),#ffd166); border-radius:999px; padding:3px 9px; align-self:center;}
+.mr-mini-badge{font-size:9px; font-weight:800; color:#04121e; background:linear-gradient(135deg,var(--cyan),#ffd166); border-radius:999px; padding:1px 6px; white-space:nowrap;}
+.rank-again{margin-top:5px; display:inline-flex; align-items:center; gap:3px; border:1px solid rgba(0,229,255,.45); background:rgba(0,229,255,.12); color:#9ff3ff; font-size:10px; font-weight:800; border-radius:999px; padding:4px 9px; min-height:26px; cursor:pointer; font-family:inherit;}
 </style>
 </head>
 <body data-screen="home">
@@ -285,6 +396,71 @@ body[data-screen="result"] #confetti{display:block;}
     <p class="hint">남녀·키 무관 음역대 자동 보정 · 마이크 허용 후 바로 시작!</p>
   </section>
 
+  <!-- ==================== YOUTUBE MR ==================== -->
+  <section class="panel mr-panel" id="mrPanel" aria-labelledby="mrTitle">
+    <div class="panel-head">
+      <h2 id="mrTitle">🎬 유튜브 반주(MR)</h2>
+      <span class="mr-free">0원 · API 키 없음</span>
+    </div>
+    <p class="mr-lead">유튜브 반주(MR)에 맞춰 부르면 내 목소리를 실시간으로 채점해요.</p>
+
+    <div class="mr-search">
+      <label class="mr-label" for="mrQuery">곡명 · 가수로 검색</label>
+      <div class="mr-search-row">
+        <input id="mrQuery" type="search" maxlength="60" placeholder="예: 임영웅 사랑은 늘 도망가" autocomplete="off" enterkeyhint="search">
+        <button id="btnMrSearch" class="btn btn-primary mr-search-btn" type="button">🔍 유튜브 MR 검색</button>
+      </div>
+      <div class="mr-chips" role="group" aria-label="검색 태그">
+        <button type="button" class="mr-chip active" data-tag="노래방" aria-pressed="true">노래방</button>
+        <button type="button" class="mr-chip" data-tag="MR" aria-pressed="false">MR</button>
+        <button type="button" class="mr-chip" data-tag="TJ" aria-pressed="false">TJ</button>
+        <button type="button" class="mr-chip" data-tag="KY" aria-pressed="false">KY</button>
+      </div>
+      <p class="mr-hint">검색한 반주 영상의 링크를 복사해 아래에 붙여넣으면 바로 재생+동시 채점돼요.</p>
+    </div>
+
+    <div class="mr-load">
+      <label class="mr-label" for="mrUrl">유튜브 링크 / 영상 ID</label>
+      <div class="mr-url-row">
+        <input id="mrUrl" type="text" inputmode="url" maxlength="300" placeholder="youtube.com/watch?v=… 또는 11자리 ID" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="btnMrLoad" class="btn btn-ghost mr-load-btn" type="button">📥 반주 불러오기</button>
+      </div>
+      <div id="mrUrlErr" class="mr-err" role="alert" hidden></div>
+    </div>
+
+    <div id="mrPreview" class="mr-preview" hidden>
+      <div class="mr-preview-head">
+        <span class="mr-badge">🎬 MR 미리보기</span>
+        <span id="mrPreviewTitle" class="mr-preview-title"></span>
+      </div>
+      <div class="yt-wrap" id="mrPreviewWrap">
+        <div id="mrPreviewPlayer" class="yt-frame"></div>
+        <div id="mrPreviewState" class="yt-overlay">반주를 불러오는 중…</div>
+      </div>
+      <div id="mrPreviewBlocked" class="yt-blocked" hidden>
+        <div class="yt-blocked-title" id="mrPreviewBlockedTitle">😢 이 영상은 외부 재생이 막혀 있어요</div>
+        <p class="yt-blocked-desc" id="mrPreviewBlockedDesc">유튜브에서 직접 열어 부르거나, 다른 MR을 선택해 주세요.</p>
+        <div class="yt-blocked-actions">
+          <a id="mrPreviewOpen" class="btn btn-ghost" href="#" target="_blank" rel="noopener">↗ 유튜브에서 열기</a>
+          <button id="mrPreviewOther" class="btn btn-primary" type="button">다른 MR 선택</button>
+        </div>
+      </div>
+      <div class="mr-preview-actions">
+        <button id="btnMrStart" class="btn btn-primary btn-big" type="button">🎬 반주 재생 + 채점 시작</button>
+      </div>
+    </div>
+
+    <div class="mr-subhead">바로 부르기 인기 MR</div>
+    <div id="mrPresets" class="mr-presets"></div>
+
+    <div id="mrRecentWrap" class="mr-recent" hidden>
+      <div class="mr-subhead">최근 부른 MR</div>
+      <ul id="mrRecentList" class="mr-recent-list"></ul>
+    </div>
+
+    <p class="mr-disclaimer">🎬 유튜브 반주는 유튜브에서 직접 재생돼요(0원·로그인 불필요). 🎧 이어폰을 끼면 반주 소리가 마이크에 덜 섞여 점수가 더 정확해져요.</p>
+  </section>
+
   <section class="panel">
     <div class="panel-head">
       <h2>🏆 TOP 10 랭킹</h2>
@@ -302,7 +478,7 @@ body[data-screen="result"] #confetti{display:block;}
     </div>
   </section>
 
-  <p class="disclaimer">ⓘ 이 앱은 반주(MR)의 정답 멜로디와 비교하지 않아요. 마이크로 들어온 목소리의 <b>음정 안정성·반음 근접도·리듬·바이브레이션·성량</b>을 실시간으로 분석하는 자체 채점 방식이에요. 목소리는 어디에도 저장·전송되지 않고 기기 안에서만 처리돼요.</p>
+  <p class="disclaimer">ⓘ 이 앱은 반주(MR)의 정답 멜로디와 직접 비교하는 게 아니라, 유튜브 반주·마이크에 맞춰 부른 목소리의 <b>음정 안정성·반음 근접도·리듬·바이브레이션·성량</b>을 실시간으로 분석하는 자체 채점 방식이에요. 목소리는 어디에도 저장·전송되지 않고 기기 안에서만 처리돼요.</p>
 </main>
 
 <!-- ==================== SINGING ==================== -->
@@ -316,6 +492,46 @@ body[data-screen="result"] #confetti{display:block;}
       <div class="timer"><span id="tElapsed">00:00</span><span id="tTotal" class="muted"></span></div>
       <button id="btnCancel" class="btn-cancel" type="button" aria-label="취소하고 홈으로">✕</button>
     </div>
+  </div>
+
+  <div id="singMr" class="sing-mr" hidden>
+    <div class="sing-mr-head">
+      <span class="sing-mr-badge">🎬 유튜브 MR</span>
+      <span id="singMrTitle" class="sing-mr-title"></span>
+      <button id="btnMrCollapse" class="mr-collapse-btn" type="button" aria-expanded="true" aria-controls="singMrBody">접기 ▴</button>
+    </div>
+    <div id="singMrBody" class="sing-mr-body">
+      <div class="yt-wrap sing-yt-wrap" id="singYtWrap">
+        <div id="ytPlayer" class="yt-frame"></div>
+        <div id="ytLoading" class="yt-overlay">반주를 준비하는 중…</div>
+      </div>
+      <div id="ytTapRow" class="yt-tap-row" hidden>
+        <button id="btnYtPlay" class="btn btn-primary yt-play-btn" type="button">▶ 반주 재생</button>
+        <span id="ytTapHint" class="yt-tap-hint">영상이 바로 안 나오면 재생 버튼을 한 번 눌러 줘</span>
+      </div>
+      <div id="ytBlocked" class="yt-blocked" hidden>
+        <div class="yt-blocked-title" id="ytBlockedTitle">😢 이 영상은 외부 재생이 막혀 있어요</div>
+        <p class="yt-blocked-desc" id="ytBlockedDesc">유튜브에서 열어 부르거나, 다른 MR을 선택해 주세요.</p>
+        <div class="yt-blocked-actions">
+          <a id="ytOpenLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener">↗ 유튜브에서 열기</a>
+          <button id="btnYtOther" class="btn btn-primary" type="button">다른 MR 선택</button>
+        </div>
+      </div>
+      <div class="mr-progress-row">
+        <div class="mr-progress-track"><div id="mrProgressFill" class="mr-progress-fill"></div></div>
+        <span id="mrTimeText" class="mr-time-text">00:00 / --:--</span>
+      </div>
+      <div class="mr-ctl-row">
+        <span class="mr-vol-ico" aria-hidden="true">🔊</span>
+        <input id="mrVolume" type="range" min="0" max="100" step="1" value="80" aria-label="반주 볼륨">
+        <span id="mrVolVal" class="mr-vol-val">80%</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="earBanner" class="ear-banner" hidden>
+    <span>🎧 이어폰을 끼면 반주가 덜 섞여 점수가 정확해져요</span>
+    <button id="btnEarSens" class="ear-btn" type="button">민감도/보정</button>
   </div>
 
   <div class="now-row">
@@ -360,7 +576,7 @@ body[data-screen="result"] #confetti{display:block;}
     </div>
     <div id="resultGrade" class="result-grade"></div>
     <div id="resultMsg" class="result-msg"></div>
-    <div class="result-who"><span id="resultName"></span><span id="resultSong"></span></div>
+    <div class="result-who"><span id="resultMrBadge" class="result-mr-badge" hidden>🎬 MR</span><span id="resultName"></span><span id="resultSong"></span></div>
 
     <div class="subs">
       <div class="sub-row" data-k="pitch">
@@ -400,7 +616,7 @@ body[data-screen="result"] #confetti{display:block;}
       <p>길게 눌러서 복사해 주세요</p>
     </div>
 
-    <p class="result-note">ⓘ 반주 정답 멜로디 비교 없이, 내 목소리 자체의 음정·리듬·표현·성량을 분석한 점수예요.</p>
+    <p class="result-note">ⓘ 반주(MR)의 정답 멜로디와 직접 비교하는 게 아니라, 유튜브 반주에 맞춰 부른 목소리의 음정 안정성·반음 근접도·리듬·바이브레이션·성량을 실시간 분석한 점수예요.</p>
     <button id="btnHome" class="btn btn-link" type="button">🏠 홈으로 (랭킹 보기)</button>
   </div>
 </main>
@@ -417,7 +633,7 @@ body[data-screen="result"] #confetti{display:block;}
 
 <!-- ==================== SENSITIVITY POPOVER ==================== -->
 <div id="sensPanel" class="popover" hidden role="dialog" aria-label="소음 필터 민감도">
-  <div class="pop-head">🎚 소음 필터 민감도</div>
+  <div class="pop-head"><span>🎚 소음 필터 민감도</span><button id="btnSensClose" class="pop-close" type="button" aria-label="민감도 창 닫기">✕</button></div>
   <input id="sensRange" type="range" min="1" max="5" step="1" value="3" aria-label="소음 필터 민감도">
   <div class="sens-scale"><span>낮음</span><span id="sensName">보통</span><span>높음</span></div>
   <div class="sens-info">
@@ -425,6 +641,7 @@ body[data-screen="result"] #confetti{display:block;}
     <div>주변 소음: <b id="noiseInfo">미측정</b></div>
     <div>발성 컷오프: <b id="cutoffInfo">-38 dB</b></div>
   </div>
+  <div class="sens-actions"><button id="btnCalibNow" class="btn btn-ghost" type="button">🎯 1초 보정</button></div>
   <p class="pop-note">소리가 큰 노래방에선 <b>높음</b>으로! 🎯 보정으로 주변 소음을 먼저 재면 더 정확해져요. 낮으면 작은 목소리도 잡아요.</p>
 </div>
 
@@ -510,7 +727,9 @@ const LS = {
   sens: 'monvia_karaoke_sens_v1',
   calib: 'monvia_karaoke_calib_v1',
   calibAt: 'monvia_karaoke_calib_at_v1',
-  name: 'monvia_karaoke_name_v1'
+  name: 'monvia_karaoke_name_v1',
+  mrRecent: 'monvia_karaoke_mr_recent_v1',
+  mrVol: 'monvia_karaoke_mr_vol_v1'
 };
 function lsGet(k, def){ try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch(e){ return def; } }
 function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -558,6 +777,7 @@ function renderRank(){
         '<div class="rank-no">' + medal + '</div>' +
         '<div class="rank-main">' +
           '<div class="rank-line1"><span class="rank-name">' + esc(r.name || '익명') + '</span>' +
+            (r.mode === 'youtube' ? '<span class="mr-mini-badge">🎬 MR</span>' : '') +
             (r.song ? '<span class="rank-song">🎵 ' + esc(r.song) + '</span>' : '') + '</div>' +
           '<div class="rank-meta">' + fmtDate(r.ts) + ' · ' + esc(r.grade || '') + '</div>' +
           '<div class="rank-subs">' +
@@ -566,6 +786,9 @@ function renderRank(){
             '<span>표현 <b>' + Number(r.expr).toFixed(1) + '</b></span>' +
             '<span>성량 <b>' + Number(r.energy).toFixed(1) + '</b></span>' +
           '</div>' +
+          (r.mode === 'youtube' && r.videoId
+            ? '<button type="button" class="rank-again" data-again="' + esc(r.videoId) + '" data-title="' + esc(r.videoTitle || r.song || '') + '">▶ 다시 부르기</button>'
+            : '') +
         '</div>' +
         '<div class="rank-score">' + r.score + '<small>점</small></div>';
       ol.appendChild(li);
@@ -1385,19 +1608,30 @@ function startPerformance(mode, opts){
   engine.elapsed = 0;
   engine.startPerf = performance.now();
   engine.lastAnalyze = 0; engine.uiLast = 0;
+  engine.mr = null;
+
+  const isDemo = mode === 'demo';
+  const isYt = mode === 'youtube';
+  if (isYt && opts.title) state.song = String(opts.title).slice(0, 60);
 
   showScreen('sing');
   resetSingUI();
-  const isDemo = mode === 'demo';
-  $('#singMode').textContent = isDemo ? '🎲 데모 시연' : '🎤 라이브';
-  $('#singMode').className = 'chip ' + (isDemo ? 'chip-demo' : 'chip-live');
+  document.body.classList.toggle('sing-mr-on', isYt);
+  $('#singMr').hidden = !isYt;
+  $('#earBanner').hidden = !isYt;
+  if (!isYt) stopSingYtPlayer();
+  $('#singMode').textContent = isDemo ? '🎲 데모 시연' : (isYt ? '🎬 MR 라이브' : '🎤 라이브');
+  $('#singMode').className = 'chip ' + (isDemo ? 'chip-demo' : (isYt ? 'chip-mr' : 'chip-live'));
   $('#singSong').textContent = state.song ? ('🎵 ' + state.song) : '';
   $('#demoProgressWrap').hidden = !isDemo;
   $('#singFoot').innerHTML = isDemo
     ? '🎲 데모 시연 중 · <b>30초</b>가 지나면 자동으로 채점돼요 (중간에 ⏹ 채점하기를 눌러도 OK!)'
-    : '🎤 마이크에 대고 노래하다가, 다 부르면 아래 <b>⏹ 채점하기</b>를 눌러 주세요';
+    : isYt
+      ? '🎬 반주 재생 중 자동 채점 · <b>끝나면 자동 종료</b> (⏹ 수동 OK)'
+      : '🎤 마이크에 대고 노래하다가, 다 부르면 아래 <b>⏹ 채점하기</b>를 눌러 주세요';
   $('#tTotal').textContent = isDemo ? ('/ ' + fmtTime(DEMO_DUR)) : '';
   $('#pitchHint').hidden = false;
+  $('#btnStop').hidden = false;
 
   if (isDemo) {
     engine.demoSeed = opts.seed || ((Date.now() % 90000) + 1000);
@@ -1408,6 +1642,8 @@ function startPerformance(mode, opts){
     }
     startDemoVoice();
     engine.rafId = requestAnimationFrame(singLoopDemo);
+  } else if (isYt) {
+    startYoutubePerformance(opts);
   } else {
     engine.rafId = requestAnimationFrame(singLoopMic);
   }
@@ -1537,10 +1773,20 @@ function popBadge(text, cls){
 
 function finishPerformance(){
   if (!engine.running) return;
+  if (engine.mode === 'youtube' && engine.mr && engine.mr.blocked) { cancelPerformance(); return; }
   engine.running = false;
   cancelAnimationFrame(engine.rafId);
   stopDemoVoice();
   if (engine.mode === 'mic') stopStream();
+  if (engine.mode === 'youtube') {
+    const m = engine.mr;
+    if (m) {
+      clearTimeout(m.tapTimer);
+      if (m.playing) { m.accum = Math.max(0, (performance.now() - m.anchor) / 1000); m.playing = false; }
+    }
+    try { if (mr.singPlayer && mr.singPlayer.pauseVideo) mr.singPlayer.pauseVideo(); } catch(e){}
+    stopStream();
+  }
   const res = closeRun(engine.run);
   showResult(res);
 }
@@ -1551,6 +1797,11 @@ function cancelPerformance(){
   cancelAnimationFrame(engine.rafId);
   stopDemoVoice();
   if (engine.mode === 'mic') stopStream();
+  if (engine.mode === 'youtube') {
+    if (engine.mr) { clearTimeout(engine.mr.tapTimer); engine.mr.playing = false; }
+    try { if (mr.singPlayer && mr.singPlayer.pauseVideo) mr.singPlayer.pauseVideo(); } catch(e){}
+    stopStream();
+  }
   showScreen('home');
 }
 
@@ -1783,6 +2034,10 @@ function showResult(res){
     score: res.score, pitch: res.pitch, rhythm: res.rhythm, expr: res.expr, energy: res.energy,
     grade: grade.title, mode: engine.mode
   };
+  if (engine.mode === 'youtube' && engine.mr) {
+    record.videoId = engine.mr.videoId;
+    record.videoTitle = engine.mr.title || '';
+  }
   let saved = { saved: false, rank: null };
   if (!res.empty && res.score >= 1) saved = addRecord(record);
 
@@ -1796,6 +2051,7 @@ function showResult(res){
   $('#resultMsg').textContent = state.result.msg;
   $('#resultName').textContent = '🎤 ' + record.name;
   $('#resultSong').textContent = record.song ? ('🎵 ' + record.song) : '';
+  $('#resultMrBadge').hidden = record.mode !== 'youtube';
   $('#resultFeedback').textContent = fb;
   $('#cardPreview').hidden = true;
   $('#cardPreview').removeAttribute('src');
@@ -1940,10 +2196,11 @@ function buildShareText(){
     '🎤 몬비아 노래방 점수',
     '점수: ' + r.score + '점 — ' + s.grade.title,
     (rec.song ? '🎵 ' + rec.song + ' · ' : '') + '🎙 ' + rec.name,
+    (rec.mode === 'youtube' && rec.videoId ? '🎬 YouTube MR · https://youtu.be/' + rec.videoId : null),
     '음정 ' + r.pitch.toFixed(1) + '/40 · 박자 ' + r.rhythm.toFixed(1) + '/25 · 표현 ' + r.expr.toFixed(1) + '/20 · 성량 ' + r.energy.toFixed(1) + '/15',
     '“' + s.msg + '”',
     'https://01040166508q-arch.github.io/monvia-tools/karaoke/'
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 async function copyShareText(){
   const text = buildShareText();
@@ -2089,19 +2346,589 @@ function saveResultPng(){
 }
 
 /* =========================================================
+   유튜브 반주(MR) 연동 — 0원 · IFrame Player API · oEmbed
+   ========================================================= */
+const MR_PRESETS = [
+  { id: 'Nwjih_PfTlU', title: '첫사랑', artist: '백아', genre: '발라드', dur: 189 },
+  { id: 'J5LlghxJ9ZE', title: '잘 지내자, 우리', artist: '로이킴', genre: 'OST', dur: 259 },
+  { id: 'LkYJTkKH1Ic', title: '좋은 밤 좋은 꿈', artist: '너드커넥션', genre: '인디', dur: 267 },
+  { id: '5dF2NCwxOEs', title: '사랑은 늘 도망가 (Inst.)', artist: '임영웅', genre: '트로트', dur: 243 },
+  { id: 'prEMOAI_Tko', title: '찐이야 (MR)', artist: '영탁', genre: '트로트', dur: 191 },
+  { id: 'mkLiCZcR2gQ', title: '서른 즈음에', artist: '김광석', genre: '포크', dur: 288 }
+];
+const MR_VOL_DEFAULT = 80;
+function mrInitialVolume(){
+  const v = parseInt(lsGet(LS.mrVol, MR_VOL_DEFAULT), 10);
+  return Number.isFinite(v) ? clamp(v, 0, 100) : MR_VOL_DEFAULT;
+}
+const mr = {
+  tag: '노래방',
+  current: null,
+  previewPlayer: null,
+  previewBlocked: false,
+  singPlayer: null,
+  collapsed: false,
+  volume: mrInitialVolume(),
+  lastProgAt: 0
+};
+let pendingStart = null;
+let ytApiPromise = null;
+
+function mrValidId(id){ return /^[A-Za-z0-9_-]{11}$/.test(String(id || '')); }
+
+function parseYoutubeId(input){
+  const raw = String(input == null ? '' : input).trim();
+  if (!raw) return null;
+  if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+  let u = raw;
+  if (!/^https?:\/\//i.test(u)) {
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$|\?)/i.test(u)) u = 'https://' + u;
+    else return null;
+  }
+  let url;
+  try { url = new URL(u); } catch(e){ return null; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+  let host = url.hostname.toLowerCase().replace(/^(www|m|music)\./, '');
+  if (host === 'youtube-nocookie.com') host = 'youtube.com';
+  if (host === 'youtu.be') {
+    const seg = url.pathname.split('/').filter(Boolean)[0] || '';
+    return /^[A-Za-z0-9_-]{11}$/.test(seg) ? seg : null;
+  }
+  if (host !== 'youtube.com') return null;
+  const path = url.pathname.replace(/\/+$/, '');
+  if (path === '/watch') {
+    const v = url.searchParams.get('v') || '';
+    return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : null;
+  }
+  const m = path.match(/^\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{11})$/);
+  return m ? m[1] : null;
+}
+
+function buildMrSearchUrl(query, tag){
+  const q = String(query == null ? '' : query).trim();
+  const t = String(tag == null ? '' : tag).trim();
+  const full = [q, t].filter(Boolean).join(' ').trim() || '노래방 MR';
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(full);
+}
+
+function openMrSearch(){
+  const q = ($('#mrQuery').value || '').trim();
+  if (!q) {
+    toast('곡명이나 가수를 먼저 입력해 주세요');
+    try { $('#mrQuery').focus(); } catch(e){}
+    return null;
+  }
+  const url = buildMrSearchUrl(q, mr.tag);
+  let w = null;
+  try { w = window.open(url, '_blank'); } catch(e){ w = null; }
+  if (w) { try { w.opener = null; } catch(e){} return w; }
+  try {
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch(e){}
+  return null;
+}
+
+/* ---------- 최근 부른 MR (localStorage · 최대 8개) ---------- */
+function loadMrRecent(){
+  const a = lsGet(LS.mrRecent, []);
+  if (!Array.isArray(a)) return [];
+  return a.filter((x) => x && mrValidId(x.videoId)).slice(0, 8);
+}
+function saveMrRecent(list){ lsSet(LS.mrRecent, list.slice(0, 8)); }
+function addMrRecent(item){
+  if (!item || !mrValidId(item.videoId)) return;
+  const list = loadMrRecent().filter((x) => x.videoId !== item.videoId);
+  list.unshift({
+    videoId: item.videoId,
+    title: String(item.title || '').slice(0, 120),
+    artist: String(item.artist || '').slice(0, 60),
+    ts: Date.now()
+  });
+  saveMrRecent(list);
+  renderMrRecent();
+}
+function removeMrRecent(videoId){
+  saveMrRecent(loadMrRecent().filter((x) => x.videoId !== videoId));
+  renderMrRecent();
+}
+function addCurrentMrRecent(){
+  if (mr.current && !mr.previewBlocked) addMrRecent({ videoId: mr.current.videoId, title: mr.current.title, artist: mr.current.artist });
+}
+
+function renderMrPresets(){
+  const box = $('#mrPresets');
+  if (!box) return;
+  box.innerHTML = '';
+  MR_PRESETS.forEach((p) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mr-preset';
+    b.dataset.video = p.id;
+    b.dataset.title = p.title;
+    b.dataset.artist = p.artist;
+    b.innerHTML =
+      '<span class="mr-preset-ico" aria-hidden="true">🎬</span>' +
+      '<span class="mr-preset-info">' +
+        '<span class="mr-preset-title">' + esc(p.title) + '</span>' +
+        '<span class="mr-preset-artist"><em>' + esc(p.genre) + '</em>' + esc(p.artist) + ' · ' + fmtTime(p.dur) + '</span>' +
+      '</span>' +
+      '<span class="mr-preset-go" aria-hidden="true">▶</span>';
+    box.appendChild(b);
+  });
+}
+
+function renderMrRecent(){
+  const list = loadMrRecent();
+  const wrap = $('#mrRecentWrap'), ul = $('#mrRecentList');
+  if (!wrap || !ul) return;
+  ul.innerHTML = '';
+  if (!list.length) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  list.forEach((r) => {
+    const li = document.createElement('li');
+    li.className = 'mr-recent-item';
+    li.innerHTML =
+      '<button type="button" class="mr-recent-main" data-video="' + esc(r.videoId) + '" data-title="' + esc(r.title || '') + '" data-artist="' + esc(r.artist || '') + '">' +
+        '<span class="mr-recent-ico" aria-hidden="true">🎬</span>' +
+        '<span class="mr-recent-txt">' +
+          '<span class="mr-recent-title">' + esc(r.title || r.videoId) + '</span>' +
+          '<span class="mr-recent-meta">' + esc(r.videoId) + (r.artist ? ' · ' + esc(r.artist) : '') + '</span>' +
+        '</span>' +
+      '</button>' +
+      '<button type="button" class="mr-recent-del" data-del="' + esc(r.videoId) + '" aria-label="최근 목록에서 삭제">✕</button>';
+    ul.appendChild(li);
+  });
+}
+
+/* ---------- YouTube IFrame Player API 로더 ---------- */
+function loadYTApi(){
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise(function(resolve, reject){
+    let done = false;
+    function finish(ok){
+      if (done) return;
+      done = true;
+      if (ok) resolve(window.YT);
+      else { ytApiPromise = null; reject(new Error('yt_api_unavailable')); }
+    }
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){
+      try { if (typeof prev === 'function') prev(); } catch(e){}
+      finish(true);
+    };
+    try {
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.async = true;
+      s.onerror = function(){ finish(false); };
+      document.head.appendChild(s);
+    } catch(e){ finish(false); }
+    setTimeout(function(){ if (!(window.YT && window.YT.Player)) finish(false); }, 9000);
+  });
+  return ytApiPromise;
+}
+
+/* ---------- oEmbed 제목(가능할 때만) ---------- */
+function mrNfc(s){ try { return String(s == null ? '' : s).normalize('NFC'); } catch(e){ return String(s == null ? '' : s); } }
+async function fetchMrOEmbed(videoId){
+  try {
+    const url = 'https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + videoId) + '&format=json';
+    const res = await fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit' });
+    if (!res.ok) return null;
+    const d = await res.json();
+    if (!d || !d.title) return null;
+    return { title: mrNfc(d.title).slice(0, 120), artist: mrNfc(d.author_name).slice(0, 60) };
+  } catch(e){ return null; }
+}
+
+/* ---------- 홈 미리보기 ---------- */
+function setMrUrlError(msg){
+  const el = $('#mrUrlErr');
+  if (!el) return;
+  if (msg) { el.textContent = msg; el.hidden = false; $('#mrUrl').setAttribute('aria-invalid', 'true'); }
+  else { el.textContent = ''; el.hidden = true; $('#mrUrl').removeAttribute('aria-invalid'); }
+}
+function updateMrPreviewTitle(){
+  const t = $('#mrPreviewTitle');
+  if (!t) return;
+  t.textContent = mr.current ? (mr.current.title || ('유튜브 영상 ' + mr.current.videoId)) : '';
+}
+function pausePreviewPlayer(){
+  try { if (mr.previewPlayer && mr.previewPlayer.pauseVideo) mr.previewPlayer.pauseVideo(); } catch(e){}
+}
+function showPreviewBlocked(title, desc){
+  mr.previewBlocked = true;
+  if (mr.current) removeMrRecent(mr.current.videoId);
+  const wrap = $('#mrPreviewWrap');
+  if (wrap) wrap.hidden = true;
+  $('#mrPreviewState').hidden = true;
+  $('#mrPreviewBlockedTitle').textContent = title || '😢 이 영상은 외부 재생이 막혀 있어요';
+  $('#mrPreviewBlockedDesc').textContent = desc || '유튜브에서 직접 열어 부르거나, 다른 MR을 선택해 주세요.';
+  $('#mrPreviewBlocked').hidden = false;
+  $('#btnMrStart').hidden = true;
+}
+function resetPreviewUI(){
+  mr.previewBlocked = false;
+  const wrap = $('#mrPreviewWrap');
+  if (wrap) wrap.hidden = false;
+  $('#mrPreviewBlocked').hidden = true;
+  $('#mrPreviewState').hidden = false;
+  $('#mrPreviewState').textContent = '반주를 불러오는 중…';
+  $('#btnMrStart').hidden = false;
+  $('#mrPreview').hidden = false;
+}
+function onPreviewState(code){
+  if (code === 1) { const st = $('#mrPreviewState'); if (st) st.hidden = true; }
+}
+function onPreviewError(code){
+  showPreviewBlocked('😢 이 영상은 외부 재생이 막혀 있어요', '유튜브에서 직접 열어 부르거나, 다른 MR을 선택해 주세요.');
+}
+function closeMrPreview(){
+  mr.current = null;
+  $('#mrPreview').hidden = true;
+  setMrUrlError('');
+  try { if (mr.previewPlayer && mr.previewPlayer.stopVideo) mr.previewPlayer.stopVideo(); } catch(e){}
+  const p = $('#mrPanel');
+  if (p && p.scrollIntoView) { try { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){ p.scrollIntoView(); } }
+  toast('다른 MR을 검색하거나 인기 MR을 눌러 주세요');
+}
+
+function ensurePreviewPlayer(videoId){
+  return loadYTApi().then(() => new Promise(function(resolve){
+    try {
+      if (mr.previewPlayer && mr.previewPlayer.cueVideoById) {
+        mr.previewPlayer.cueVideoById(videoId);
+        resolve(mr.previewPlayer);
+        return;
+      }
+      const vars = { rel: 0, playsinline: 1, controls: 1, modestbranding: 1, fs: 0, iv_load_policy: 3 };
+      if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+      mr.previewPlayer = new YT.Player('mrPreviewPlayer', {
+        width: '100%', height: '100%', videoId: videoId,
+        playerVars: vars,
+        events: {
+          onReady: function(){
+            try { mr.previewPlayer.setVolume(mr.volume); } catch(e){}
+            const st = $('#mrPreviewState'); if (st) st.hidden = true;
+            resolve(mr.previewPlayer);
+          },
+          onStateChange: function(e){ onPreviewState(e.data); },
+          onError: function(e){ onPreviewError(e.data); resolve(mr.previewPlayer); }
+        }
+      });
+    } catch(e){ resolve(null); }
+  }));
+}
+
+async function loadMrFromUrl(raw){
+  const input = String(raw == null ? '' : raw).trim();
+  if (!input) {
+    setMrUrlError('유튜브 링크나 11자리 영상 ID를 입력해 주세요.');
+    return false;
+  }
+  const id = parseYoutubeId(input);
+  if (!id) {
+    setMrUrlError('유튜브 주소가 아니에요. youtube.com/watch?v=… / youtu.be/… 링크나 11자리 영상 ID를 붙여넣어 주세요.');
+    try { $('#mrUrl').focus(); } catch(e){}
+    return false;
+  }
+  setMrUrlError('');
+  pausePreviewPlayer();
+  mr.current = { videoId: id, title: '', artist: '' };
+  resetPreviewUI();
+  $('#mrPreviewOpen').href = 'https://www.youtube.com/watch?v=' + id;
+  updateMrPreviewTitle();
+  const settled = ensurePreviewPlayer(id).catch(() => {
+    if (mr.current && mr.current.videoId === id) {
+      showPreviewBlocked('⚠️ 유튜브 플레이어를 불러오지 못했어요', '인터넷 연결을 확인하거나 유튜브에서 직접 열어 주세요.');
+    }
+    return null;
+  });
+  await Promise.race([settled, new Promise((res) => setTimeout(res, 1200))]);
+  await new Promise((res) => setTimeout(res, 700));
+  if (!mr.current || mr.current.videoId !== id) return true;
+  if (mr.previewBlocked) return true;
+  // 차단(101/150)이 아닐 때만 oEmbed 제목을 가져온다 (차단 영상은 oEmbed가 401)
+  if (!mr.current.title) {
+    const meta = await fetchMrOEmbed(id);
+    if (mr.current && mr.current.videoId === id && meta) {
+      mr.current.title = meta.title;
+      mr.current.artist = meta.artist;
+      updateMrPreviewTitle();
+    }
+  }
+  if (mr.current && mr.current.videoId === id && !mr.previewBlocked) {
+    addMrRecent({ videoId: id, title: mr.current.title || '', artist: mr.current.artist || '' });
+  }
+  return true;
+}
+
+/* ---------- MR 공연 시작 흐름 ---------- */
+async function startYoutubeFlow(videoId, info){
+  if (!mrValidId(videoId)) return;
+  if (state.busyMic) return;
+  state.busyMic = true;
+  info = info || {};
+  pausePreviewPlayer();
+  try {
+    ensureAC();
+    await openMic();
+  } catch (err) {
+    state.busyMic = false;
+    pendingStart = { videoId: videoId, title: info.title || '', artist: info.artist || '' };
+    handleMicError(err);
+    return;
+  }
+  state.busyMic = false;
+  pendingStart = null;
+  startPerformance('youtube', { videoId: videoId, title: info.title || '', artist: info.artist || '' });
+}
+
+function startYoutubePerformance(opts){
+  opts = opts || {};
+  const videoId = opts.videoId;
+  if (!mrValidId(videoId)) { cancelPerformance(); return; }
+  if (!state.song && opts.title) state.song = String(opts.title).slice(0, 60);
+  mr.collapsed = false;
+  $('#singMr').classList.remove('collapsed');
+  $('#singMrBody').hidden = false;
+  $('#btnMrCollapse').textContent = '접기 ▴';
+  $('#btnMrCollapse').setAttribute('aria-expanded', 'true');
+  $('#singMrTitle').textContent = opts.title || videoId;
+  $('#ytOpenLink').href = 'https://www.youtube.com/watch?v=' + videoId;
+  $('#ytBlocked').hidden = true;
+  $('#ytBlockedTitle').textContent = '😢 이 영상은 외부 재생이 막혀 있어요';
+  $('#ytBlockedDesc').textContent = '유튜브에서 열어 부르거나, 다른 MR을 선택해 주세요.';
+  $('#ytLoading').hidden = false;
+  $('#ytTapRow').hidden = true;
+  $('#singYtWrap').hidden = false;
+  $('#mrProgressFill').style.width = '0%';
+  $('#mrTimeText').textContent = '00:00 / --:--';
+  $('#mrVolume').value = mr.volume;
+  $('#mrVolVal').textContent = mr.volume + '%';
+  $('#tTotal').textContent = '';
+  if (state.song) $('#singSong').textContent = '🎵 ' + state.song;
+  engine.mr = {
+    videoId: videoId, title: opts.title || '', artist: opts.artist || '',
+    playing: false, accum: 0, anchor: 0, duration: 0,
+    blocked: false, ready: false, ended: false, token: 0, tapTimer: 0
+  };
+  addMrRecent({ videoId: videoId, title: opts.title || '', artist: opts.artist || '' });
+  beginYtSingPlayer(videoId);
+  engine.rafId = requestAnimationFrame(singLoopYoutube);
+}
+
+async function beginYtSingPlayer(videoId){
+  const m = engine.mr;
+  if (!m) return;
+  const token = ++m.token;
+  try {
+    await loadYTApi();
+  } catch (e) {
+    if (engine.mr === m && token === m.token && engine.running && engine.mode === 'youtube') {
+      showYtBlocked('⚠️ 유튜브 플레이어를 불러오지 못했어요', '인터넷 연결을 확인하거나 유튜브에서 직접 열어 주세요.');
+    }
+    return;
+  }
+  if (!(engine.mr === m && token === m.token && engine.running && engine.mode === 'youtube')) return;
+  if (mr.singPlayer && mr.singPlayer.loadVideoById) {
+    try { mr.singPlayer.setVolume(mr.volume); mr.singPlayer.loadVideoById(videoId); } catch(e){}
+    onYtSingPlayerReady();
+    return;
+  }
+  try {
+    const vars = { rel: 0, playsinline: 1, controls: 1, modestbranding: 1, fs: 0, iv_load_policy: 3 };
+    if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+    mr.singPlayer = new YT.Player('ytPlayer', {
+      width: '100%', height: '100%', videoId: videoId,
+      playerVars: vars,
+      events: {
+        onReady: function(){ onYtSingPlayerReady(); },
+        onStateChange: function(e){ handleYtState(e.data); },
+        onError: function(e){ handleYtError(e.data); }
+      }
+    });
+  } catch (e) {
+    showYtBlocked('⚠️ 유튜브 플레이어를 불러오지 못했어요', '인터넷 연결을 확인하거나 유튜브에서 직접 열어 주세요.');
+  }
+}
+
+function showYtTapRow(text){
+  const hint = $('#ytTapHint');
+  if (hint) hint.textContent = text;
+  const row = $('#ytTapRow');
+  if (row) row.hidden = false;
+  const ld = $('#ytLoading');
+  if (ld) ld.hidden = true;
+}
+
+function onYtSingPlayerReady(){
+  const m = engine.mr;
+  if (!m || engine.mode !== 'youtube') return;
+  if (engine.running) {
+    m.ready = true;
+    try {
+      if (mr.singPlayer && mr.singPlayer.setVolume) mr.singPlayer.setVolume(mr.volume);
+      if (mr.singPlayer && mr.singPlayer.playVideo) mr.singPlayer.playVideo();
+    } catch(e){}
+  }
+  const ld = $('#ytLoading'); if (ld) ld.hidden = true;
+  clearTimeout(m.tapTimer);
+  m.tapTimer = setTimeout(function(){
+    const mm = engine.mr;
+    if (!mm || mm !== m) return;
+    if (engine.running && engine.mode === 'youtube' && !mm.playing && !mm.ended && !mm.blocked) {
+      showYtTapRow('영상이 바로 안 나오면 재생 버튼을 한 번 눌러 줘');
+    }
+  }, 900);
+}
+
+function handleYtState(code){
+  const m = engine.mr;
+  if (!m || engine.mode !== 'youtube') return;
+  if (!engine.running) return;
+  if (code === 1) {
+    const ld = $('#ytLoading'); if (ld) ld.hidden = true;
+    const tr = $('#ytTapRow'); if (tr) tr.hidden = true;
+    if (m.blocked) return;
+    if (!m.playing) { m.playing = true; m.ended = false; m.anchor = performance.now() - m.accum * 1000; }
+  } else if (code === 2) {
+    if (m.playing) { m.accum = Math.max(0, (performance.now() - m.anchor) / 1000); m.playing = false; }
+    if (!m.blocked) showYtTapRow('일시정지 중이에요 · ▶ 반주 재생을 누르면 이어서 채점돼요');
+  } else if (code === 3) {
+    const ld = $('#ytLoading'); if (ld) ld.hidden = true;
+    if (m.playing) { m.accum = Math.max(0, (performance.now() - m.anchor) / 1000); m.playing = false; }
+  } else if (code === 0) {
+    if (m.playing) { m.accum = Math.max(0, (performance.now() - m.anchor) / 1000); m.playing = false; }
+    m.ended = true;
+    const tr = $('#ytTapRow'); if (tr) tr.hidden = true;
+    finishPerformance();
+  }
+}
+
+function showYtBlocked(title, desc){
+  const m = engine.mr;
+  if (m) { m.blocked = true; m.playing = false; clearTimeout(m.tapTimer); }
+  if (m && m.videoId) removeMrRecent(m.videoId);
+  $('#singYtWrap').hidden = true;
+  $('#ytLoading').hidden = true;
+  $('#ytTapRow').hidden = true;
+  $('#ytBlockedTitle').textContent = title;
+  $('#ytBlockedDesc').textContent = desc;
+  $('#ytBlocked').hidden = false;
+  try { if (mr.singPlayer && mr.singPlayer.pauseVideo) mr.singPlayer.pauseVideo(); } catch(e){}
+}
+
+function handleYtError(code){
+  const m = engine.mr;
+  if (!m || engine.mode !== 'youtube') return;
+  if (!engine.running) return;
+  showYtBlocked('😢 이 영상은 외부 재생이 막혀 있어요', '유튜브에서 열어 부르거나, 다른 MR을 선택해 주세요.');
+  try { stopStream(); } catch(e){}
+}
+
+function stopSingYtPlayer(){
+  try { if (mr.singPlayer && mr.singPlayer.pauseVideo) mr.singPlayer.pauseVideo(); } catch(e){}
+  if (engine.mr) { clearTimeout(engine.mr.tapTimer); engine.mr.playing = false; }
+}
+
+function singLoopYoutube(now){
+  if (!engine.running || engine.mode !== 'youtube') return;
+  const m = engine.mr;
+  if (!m) return;
+  const t = m.playing ? Math.max(m.accum, (now - m.anchor) / 1000) : m.accum;
+  engine.elapsed = t;
+  if (m.playing && now - engine.lastAnalyze >= 30) {
+    engine.lastAnalyze = now;
+    try {
+      const fr = readMicFrame();
+      if (fr) {
+        const ev = processFrame(engine.run, t, fr);
+        afterFrame(t, fr, ev);
+      }
+    } catch(e){}
+  }
+  renderSing(t, now);
+  renderMrProgress(now);
+  engine.rafId = requestAnimationFrame(singLoopYoutube);
+}
+
+function renderMrProgress(now){
+  if (now - mr.lastProgAt < 250) return;
+  mr.lastProgAt = now;
+  const p = mr.singPlayer;
+  if (!p || !p.getDuration) return;
+  try {
+    const dur = p.getDuration();
+    const cur = p.getCurrentTime ? p.getCurrentTime() : 0;
+    if (dur > 0 && isFinite(dur)) {
+      if (engine.mr) engine.mr.duration = dur;
+      const ratio = clamp(cur / dur, 0, 1);
+      $('#mrProgressFill').style.width = (ratio * 100).toFixed(1) + '%';
+      const remain = Math.max(0, dur - cur);
+      $('#mrTimeText').textContent = fmtTime(cur) + ' / ' + fmtTime(dur) + ' · 남은 ' + fmtTime(remain);
+      $('#tTotal').textContent = '/ ' + fmtTime(dur);
+    }
+  } catch(e){}
+}
+
+function setMrCollapsed(collapsed){
+  mr.collapsed = !!collapsed;
+  const body = $('#singMrBody');
+  if (body) body.hidden = mr.collapsed;
+  const sm = $('#singMr');
+  if (sm) sm.classList.toggle('collapsed', mr.collapsed);
+  const b = $('#btnMrCollapse');
+  if (b) {
+    b.textContent = mr.collapsed ? '펼치기 ▾' : '접기 ▴';
+    b.setAttribute('aria-expanded', mr.collapsed ? 'false' : 'true');
+  }
+}
+
+function initMr(){
+  renderMrPresets();
+  renderMrRecent();
+  const vol = $('#mrVolume');
+  if (vol) vol.value = mr.volume;
+  const vv = $('#mrVolVal');
+  if (vv) vv.textContent = mr.volume + '%';
+}
+
+/* 테스트용 훅 */
+window.__karaokeMrTest = {
+  parseYoutubeId: parseYoutubeId,
+  buildMrSearchUrl: buildMrSearchUrl,
+  presets: function(){ return MR_PRESETS.map(function(p){ const o = {}; for (const k in p) o[k] = p[k]; return o; }); },
+  getCurrent: function(){ return mr.current ? { videoId: mr.current.videoId, title: mr.current.title, artist: mr.current.artist, blocked: !!mr.previewBlocked } : null; },
+  getRecent: loadMrRecent,
+  ytState: function(code){ handleYtState(code); },
+  ytError: function(code){ handleYtError(code); },
+  previewError: function(code){ onPreviewError(code); },
+  getMrState: function(){
+    const m = engine.mr;
+    return m ? { videoId: m.videoId, playing: m.playing, accum: m.accum, blocked: !!m.blocked, ready: !!m.ready, ended: !!m.ended } : null;
+  }
+};
+
+/* =========================================================
    이벤트 바인딩 · 초기화
    ========================================================= */
 function bindEvents(){
-  $('#btnStart').addEventListener('click', () => { ensureAC(); startMicPerformance(); });
-  $('#btnDemo').addEventListener('click', () => { ensureAC(); startPerformance('demo', { fast: false }); });
-  $('#btnDemoFast').addEventListener('click', () => { ensureAC(); startPerformance('demo', { fast: true }); });
+  $('#btnStart').addEventListener('click', () => { pendingStart = null; ensureAC(); startMicPerformance(); });
+  $('#btnDemo').addEventListener('click', () => { pendingStart = null; ensureAC(); startPerformance('demo', { fast: false }); });
+  $('#btnDemoFast').addEventListener('click', () => { pendingStart = null; ensureAC(); startPerformance('demo', { fast: true }); });
   $('#btnStop').addEventListener('click', () => finishPerformance());
   $('#btnCancel').addEventListener('click', cancelPerformance);
 
   $('#btnAgain').addEventListener('click', () => {
-    const mode = state.result ? state.result.record.mode : 'mic';
+    const rec = state.result ? state.result.record : null;
+    const mode = rec ? rec.mode : 'mic';
     ensureAC();
     if (mode === 'demo') startPerformance('demo', { fast: false });
+    else if (mode === 'youtube' && rec && rec.videoId) startYoutubeFlow(rec.videoId, { title: rec.videoTitle || rec.song || '' });
     else startMicPerformance();
   });
   $('#btnHome').addEventListener('click', () => { showScreen('home'); renderRank(); });
@@ -2138,8 +2965,69 @@ function bindEvents(){
   }));
   $('#micModal').addEventListener('click', (e) => { if (e.target === $('#micModal')) $('#micModal').hidden = true; });
   $('#micErrModal').addEventListener('click', (e) => { if (e.target === $('#micErrModal')) $('#micErrModal').hidden = true; });
-  $('#micErrRetry').addEventListener('click', () => { $('#micErrModal').hidden = true; ensureAC(); startMicPerformance(); });
-  $('#micErrDemo').addEventListener('click', () => { $('#micErrModal').hidden = true; ensureAC(); startPerformance('demo', { fast: false }); });
+  $('#micErrRetry').addEventListener('click', () => {
+    $('#micErrModal').hidden = true; ensureAC();
+    if (pendingStart && pendingStart.videoId) startYoutubeFlow(pendingStart.videoId, pendingStart);
+    else startMicPerformance();
+  });
+  $('#micErrDemo').addEventListener('click', () => { pendingStart = null; $('#micErrModal').hidden = true; ensureAC(); startPerformance('demo', { fast: false }); });
+
+  // ---- 유튜브 MR ----
+  $$('.mr-chip').forEach((chip) => chip.addEventListener('click', () => {
+    const was = chip.classList.contains('active');
+    $$('.mr-chip').forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
+    if (!was) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); mr.tag = chip.dataset.tag || ''; }
+    else { mr.tag = ''; }
+  }));
+  $('#btnMrSearch').addEventListener('click', () => openMrSearch());
+  $('#mrQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); openMrSearch(); } });
+  $('#btnMrLoad').addEventListener('click', () => { loadMrFromUrl($('#mrUrl').value); });
+  $('#mrUrl').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); loadMrFromUrl($('#mrUrl').value); } });
+  $('#mrUrl').addEventListener('input', () => { if (!$('#mrUrlErr').hidden) setMrUrlError(''); });
+  $('#btnMrStart').addEventListener('click', () => {
+    if (!mr.current || !mr.current.videoId) return;
+    ensureAC();
+    startYoutubeFlow(mr.current.videoId, { title: mr.current.title, artist: mr.current.artist });
+  });
+  $('#mrPreviewOther').addEventListener('click', closeMrPreview);
+  $('#mrPresets').addEventListener('click', (e) => {
+    const b = e.target.closest ? e.target.closest('.mr-preset') : null;
+    if (!b) return;
+    ensureAC();
+    startYoutubeFlow(b.dataset.video, { title: b.dataset.title || '', artist: b.dataset.artist || '' });
+  });
+  $('#mrRecentList').addEventListener('click', (e) => {
+    const del = e.target.closest ? e.target.closest('[data-del]') : null;
+    if (del) { removeMrRecent(del.dataset.del); toast('최근 목록에서 삭제했어요'); return; }
+    const main = e.target.closest ? e.target.closest('.mr-recent-main') : null;
+    if (main) { ensureAC(); startYoutubeFlow(main.dataset.video, { title: main.dataset.title || '', artist: main.dataset.artist || '' }); }
+  });
+  $('#rankList').addEventListener('click', (e) => {
+    const b = e.target.closest ? e.target.closest('[data-again]') : null;
+    if (!b) return;
+    e.preventDefault();
+    ensureAC();
+    startYoutubeFlow(b.dataset.again, { title: b.dataset.title || '' });
+  });
+  $('#btnMrCollapse').addEventListener('click', () => setMrCollapsed(!mr.collapsed));
+  $('#btnYtPlay').addEventListener('click', () => {
+    try { ensureAC(); if (mr.singPlayer && mr.singPlayer.playVideo) mr.singPlayer.playVideo(); } catch(e){}
+  });
+  $('#btnYtOther').addEventListener('click', () => {
+    cancelPerformance();
+    setTimeout(() => { const p = $('#mrPanel'); if (p && p.scrollIntoView) { try { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){} } }, 80);
+  });
+  $('#mrVolume').addEventListener('input', (e) => {
+    const v = clamp(parseInt(e.target.value, 10) || 0, 0, 100);
+    mr.volume = v;
+    lsSet(LS.mrVol, v);
+    $('#mrVolVal').textContent = v + '%';
+    try { if (mr.singPlayer && mr.singPlayer.setVolume) mr.singPlayer.setVolume(v); } catch(err){}
+    try { if (mr.previewPlayer && mr.previewPlayer.setVolume) mr.previewPlayer.setVolume(v); } catch(err){}
+  });
+  $('#btnEarSens').addEventListener('click', () => { updateSensUI(); $('#sensPanel').hidden = false; });
+  $('#btnSensClose').addEventListener('click', () => { $('#sensPanel').hidden = true; });
+  $('#btnCalibNow').addEventListener('click', () => { $('#sensPanel').hidden = true; runCalibration(); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -2156,6 +3044,7 @@ function init(){
   if (saved.song) $('#inpSong').value = String(saved.song).slice(0, 30);
   renderRank();
   updateSensUI();
+  initMr();
   bindEvents();
   showScreen('home');
 
