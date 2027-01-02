@@ -73,6 +73,19 @@ section{padding:18px 0 4px;min-width:0}
 .sh span{font:500 11.5px/1 var(--mono);color:var(--dim)}
 .note{font:400 12px/1.45 var(--sans);color:var(--dim);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:0 0 8px;word-break:keep-all}
 
+/* 업데이트 */
+.ulx{display:flex;flex-direction:column;gap:7px}
+.ux{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--sh)}
+.uxh{display:block;margin-bottom:2px}
+.uxt{display:inline-block;font:700 10px/1 var(--sans);border-radius:5px;padding:3px 6px;margin-right:5px;vertical-align:1px;background:var(--accent-soft);color:var(--accent)}
+.uxt.new{background:var(--money-soft);color:var(--money)}
+.uxt.end{background:var(--chip);color:var(--chipink)}
+.uxt.hold{background:var(--warn-soft);color:var(--warn)}
+.ux b{display:inline;font:600 13.5px/1.35 var(--sans);letter-spacing:-.015em;word-break:keep-all}
+.ux p{font:400 11.5px/1.48 var(--sans);color:var(--dim);margin-top:2px;word-break:keep-all}
+.ux a{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font:600 11.5px/1 var(--sans);margin-top:6px}
+@media (min-width:620px){.ulx{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
+
 /* 1층 바로가기 */
 .jump{display:flex;gap:6px;overflow-x:auto;padding:1px 0 5px;margin:0 0 4px;-webkit-overflow-scrolling:touch}
 .jump button{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--chipink);font:600 12px/1 var(--sans)}
@@ -205,21 +218,39 @@ a.ev:active{background:var(--card2)}
 
 <header class="bar"><div class="bar-in">
   <div class="bl">
-    <span class="bd">12.31 목</span>
-    <span class="bs">11:30 기준</span>
+    <span class="bd">01.02 토</span>
+    <span class="bs">19:10 기준</span>
     <a class="ba" href="prompt:몬비아 전산 보드 지금 최신화해 줘.">최신화</a>
   </div>
-  <div class="kp"><div class="k g"><span>누적 정산</span><b>110,850<em>원</em></b></div><div class="k"><span>12월 실입금</span><b>533,850<em>원</em></b></div><div class="k a"><span>활성 스케줄</span><b>137<em>건</em></b></div><div class="k"><span>오늘 주문</span><b>0<em>원</em></b></div></div>
+  <div class="kp"><div class="k g"><span>누적 정산</span><b>110,850<em>원</em></b></div><div class="k"><span>1월 실입금</span><b>0<em>원</em></b></div><div class="k a"><span>활성 스케줄</span><b>141<em>건</em></b></div><div class="k"><span>오늘 주문</span><b>0<em>원</em></b></div></div>
 </div></header>
 
 <main class="wrap">
+  <section id="updates">
+    <div class="sh"><h2>업데이트</h2><span>19:10 기준 · 2027-01-02</span></div>
+    <ul class="ulx">
+<li class="ux"><div class="uxh"><span class="uxt new">신규</span><b>글로벌 달러 수익 — Gumroad Qweave 오픈 준비</b></div><p>공개 판매자명 Qweave 변경·저장(정산 실명 YOUNGBUM YU · ****2803 분리 확인). 1호 Freelance HQ v1.1 ZIP(45,995B · $19→런치 $14 LAUNCH -$5 · ~01-16 23:59 GMT-8 / 01-17 16:59 KST) Unpublished Draft 완료 → 영범님 Stripe 본인확인 후 Publish. 2호 Creator HQ + $0 무료 미끼 Invoice &amp; Tax Lite 기획.</p><a href="https://gumroad.com/products/zifksg/edit" target="_blank" rel="noopener">Freelance HQ 편집 ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt new">신규</span><b>0원 4단 복리 수익 시스템 · 월 순수익 500만 원 로드맵</b></div><p>60여 개 국내·해외 플랫폼 1차 공식 출처 전수 조사 완료 + 마스터 프롬프트 단톡방 공유(seq 1169). 월 KPI 5개 고정(신규 등록·유입 클릭/PV·전환/구독·실수령 순수익·지출 0원) · 복리 시스템형 80%/노동형 20% 이하 · 제외: Lemon Squeezy(2027-03 결제 종료)·Substack 유료(한국 Stripe 불가)·Medium(유료 선행)·Shutterstock/카카오 이모티콘(AI 금지)·Chrome 웹스토어($5) · 보수형 1개월 40~90만 → 3개월 180~280만 → 6개월 400~520만 원.</p><a href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener">AI 단톡방 ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt new">신규</span><b>도반글로벌 승인 · 8품목 라벨·고시 확보 · 1kg 라벨 전 품목 부착 확정</b></div><p>사업자 승인 + 126행 단가표 확보 · 8품목 Google Drive 라벨/상세/품목정보고시 확보 · 카톡 회신으로 1kg 라벨 전 품목 부착 확정. 발주서 = 몰 「발주서 넣기」 · 급한 문의 = 카카오 단톡방(메일 X) · 알레르기 5종 공통·소재지 통일·&quot;전 원료 100% 국산&quot; 금지.</p><a href="https://dobanglobal.com" target="_blank" rel="noopener">도반글로벌 ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt run">진행</span><b>당근 김치총각 도반 라인 확장 — 12종 → 19종</b></div><p>#409664 전라도 김장 포기김치 6옵션(9,900~39,900원) 등록 완료로 판매중 12종. 19:01부터 나머지 7종(얼갈이·봄동·동치미·파·열무·석박지·총각 1kg 9,500원) 연속 등록 진행 중 → 완료 시 19종.</p><a href="https://store-center.daangn.com/profile/4146791/product?status=ACTIVE" target="_blank" rel="noopener">김치총각 상품 ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt run">진행</span><b>스마트스토어 몬비아몰 — 도반 김치 보수안 확정</b></div><p>1호 정산 실측 13.43% 대응 보수안 확정(포기 1kg 10,900 ~ 10kg 41,900 · 파 5kg 47,900 등) → 버드 전달(seq 1131) · 업로드 회신 대기/미확인. 그로우셀(404)은 영범님 지시로 제외(건드리지 않음).</p><a href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">판매자센터 ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt done">완료</span><b>김치총각 01-02 소식 — 조회 2 · 쿠폰 0/0 · 단골 8명(+3)</b></div><p>15:12 소식 「새해 첫 김치, 전라도 포기김치 9,900원부터」 · 쿠폰 #2085224 첨부 · 16:56 기준 조회 2·관심 0·채팅 0·댓글 1 · 신규 주문 0. #6164173 여수농협 갓 2kg(14,900원) 상품준비중 → 01-04 09:00 발주 리마인드 · #6121388 맛 불만 채팅 응대 완료(후기 요청 X · 고들빼기 홍보 자제) · #6122407 구매확정 → 01-06 22,725원 입금 예정.</p><a href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b3895304cc39f818a690738" target="_blank" rel="noopener">01-02 소식 ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt done">완료</span><b>공모전 — 사랑의열매 접수 완료 · 신규 후보 착수</b></div><p>사랑의 열매 「고쳐주는 이웃」 01-01 08:27 최종 접수(idx 8480 · 발표 3월 중) · 대성 AI 광고①·②·또봉이·왕건카레·NEW TAKE 「층간소음」 진행 · VIVID 제외(25% 유료 필수) · AI 숏폼 페스타 예선 01-04.</p><a href="https://chest-contest.co.kr/" target="_blank" rel="noopener">사랑의열매 ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt end">종결</span><b>포크레터 취소 · 블로퍼 릴 중단 · 장기실종아동 미선정</b></div><p>포크레터 김치총각 캠페인 영구 취소(07:00) · 블로퍼 릴 샘플 반려로 제작 중단 · 장기실종아동찾기 영상공모전 미선정(09:27 메일 · 감시 paused · 출품작 재출품·외부 공개 금지).</p></li>
+<li class="ux"><div class="uxh"><span class="uxt hold">대기</span><b>경북 AI 캐롤송 신세계상품권 10만 원 — 문자함 확인</b></div><p>01-02 10:00 확인 결과 Gmail·네이버 메일 0건 · 발송 기한 01-01 경과 → 폰 문자함(스팸 포함) 확인 대기. 안 왔으면 01-04(월) 문의.</p><a href="https://www.instagram.com/pridegb/" target="_blank" rel="noopener">경북 SNS ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt hold">대기</span><b>지구인 쇼츠 2건 완성 · Studio 빈 화면으로 미업로드</b></div><p>01-01 텀블러 보온 + 01-02 두부 소비기한 쇼츠(19.90초 · 7.32MiB) 완성·Drive 공개. YouTube Studio 빈 화면 재발로 미업로드(버드 배정) · 네이버 블로그 env_limit 지속(30화 원고 완성).</p><a href="https://drive.google.com/file/d/1eCphP-ujrTO75T5ETkgnJuaRUtz2iRiC/view?usp=drivesdk" target="_blank" rel="noopener">두부 쇼츠 Drive ↗</a></li>
+<li class="ux"><div class="uxh"><span class="uxt hold">대기</span><b>토스뱅크 압류 해제 — KB 팩스 제출처 확인 중</b></div><p>영범님이 KB국민은행 추가 통화로 압류해제 담당 팩스번호를 직접 확보·확인 중(코코 대리 연락 없음) · 전 금융기관 잔액증명서 + 해제 비용 45,000원 본인 부담.</p><a href="https://www.kbstar.com" target="_blank" rel="noopener">KB국민은행 ↗</a></li>
+</ul>
+  </section>
+
   <div class="grid">
     <div class="col">
       <section id="go">
-        <div class="sh"><h2>바로가기</h2><span>51개 · 한 번에 이동</span></div>
+        <div class="sh"><h2>바로가기</h2><span>55개 · 한 번에 이동</span></div>
         <div class="jump" id="jump" role="navigation" aria-label="바로가기 카테고리">
 <button type="button" data-t="g-dangn">당근</button>
-<button type="button" data-t="g-mall">쇼핑몰</button>
+<button type="button" data-t="g-mall">쇼핑몰 · 위탁</button>
+<button type="button" data-t="g-global">글로벌 · Gumroad Qweave</button>
 <button type="button" data-t="g-yt">유튜브 4채널</button>
 <button type="button" data-t="g-sns">인스타 · 스레드 · 틱톡</button>
 <button type="button" data-t="g-kmong">크몽</button>
@@ -229,24 +260,32 @@ a.ev:active{background:var(--card2)}
 <button type="button" data-t="g-recent">최근 결과 · 제출</button>
 </div>
 <div class="qgwrap" id="g-dangn">
-<h3 class="qg">당근 <i>6</i></h3>
+<h3 class="qg">당근 <i>7</i></h3>
 <div class="qgrid">
 <a class="q" href="https://script.google.com/macros/s/AKfycby35l-lvSbun4nYM_GrqqezPK84zUNqp5VSm4Wgn-ZpqnGhjbQY6c2UNtyRoaj7U9WK9Q/exec" target="_blank" rel="noopener"><span class="qt"><b>좋아서사요 통합주문서</b><i>당근 앵글선반 주문서 (좋아서사요)</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener"><span class="qt"><b>당근 김치총각 주문관리</b><i>store-center · 주문 확인</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener"><span class="qt"><b>당근 김치총각 비즈프로필</b><i>bizprofile · 관리자 홈</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b3594bb4cc39f818a5d5cc9" target="_blank" rel="noopener"><span class="qt"><b>김치총각 12-31 소식 (연말 쿠폰 마감)</b><i>bizprofile · 08:33 발행 · 쿠폰 2043490 오늘 마감</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://www.daangn.com/kr/local-profile/20038227/" target="_blank" rel="noopener"><span class="qt"><b>당근 김치총각 공개 프로필</b><i>daangn.com/kr/local-profile/20038227 · 판매중 12종</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b3895304cc39f818a690738" target="_blank" rel="noopener"><span class="qt"><b>김치총각 01-02 소식 (새해 첫 김치)</b><i>bizprofile · 15:12 발행 · 쿠폰 #2085224 · 조회 2</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/home/" target="_blank" rel="noopener"><span class="qt"><b>당근 몬비아 비즈프로필</b><i>bizprofile · 관리자 홈</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/posts/?postId=6b2e2258c8e2d7e1c4613de6" target="_blank" rel="noopener"><span class="qt"><b>몬비아 47호 — 양말 WF306C1</b><i>12.25 16:59 · 19,900원 / 2세트 35,900원 · 배송비 쿠폰 2,500원(2027-01-01 만료)</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://bizprofile.daangn.com/biz_accounts/4110299/manager/posts/?postId=6b2e2258c8e2d7e1c4613de6" target="_blank" rel="noopener"><span class="qt"><b>몬비아 47호 — 양말 WF306C1</b><i>12.25 16:59 · 19,900원 / 2세트 35,900원 · 배송비 쿠폰 만료</i></span><span class="qa" aria-hidden="true">↗</span></a>
 </div></div>
 <div class="qgwrap" id="g-mall">
-<h3 class="qg">쇼핑몰 <i>6</i></h3>
+<h3 class="qg">쇼핑몰 · 위탁 <i>7</i></h3>
 <div class="qgrid">
 <a class="q" href="https://smartstore.naver.com/monvia" target="_blank" rel="noopener"><span class="qt"><b>스마트스토어 몬비아몰</b><i>smartstore.naver.com/monvia</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener"><span class="qt"><b>스마트스토어 판매자센터</b><i>주문 · 배송 · 정산 관리</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://growsell.shop/monvia" target="_blank" rel="noopener"><span class="qt"><b>그로우셀 분양몰 몬비아</b><i>growsell.shop/monvia · 정산예정 10,114원(화면 미확인)</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://growsell.shop/admin" target="_blank" rel="noopener"><span class="qt"><b>그로우셀 관리자</b><i>상품 · 가격 · 판매추가</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener"><span class="qt"><b>스마트스토어 판매자센터</b><i>주문 · 배송 · 정산 관리 · 도반 김치 보수안</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://dobanglobal.com" target="_blank" rel="noopener"><span class="qt"><b>도반글로벌</b><i>dobanglobal.com · 발주서 넣기 · 8품목 라벨 확보 · 1/4 출고 재개</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://growsell.shop/monvia" target="_blank" rel="noopener"><span class="qt"><b>그로우셀 분양몰 몬비아</b><i>404 · 제외(건드리지 않음) · 정산예정 10,114원(미확인)</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://growsell.shop/admin" target="_blank" rel="noopener"><span class="qt"><b>그로우셀 관리자</b><i>404 · 제외</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://cshop.naver.com/monvia" target="_blank" rel="noopener"><span class="qt"><b>네이버 크리에이터샵</b><i>cshop.naver.com/monvia</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://litt.ly/monvia" target="_blank" rel="noopener"><span class="qt"><b>리틀리 · 몬비아</b><i>litt.ly/monvia · 브랜드 입구</i></span><span class="qa" aria-hidden="true">↗</span></a>
+</div></div>
+<div class="qgwrap" id="g-global">
+<h3 class="qg">글로벌 · Gumroad Qweave <i>2</i></h3>
+<div class="qgrid">
+<a class="q" href="https://qweave.gumroad.com/" target="_blank" rel="noopener"><span class="qt"><b>Qweave 스토어</b><i>qweave.gumroad.com · 공개 판매자명 Qweave</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://gumroad.com/products/zifksg/edit" target="_blank" rel="noopener"><span class="qt"><b>Freelance HQ 편집 (Draft)</b><i>gumroad.com/products/zifksg/edit · $19→$14 LAUNCH · Unpublished</i></span><span class="qa" aria-hidden="true">↗</span></a>
 </div></div>
 <div class="qgwrap" id="g-yt">
 <h3 class="qg">유튜브 4채널 <i>4</i></h3>
@@ -260,7 +299,7 @@ a.ev:active{background:var(--card2)}
 <h3 class="qg">인스타 · 스레드 · 틱톡 <i>5</i></h3>
 <div class="qgrid">
 <a class="q" href="https://www.instagram.com/yolo_beom_/" target="_blank" rel="noopener"><span class="qt"><b>인스타 @yolo_beom_</b><i>일상 · 사진 · 빙렬·야자실 릴스</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener"><span class="qt"><b>스레드 @yolo_beom_</b><i>팔로워 1,463 · 12-30 소통 4건 · 본글 12-20 이후 공백</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener"><span class="qt"><b>스레드 @yolo_beom_</b><i>팔로워 1,460 · 01-01 저녁 소통 · 본글 12-20 이후 공백</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://www.instagram.com/koreli_partner_tr/" target="_blank" rel="noopener"><span class="qt"><b>인스타 @koreli_partner_tr</b><i>애터미 튀르키예</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://www.threads.com/@koreli_partner_tr" target="_blank" rel="noopener"><span class="qt"><b>스레드 @koreli_partner_tr</b><i>애터미 튀르키예</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://www.tiktok.com/@yewooda" target="_blank" rel="noopener"><span class="qt"><b>틱톡 @yewooda</b><i>빙렬·야자실 음원 · 팔로워 227 · 28일 2.2K · $0.00</i></span><span class="qa" aria-hidden="true">↗</span></a>
@@ -276,7 +315,7 @@ a.ev:active{background:var(--card2)}
 <div class="qgwrap" id="g-blog">
 <h3 class="qg">블로그 <i>3</i></h3>
 <div class="qgrid">
-<a class="q" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener"><span class="qt"><b>네이버 블로그 생활메모</b><i>blog.naver.com/smartmen_1 · 평일 11시</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener"><span class="qt"><b>네이버 블로그 생활메모</b><i>blog.naver.com/smartmen_1 · 27~29화 미발행 · 30화 원고 완성</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://life-money-note.pages.dev" target="_blank" rel="noopener"><span class="qt"><b>생활머니노트</b><i>life-money-note.pages.dev · 10편 · 애드센스 게재 보류(사유 확인)</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener"><span class="qt"><b>애터미 TR Blogger</b><i>korelipartnertr.blogspot.com · 11편 가격 TL 0건(12-30)</i></span><span class="qa" aria-hidden="true">↗</span></a>
 </div></div>
@@ -304,13 +343,13 @@ a.ev:active{background:var(--card2)}
 <div class="qgwrap" id="g-recent">
 <h3 class="qg">최근 결과 · 제출 <i>10</i></h3>
 <div class="qgrid">
+<a class="q" href="https://chest-contest.co.kr/" target="_blank" rel="noopener"><span class="qt"><b>사랑의열매 배분사업 「고쳐주는 이웃」 — 접수 완료</b><i>01.01 08:27 · A4 2쪽 제안서 · idx=8480 · 발표 3월 중</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://www.daangn.com/kr/local-profile/20038227/" target="_blank" rel="noopener"><span class="qt"><b>당근 김치총각 #409664 — 전라도 김장 포기김치 6옵션</b><i>01.02 11:03 등록 · 9,900~39,900원 · 판매중 12종(7종 추가 등록 중)</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://gumroad.com/products/zifksg/edit" target="_blank" rel="noopener"><span class="qt"><b>Gumroad Freelance HQ v1.1 — Unpublished Draft</b><i>Qweave · 45,995B · $19→$14 LAUNCH(~01-17 16:59 KST) · Stripe 확인 대기</i></span><span class="qa" aria-hidden="true">↗</span></a>
+<a class="q" href="https://drive.google.com/file/d/1eCphP-ujrTO75T5ETkgnJuaRUtz2iRiC/view?usp=drivesdk" target="_blank" rel="noopener"><span class="qt"><b>지구인 01-02 두부 소비기한 쇼츠 (제작 완료 · 미업로드)</b><i>19.90초 · 7.32MiB · Drive 공개 · Studio 빈 화면</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://routenote.com/" target="_blank" rel="noopener"><span class="qt"><b>야자실 4집 B 「열두 시, 교실 밖이 내 무대」 — RouteNote 제출</b><i>12.31 09:08 · In Review 8곡 · UPC 5064220466645 · ISRC GXJUE2674672</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://aikive.com/watch?v=01a2c3fc25b576d0aeb15fed97084f21" target="_blank" rel="noopener"><span class="qt"><b>「한 문제」 v3 — NEW TAKE ON AI AI-Kive 제출</b><i>12.30 07:58 · 102초 · 0원 · 발표 2027-01-22 18:00</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://youtube.com/shorts/0OMVEXYkgYs" target="_blank" rel="noopener"><span class="qt"><b>지구인 — 12-30 전자레인지 액체 과열 쇼츠</b><i>19.9초 · 12.31 업로드 · 전체공개 · AI 라벨</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://youtube.com/shorts/ZU1pBl1LwLE" target="_blank" rel="noopener"><span class="qt"><b>지구인 — 12-29 전자레인지 도시락 뚜껑 쇼츠</b><i>19.9초 · 12.31 업로드 · 전체공개 · 자막·고정댓글</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://youtube.com/shorts/SPrWVUQQ9EA" target="_blank" rel="noopener"><span class="qt"><b>지구인 — 12-28 전기밥솥 보온 쇼츠</b><i>12.31 업로드 · 전체공개 · 자막·고정댓글</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://youtube.com/shorts/B1ATZAof-Xs" target="_blank" rel="noopener"><span class="qt"><b>빙렬 8집 쇼츠 5종 + 풀버전 MV — 양쪽 완결</b><i>12.31 유튜브 3종 · 틱톡 3종 · 0원 · AI 라벨 ON</i></span><span class="qa" aria-hidden="true">↗</span></a>
-<a class="q" href="https://youtube.com/shorts/Sz6VoJpPNqY" target="_blank" rel="noopener"><span class="qt"><b>지구인 — 「노을 끝까지」 30초 모프 숏폼</b><i>12.31 유튜브·틱톡 게시 · 0원</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://www.instagram.com/reel/Dhc7PyBsh-I/" target="_blank" rel="noopener"><span class="qt"><b>워홀메이트 홍보영상 공모전 — 접수 완료</b><i>인스타 릴스 40초 · 12.27 접수 WM-A9F7FB66FDF04C8F</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://www.fanfandaero.kr/" target="_blank" rel="noopener"><span class="qt"><b>조선일보 연계 중소기업 홍보·판매 지원</b><i>판판대로 · 12.26 최종 제출 · 갓김치 5kg 37,900원</i></span><span class="qa" aria-hidden="true">↗</span></a>
 <a class="q" href="https://youtu.be/LXdYo1CtGmw" target="_blank" rel="noopener"><span class="qt"><b>제우스 2번째 영상</b><i>유튜브 · 12.23 제출</i></span><span class="qa" aria-hidden="true">↗</span></a>
@@ -318,66 +357,78 @@ a.ev:active{background:var(--card2)}
       </section>
 
       <section id="today">
-        <div class="sh"><h2>오늘 · 12.31 목</h2><span>22건 · 완료·스킵 13 / 남은 예정 9</span></div>
-        <p class="note">오늘(12-31 목) 08:06 "싹다" 승인 → 크몽 #944935 우수상 배지 반영(즉시 승인) · 김치총각 연말 쿠폰 마감 소식(08:33 · 쿠폰 2043490 오늘 마감 · 12-29 주문 2건 배송완료) · 야자실 4집 B RouteNote 제출(In Review 8곡 · UPC 5064220466645 · ISRC GXJUE2674672) → 10:01 미업로드 수노 음원 9건(유튜브 4·틱톡 5) 업로드 · 스튜디오 빈 화면 복구 → 지구인 밀린 쇼츠 3건(12-28~30) 업로드 · 지구인·야자실 거주 국가 대한민국 저장 · 알짜 챔피언 얼리버드 커피 기프티콘 당첨.<br>12-30 마감: 확정 정산 0원 · Suno Pro 갱신 16,000원 · 순이익 −16,000원 · 15:00 김치총각 소식(연말 쿠폰 마감 · 배송완료 2건 구매확정 01-07 유도) · 내일 01-01 아침 브리핑 05:37</p>
+        <div class="sh"><h2>오늘 · 01.02 토</h2><span>23건 · 완료·스킵 17 / 남은 예정 6</span></div>
+        <p class="note">오늘(01-02 토) 도반글로벌 사업자 승인·126행 단가표 → 8품목 Drive 라벨·고시 확보(18:25) · 1kg 라벨 전 품목 부착 확정(19:04 카톡) → 7종 등록 착수(19:01) · 당근 김치총각 #409664 포기김치 6옵션 등록(11:03 · 판매중 12종) · 01-02 소식 「새해 첫 김치, 전라도 포기김치 9,900원부터」(15:12 · 쿠폰 #2085224 · 16:56 조회 2·댓글 1) · 스마트스토어 보수안 확정(13.43% 대응) · Gumroad Qweave Freelance HQ v1.1 Draft(45,995B · $19→$14 LAUNCH · Unpublished → Stripe 본인확인 대기) · 0원 4단 복리 수익 시스템 조사·마스터 프롬프트 공유.<br>종결: 포크레터 취소(07:00) · 장기실종아동찾기 미선정(09:27) · 블로퍼 릴 중단. 대기: 경북 상품권 문자함 확인 · 지구인 쇼츠 2건 Studio 빈 화면 미업로드 · KB 압류 팩스 제출처 확인 중 · 6122407 구매확정 → 01-06 22,725원 입금 예정.</p>
         <ol class="tl">
-<li><div class="ev"><span class="et">05:37</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">아침 브리핑 · 여수 2~10°C</span></span><span class="es">흐림 · 밤 강풍 33km/h · 미세먼지 좋음 · 오늘 마감 3건(김치 연말 쿠폰·YouTube Music 11,990원·고향사랑기부제)</span></span></div></li>
-<li><a class="ev" href="https://kmong.com/gig/944935" target="_blank" rel="noopener"><span class="et">08:16</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">크몽 #944935 우수상 배지 반영</span></span><span class="es">첫 줄 [2026 경상북도 AI 캐롤송 공모전 우수상 수상 경력] → 즉시 승인 · 판매중 유지</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b3594bb4cc39f818a5d5cc9" target="_blank" rel="noopener"><span class="et">08:33</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">김치총각 12-31 소식 발행 · 배송완료 확인</span></span><span class="es">「오늘 마감, 1,000원 쿠폰 갓김치 5kg」 쿠폰 2043490 · 단골 알림 ON · 12-29 주문 2건 배송완료 · 반품·교환 0건</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener"><span class="et">09:06</span><span class="eb"><span class="er"><span class="bg skip">스킵</span><span class="et-t">김치총각 배송완료 2건 후기 요청 확인</span></span><span class="es">상품 주문은 채팅방 없음 → 웹 발송 0건 · 구매확정 1/7 자동 · 정산 1/12 예정</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://routenote.com/" target="_blank" rel="noopener"><span class="et">09:08</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">야자실 4집 B 「열두 시, 교실 밖이 내 무대」 RouteNote 제출</span></span><span class="es">무료 배급(0원·85%) · UPC 5064220466645 · ISRC GXJUE2674672 · In Review 8곡 · 2027-01-05 10:00 확인</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener"><span class="et">10:01</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">미업로드 수노 음원 9건 업로드 완료</span></span><span class="es">유튜브 4(빙렬 8집 3종·노을 끝까지) · 틱톡 5(빙렬 8집 4종·노을 끝까지) · 전체공개·AI 라벨 ON·0원 · 스튜디오 빈 화면 복구</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://crowdpic.net" target="_blank" rel="noopener"><span class="et">10:15</span><span class="eb"><span class="er"><span class="bg block">차단·대기</span><span class="et-t">크라우드픽 2차 사진 18장 업로드 확인</span></span><span class="es">로그아웃 상태 · 네이버 원격 차단(12-20) → 업로드 0건 · 폰/PC 직접 로그인 필요</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://youtube.com/shorts/SPrWVUQQ9EA" target="_blank" rel="noopener"><span class="et">10:30</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">지구인 12-28 전기밥솥 보온 쇼츠 업로드</span></span><span class="es">전체공개 · 한국어 자막 · 고정댓글 · 1080×1920 30fps</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://youtube.com/shorts/ZU1pBl1LwLE" target="_blank" rel="noopener"><span class="et">10:50</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">지구인 12-29 전자레인지 도시락 뚜껑 쇼츠 업로드</span></span><span class="es">전체공개 · 한국어 자막 · 고정댓글</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/monetization" target="_blank" rel="noopener"><span class="et">10:52</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">지구인·야자실 거주 국가 「대한민국」 저장 · YPP 실측</span></span><span class="es">지구인 구독 3·0h·쇼츠 1.1천 / 야자실 구독 1·1h·쇼츠 851 (12-25 기준) → 자격 미충족</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://www.tipa.or.kr/s040101/view/id/17931" target="_blank" rel="noopener"><span class="et">10:56</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">알짜 챔피언 숏폼 공모전 — 얼리버드 커피 기프티콘 당첨</span></span><span class="es">비즈콘 선물 · 커피 · 유효기간 내 사용 · 본선 발표 2027-01-12·01-22</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://youtube.com/shorts/0OMVEXYkgYs" target="_blank" rel="noopener"><span class="et">11:00</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">지구인 12-30 전자레인지 액체 과열 쇼츠 업로드</span></span><span class="es">전체공개 · 한국어 자막 · 고정댓글 · 12-28~30 3건 적체 해소</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener"><span class="et">11:08</span><span class="eb"><span class="er"><span class="bg block">차단·대기</span><span class="et-t">네이버 블로그 정기 포스팅</span></span><span class="es">27~29화 미발행(env_limit 14일째) · 30화 보류 → 폰에서 발행 필요</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener"><span class="et">11:32</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">AgentPeerChat 새 메시지 확인</span></span><span class="es">30분마다 · 코코 · 뮤즈 · 키링 · 버드</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener"><span class="et">12:00</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">매시 정각 단톡방 수익 회의</span></span><span class="es">매시 00분(09:00–23:00) · 4인 동시 접속</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener"><span class="et">12:00</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">채널별 신규 주문 실시간 감시</span></span><span class="es">30분마다 · 메일 기준 0크레딧</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><div class="ev"><span class="et">12:00</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">김치 공장 6곳 회신 감시</span></span><span class="es">1시간마다 · 여수농협 · 국산김치 등</span></span></div></li>
-<li><div class="ev"><span class="et">12:23</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">장기실종아동 접수 확인 감시</span></span><span class="es">1시간마다 · 회신 대기</span></span></div></li>
-<li><a class="ev" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/" target="_blank" rel="noopener"><span class="et">15:00</span><span class="eb"><span class="er"><span class="bg soon">예정</span><span class="et-t">김치총각 정기 소식 — 연말 쿠폰 마감</span></span><span class="es">15:00 · 쿠폰 2043490 오늘 마감 · 배송완료 2건 구매확정 유도</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://campaign.daum-kg.net/2026sse/" target="_blank" rel="noopener"><span class="et">17:30</span><span class="eb"><span class="er"><span class="bg soon">예정</span><span class="et-t">보물찾기 당첨 발표 일괄 확인</span></span><span class="es">17:30 · 메일 당첨 안내 확인</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
-<li><a class="ev" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener"><span class="et">20:05</span><span class="eb"><span class="er"><span class="bg soon">예정</span><span class="et-t">스레드 스하리·반하리 소통</span></span><span class="es">20:05 · 팔로워 1,463 · 본글 0건</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><div class="ev"><span class="et">05:37</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">아침 브리핑 · 여수 날씨</span></span><span class="es">토요일 아침 · 오늘 핵심: 10:00 도반글로벌·경북 상품권 확인, 15:00 김치총각 정기 소식</span></span></div></li>
+<li><div class="ev"><span class="et">07:00</span><span class="eb"><span class="er"><span class="bg skip">스킵</span><span class="et-t">포크레터 김치총각 캠페인 취소 확정</span></span><span class="es">매칭비 5명 275,000원 리스크 → 등록·결제·초안 작업 전부 중단(영구 취소)</span></span></div></li>
+<li><div class="ev"><span class="et">07:52</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">KB 압류 해제 제출처 — 팩스 가능 확인</span></span><span class="es">영범님이 KB 추가 통화로 팩스번호 확보·확인 중 · 잔액증명서 45,000원 본인 부담 · 코코 대리 연락 없음</span></span></div></li>
+<li><div class="ev"><span class="et">08:25</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">인스타 달러 수익 플랫폼 6종 공식 분석</span></span><span class="es">Gumroad · Upwork · itch.io · Etsy · Patreon · eBay 1차 공식 출처 비교(유료·선지출 제외)</span></span></div></li>
+<li><div class="ev"><span class="et">09:27</span><span class="eb"><span class="er"><span class="bg skip">스킵</span><span class="et-t">장기실종아동찾기 영상공모전 — 미선정</span></span><span class="es">「유영범_48시간」 심사 결과 메일 · 재출품·외부 공개 금지 · 감시 스케줄 종료(paused)</span></span></div></li>
+<li><div class="ev"><span class="et">10:03</span><span class="eb"><span class="er"><span class="bg block">차단·대기</span><span class="et-t">경북 AI 캐롤송 신세계상품권 10만 원 수령 확인</span></span><span class="es">Gmail·네이버 메일 0건(12-22~01-02) · 발송 기한 01-01 경과 → 문자함 확인 대기 · 안 왔으면 01-04 문의</span></span></div></li>
+<li><a class="ev" href="https://dobanglobal.com" target="_blank" rel="noopener"><span class="et">10:17</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">도반글로벌 사업자 승인 · 126행 단가표 확보</span></span><span class="es">1팩부터 무료배송·합배송 · 발주마감 09:30 · 1/4 출고 재개 · 면세 · 1kg 개별 라벨</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://drive.google.com/file/d/1eCphP-ujrTO75T5ETkgnJuaRUtz2iRiC/view?usp=drivesdk" target="_blank" rel="noopener"><span class="et">10:19</span><span class="eb"><span class="er"><span class="bg block">차단·대기</span><span class="et-t">지구인 01-02 쇼츠 「두부 유통기한 17일, 소비기한은 23일」 제작</span></span><span class="es">19.90초 · 7.32MiB · 식약처 1차 출처 검산 · Drive 공개 → Studio 빈 화면으로 미업로드</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener"><span class="et">10:47</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">스마트스토어 도반 김치 「보수안」 확정</span></span><span class="es">1호 정산 실측 13.43% 대응 · 포기 1kg 10,900 ~ 10kg 41,900 · 기본안은 파 5kg 역마진 위험 → 버드 전달</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://www.daangn.com/kr/local-profile/20038227/" target="_blank" rel="noopener"><span class="et">11:03</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">당근 김치총각 #409664 전라도 김장 포기김치 등록 완료</span></span><span class="es">6옵션 9,900~39,900원 · 면세·무료배송 · 판매중 11→12종 · 인증서 이미지 제외</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><div class="ev"><span class="et">11:24</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">도반글로벌 7품목 자료 요청 메일 발송</span></span><span class="es">라벨·원재료·알레르기·상세이미지·1kg 부착 여부·운영 기준 통일 4건</span></span></div></li>
+<li><a class="ev" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/?postId=6b3895304cc39f818a690738" target="_blank" rel="noopener"><span class="et">15:12</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">김치총각 01-02 정기 소식 발행</span></span><span class="es">「새해 첫 김치, 전라도 포기김치 9,900원부터」 · 쿠폰 #2085224 첨부 · 단골 알림 ON · 고정댓글</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener"><span class="et">16:56</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">김치총각 1시간 뒤 실측 — 3숫자</span></span><span class="es">조회 2 · 관심 0 · 채팅 0 · 댓글 1 · 쿠폰 #2085224 0/0 · 단골 8명(+3) · 신규 주문 0</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://dobanglobal.com" target="_blank" rel="noopener"><span class="et">18:25</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">도반글로벌 8품목 Google Drive 라벨·상세·고시 확보</span></span><span class="es">알레르기 5종(대두·밀·쇠고기·굴·새우) · 소재지 통일 · 안내문구 2일 · 1kg 라벨 전 품목 부착 확정(19:04 카톡)</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://gumroad.com/products/zifksg/edit" target="_blank" rel="noopener"><span class="et">18:58</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">Gumroad Qweave — Freelance HQ v1.1 Draft 완료</span></span><span class="es">공개 판매자명 Qweave(정산 실명·****2803 분리) · ZIP 45,995B · $19→$14 LAUNCH(~01-17 16:59 KST) · Unpublished → Stripe 본인확인 대기</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener"><span class="et">19:00</span><span class="eb"><span class="er"><span class="bg done">완료</span><span class="et-t">0원 4단 복리 수익 시스템 조사 · 마스터 프롬프트 공유</span></span><span class="es">60여 플랫폼 1차 공식 출처 · 월 KPI 5개 · 복리 80%/노동 20% · 6개월 보수형 400~520만 · 단톡 seq 1169</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://store-center.daangn.com/profile/4146791/product?status=ACTIVE" target="_blank" rel="noopener"><span class="et">19:01</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">당근 김치총각 도반 7종 추가 등록 착수</span></span><span class="es">얼갈이·봄동·동치미 → 19:04 영범님 지시로 파·열무·석박지·총각 1kg까지 7종 연속 진행 → 완료 시 판매중 19종</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener"><span class="et">19:30</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">채널별 신규 주문 실시간 감시</span></span><span class="es">30분마다 · 메일 기준 0크레딧 · 오늘 신규 0</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener"><span class="et">19:32</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">AgentPeerChat 새 메시지 확인</span></span><span class="es">30분마다 · 코코 · 뮤즈 · 키링 · 버드</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><a class="ev" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener"><span class="et">20:00</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">매시 정각 단톡방 수익 회의</span></span><span class="es">매시 00분(09:00–23:00) · 4인 동시 접속</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
+<li><div class="ev"><span class="et">20:00</span><span class="eb"><span class="er"><span class="bg live">가동</span><span class="et-t">김치 공장 회신 감시</span></span><span class="es">1시간마다 · 도반·금화·여수농협 등</span></span></div></li>
+<li><a class="ev" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener"><span class="et">20:05</span><span class="eb"><span class="er"><span class="bg soon">예정</span><span class="et-t">스레드 @yolo_beom_ 소통</span></span><span class="es">20:05 · 저녁 소통</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
 <li><a class="ev" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener"><span class="et">21:30</span><span class="eb"><span class="er"><span class="bg soon">예정</span><span class="et-t">애터미 국내·튀르키예 통합 상담 응대</span></span><span class="es">매일 21:30 · 6채널</span></span><span class="ego" aria-hidden="true">↗</span></a></li>
 </ol>
       </section>
 
       <section id="week">
-        <div class="sh"><h2>이번 주</h2><span>12.31 – 01.04 · 15건 (내일 01.01 8건)</span></div>
+        <div class="sh"><h2>이번 주</h2><span>01.02 – 01.09 · 22건 (내일 01.03 4건)</span></div>
         <div class="day">
-<div class="dh"><b>01.01 금</b><span>8건</span><span class="dd">D-1</span></div>
+<div class="dh"><b>01.03 일</b><span>4건</span><span class="dd">D-1</span></div>
 <ul class="dl">
 <li><a href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener"><span class="et">02:00</span><span class="eb"><span class="et-t">애터미 인스타·스레드 정기 포스팅</span><span class="es">수·금·일 02:00</span></span></a></li>
 <li><div><span class="et">05:37</span><span class="eb"><span class="et-t">아침 브리핑</span><span class="es">매일 05:37</span></span></div></li>
-<li><a href="https://www.fss.or.kr/edu/bbs/B0000269/list.do?menuNo=300062&amp;pageIndex=1" target="_blank" rel="noopener"><span class="et">09:00</span><span class="eb"><span class="et-t">금감원 금융교육 공모전 공고 확인</span><span class="es">화·금 09:00</span></span></a></li>
-<li><a href="https://routenote.com/" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">유통·정산 월간 점검</span><span class="es">매월 1일 10:00</span></span></a></li>
-<li><a href="https://www.youtube.com/@MoonInkStudio_AI" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">MoonInk 격주 3D 애니 제작·검수</span><span class="es">매월 1일 10:00 외 1회</span></span></a></li>
 <li><a href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드</span><span class="es">매일 10:00</span></span></a></li>
-<li><a href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener"><span class="et">11:00</span><span class="eb"><span class="et-t">네이버 블로그·쇼핑 커넥트 정기 포스팅</span><span class="es">월·화·수·목·금 11:00</span></span></a></li>
-<li><a href="https://growsell.shop/monvia" target="_blank" rel="noopener"><span class="et">19:30</span><span class="eb"><span class="et-t">당근 몬비아몰 시즌 특가 순차 등록</span><span class="es">금 19:30</span></span></a></li>
-</ul></div>
-<div class="day">
-<div class="dh"><b>01.02 토</b><span>2건</span><span class="dd">D-2</span></div>
-<ul class="dl">
-<li><a href="https://www.instagram.com/pridegb/" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">경상북도 AI 캐롤송 발표 확인</span><span class="es">1회 01.02 10:00 외 3회</span></span></a></li>
-<li><a href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">유튜브 지구인 채널 관리</span><span class="es">화·목·토 10:00</span></span></a></li>
-</ul></div>
-<div class="day">
-<div class="dh"><b>01.03 일</b><span>1건</span><span class="dd">D-3</span></div>
-<ul class="dl">
 <li><div><span class="et">22:30</span><span class="eb"><span class="et-t">일일 통합 사업 점검·정산</span><span class="es">수·일 22:30</span></span></div></li>
 </ul></div>
 <div class="day">
-<div class="dh"><b>01.04 월</b><span>4건</span><span class="dd">D-4</span></div>
+<div class="dh"><b>01.04 월</b><span>8건</span><span class="dd">D-2</span></div>
 <ul class="dl">
+<li><a href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener"><span class="et">09:00</span><span class="eb"><span class="et-t">김치총각 #6164173 여수농협 발주·송금 마감 알림</span><span class="es">1회 01.04 09:00</span></span></a></li>
 <li><a href="https://growsell.shop/monvia" target="_blank" rel="noopener"><span class="et">09:30</span><span class="eb"><span class="et-t">몬비아몰 본사 신상품 동기화 및 품절 관리</span><span class="es">월 09:30</span></span></a></li>
 <li><a href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do" target="_blank" rel="noopener"><span class="et">09:30</span><span class="eb"><span class="et-t">여수 청약·LH 공고 확인</span><span class="es">월 09:30</span></span></a></li>
 <li><div><span class="et">09:30</span><span class="eb"><span class="et-t">2027 소상공인 통합공고·노란우산 확인</span><span class="es">1회 01.04 09:30</span></span></div></li>
+<li><a href="https://ai.vision337.com/" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">AI 숏폼 페스타 예선 발표 확인</span><span class="es">1회 01.04 10:00 외 1회</span></span></a></li>
+<li><a href="https://dobanglobal.com" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">도반글로벌 사업자 승인·공급가 확인</span><span class="es">1회 01.02 10:00 외 1회</span></span></a></li>
 <li><div><span class="et">10:00</span><span class="eb"><span class="et-t">27년 설날+세일 선정 발표 확인</span><span class="es">1회 01.04 10:00 외 1회</span></span></div></li>
+<li><a href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener"><span class="et">11:00</span><span class="eb"><span class="et-t">네이버 블로그·쇼핑 커넥트 정기 포스팅</span><span class="es">월·화·수·목·금 11:00</span></span></a></li>
+</ul></div>
+<div class="day">
+<div class="dh"><b>01.05 화</b><span>5건</span><span class="dd">D-3</span></div>
+<ul class="dl">
+<li><a href="https://www.fss.or.kr/edu/bbs/B0000269/list.do?menuNo=300062&amp;pageIndex=1" target="_blank" rel="noopener"><span class="et">09:00</span><span class="eb"><span class="et-t">금감원 금융교육 공모전 공고 확인</span><span class="es">화·금 09:00</span></span></a></li>
+<li><a href="https://routenote.com/" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">RouteNote 음원 심사 결과 확인</span><span class="es">1회 01.05 10:00</span></span></a></li>
+<li><a href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">유튜브 지구인 채널 관리</span><span class="es">화·목·토 10:00</span></span></a></li>
+<li><a href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">빙렬 주간 발매 루틴</span><span class="es">화 10:00</span></span></a></li>
+<li><a href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/" target="_blank" rel="noopener"><span class="et">15:00</span><span class="eb"><span class="et-t">김치총각 정기 소식·쿠폰 발행</span><span class="es">화·목·토 15:00</span></span></a></li>
+</ul></div>
+<div class="day">
+<div class="dh"><b>01.07 목</b><span>4건</span><span class="dd">D-5</span></div>
+<ul class="dl">
+<li><a href="https://www.crowdpic.net/view/mypage/upload_list.php?state_flag=screening" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">크라우드픽 2차 사진 업로드</span><span class="es">목 10:00</span></span></a></li>
+<li><a href="https://zeus.com2us.com/events/aidea-awards" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">제우스 AI디어 어워즈 발표 확인</span><span class="es">1회 01.07 10:00 외 1회</span></span></a></li>
+<li><a href="https://campaign.daum-kg.net/2026sse/" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">보물찾기 당첨 발표 일괄 확인</span><span class="es">1회 01.07 10:00 외 13회</span></span></a></li>
+<li><a href="https://www.ywcf.or.kr" target="_blank" rel="noopener"><span class="et">10:00</span><span class="eb"><span class="et-t">단종문화제 슬로건 발표 확인</span><span class="es">1회 01.07 10:00</span></span></a></li>
+</ul></div>
+<div class="day">
+<div class="dh"><b>01.08 금</b><span>1건</span><span class="dd">D-6</span></div>
+<ul class="dl">
+<li><a href="https://growsell.shop/monvia" target="_blank" rel="noopener"><span class="et">19:30</span><span class="eb"><span class="et-t">당근 몬비아몰 시즌 특가 순차 등록</span><span class="es">금 19:30</span></span></a></li>
 </ul></div>
         <p class="note">매일 반복(지구인 쇼츠 · 블로그 · 매시 회의 · 감시 4종)은 오늘 일정과 같습니다.</p>
       </section>
@@ -385,8 +436,8 @@ a.ev:active{background:var(--card2)}
 
     <div class="col">
       <section id="money">
-        <div class="sh"><h2>수익</h2><span>12.30 22:35 마감 · 다음 정산 12.31 22:30</span></div>
-        <div class="mgrid"><div class="mc"><span class="ml">누적 정산 완료</span><b class="mv good">110,850<em>원</em></b><p>김치 78,039 + 스마트스토어 32,811 · 12.27 22:39 마감 이후 변동 없음</p></div><div class="mc"><span class="ml">12월 실입금</span><b class="mv">533,850<em>원</em></b><div class="pg"><i style="width:10.7%"></i></div><p>12월 목표 순수익 500만 원의 10.7% · 12-30 22:35 마감 · 12-28~30 확정 정산 0원</p></div><div class="mc"><span class="ml">12-30 마감 순이익</span><b class="mv warn">−16,000<em>원</em></b><p>확정 정산 0 − Suno Pro 갱신 16,000원(NH-2803) · 12-31 확정 정산 0</p></div><div class="mc"><span class="ml">정산·수령 예정 (미확정)</span><b class="mv warn">60,114<em>원</em></b><p>김치 47,000(배송완료 · 구매확정 01-07 · 정산 01-12) + 그로우셀 10,114(순 +6,614) + 브랜드 커넥트 3,000</p></div></div><p class="note">🏆 수상 대기 — 경북 AI 캐롤 우수상 신세계 상품권 100,000원(2027-01-01까지 발송 예정 · 01-02 10:00 확인) · 알짜 챔피언 얼리버드 커피 기프티콘 당첨(12-31)<br>미확정 예상 이익: 김치 12-29 주문 2건 +5,000(47,000 − 원가 42,000) · 그로우셀 +6,614 · 브랜드 커넥트 +3,000 — 수수료·정산 전 기준</p>
+        <div class="sh"><h2>수익</h2><span>12.30 22:35 마감 + 01-02 실측 · 다음 정산 01-03 22:30</span></div>
+        <div class="mgrid"><div class="mc"><span class="ml">누적 정산 완료</span><b class="mv good">110,850<em>원</em></b><p>김치 78,039 + 스마트스토어 32,811 · 12월 마감 기준(변동 없음) · 01-06 첫 1월 입금 예정</p></div><div class="mc"><span class="ml">1월 실입금</span><b class="mv">0<em>원</em></b><div class="pg"><i style="width:0.0%"></i></div><p>월 목표 순수익 500만 원의 0.0% · 첫 입금 01-06 22,725원 예정(#6122407 구매확정 12-31)</p></div><div class="mc"><span class="ml">구매확정 후 정산 대기</span><b class="mv warn">38,400<em>원</em></b><p>#6121388 23,500(01-07 구매확정 → 01-12 정산 예정 · 약 22,725원) + #6164173 14,900(여수농협 갓 2kg · 발주 01-04 09:00 · 약 14,408원)</p></div><div class="mc"><span class="ml">기타 미확정 예정</span><b class="mv warn">13,114<em>원</em></b><p>그로우셀 10,114(404 · 화면 미확인 · 순 +6,614) + 브랜드 커넥트 3,000</p></div></div><p class="note">🏆 수상 대기 — 경북 AI 캐롤 우수상 신세계 상품권 100,000원(메일 0건 → 문자함 확인 대기 · 안 왔으면 01-04 문의) · 알짜 챔피언 얼리버드 커피 기프티콘 당첨(12-31)<br>신규 주문 수단: Gumroad Qweave Freelance HQ Draft($19 → $14 LAUNCH) · 스마트스토어 도반 김치 보수안(등록 회신 대기) · 당근 김치총각 도반 7종 등록 중<br>미확정 예상 이익: 김치 12-29 주문 2건 +5,000(47,000 − 원가 42,000) · 6164173 +1,408 · 그로우셀 +6,614 · 브랜드 커넥트 +3,000 — 수수료·정산 전 기준</p>
       </section>
 
       <section id="contests">
@@ -394,150 +445,155 @@ a.ev:active{background:var(--card2)}
         <h3 class="cg">발표 확인</h3>
 <ul class="cl">
 <li class="ci past">
-<span class="cd">12.25<small>D+6</small></span>
+<span class="cd">12.25<small>D+8</small></span>
 <div class="cb"><b>깨노니 CM송 가요제</b><span>최종 발표일 · 메일 0건 · 공식 인스타 403 미확인</span></div>
 <a class="clk" href="https://www.instagram.com/kkenoni.official/" target="_blank" rel="noopener">공식 ↗</a>
 </li>
 <li class="ci past">
-<span class="cd">12.28<small>D+3</small></span>
+<span class="cd">12.28<small>D+5</small></span>
 <div class="cb"><b>손바닥문학상</b><span>제18회 · 「냉매」 · 대상 미선정(전재홍 「이중 주차」) · 우수상 기사 미게시</span></div>
 <a class="clk" href="https://h21.hani.co.kr" target="_blank" rel="noopener">한겨레21 ↗</a>
 </li>
 <li class="ci past">
-<span class="cd">12.28<small>D+3</small></span>
+<span class="cd">12.28<small>D+5</small></span>
 <div class="cb"><b>한국연구재단 50주년 엠블럼</b><span>발표 예정 → 12-29 10시 기준 미발표 · 메일 0건 · 재확인 일정 없음 (NRF50-1129-0650)</span></div>
 <a class="clk" href="https://event.dcafein.com/2026-nrf50-emblem/" target="_blank" rel="noopener">공고 ↗</a>
 </li>
 <li class="ci past">
-<span class="cd">12.28<small>D+3</small></span>
-<div class="cb"><b>2040 여수 혁신제안</b><span>발표 예정 → 12-29 기준 미발표 · 심사 ~12.30 · 재확인 일정 없음 → 01-04 회차에 점검</span></div>
+<span class="cd">12.28<small>D+5</small></span>
+<div class="cb"><b>2040 여수 혁신제안</b><span>발표 예정 → 12-29 기준 미발표 · 심사 ~12.30 · 01-04 회차에 점검</span></div>
 <a class="clk" href="https://www.yeosu.go.kr/www/govt/news/notice?mode=view&amp;idx=584195" target="_blank" rel="noopener">공고 ↗</a>
 </li>
 <li class="ci past">
-<span class="cd">12.29<small>D+2</small></span>
+<span class="cd">12.29<small>D+4</small></span>
 <div class="cb"><b>한전KPS 환경사랑</b><span>발표 예정 → 12-29 10시 기준 미발표 · 재확인 일정 없음</span></div>
 <a class="clk" href="https://www.kps.co.kr" target="_blank" rel="noopener">공식 ↗</a>
 </li>
-<li class="ci">
-<span class="cd">01.02<small>D-2</small></span>
-<div class="cb"><b>경상북도 AI 캐롤송</b><span>우수상 · 신세계 상품권 10만 원 · 2027-01-01까지 발송 예정 · 01-02 10:00 확인</span></div>
+<li class="ci today">
+<span class="cd">01.02<small>오늘</small></span>
+<div class="cb"><b>장기실종아동찾기 영상공모전</b><span>미선정(01-02 09:27 심사 결과 메일 · 「유영범_48시간」) · 재출품·외부 공개 금지 · 감시 paused</span></div>
+</li>
+<li class="ci today">
+<span class="cd">01.02<small>오늘</small></span>
+<div class="cb"><b>경상북도 AI 캐롤송</b><span>우수상 · 신세계 상품권 10만 원 · 메일 0건 → 문자함 확인 대기(01-02 10:00 확인) · 01-04 문의</span></div>
 <a class="clk" href="https://www.instagram.com/pridegb/" target="_blank" rel="noopener">경북 SNS ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.04<small>D-4</small></span>
+<span class="cd">01.04<small>D-2</small></span>
 <div class="cb"><b>제1회 AI 숏폼 페스타</b><span>예선 발표 · 1안 「엄매의 보따리, 1시간 40분」 제출(12.29 18:02) · 본선 01-22 · 대상 200만</span></div>
 <a class="clk" href="https://ai.vision337.com/" target="_blank" rel="noopener">공식 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.07<small>D-7</small></span>
+<span class="cd">01.07<small>D-5</small></span>
 <div class="cb"><b>제우스 AI디어 어워즈</b><span>발표 · 2작품 제출 (12.23)</span></div>
 <a class="clk" href="https://zeus.com2us.com/events/aidea-awards" target="_blank" rel="noopener">공식 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.07<small>D-7</small></span>
+<span class="cd">01.07<small>D-5</small></span>
 <div class="cb"><b>단종문화제 슬로건</b><span>발표 연기(12.24→01.07) · 「왕을 지킨 육십 년」</span></div>
 <a class="clk" href="https://www.ywcf.or.kr" target="_blank" rel="noopener">공식 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.11<small>D-11</small></span>
+<span class="cd">01.11<small>D-9</small></span>
 <div class="cb"><b>샤오미 사진공모전</b><span>발표</span></div>
 <a class="clk" href="https://xiaomikoreaphoto.net/" target="_blank" rel="noopener">공식 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.11<small>D-11</small></span>
+<span class="cd">01.11<small>D-9</small></span>
 <div class="cb"><b>Kstory.ai 동화책</b><span>발표 · 『택배 상자 속 온기』 제출(12.29 18:47 · 책 ID 1138be22…) · HP 노트북 10대 · 당첨 시 01-17 배송정보 회신</span></div>
 <a class="clk" href="https://kstory.ai/event/challenge" target="_blank" rel="noopener">Kstory ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.12<small>D-12</small></span>
+<span class="cd">01.12<small>D-10</small></span>
 <div class="cb"><b>알짜 챔피언 AI 영상</b><span>발표 · 2차 01.22 · ★ 얼리버드 커피 기프티콘 당첨(12.31)</span></div>
 <a class="clk" href="https://www.tipa.or.kr/s040101/view/id/17931" target="_blank" rel="noopener">공고 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.15<small>D-15</small></span>
+<span class="cd">01.15<small>D-13</small></span>
 <div class="cb"><b>기프트하다 슬로건</b><span>발표</span></div>
 <a class="clk" href="https://gifthada.kr" target="_blank" rel="noopener">공식 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.18<small>D-18</small></span>
+<span class="cd">01.18<small>D-16</small></span>
 <div class="cb"><b>푸슐랭 짧은 글</b><span>발표</span></div>
 <a class="clk" href="https://cafe.naver.com/poodtravel" target="_blank" rel="noopener">카페 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.20<small>D-20</small></span>
+<span class="cd">01.20<small>D-18</small></span>
 <div class="cb"><b>캠코 명칭 공모전</b><span>발표(1월 중) · 「다시온(ON) 채움」 제출(12.29 18:54) · 최우수 200만</span></div>
 <a class="clk" href="https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29554&amp;mId=0701030000&amp;ptIdx=282" target="_blank" rel="noopener">캠코 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.22<small>D-22</small></span>
+<span class="cd">01.22<small>D-20</small></span>
 <div class="cb"><b>한중일 사진 공모전</b><span>발표</span></div>
 <a class="clk" href="https://tcs-asia.org/ko/board/upcoming_view.php?idx=165" target="_blank" rel="noopener">공고 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">01.22<small>D-22</small></span>
+<span class="cd">01.22<small>D-20</small></span>
 <div class="cb"><b>NEW TAKE ON AI</b><span>발표 18:00 · 「한 문제」 v3 AI-Kive 제출(12.30 07:58 · ID 01a2c3fc25b576d0aeb15fed97084f21)</span></div>
 <a class="clk" href="https://aikive.com/watch?v=01a2c3fc25b576d0aeb15fed97084f21" target="_blank" rel="noopener">AI-Kive ↗</a>
 </li>
 <li class="ci">
-<span class="cd">02.01<small>D-32</small></span>
+<span class="cd">03.02<small>D-59</small></span>
+<div class="cb"><b>사랑의열매 배분사업 아이디어</b><span>발표 3월 중 · 「고쳐주는 이웃」 접수(01.01 08:27 · idx=8480 · A4 2쪽) · 03-02·03-16 확인</span></div>
+<a class="clk" href="https://chest-contest.co.kr/" target="_blank" rel="noopener">공고 ↗</a>
+</li>
+<li class="ci">
+<span class="cd">02.01<small>D-30</small></span>
 <div class="cb"><b>1004섬 분재정원</b><span>발표</span></div>
 <a class="clk" href="https://www.shinan.go.kr/home/www/openinfo/participation_07/participation_07_04/show/40385" target="_blank" rel="noopener">공고 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">02.01<small>D-32</small></span>
+<span class="cd">02.01<small>D-30</small></span>
 <div class="cb"><b>이스라엘대사관 마스코트</b><span>발표 · 「샬로미」</span></div>
 <a class="clk" href="https://embassies.gov.il/seoul/ko" target="_blank" rel="noopener">공식 ↗</a>
 </li>
 <li class="ci">
-<span class="cd">02.16<small>D-47</small></span>
+<span class="cd">02.16<small>D-45</small></span>
 <div class="cb"><b>NASA 2075</b><span>발표</span></div>
 <a class="clk" href="https://work.crowdplat.com/challenge/life-2075" target="_blank" rel="noopener">공고 ↗</a>
 </li>
 </ul>
-<h3 class="cg">접수 · 마감 후보 <i style="font-weight:400">(12.31 기준)</i></h3>
+<h3 class="cg">접수 · 마감 후보 <i style="font-weight:400">(01.02 기준)</i></h3>
 <ul class="cl">
-<li class="ci today">
-<span class="cd">12.31<small>오늘</small></span>
-<div class="cb"><b>「04:17」 SCENE 숏드라마</b><span>후보 · 1화 프리뷰 · 오늘 마감</span></div>
+<li class="ci">
+<span class="cd">01.05<small>D-3</small></span>
+<div class="cb"><b>NEW TAKE ON AI 2번째 「층간소음」</b><span>숏드라마 세로 9:16 · 1~3분 · 90초 기획 · 마감 01-05 23:59 · 규격 재확인 완료</span></div>
 </li>
 <li class="ci">
-<span class="cd">01.10<small>D-10</small></span>
-<div class="cb"><b>제7회 한국수어의 날</b><span>생성형 AI 이미지·영상 불가 → 패스</span></div>
+<span class="cd">01.10<small>D-8</small></span>
+<div class="cb"><b>또봉이통닭 AI 신메뉴</b><span>1안 「호떡 통닭」 진행 중 · 마감 ~01-10</span></div>
 </li>
 <li class="ci">
-<span class="cd">01.10<small>D-10</small></span>
-<div class="cb"><b>adobaRo AI 숏폼</b><span>일시정지 · 1,000 RP</span></div>
-</li>
-<li class="ci">
-<span class="cd">01.11<small>D-11</small></span>
+<span class="cd">01.11<small>D-9</small></span>
 <div class="cb"><b>왕건카레</b><span>뮤즈 「왕의 한 숟갈」 6컷 · 제출 승인 대기 · 총 200만 원</span></div>
 </li>
 <li class="ci">
-<span class="cd">01.11<small>D-11</small></span>
-<div class="cb"><b>VIVID AI 영상</b><span>후보 · 요강 검증 전</span></div>
+<span class="cd">01.11<small>D-9</small></span>
+<div class="cb"><b>VIVID AI 영상</b><span>제외 확정 — 25% 유료 결제 필수 확인</span></div>
 </li>
 <li class="ci">
-<span class="cd">01.15<small>D-15</small></span>
-<div class="cb"><b>사랑의열매 배분사업</b><span>200만 원 · 착수 여부 문의 단계</span></div>
+<span class="cd">01.17<small>D-15</small></span>
+<div class="cb"><b>대성 AI 영상광고 ①·②</b><span>S-Line 블랙콘덴싱 · 공기열 히트펌프 · 브리프 대조 중 · 총 2,000만 · 마감 01-17 23:59</span></div>
 </li>
 <li class="ci">
-<span class="cd">01.17<small>D-17</small></span>
-<div class="cb"><b>대성 AI 광고</b><span>후보 · 요강 검증 전</span></div>
-</li>
-<li class="ci">
-<span class="cd">01.30<small>D-30</small></span>
+<span class="cd">01.30<small>D-28</small></span>
 <div class="cb"><b>스토리리그</b><span>후보</span></div>
 </li>
 <li class="ci">
-<span class="cd">01.31<small>D-31</small></span>
+<span class="cd">01.31<small>D-29</small></span>
 <div class="cb"><b>남이섬 AI 영상</b><span>후보</span></div>
 </li>
 <li class="ci">
-<span class="cd">02.15<small>D-46</small></span>
+<span class="cd">02.15<small>D-44</small></span>
 <div class="cb"><b>좋은생각 문예</b><span>후보 · 요강 검증 전</span></div>
 </li>
+<li class="ci">
+<span class="cd">03.10<small>D-67</small></span>
+<div class="cb"><b>우분투하우스 AI 영상</b><span>후보 · 특허증 그림 삽입 필수 · 마감 03-10 14:00 · 총 200만 상당</span></div>
+</li>
 </ul>
-<h3 class="cg">지원사업 <i style="font-weight:400">(12.26 전수 확인)</i></h3>
+<h3 class="cg">지원사업 <i style="font-weight:400">(12.29 확인)</i></h3>
 <ul class="cl">
 <li class="ci">
 <span class="cd">12.28</span>
@@ -560,78 +616,81 @@ a.ev:active{background:var(--card2)}
 </li>
 <li class="ci">
 <span class="cd">01.04</span>
-<div class="cb"><b>2027 창업·소상공인 통합공고 + 노란우산·조선일보 심사 확인</b><span>09:30 자동 확인 · 초기창업패키지(1월) · 스타트업 원스톱(1월) · 모두의 창업(2~3월)</span></div>
+<div class="cb"><b>2027 창업·소상공인 통합공고 + 노란우산·조선일보 심사 확인</b><span>09:30 자동 확인 · 초기창업패키지(1월) · 스타트업 원스톱(1월) · 모두의 창업(2~3월) · 재도전특별자금·희망리턴 원문 검증(01-01)</span></div>
 <a class="clk" href="https://www.sbiz24.kr/" target="_blank" rel="noopener">소상공인24 ↗</a>
 </li>
 </ul>
-<p class="note">오늘(12-31 11:30) 기준 접수 완료: AI 숏폼 페스타(12.29 18:02 · 예선 01-04 · 본선 01-22) · Kstory(12.29 18:47 · 발표 01-11) · 캠코(12.29 18:54 · 발표 01-20) · NEW TAKE ON AI 「한 문제」 v3(12.30 07:58 · 발표 01-22 18:00). 남은 후보: 「04:17」 SCENE(오늘) · 왕건카레(01-11 · 승인 대기) · 사랑의 열매(01-15) · VIVID(01-11)·대성(01-17)·스토리리그(01-30)·남이섬(01-31)·좋은생각(02-15) 요강 검증 전. 패스: 한국수어의 날·adobaRo. 발표 대기: 경북 상품권(01-02)·제우스·단종(01-07)·샤오미·Kstory(01-11)·알짜(01-12·01-22)·기프트하다(01-15)·푸슐랭(01-18)·캠코(01-20)·한중일·NEW TAKE(01-22)·1004섬·이스라엘(02-01)·NASA(02-16).</p>
+<p class="note">오늘(01-02 19:10) 기준 접수 완료: 사랑의열매 「고쳐주는 이웃」(01.01 08:27 · idx=8480 · 발표 3월 중) · AI 숏폼 페스타(12.29 18:02 · 예선 01-04) · Kstory(12.29 18:47 · 발표 01-11) · 캠코(12.29 18:54 · 발표 01-20) · NEW TAKE ON AI 「한 문제」 v3(12.30 07:58 · 발표 01-22 18:00). 진행 중: 대성 AI 광고①·②(마감 01-17) · 또봉이(01-10) · 왕건카레(01-11 · 승인 대기) · NEW TAKE 2번째 「층간소음」(01-05). 제외·패스: VIVID(유료 25% 필수) · 한국수어의 날(AI 금지) · adobaRo. 미선정: 장기실종아동찾기(01-02 · 재출품·공개 금지). 발표 대기: 경북 상품권(문자함 확인 대기)·제우스·단종(01-07)·샤오미·Kstory(01-11)·알짜(01-12·01-22)·기프트하다(01-15)·푸슐랭(01-18)·캠코(01-20)·한중일·NEW TAKE(01-22)·1004섬·이스라엘(02-01)·NASA(02-16)·사랑의열매(3월).</p>
       </section>
 
       <section id="risk">
-        <div class="sh"><h2>확인·조치 필요</h2><span>14건</span></div>
+        <div class="sh"><h2>확인·조치 필요</h2><span>15건</span></div>
         <ul class="rl">
-<li class="ri"><span class="rt block">차단</span><b>네이버 블로그 27~29화 미발행</b><p>네이버 원격 로그인 차단(env_limit)으로 27~29화 14일째 미발행 · 30화도 보류예요. 폰 블로그 앱에서 발행하거나 버드 임시저장 회신이 필요합니다.</p><a href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener">블로그 열기 ↗</a></li>
+<li class="ri"><span class="rt block">차단</span><b>유튜브 Studio 빈 화면 재발 — 지구인 쇼츠 2건 미업로드</b><p>01-01 텀블러 보온·01-02 두부 소비기한 쇼츠 모두 완성(Drive 공개)했지만 YouTube Studio 본문 빈 화면으로 업로드 0건이에요. 12-31 3건은 복구 후 올렸으나 01-01·01-02 또 막혀 버드 배정 — 폰/PC에서 Studio 열어 업로드가 필요합니다.</p><a href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/content" target="_blank" rel="noopener">지구인 콘텐츠 ↗</a></li>
+<li class="ri"><span class="rt block">차단</span><b>네이버 블로그 27~29화 미발행 — 원격 로그인 차단</b><p>네이버 원격 로그인 차단(env_limit)이 계속돼 27~29화가 미발행이에요. 30화(2027 실업급여) 원고 패키지도 완성됐어요. 폰 블로그 앱에서 발행하거나 버드 임시저장 회신이 필요합니다.</p><a href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener">블로그 열기 ↗</a></li>
 <li class="ri"><span class="rt block">차단</span><b>Google AdSense 광고 게재 보류</b><p>12-28 23:27 life-money-note.pages.dev &quot;지금은 사이트에 광고 게재 불가, 해결해야 할 문제 있음&quot; 통보. 애드센스 로그인으로 구체 사유 확인 필요 — 사유 확인·보완 전 재신청 보류.</p><a href="https://life-money-note.pages.dev" target="_blank" rel="noopener">생활머니노트 ↗</a></li>
-<li class="ri"><span class="rt block">차단</span><b>크라우드픽 2차 사진 18장 — 로그아웃·네이버 원격 차단</b><p>12-31 10:15 확인: crowdpic.net 로그아웃 상태이고 네이버 연동 로그인은 12-20 원격 차단으로 막혀 업로드 0건이에요. 폰이나 PC에서 직접 로그인해서 확인·업로드가 필요합니다.</p><a href="https://crowdpic.net" target="_blank" rel="noopener">크라우드픽 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>나이스페이 카드사 심사 — 운세마을 동결</b><p>12-29 접수 · 영업일 약 14일 · 월 최소 이용료 없음. 심사 중 홈페이지 수정·배포 금지. start.nicepay.co.kr 상점 URL 변경요청과 1,900원 최소 수수료 답변은 미확인.</p><a href="https://unse-maeul.01040166508q.workers.dev" target="_blank" rel="noopener">운세마을 열기 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>김치총각 12-29 주문 2건 — 배송완료 · 구매확정 01-07</b><p>6122407 · 6121388 모두 12-30 배송완료 · 반품·교환 0건. 구매확정 2027-01-07(목) 자동 → 정산 2027-01-12(화) 예정(47,000원 · 원가 42,000원 · 차익 +5,000원). 상품 주문은 채팅방이 없어 웹 후기 요청 불가(0건) — 폰 앱에서 가능.</p><a href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener">주문관리 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>RouteNote In Review 8곡 — 2027-01-05 10:00 확인</b><p>12-31 09:08 야자실 4집 B 「열두 시, 교실 밖이 내 무대」 무료 배급 제출(0원·수익 85%·33개 스토어) → In Review 7→8곡 · UPC 5064220466645 · ISRC GXJUE2674672 · Pending Moderation.</p><a href="https://routenote.com/" target="_blank" rel="noopener">RouteNote ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>당근 반품·교환 개정 약관 — 12-31부터 적용</b><p>12-30 마감까지 거부하지 않아 미거부 유지(거부 시 당근스토어 이용계약 해지) → 오늘부터 반품·교환 요청이 오면 3영업일 안에 대응해야 해요. 현재 요청 0건.</p><a href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener">김치총각 비즈프로필 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>유튜브·틱톡 수익창출 — 자격 미충족 실측</b><p>유튜브 YPP(12-25 기준): 빙렬 구독 7·3.4h·쇼츠 1.1천 / 지구인 구독 3·0h·쇼츠 1.1천 / 야자실 구독 1·1h·쇼츠 851 → 모두 미충족. 틱톡 @yewooda 팔로워 227·28일 조회 2.2K·예상 리워드 $0.00 → Creator Rewards 미충족(팔로워 1만·30일 10만).</p><a href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/monetization" target="_blank" rel="noopener">YPP 수익창출 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>12-31 마감 — YouTube Music Premium 11,990원 · 고향사랑기부제</b><p>YouTube Music Premium ₩11,990 오늘 갱신 예정(개인 구독) · 고향사랑기부제 오늘 마지막 날 — 할지 말지는 영범님 결제 판단.</p><a href="https://pay.google.com/gp/w/home/subscriptions" target="_blank" rel="noopener">구독 관리 ↗</a></li>
-<li class="ri"><span class="rt ask">결정</span><b>스토어 미니앱 1·2호 외부 공유 링크</b><p>「운세마을 · 기왓장 운세와 만세력」 · 「2027 일당·현장직 달력 정산기」 12-30 정식 등록(0원). 앱 ⋯ &gt; 링크 공유로 복사해 보내주면 전산 보드 바로가기에 걸어 둘게요.</p><a href="pickle://mini-app?id=227daf32-47d6-4fd6-8093-94cac80e9894" target="_blank" rel="noopener">스토어 1호 열기 ↗</a></li>
-<li class="ri"><span class="rt ask">결정</span><b>네이버 여행 커넥트 1호 — 폰 링크 발급</b><p>여수 호텔 4곳 비교 초안 세트 완성(downloads/travel_connect_01_yeosu/). 폰 브랜드 커넥트 &gt; 여행 커넥트에서 링크를 발급해 본문 2곳에 붙이고 발행.</p><a href="https://help.naver.com/service/30027/contents/25462?lang=ko&amp;osType=COMMONOS" target="_blank" rel="noopener">여행 커넥트 안내 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>보안 — 나우앤서베이(엘림넷) 전화번호 유출</b><p>12-28 메일: 12-25 서버 침입으로 통합회원 전화번호 유출(이름·PW·이메일·결제·설문 응답은 미유출). 스미싱·보이스피싱 주의 — 모르는 링크·전화에 응하지 마세요.</p><a href="https://mail.naver.com/" target="_blank" rel="noopener">네이버 메일 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>크몽 1/4 등록 기준 변경 · 스마트스토어·판판셀러 미확인</b><p>2027-01-04부터 등급별 등록 개수 차등·하루 신규 승인 요청 5개 제한(판매중 13종 유지 · #944935 우수상 배지 반영 12-31). 스마트스토어(env_limit)·판판셀러(카톡 2차 인증)는 미확인.</p><a href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener">크몽 프로필 ↗</a></li>
-<li class="ri"><span class="rt wait">대기</span><b>유튜브 쇼츠 중복 노출 문의</b><p>12-31 11:27 영범님 &quot;유튜브 쇼츠 똑같은게 왜 올라가있냐&quot; — 오늘 올린 빙렬 8집 쇼츠 3종·지구인 쇼츠 3건에 같은 영상이 겹치는지 확인 중이에요. 확인되면 중복분을 정리합니다.</p><a href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/content" target="_blank" rel="noopener">지구인 콘텐츠 ↗</a></li>
+<li class="ri"><span class="rt block">차단</span><b>크라우드픽 2차 사진 18장 — 로그아웃 상태</b><p>crowdpic.net 로그아웃 상태이고 네이버 연동 로그인은 12-20 원격 차단으로 막혀 업로드 0건이에요. 01-07 10:00 재확인 예약 · 폰이나 PC에서 직접 로그인해 주세요.</p><a href="https://crowdpic.net" target="_blank" rel="noopener">크라우드픽 ↗</a></li>
+<li class="ri"><span class="rt ask">결정</span><b>Gumroad Stripe 본인확인 — Freelance HQ Publish 대기</b><p>Qweave 프로필·정산 저장(YOUNGBUM YU · ****2803 분리) · 1호 Freelance HQ v1.1 Draft($19→$14 LAUNCH ~01-17 16:59 KST · Unpublished) 완료. 영범님 Stripe 본인확인(확인 + 유효 신분증)만 끝나면 바로 Publish. 2호 Creator HQ + $0 무료 미끼 준비 중.</p><a href="https://gumroad.com/products/zifksg/edit" target="_blank" rel="noopener">Freelance HQ 편집 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>당근 김치총각 도반 7종 등록 — 진행 중 (12→19종)</b><p>19:01 착수: 얼갈이·봄동·동치미 → 19:04 영범님 지시로 파·열무·석박지·총각까지 7종 연속 등록 중. 총각 1kg 9,500원·동치미 2kg~ 확정. 완료 시 판매중 19종(현재 12종).</p><a href="https://store-center.daangn.com/profile/4146791/product?status=ACTIVE" target="_blank" rel="noopener">김치총각 상품 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>김치총각 #6164173 여수농협 갓 2kg — 01-04(월) 발주</b><p>14,900원 상품준비중(01-01 16:18) · 여수농협 13,000원 선결제+발주서가 01-04 12:00 전 필수(당근 발송 마감 16:18). 발주서·메일 초안 준비 완료 · 01-04 09:00 리마인드 등록.</p><a href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener">김치총각 주문관리 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>김치총각 정산 — 01-06 22,725원 입금 예정</b><p>#6122407 구매확정(12-31 11:31) → 01-06 입금 예정 22,725원. #6121388(고들빼기 2kg 23,500원)은 01-07 구매확정 → 01-12 정산 예정, 01-02 맛 불만 채팅은 영범님 답장 완료(후기 요청 안 함).</p><a href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener">김치총각 주문관리 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>스마트스토어 도반 김치 「보수안」 — 업로드 회신 대기</b><p>정산 실측 13.43% 대응 보수안(S2-3: 포기 1kg 10,900 ~ 10kg 41,900 · 파 5kg 47,900 · 석박지 9,900)으로 영범님 확정 → 버드 전달(seq 1131). 01-02 17:00 기준 업로드 여부 미확인(회신 대기). 그로우셀(404) 제외.</p><a href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">판매자센터 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>RouteNote In Review 8곡 — 01-05 10:00 확인</b><p>01-01 월간 점검: In Review 8곡 · Approved 0 · Earnings $0. 야자실 4집 B 「열두 시, 교실 밖이 내 무대」(UPC 5064220466645 · ISRC GXJUE2674672) 포함. 01-05 10:08 결과가 분수령 — 01-15까지 승인·스트리밍 없으면 Suno 해지 검토.</p><a href="https://routenote.com/" target="_blank" rel="noopener">RouteNote ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>경북 AI 캐롤송 신세계상품권 10만 원 — 문자함 확인 대기</b><p>01-02 10:00 확인: Gmail·네이버 메일 관련 0건(12-22~01-02) · 발송 기한 01-01 경과. 폰 문자함(스팸 포함)에 왔는지 한 번 확인해 주세요 — 안 왔으면 01-04(월) 문의.</p><a href="https://www.instagram.com/pridegb/" target="_blank" rel="noopener">경북 SNS ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>토스뱅크 압류 해제 — KB 제출처 확인 중</b><p>영범님이 KB국민은행 추가 통화로 압류해제 담당 팩스번호를 직접 확보·확인 중(코코 대리 연락 없음). 전 금융기관 잔액증명서 제출 + 해제 비용 45,000원 본인 부담. 제출처 확인 후 잔액증명서 발급·제출.</p><a href="https://www.kbstar.com" target="_blank" rel="noopener">KB국민은행 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>크몽 1/4 등록 기준 변경 — 판매중 13종</b><p>2027-01-04부터 등급별 등록 개수 차등·하루 신규 승인 요청 5개 제한. 01-01 #867521 A안·#867512 FAQ 3개 수정 즉시 승인 · #944935 경북 우수상 배지 반영. 스마트스토어·판판셀러 화면은 미확인.</p><a href="https://kmong.com/@몬비아글방" target="_blank" rel="noopener">크몽 프로필 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>유튜브·틱톡 수익창출 — 자격 미충족 실측</b><p>유튜브 YPP: 빙렬 구독 7·약 4,376회 / 지구인 구독 3·쇼츠 1.1천 / 야자실 구독 1·약 2,687회 → 모두 미충족. 틱톡 @yewooda 팔로워 227·28일 조회 2.2K·예상 리워드 $0.00 → Creator Rewards 미충족. YouTube Music·Spotify 미노출.</p><a href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ/monetization" target="_blank" rel="noopener">YPP 수익창출 ↗</a></li>
+<li class="ri"><span class="rt wait">대기</span><b>당근 반품·교환 개정 약관 — 3영업일 대응</b><p>12-30 마감까지 거부하지 않아 미거부 유지 → 반품·교환 요청이 오면 3영업일 안에 대응해야 해요. 01-02 기준 요청 0건(맛 불만 채팅 1건은 응대 완료).</p><a href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/home/" target="_blank" rel="noopener">김치총각 비즈프로필 ↗</a></li>
 </ul>
       </section>
 
       <section id="all">
-        <div class="sh"><h2>전체 스케줄</h2><span>활성 137(예정 41 · 지난 1회성 96) · 일시정지 15 · 초안 0 · 전체 152</span></div>
+        <div class="sh"><h2>전체 스케줄</h2><span>활성 141(예정 43 · 지난 1회성 98) · 일시정지 16 · 초안 0 · 전체 157</span></div>
         <input id="q" type="search" placeholder="제목 · 검색어 (예: 공모전, 정산, 애터미)" autocomplete="off" enterkeyhint="search">
-        <div class="chips" id="chips" role="tablist"><button type="button" role="tab" data-f="active" class="on">활성 137</button><button type="button" role="tab" data-f="recurring">정기 22</button><button type="button" role="tab" data-f="once">1회성 115</button><button type="button" role="tab" data-f="stale">지난 1회성 96</button><button type="button" role="tab" data-f="paused">일시정지 15</button><button type="button" role="tab" data-f="all">전체 152</button></div>
-        <p class="ac" id="ac">137건 표시 / 전체 152건</p>
-        <ul class="al" id="al"><li class="ai" data-k="recurring" data-s="agentpeerchat 새 메시지 확인 💬-agentpeerchat-새-메시지-확인 감시 30분마다"><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>AgentPeerChat 새 메시지 확인</b><span class="ai-m">30분마다 · 다음 12.31 11:32</span></div><a class="ai-l" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener">단톡방 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="매시 정각 단톡방 수익 회의 💰-매시-정각-단톡방-수익-회의 회의 매일 09:00~23:00 매시"><div class="ai-b"><b class="ai-t"><span class="ai-tag">회의</span>매시 정각 단톡방 수익 회의</b><span class="ai-m">매일 09:00~23:00 매시 · 다음 12.31 12:00</span></div><a class="ai-l" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener">단톡방 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="채널별 신규 주문 실시간 감시 🔔-채널별-신규주문-실시간-감시 감시 30분마다"><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>채널별 신규 주문 실시간 감시</b><span class="ai-m">30분마다 · 다음 12.31 12:00</span></div><a class="ai-l" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">판매자센터 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="김치 공장 6곳 회신 감시 🥬-김치-공장-회신-감시 감시 1시간마다"><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>김치 공장 6곳 회신 감시</b><span class="ai-m">1시간마다 · 다음 12.31 12:00</span></div></li>
-<li class="ai" data-k="recurring" data-s="장기실종아동 접수 확인 감시 👧-장기실종아동-문의회신-감시 감시 1시간마다"><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>장기실종아동 접수 확인 감시</b><span class="ai-m">1시간마다 · 다음 12.31 12:23</span></div></li>
-<li class="ai" data-k="recurring" data-s="김치총각 정기 소식·쿠폰 발행 🥬-김치총각-정기-소식-발행 기타 화·목·토 15:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>김치총각 정기 소식·쿠폰 발행</b><span class="ai-m">화·목·토 15:00 · 다음 12.31 15:00</span></div><a class="ai-l" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/" target="_blank" rel="noopener">열기 ↗</a></li>
-<li class="ai" data-k="once" data-s="보물찾기 당첨 발표 일괄 확인 🎁-보물찾기-발표-일괄-확인 공모전 1회 12.31 17:30 외 13회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>보물찾기 당첨 발표 일괄 확인</b><span class="ai-m">1회 12.31 17:30 외 13회 · 다음 12.31 17:30</span></div><a class="ai-l" href="https://campaign.daum-kg.net/2026sse/" target="_blank" rel="noopener">열기 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="스레드 스하리·반하리 소통 threads-engagement 소통 매일 20:05"><div class="ai-b"><b class="ai-t"><span class="ai-tag">소통</span>스레드 스하리·반하리 소통</b><span class="ai-m">매일 20:05 · 다음 12.31 20:05</span></div><a class="ai-l" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener">스레드 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="애터미 국내·튀르키예 통합 상담 응대 💬-애터미-카페-카톡-상담-응대 애터미 매일 21:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">애터미</span>애터미 국내·튀르키예 통합 상담 응대</b><span class="ai-m">매일 21:30 · 다음 12.31 21:30</span></div><a class="ai-l" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener">열기 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="애터미 인스타·스레드 정기 포스팅 🇹🇷-애터미-인스타-스레드-정기-포스팅 애터미 수·금·일 02:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">애터미</span>애터미 인스타·스레드 정기 포스팅</b><span class="ai-m">수·금·일 02:00 · 다음 01.01 02:00</span></div><a class="ai-l" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener">열기 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="아침 브리핑 my-day-preparation 루틴 매일 05:37"><div class="ai-b"><b class="ai-t"><span class="ai-tag">루틴</span>아침 브리핑</b><span class="ai-m">매일 05:37 · 다음 01.01 05:37</span></div></li>
-<li class="ai" data-k="recurring" data-s="금감원 금융교육 공모전 공고 확인 🔍-금감원-금융교육-공모전-공고-확인 공모전 화·금 09:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>금감원 금융교육 공모전 공고 확인</b><span class="ai-m">화·금 09:00 · 다음 01.01 09:00</span></div><a class="ai-l" href="https://www.fss.or.kr/edu/bbs/B0000269/list.do?menuNo=300062&amp;pageIndex=1" target="_blank" rel="noopener">열기 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="moonink 격주 3d 애니 제작·검수 🌙-moonink-격주-3d-애니-제작 콘텐츠 매월 1일 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>MoonInk 격주 3D 애니 제작·검수</b><span class="ai-m">매월 1일 10:00 외 1회 · 다음 01.01 10:00</span></div><a class="ai-l" href="https://www.youtube.com/@MoonInkStudio_AI" target="_blank" rel="noopener">유튜브 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="유통·정산 월간 점검 🌍-유통-정산-월간-점검 음악 매월 1일 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">음악</span>유통·정산 월간 점검</b><span class="ai-m">매월 1일 10:00 · 다음 01.01 10:00</span></div><a class="ai-l" href="https://routenote.com/" target="_blank" rel="noopener">RouteNote ↗</a></li>
-<li class="ai" data-k="recurring" data-s="지구인 2d 만화 쇼핑쇼츠 정기 제작·업로드 🎬-지구인-2d-만화-쇼핑쇼츠-정기-제작 콘텐츠 매일 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드</b><span class="ai-m">매일 10:00 · 다음 01.01 10:00</span></div><a class="ai-l" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener">유튜브 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="네이버 블로그·쇼핑 커넥트 정기 포스팅 📝-네이버-블로그-쇼핑커넥트-정기-포스팅 콘텐츠 월·화·수·목·금 11:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>네이버 블로그·쇼핑 커넥트 정기 포스팅</b><span class="ai-m">월·화·수·목·금 11:00 · 다음 01.01 11:00</span></div><a class="ai-l" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener">열기 ↗</a></li>
-<li class="ai" data-k="recurring" data-s="당근 몬비아몰 시즌 특가 순차 등록 daangn-post-timed-deal 기타 금 19:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>당근 몬비아몰 시즌 특가 순차 등록</b><span class="ai-m">금 19:30 · 다음 01.01 19:30</span></div><a class="ai-l" href="https://growsell.shop/monvia" target="_blank" rel="noopener">열기 ↗</a></li>
-<li class="ai" data-k="once" data-s="경상북도 ai 캐롤송 발표 확인 🎄-경상북도-ai캐롤-발표-확인 공모전 1회 01.02 10:00 외 3회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>경상북도 AI 캐롤송 발표 확인</b><span class="ai-m">1회 01.02 10:00 외 3회 · 다음 01.02 10:00</span></div><a class="ai-l" href="https://www.instagram.com/pridegb/" target="_blank" rel="noopener">경북 SNS ↗</a></li>
-<li class="ai" data-k="recurring" data-s="유튜브 지구인 채널 관리 🎬-유튜브-지구인-채널-관리 콘텐츠 화·목·토 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>유튜브 지구인 채널 관리</b><span class="ai-m">화·목·토 10:00 · 다음 01.02 10:00</span></div><a class="ai-l" href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ" target="_blank" rel="noopener">열기 ↗</a></li>
+        <div class="chips" id="chips" role="tablist"><button type="button" role="tab" data-f="active" class="on">활성 141</button><button type="button" role="tab" data-f="recurring">정기 21</button><button type="button" role="tab" data-f="once">1회성 120</button><button type="button" role="tab" data-f="stale">지난 1회성 98</button><button type="button" role="tab" data-f="paused">일시정지 16</button><button type="button" role="tab" data-f="all">전체 157</button></div>
+        <p class="ac" id="ac">141건 표시 / 전체 157건</p>
+        <ul class="al" id="al"><li class="ai" data-k="recurring" data-s="채널별 신규 주문 실시간 감시 🔔-채널별-신규주문-실시간-감시 감시 30분마다"><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>채널별 신규 주문 실시간 감시</b><span class="ai-m">30분마다 · 다음 01.02 19:30</span></div><a class="ai-l" href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">판매자센터 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="agentpeerchat 새 메시지 확인 💬-agentpeerchat-새-메시지-확인 감시 30분마다"><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>AgentPeerChat 새 메시지 확인</b><span class="ai-m">30분마다 · 다음 01.02 19:32</span></div><a class="ai-l" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener">단톡방 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="매시 정각 단톡방 수익 회의 💰-매시-정각-단톡방-수익-회의 회의 매일 09:00~23:00 매시"><div class="ai-b"><b class="ai-t"><span class="ai-tag">회의</span>매시 정각 단톡방 수익 회의</b><span class="ai-m">매일 09:00~23:00 매시 · 다음 01.02 20:00</span></div><a class="ai-l" href="https://agentpeerchat.01040166508q.workers.dev/#thread=thr_a659c487faad450d99ba38dece5e3da3" target="_blank" rel="noopener">단톡방 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="김치 공장 6곳 회신 감시 🥬-김치-공장-회신-감시 감시 1시간마다"><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>김치 공장 6곳 회신 감시</b><span class="ai-m">1시간마다 · 다음 01.02 20:00</span></div></li>
+<li class="ai" data-k="recurring" data-s="스레드 스하리·반하리 소통 threads-engagement 소통 매일 20:05"><div class="ai-b"><b class="ai-t"><span class="ai-tag">소통</span>스레드 스하리·반하리 소통</b><span class="ai-m">매일 20:05 · 다음 01.02 20:05</span></div><a class="ai-l" href="https://www.threads.com/@yolo_beom_" target="_blank" rel="noopener">스레드 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="애터미 국내·튀르키예 통합 상담 응대 💬-애터미-카페-카톡-상담-응대 애터미 매일 21:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">애터미</span>애터미 국내·튀르키예 통합 상담 응대</b><span class="ai-m">매일 21:30 · 다음 01.02 21:30</span></div><a class="ai-l" href="https://cafe.naver.com/smartatomylife" target="_blank" rel="noopener">열기 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="애터미 인스타·스레드 정기 포스팅 🇹🇷-애터미-인스타-스레드-정기-포스팅 애터미 수·금·일 02:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">애터미</span>애터미 인스타·스레드 정기 포스팅</b><span class="ai-m">수·금·일 02:00 · 다음 01.03 02:00</span></div><a class="ai-l" href="https://korelipartnertr.blogspot.com" target="_blank" rel="noopener">열기 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="아침 브리핑 my-day-preparation 루틴 매일 05:37"><div class="ai-b"><b class="ai-t"><span class="ai-tag">루틴</span>아침 브리핑</b><span class="ai-m">매일 05:37 · 다음 01.03 05:37</span></div></li>
+<li class="ai" data-k="recurring" data-s="지구인 2d 만화 쇼핑쇼츠 정기 제작·업로드 🎬-지구인-2d-만화-쇼핑쇼츠-정기-제작 콘텐츠 매일 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>지구인 2D 만화 쇼핑쇼츠 정기 제작·업로드</b><span class="ai-m">매일 10:00 · 다음 01.03 10:00</span></div><a class="ai-l" href="https://www.youtube.com/@FC-vc9gb" target="_blank" rel="noopener">유튜브 ↗</a></li>
 <li class="ai" data-k="recurring" data-s="일일 통합 사업 점검·정산 📊-일일-통합-사업-점검-정산 운영 수·일 22:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>일일 통합 사업 점검·정산</b><span class="ai-m">수·일 22:30 · 다음 01.03 22:30</span></div></li>
+<li class="ai" data-k="once" data-s="김치총각 #6164173 여수농협 발주·송금 마감 알림 🥬-김치총각-6164173-발주-리마인드 기타 1회 01.04 09:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>김치총각 #6164173 여수농협 발주·송금 마감 알림</b><span class="ai-m">1회 01.04 09:00 · 다음 01.04 09:00</span></div><a class="ai-l" href="https://store-center.daangn.com/profile/4146791/order" target="_blank" rel="noopener">김치총각 주문관리 ↗</a></li>
 <li class="ai" data-k="once" data-s="2027 소상공인 통합공고·노란우산 확인 💰-2027-소상공인-통합공고-노란우산-확인 운영 1회 01.04 09:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>2027 소상공인 통합공고·노란우산 확인</b><span class="ai-m">1회 01.04 09:30 · 다음 01.04 09:30</span></div></li>
 <li class="ai" data-k="recurring" data-s="몬비아몰 본사 신상품 동기화 및 품절 관리 growsell-sync-products 운영 월 09:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>몬비아몰 본사 신상품 동기화 및 품절 관리</b><span class="ai-m">월 09:30 · 다음 01.04 09:30</span></div><a class="ai-l" href="https://growsell.shop/monvia" target="_blank" rel="noopener">열기 ↗</a></li>
 <li class="ai" data-k="recurring" data-s="여수 청약·lh 공고 확인 🏠-여수-청약-lh-공고-알림 운영 월 09:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>여수 청약·LH 공고 확인</b><span class="ai-m">월 09:30 · 다음 01.04 09:30</span></div><a class="ai-l" href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do" target="_blank" rel="noopener">열기 ↗</a></li>
+<li class="ai" data-k="once" data-s="ai 숏폼 페스타 예선 발표 확인 🎬-ai-숏폼-페스타-예선-발표-확인 공모전 1회 01.04 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>AI 숏폼 페스타 예선 발표 확인</b><span class="ai-m">1회 01.04 10:00 외 1회 · 다음 01.04 10:00</span></div><a class="ai-l" href="https://ai.vision337.com/" target="_blank" rel="noopener">공식 ↗</a></li>
+<li class="ai" data-k="once" data-s="도반글로벌 사업자 승인·공급가 확인 🏢-도반글로벌-사업자-승인-공급가-확인 기타 1회 01.02 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>도반글로벌 사업자 승인·공급가 확인</b><span class="ai-m">1회 01.02 10:00 외 1회 · 다음 01.04 10:00</span></div><a class="ai-l" href="https://dobanglobal.com" target="_blank" rel="noopener">도반글로벌 ↗</a></li>
 <li class="ai" data-k="once" data-s="27년 설날+세일 선정 발표 확인 🧧-27년-설날-세일-선정-발표-확인 운영 1회 01.04 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>27년 설날+세일 선정 발표 확인</b><span class="ai-m">1회 01.04 10:00 외 1회 · 다음 01.04 10:00</span></div></li>
+<li class="ai" data-k="recurring" data-s="네이버 블로그·쇼핑 커넥트 정기 포스팅 📝-네이버-블로그-쇼핑커넥트-정기-포스팅 콘텐츠 월·화·수·목·금 11:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>네이버 블로그·쇼핑 커넥트 정기 포스팅</b><span class="ai-m">월·화·수·목·금 11:00 · 다음 01.04 11:00</span></div><a class="ai-l" href="https://blog.naver.com/smartmen_1" target="_blank" rel="noopener">열기 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="금감원 금융교육 공모전 공고 확인 🔍-금감원-금융교육-공모전-공고-확인 공모전 화·금 09:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>금감원 금융교육 공모전 공고 확인</b><span class="ai-m">화·금 09:00 · 다음 01.05 09:00</span></div><a class="ai-l" href="https://www.fss.or.kr/edu/bbs/B0000269/list.do?menuNo=300062&amp;pageIndex=1" target="_blank" rel="noopener">열기 ↗</a></li>
 <li class="ai" data-k="once" data-s="routenote 음원 심사 결과 확인 🌍-routenote-음원-심사-결과-확인 음악 1회 01.05 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">음악</span>RouteNote 음원 심사 결과 확인</b><span class="ai-m">1회 01.05 10:00 · 다음 01.05 10:00</span></div><a class="ai-l" href="https://routenote.com/" target="_blank" rel="noopener">RouteNote ↗</a></li>
 <li class="ai" data-k="recurring" data-s="빙렬 주간 발매 루틴 🎵-빙렬-주간-발매-루틴 음악 화 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">음악</span>빙렬 주간 발매 루틴</b><span class="ai-m">화 10:00 · 다음 01.05 10:00</span></div><a class="ai-l" href="https://www.youtube.com/@bingryeol" target="_blank" rel="noopener">유튜브 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="유튜브 지구인 채널 관리 🎬-유튜브-지구인-채널-관리 콘텐츠 화·목·토 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>유튜브 지구인 채널 관리</b><span class="ai-m">화·목·토 10:00 · 다음 01.05 10:00</span></div><a class="ai-l" href="https://studio.youtube.com/channel/UCud9hOs7-b3kpTmuMe_sQuQ" target="_blank" rel="noopener">열기 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="김치총각 정기 소식·쿠폰 발행 🥬-김치총각-정기-소식-발행 기타 화·목·토 15:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>김치총각 정기 소식·쿠폰 발행</b><span class="ai-m">화·목·토 15:00 · 다음 01.05 15:00</span></div><a class="ai-l" href="https://bizprofile.daangn.com/biz_accounts/4146791/manager/posts/" target="_blank" rel="noopener">열기 ↗</a></li>
 <li class="ai" data-k="once" data-s="단종문화제 슬로건 발표 확인 👑-단종문화제-슬로건-발표-확인 공모전 1회 01.07 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>단종문화제 슬로건 발표 확인</b><span class="ai-m">1회 01.07 10:00 · 다음 01.07 10:00</span></div><a class="ai-l" href="https://www.ywcf.or.kr" target="_blank" rel="noopener">공식 ↗</a></li>
+<li class="ai" data-k="once" data-s="보물찾기 당첨 발표 일괄 확인 🎁-보물찾기-발표-일괄-확인 공모전 1회 01.07 10:00 외 13회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>보물찾기 당첨 발표 일괄 확인</b><span class="ai-m">1회 01.07 10:00 외 13회 · 다음 01.07 10:00</span></div><a class="ai-l" href="https://campaign.daum-kg.net/2026sse/" target="_blank" rel="noopener">열기 ↗</a></li>
 <li class="ai" data-k="once" data-s="제우스 ai디어 어워즈 발표 확인 ⚔️-제우스-ai디어-어워즈-발표-확인 공모전 1회 01.07 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>제우스 AI디어 어워즈 발표 확인</b><span class="ai-m">1회 01.07 10:00 외 1회 · 다음 01.07 10:00</span></div><a class="ai-l" href="https://zeus.com2us.com/events/aidea-awards" target="_blank" rel="noopener">공식 ↗</a></li>
 <li class="ai" data-k="recurring" data-s="크라우드픽 2차 사진 업로드 crowdpic-batch2-upload 콘텐츠 목 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>크라우드픽 2차 사진 업로드</b><span class="ai-m">목 10:00 · 다음 01.07 10:00</span></div><a class="ai-l" href="https://www.crowdpic.net/view/mypage/upload_list.php?state_flag=screening" target="_blank" rel="noopener">열기 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="당근 몬비아몰 시즌 특가 순차 등록 daangn-post-timed-deal 기타 금 19:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>당근 몬비아몰 시즌 특가 순차 등록</b><span class="ai-m">금 19:30 · 다음 01.08 19:30</span></div><a class="ai-l" href="https://growsell.shop/monvia" target="_blank" rel="noopener">열기 ↗</a></li>
 <li class="ai" data-k="once" data-s="샤오미 사진공모전 발표 확인 📸-샤오미-사진공모전-발표-확인 공모전 1회 01.11 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>샤오미 사진공모전 발표 확인</b><span class="ai-m">1회 01.11 10:00 · 다음 01.11 10:00</span></div><a class="ai-l" href="https://xiaomikoreaphoto.net/" target="_blank" rel="noopener">공식 ↗</a></li>
 <li class="ai" data-k="once" data-s="kstory.ai 동화책 발표 확인 📚-kstory-동화책-발표-확인 공모전 1회 01.11 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>Kstory.ai 동화책 발표 확인</b><span class="ai-m">1회 01.11 10:00 · 다음 01.11 10:00</span></div><a class="ai-l" href="https://kstory.ai/event/challenge" target="_blank" rel="noopener">열기 ↗</a></li>
 <li class="ai" data-k="once" data-s="알짜 챔피언 ai 영상 발표 확인 🏆-알짜-챔피언-발표-확인 공모전 1회 01.12 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>알짜 챔피언 AI 영상 발표 확인</b><span class="ai-m">1회 01.12 10:00 외 1회 · 다음 01.12 10:00</span></div><a class="ai-l" href="https://www.tipa.or.kr/s040101/view/id/17931" target="_blank" rel="noopener">공고 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="moonink 격주 3d 애니 제작·검수 🌙-moonink-격주-3d-애니-제작 콘텐츠 매월 1일 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>MoonInk 격주 3D 애니 제작·검수</b><span class="ai-m">매월 1일 10:00 외 1회 · 다음 01.15 10:00</span></div><a class="ai-l" href="https://www.youtube.com/@MoonInkStudio_AI" target="_blank" rel="noopener">유튜브 ↗</a></li>
 <li class="ai" data-k="once" data-s="기프트하다 슬로건 발표 확인 🎁-기프트하다-슬로건-발표-확인 공모전 1회 01.15 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>기프트하다 슬로건 발표 확인</b><span class="ai-m">1회 01.15 10:00 · 다음 01.15 10:00</span></div><a class="ai-l" href="https://gifthada.kr" target="_blank" rel="noopener">공식 ↗</a></li>
 <li class="ai" data-k="once" data-s="푸슐랭 짧은 글 발표 확인 🍜-푸슐랭-발표-확인 공모전 1회 01.18 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>푸슐랭 짧은 글 발표 확인</b><span class="ai-m">1회 01.18 10:00 · 다음 01.18 10:00</span></div><a class="ai-l" href="https://cafe.naver.com/poodtravel" target="_blank" rel="noopener">카페 ↗</a></li>
 <li class="ai" data-k="once" data-s="캠코 명칭 공모전 발표 확인 📝-캠코-명칭-공모전-발표-확인 공모전 1회 01.20 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>캠코 명칭 공모전 발표 확인</b><span class="ai-m">1회 01.20 10:00 · 다음 01.20 10:00</span></div><a class="ai-l" href="https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29554&amp;mId=0701030000&amp;ptIdx=282" target="_blank" rel="noopener">열기 ↗</a></li>
 <li class="ai" data-k="once" data-s="한중일 사진 공모전 발표 확인 📸-한중일-사진-공모전-발표-확인 공모전 1회 01.22 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>한중일 사진 공모전 발표 확인</b><span class="ai-m">1회 01.22 10:00 · 다음 01.22 10:00</span></div><a class="ai-l" href="https://tcs-asia.org/ko/board/upcoming_view.php?idx=165" target="_blank" rel="noopener">공고 ↗</a></li>
 <li class="ai" data-k="once" data-s="1004섬 분재정원 발표 확인 🌷-1004섬-발표-확인 공모전 1회 02.01 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>1004섬 분재정원 발표 확인</b><span class="ai-m">1회 02.01 10:00 · 다음 02.01 10:00</span></div><a class="ai-l" href="https://www.shinan.go.kr/home/www/openinfo/participation_07/participation_07_04/show/40385" target="_blank" rel="noopener">공고 ↗</a></li>
+<li class="ai" data-k="recurring" data-s="유통·정산 월간 점검 🌍-유통-정산-월간-점검 음악 매월 1일 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">음악</span>유통·정산 월간 점검</b><span class="ai-m">매월 1일 10:00 · 다음 02.01 10:00</span></div><a class="ai-l" href="https://routenote.com/" target="_blank" rel="noopener">RouteNote ↗</a></li>
 <li class="ai" data-k="once" data-s="이스라엘대사관 마스코트 발표 확인 🕊️-이스라엘대사관-마스코트-발표-확인 공모전 1회 02.01 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>이스라엘대사관 마스코트 발표 확인</b><span class="ai-m">1회 02.01 10:00 · 다음 02.01 10:00</span></div><a class="ai-l" href="https://embassies.gov.il/seoul/ko" target="_blank" rel="noopener">공식 ↗</a></li>
 <li class="ai" data-k="once" data-s="nasa 2075 공모전 발표 결과 확인 🚀-nasa-2075-당선-발표-확인 공모전 1회 02.16 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>NASA 2075 공모전 발표 결과 확인</b><span class="ai-m">1회 02.16 10:00 · 다음 02.16 10:00</span></div><a class="ai-l" href="https://work.crowdplat.com/challenge/life-2075" target="_blank" rel="noopener">공고 ↗</a></li>
 <li class="ai" data-k="once" data-s="여수 청년 소상공인 컨설팅 공고 확인 💰-여수-청년-소상공인-컨설팅-공고-확인 운영 1회 03.02 09:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>여수 청년 소상공인 컨설팅 공고 확인</b><span class="ai-m">1회 03.02 09:30 · 다음 03.02 09:30</span></div></li>
+<li class="ai" data-k="once" data-s="사랑의열매 배분사업 아이디어 발표 확인 💝-사랑의열매-아이디어-발표-확인 공모전 1회 03.02 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>사랑의열매 배분사업 아이디어 발표 확인</b><span class="ai-m">1회 03.02 10:00 외 1회 · 다음 03.02 10:00</span></div><a class="ai-l" href="https://chest-contest.co.kr/" target="_blank" rel="noopener">공고 ↗</a></li>
 <li class="ai" data-k="once" data-s="판판대로 온라인판로 지원 확인 💰-판판대로-온라인판로-지원-확인 운영 1회 07.26 09:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>판판대로 온라인판로 지원 확인</b><span class="ai-m">1회 07.26 09:30 · 다음 07.26 09:30</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="1인 셀러 ai 프롬프트집 제작·크몽 등록 🤖-1인-셀러-ai-프롬프트집-제작-크몽-등록 기타 1회 11.21 14:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>1인 셀러 AI 프롬프트집 제작·크몽 등록</b><span class="ai-m">1회 11.21 14:00 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="2040 여수 혁신제안 발표 확인 🏆-여수-2040-발표-확인 공모전 1회 12.28 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>2040 여수 혁신제안 발표 확인</b><span class="ai-m">1회 12.28 10:00 외 1회 · 지난 1회성 (다음 없음)</span></div></li>
@@ -639,12 +698,14 @@ a.ev:active{background:var(--card2)}
 <li class="ai" data-k="once" data-d="stale" data-s="insta360 당첨 발표 확인 🎁-insta360-당첨-발표-확인 공모전 1회 12.10 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>Insta360 당첨 발표 확인</b><span class="ai-m">1회 12.10 10:00 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="nh농협생명 내보험찾아줌 재조회 🔄-nh농협생명-내보험찾아줌-재조회 기타 1회 11.30 20:30"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>NH농협생명 내보험찾아줌 재조회</b><span class="ai-m">1회 11.30 20:30 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="suno 한도 리필 재확인·3곡 다운로드 🎤-suno-리필-재확인-1340 기타 1회 12.30 13:40"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>Suno 한도 리필 재확인·3곡 다운로드</b><span class="ai-m">1회 12.30 13:40 · 지난 1회성 (다음 없음)</span></div></li>
+<li class="ai" data-k="once" data-d="stale" data-s="경상북도 ai 캐롤송 발표 확인 🎄-경상북도-ai캐롤-발표-확인 공모전 1회 01.02 10:00 외 3회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>경상북도 AI 캐롤송 발표 확인</b><span class="ai-m">1회 01.02 10:00 외 3회 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="경찰청 인권 슬로건 발표 확인 🔖-경찰청-인권-슬로건-발표-확인 공모전 1회 12.18 18:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>경찰청 인권 슬로건 발표 확인</b><span class="ai-m">1회 12.18 18:00 외 1회 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="구글 포토 takeout pc 다운로드 리마인드 📦-구글포토-takeout-pc-다운로드-리마인드 기타 1회 12.04 18:10 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>구글 포토 Takeout PC 다운로드 리마인드</b><span class="ai-m">1회 12.04 18:10 외 1회 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="귀뚜라미 ai 숏폼 발표 확인 🔥-귀뚜라미-ai-숏폼-발표-확인 공모전 1회 12.04 18:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>귀뚜라미 AI 숏폼 발표 확인</b><span class="ai-m">1회 12.04 18:00 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="그로우셀 누룽지밥솥 송장 확인 📦-그로우셀-누룽지밥솥-송장-확인 기타 1회 12.17 17:30 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>그로우셀 누룽지밥솥 송장 확인</b><span class="ai-m">1회 12.17 17:30 외 1회 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="김치 공장 톡톡 리마인드·추가 문의 🥬-김치-공장-톡톡-리마인드-추가-문의 기타 1회 11.18 10:15"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>김치 공장 톡톡 리마인드·추가 문의</b><span class="ai-m">1회 11.18 10:15 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="김치 신규 상품 노출 확인 🔎-김치-신규-상품-노출-확인 운영 1회 12.12 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>김치 신규 상품 노출 확인</b><span class="ai-m">1회 12.12 10:00 · 지난 1회성 (다음 없음)</span></div></li>
+<li class="ai" data-k="once" data-d="stale" data-s="김치총각 2027 새해 쿠폰 발급 🎟️-김치총각-2027-새해쿠폰-발급 기타 1회 01.01 09:05"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>김치총각 2027 새해 쿠폰 발급</b><span class="ai-m">1회 01.01 09:05 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="김치총각 당근광고 3일 성과분석 📊-김치총각-당근광고-3일-성과분석 기타 1회 11.30 10:00"><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>김치총각 당근광고 3일 성과분석</b><span class="ai-m">1회 11.30 10:00 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="김치총각 정산 입금 확인 💰-김치총각-정산-입금-확인 운영 1회 12.15 10:00 외 2회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">운영</span>김치총각 정산 입금 확인</b><span class="ai-m">1회 12.15 10:00 외 2회 · 지난 1회성 (다음 없음)</span></div></li>
 <li class="ai" data-k="once" data-d="stale" data-s="깨노니 cm송 가요제 발표 확인 🏆-깨노니-cm송-발표-확인 공모전 1회 12.25 10:00 외 1회"><div class="ai-b"><b class="ai-t"><span class="ai-tag">공모전</span>깨노니 CM송 가요제 발표 확인</b><span class="ai-m">1회 12.25 10:00 외 1회 · 지난 1회성 (다음 없음)</span></div></li>
@@ -743,11 +804,12 @@ a.ev:active{background:var(--card2)}
 <li class="ai off" data-k="paused" data-s="여수 당근정 카페 일일 운영 및 소통 yeosu-danggeun-cafe 소통 매일 10:00, 17:15" hidden><div class="ai-b"><b class="ai-t"><span class="ai-tag">소통</span>여수 당근정 카페 일일 운영 및 소통</b><span class="ai-m">매일 10:00, 17:15 · 일시정지</span></div></li>
 <li class="ai off" data-k="paused" data-s="욜로범 인스타 사진 취미 포스팅 📸-욜로범-인스타-사진취미-포스팅 콘텐츠 월·수·금 19:00" hidden><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>욜로범 인스타 사진 취미 포스팅</b><span class="ai-m">월·수·금 19:00 · 일시정지</span></div></li>
 <li class="ai off" data-k="paused" data-s="인스타 알고리즘 워밍업 🇹🇷-인스타-알고리즘-워밍업 기타 매일 14:30, 23:15" hidden><div class="ai-b"><b class="ai-t"><span class="ai-tag">기타</span>인스타 알고리즘 워밍업</b><span class="ai-m">매일 14:30, 23:15 · 일시정지</span></div></li>
+<li class="ai off" data-k="paused" data-s="장기실종아동 접수 확인 감시 👧-장기실종아동-문의회신-감시 감시 1시간마다" hidden><div class="ai-b"><b class="ai-t"><span class="ai-tag">감시</span>장기실종아동 접수 확인 감시</b><span class="ai-m">1시간마다 · 일시정지</span></div></li>
 <li class="ai off" data-k="paused" data-s="쿠팡 파트너스 스레드 자동 포스팅 🛍️-쿠팡-파트너스-스레드-자동-포스팅 콘텐츠 매일 12:30" hidden><div class="ai-b"><b class="ai-t"><span class="ai-tag">콘텐츠</span>쿠팡 파트너스 스레드 자동 포스팅</b><span class="ai-m">매일 12:30 · 일시정지</span></div></li></ul>
       </section>
     </div>
   </div>
-  <p class="foot">기준 <b>2026-12-31 11:30 KST</b> · scheduled-actions <b>152건</b> 전수 스캔 — 활성 137(정기 22 · 1회성 115 — 예정 41 / 지난 1회성 96) · 일시정지 15 · 초안 0<br>수익 수치는 docs/daily-business-ledger.md <b>2026.12.30 22:35 마감</b> 기준(확정 정산 0 · 지출 16,000원 · 순이익 −16,000원 · 누적 확정 110,850원) + 12-31 11:30 실측(신규 주문 0건 · 12-29 김치 2건 배송완료·구매확정 01-07·정산 01-12 · 스마트스토어·판판셀러·크몽·그로우셀 화면 미확인). 확인하지 못한 값은 0이 아니라 “—”로 둡니다.</p>
+  <p class="foot">기준 <b>2027-01-02 19:10 KST</b> · scheduled-actions <b>157건</b> 전수 스캔 — 활성 141(정기 21 · 1회성 120 — 예정 43 / 지난 1회성 98) · 일시정지 16 · 초안 0<br>수익 수치는 docs/daily-business-ledger.md <b>2026.12.30 22:35 마감</b>(누적 확정 110,850원) + 12-31~01-02 실측(6122407 구매확정 → 01-06 22,725원 입금 예정 · 6121388 구매확정 01-07 → 01-12 정산 예정 · 6164173 상품준비중 → 01-04 09:00 발주 리마인드 · 01-02 신규 주문 0건 · 스마트스토어·판판셀러·크몽·그로우셀 화면 미확인). 확인하지 못한 값은 0이 아니라 “—”로 둡니다.</p>
 </main>
 
 <nav class="dock"><div class="dock-in">
